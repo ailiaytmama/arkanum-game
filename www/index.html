@@ -70,6 +70,7 @@ body.pc #bars{left:42.5%}body:not(.pc) #bars{left:43%}@media (max-aspect-ratio:5
 #acts{position:absolute;right:calc(2vw + var(--sr));bottom:calc(3vh + var(--sb));width:calc(var(--u)*34);height:calc(var(--u)*30)}
 .ab{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(40,44,66,.72),rgba(12,14,24,.72));border:1.5px solid rgba(255,255,255,.35);cursor:pointer;touch-action:none}
 .ab svg{width:48%;height:48%;fill:var(--ink);stroke:none}
+svg.ski{width:100%!important;height:100%!important;border-radius:50%;overflow:hidden;opacity:1;flex:none}
 .ab .lab{position:absolute;bottom:-1.35em;font-size:calc(var(--u)*1.15);color:var(--dim);white-space:nowrap;text-shadow:0 1px 2px #000}
 .ab.on{border-color:var(--gold);box-shadow:0 0 14px rgba(232,207,143,.45)}
 .ab .cd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.65) var(--p,0%),transparent 0);}
@@ -237,6 +238,7 @@ body.tstop #acts,body.tstop #joy,body.tstop #prompts,body.tstop .marker,body.tst
 .btn:disabled{opacity:.35}
 .set{display:flex;align-items:center;gap:1em;padding:.75em 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:calc(var(--u)*1.8)}
 .set .sn{flex:1}.set .sn small{display:block;color:var(--dim);font-size:.75em}
+.fxs{display:flex;flex-wrap:wrap;gap:.35em;justify-content:flex-end;max-width:62%}.fxs i{width:calc(var(--u)*2.9);height:calc(var(--u)*2.9);border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;flex:none}.fxs i.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}.fxs input{width:calc(var(--u)*4.6);height:calc(var(--u)*3);padding:0;border:0;background:none}
 .seg{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:2em;overflow:hidden}
 .seg span{padding:.35em 1em;cursor:pointer;color:var(--dim)}
 .seg span.on{background:var(--gold);color:#1c1a14;font-weight:800}
