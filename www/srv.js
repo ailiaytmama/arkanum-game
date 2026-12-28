@@ -32,9 +32,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../../../home/claude/ark/node_modules/ws/lib/constants.js
+// node_modules/ws/lib/constants.js
 var require_constants = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/constants.js"(exports2, module2) {
+  "node_modules/ws/lib/constants.js"(exports2, module2) {
     "use strict";
     var BINARY_TYPES = ["nodebuffer", "arraybuffer", "fragments"];
     var hasBlob = typeof Blob !== "undefined";
@@ -55,9 +55,9 @@ var require_constants = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/buffer-util.js
+// node_modules/ws/lib/buffer-util.js
 var require_buffer_util = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/buffer-util.js"(exports2, module2) {
+  "node_modules/ws/lib/buffer-util.js"(exports2, module2) {
     "use strict";
     var { websocketMask, websocketUnmask } = require("http");
     var {
@@ -165,9 +165,9 @@ var require_buffer_util = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/limiter.js
+// node_modules/ws/lib/limiter.js
 var require_limiter = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/limiter.js"(exports2, module2) {
+  "node_modules/ws/lib/limiter.js"(exports2, module2) {
     "use strict";
     var kDone = /* @__PURE__ */ Symbol("kDone");
     var kRun = /* @__PURE__ */ Symbol("kRun");
@@ -215,9 +215,9 @@ var require_limiter = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/permessage-deflate.js
+// node_modules/ws/lib/permessage-deflate.js
 var require_permessage_deflate = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
+  "node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
     "use strict";
     var zlib = require("zlib");
     var bufferUtil = require_buffer_util();
@@ -603,9 +603,9 @@ var require_permessage_deflate = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/validation.js
+// node_modules/ws/lib/validation.js
 var require_validation = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/validation.js"(exports2, module2) {
+  "node_modules/ws/lib/validation.js"(exports2, module2) {
     "use strict";
     var { isUtf8 } = require("buffer");
     var { hasBlob } = require_constants();
@@ -804,9 +804,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/receiver.js
+// node_modules/ws/lib/receiver.js
 var require_receiver = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/receiver.js"(exports2, module2) {
+  "node_modules/ws/lib/receiver.js"(exports2, module2) {
     "use strict";
     var { Writable } = require("stream");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -1473,9 +1473,9 @@ var require_receiver = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/sender.js
+// node_modules/ws/lib/sender.js
 var require_sender = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/sender.js"(exports2, module2) {
+  "node_modules/ws/lib/sender.js"(exports2, module2) {
     "use strict";
     var { Duplex } = require("stream");
     var { randomFillSync } = require("crypto");
@@ -1969,9 +1969,9 @@ var require_sender = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/event-target.js
+// node_modules/ws/lib/event-target.js
 var require_event_target = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/event-target.js"(exports2, module2) {
+  "node_modules/ws/lib/event-target.js"(exports2, module2) {
     "use strict";
     var { kForOnEventAttribute, kListener } = require_constants();
     var kCode = /* @__PURE__ */ Symbol("kCode");
@@ -2198,9 +2198,9 @@ var require_event_target = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/extension.js
+// node_modules/ws/lib/extension.js
 var require_extension = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/extension.js"(exports2, module2) {
+  "node_modules/ws/lib/extension.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function push(dest, name, elem) {
@@ -2351,9 +2351,9 @@ var require_extension = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/websocket.js
+// node_modules/ws/lib/websocket.js
 var require_websocket = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/websocket.js"(exports2, module2) {
+  "node_modules/ws/lib/websocket.js"(exports2, module2) {
     "use strict";
     var EventEmitter = require("events");
     var https = require("https");
@@ -3303,9 +3303,9 @@ var require_websocket = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/stream.js
+// node_modules/ws/lib/stream.js
 var require_stream = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/stream.js"(exports2, module2) {
+  "node_modules/ws/lib/stream.js"(exports2, module2) {
     "use strict";
     var WebSocket2 = require_websocket();
     var { Duplex } = require("stream");
@@ -3401,9 +3401,9 @@ var require_stream = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/subprotocol.js
+// node_modules/ws/lib/subprotocol.js
 var require_subprotocol = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/subprotocol.js"(exports2, module2) {
+  "node_modules/ws/lib/subprotocol.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function parse(header) {
@@ -3446,9 +3446,9 @@ var require_subprotocol = __commonJS({
   }
 });
 
-// ../../../home/claude/ark/node_modules/ws/lib/websocket-server.js
+// node_modules/ws/lib/websocket-server.js
 var require_websocket_server = __commonJS({
-  "../../../home/claude/ark/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
+  "node_modules/ws/lib/websocket-server.js"(exports2, module2) {
     "use strict";
     var EventEmitter = require("events");
     var http2 = require("http");
@@ -3891,7 +3891,7 @@ __export(data_exports, {
   upK: () => upK,
   xpNeed: () => xpNeed
 });
-var NETV = 4;
+var NETV = 5;
 var PORT = 7777;
 var UDP = 7776;
 var MAXP = 200;
@@ -3951,6 +3951,13 @@ U("u_enar", "bow", 13, 4, "\u041B\u0443\u043A \u042D\u043D\u0430\u0440\u0438\u04
 U("u_padal", "great", 18, 4, "\u0421\u0435\u043A\u0430\u0447 \u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A\u0430", "\u0422\u044F\u0436\u0451\u043B\u044B\u0439, \u0437\u0430\u0437\u0443\u0431\u0440\u0435\u043D\u043D\u044B\u0439, \u0437\u043B\u043E\u0439.", 58, { dmg: 0.08 }, { m: "#6a3a3a", g: "#ff3a4a" });
 U("u_pack", "daggers", 24, 4, "\u041A\u043B\u044B\u043A\u0438 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u0432\u043E\u0436\u0430\u043A\u0430", "\u041E\u043D \u0432\u0435\u043A\u0430\u043C\u0438 \u0436\u0434\u0430\u043B \u0442\u043E\u0433\u043E, \u043A\u0442\u043E \u0434\u043E\u0441\u0442\u043E\u0438\u043D.", 62, { crit: 0.1, spd: 0.05 }, { m: "#b8a8e8", g: "#8a5aff" });
 U("u_satsu", "sword", 20, 4, "\u041E\u0441\u043A\u043E\u043B\u043E\u043A \u0421\u0430\u0446\u0443", "\u0412 \u043E\u0442\u0440\u0430\u0436\u0435\u043D\u0438\u0438 \u0443\u043B\u044B\u0431\u0430\u0435\u0442\u0441\u044F \u043D\u0435 \u0432\u0430\u0448\u0435 \u043B\u0438\u0446\u043E.", 60, { dmg: 0.06, leech: 0.04 }, { m: "#3a2028", g: "#ff2a3a" });
+U("u_crab", "axes", 17, 4, "\u041A\u043B\u0435\u0448\u043D\u0438 \u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A\u0430", "\u041F\u0430\u0440\u0430. \u041B\u0435\u0432\u0430\u044F \u0447\u0443\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 \u043F\u0440\u0430\u0432\u043E\u0439, \u043A\u0430\u043A \u0438 \u0431\u044B\u043B\u0430.", 50, { def: 10, crit: 0.05 }, { m: "#c84a3a", g: "#ffd0a0" });
+U("u_capt", "rapier", 17, 4, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043F\u0440\u0438\u043A\u0430\u0437", "\u0428\u043F\u0430\u0433\u0430 \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u0430 \u0413\u043D\u0438\u043B\u043E\u0437\u0443\u0431\u0430. \u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u0434\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u0441\u043B\u0443\u0448\u0430\u0435\u0442\u0441\u044F.", 54, { crit: 0.08, leech: 0.03 }, { m: "#6ac0a8", g: "#7affd8" });
+U("u_yeti", "fist", 29, 4, "\u0420\u0443\u043A\u0430\u0432\u0438\u0446\u044B \u0421\u043D\u0435\u0436\u043D\u043E\u0433\u043E \u0441\u0442\u0430\u0440\u0446\u0430", "\u0411\u0435\u043B\u044B\u0439 \u043C\u0435\u0445, \u043F\u043E\u0434 \u043D\u0438\u043C \u043B\u0451\u0434, \u043F\u043E\u0434\u043E \u043B\u044C\u0434\u043E\u043C \u043A\u0443\u043B\u0430\u043A.", 86, { hp: 0.1, stun: 0.05 }, { m: "#e8f2ff", g: "#8adcff" });
+U("u_frost", "hammer", 29, 4, "\u0421\u0435\u0440\u0434\u0446\u0435 \u043B\u0435\u0434\u043D\u0438\u043A\u0430", "\u0411\u0438\u043B\u043E\u0441\u044C \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u043E. \u0422\u0435\u043F\u0435\u0440\u044C \u0431\u044C\u0451\u0442 \u0434\u0440\u0443\u0433\u0438\u043C\u0438.", 94, { hp: 0.08, dmg: 0.06 }, { m: "#a8dcff", g: "#5ac8ff" });
+U("u_scorp", "spear", 37, 4, "\u0416\u0430\u043B\u043E \u041A\u0440\u0430\u0441\u043D\u043E\u0439 \u043C\u0430\u0442\u0435\u0440\u0438", "\u0414\u043B\u0438\u043D\u043D\u043E\u0435, \u0433\u043D\u0443\u0442\u043E\u0435, \u0438 \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u043A\u0430\u0441\u0430\u0442\u044C\u0441\u044F \u043E\u0441\u0442\u0440\u0438\u044F.", 112, { crit: 0.09, dmg: 0.06 }, { m: "#8a2a1a", g: "#a8ff5a" });
+U("u_phar", "staff", 39, 4, "\u041F\u043E\u0441\u043E\u0445 \u0446\u0430\u0440\u044F \u0431\u0435\u0437 \u0438\u043C\u0435\u043D\u0438", "\u0418\u043C\u044F \u0441\u0442\u0451\u0440\u043B\u0438 \u043E\u0442\u043E\u0432\u0441\u044E\u0434\u0443, \u043A\u0440\u043E\u043C\u0435 \u044D\u0442\u043E\u0433\u043E \u043F\u043E\u0441\u043E\u0445\u0430. \u041D\u043E \u0438 \u0442\u0443\u0442 \u043D\u0435 \u043F\u0440\u043E\u0447\u0435\u0441\u0442\u044C.", 122, { mp: 0.15, mag: 0.08 }, { m: "#e8c050", g: "#4ae0ff" });
+U("u_phar2", "tome", 39, 4, "\u041A\u043D\u0438\u0433\u0430 \u043C\u0451\u0440\u0442\u0432\u044B\u0445 \u0447\u0430\u0441\u043E\u0432", "\u0427\u0438\u0442\u0430\u0442\u044C \u043C\u043E\u0436\u043D\u043E \u0432 \u043B\u044E\u0431\u0443\u044E \u0441\u0442\u043E\u0440\u043E\u043D\u0443.", 118, { mag: 0.1, cdr: 0.06 }, { m: "#c8a050", g: "#ffd84a" });
 U("u_demon", "great", 30, 4, "\u0414\u043E\u0433\u043E\u0432\u043E\u0440 \u0434\u0435\u043C\u043E\u043D\u0430", "\u041F\u043E\u0434\u043F\u0438\u0441\u044C \u0432\u043D\u0438\u0437\u0443 \u0443\u0436\u0435 \u0441\u0442\u043E\u0438\u0442. \u0412\u0430\u0448\u0430.", 96, { dmg: 0.1, leech: 0.05 }, { m: "#2a1418", g: "#ff5a1a" });
 U("u_garden", "staff", 12, 4, "\u041B\u043E\u0437\u0430 \u0427\u0430\u0440\u043D\u044D\u043B\u044F", "\u0411\u043E\u0433 \u043F\u043B\u043E\u0434\u043E\u0440\u043E\u0434\u0438\u044F \u043D\u0435 \u043E\u0431\u0438\u0434\u0438\u0442\u0441\u044F. \u041D\u0430\u0432\u0435\u0440\u043D\u043E\u0435.", 34, { heal: 0.2 }, { m: "#7a9a4a", g: "#ffb0e0" });
 U("u_shade", "katana", 21, 4, "\u041B\u0435\u0437\u0432\u0438\u0435 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439 \u0442\u0435\u043D\u0438", "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0441\u0435\u0431\u044F \u2014 \u043F\u043E\u043B\u0434\u0435\u043B\u0430. \u041E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435 \u2014 \u043E\u0442\u043E\u0431\u0440\u0430\u0442\u044C \u0443 \u0441\u0435\u0431\u044F \u043C\u0435\u0447.", 62, { crit: 0.08 }, { m: "#1a1a24", g: "#8a8aff" });
@@ -4003,6 +4010,18 @@ A("b_pack", "body", 23, 3, "\u0428\u043A\u0443\u0440\u0430 \u0432\u043E\u0436\u0
 A("b_star", "body", 24, 3, "\u0417\u0432\u0451\u0437\u0434\u043D\u0430\u044F \u0440\u0438\u0437\u0430", "\u0421\u0448\u0438\u0442\u0430 \u043D\u043E\u0447\u044C\u044E, \u043F\u0440\u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044B\u0445 \u0441\u0432\u0435\u0447\u0430\u0445.", { def: 13, mp: 0.24, mag: 0.14 }, { g: [["jacket", { open: 0, slv: 3, wide: 0.09, lining: "#c8d8ff", tex: { a: "#141a3a", b: "#141a3a", style: "noble", trim: "#e8e0ff" } }], ["tails", { open: 0.2, hem: 0.05, flare: 0.19, lining: "#c8d8ff", tex: { a: "#141a3a", b: "#2a3a7a", style: "noble", trim: "#e8e0ff", gem: "#bfe6ff", n: 8, stars: 1 } }], ["mantle", { open: 0.2, drop: 0.2, wide: 0.09, point: 0.06, lining: "#c8d8ff", tex: { a: "#141a3a", b: "#2a3a7a", style: "noble", trim: "#e8e0ff", gem: "#bfe6ff", n: 8, stars: 1 } }], ["brooch", { gem: "#bfe6ff" }]] });
 A("b_demon", "body", 30, 4, "\u041F\u0430\u043D\u0446\u0438\u0440\u044C \u0434\u043E\u0433\u043E\u0432\u043E\u0440\u0430", "\u041D\u043E\u0441\u0438\u0442\u044C \u043C\u043E\u0436\u043D\u043E. \u0421\u043D\u0438\u043C\u0430\u0442\u044C \u2014 \u043F\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044E.", { def: 48, hp: 0.1, dmg: 0.06 }, { g: plate("#2a1a20", "#ff7a3a", "#ff3a1a", "#3a1218") }, { heavy: 1, uniq: 1, c: 0, s: 2e4 });
 A("b_fate", "body", 28, 4, "\u041E\u0434\u0435\u044F\u043D\u0438\u0435 \u0410\u0444\u043E\u043D\u0435\u0441\u044B", "\u0411\u043E\u0433\u0438\u043D\u044F \u0441\u0443\u0434\u044C\u0431\u044B \u043E\u0446\u0435\u043D\u0438\u043B\u0430 \u0432\u0430\u0448\u0435 \u0443\u043F\u0440\u044F\u043C\u0441\u0442\u0432\u043E.", { def: 24, mp: 0.2, mag: 0.12, crit: 0.05 }, { g: [["jacket", { open: 0.2, slv: 3, wide: 0.08, lining: "#5ad0ff", tex: { a: "#f0f4ff", b: "#f0f4ff", style: "noble", trim: "#ffd070" } }], ["tails", { open: 0.3, hem: 0.08, flare: 0.18, lining: "#5ad0ff", tex: { a: "#f0f4ff", b: "#c8dcff", style: "noble", trim: "#ffd070", gem: "#5ad0ff", n: 8 } }], ["mantle", { open: 0.24, drop: 0.2, wide: 0.08, point: 0.05, lining: "#5ad0ff", tex: { a: "#f0f4ff", b: "#c8dcff", style: "noble", trim: "#ffd070", gem: "#5ad0ff", n: 9 } }], ["sash", { col: "#5a8ae0" }]] }, { uniq: 1, c: 0, s: 18e3 });
+A("h_tri", "head", 13, 2, "\u041C\u043E\u0440\u0441\u043A\u0430\u044F \u043A\u043E\u0441\u044B\u043D\u043A\u0430", "\u0414\u0435\u0440\u0436\u0438\u0442\u0441\u044F \u0432 \u043B\u044E\u0431\u043E\u0439 \u0448\u0442\u043E\u0440\u043C. \u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E \u043D\u0430 \u043F\u0440\u0435\u0436\u043D\u0435\u043C \u0445\u043E\u0437\u044F\u0438\u043D\u0435.", { crit: 0.03, stam: 15 }, { hw: [["kerchief", { col: "#a8323a" }], ["eyepatch", {}]] });
+A("b_sea", "body", 15, 2, "\u041F\u0440\u043E\u0441\u043E\u043B\u0435\u043D\u043D\u044B\u0439 \u043A\u0430\u043C\u0437\u043E\u043B", "\u0421\u043E\u043B\u044C \u043D\u0435 \u043E\u0442\u0441\u0442\u0438\u0440\u044B\u0432\u0430\u0435\u0442\u0441\u044F. \u0418 \u043D\u0435 \u043D\u0430\u0434\u043E.", { def: 14, crit: 0.03, coin: 0.05 }, { g: [["jacket", { open: 0.4, slv: 3, wide: 0.08, btn: 1, lining: "#7a2a24", tex: { a: "#2a4a5a", b: "#2a4a5a", style: "noble", trim: "#d8b45a" } }], ["tails", { open: 0.5, hem: 0.4, hemBack: 0.22, flare: 0.13, lining: "#7a2a24", tex: { a: "#2a4a5a", b: "#223c4a", style: "noble", trim: "#d8b45a", gem: "#d8b45a", n: 6 } }], ["sash", { col: "#a8323a" }], ["belt", { col: "#3a2014", metal: "#d8b45a" }]] });
+A("r_pearl", "ring", 12, 2, "\u041A\u043E\u043B\u044C\u0446\u043E \u0441 \u0436\u0435\u043C\u0447\u0443\u0436\u0438\u043D\u043E\u0439", "\u0412\u043D\u0443\u0442\u0440\u0438 \u0442\u0438\u0445\u043E \u0448\u0443\u043C\u0438\u0442 \u043F\u0440\u0438\u0431\u043E\u0439.", { hp: 0.04, luck: 6 }, { g: [["fring", { col: "#f4ecff" }]] });
+A("b_furc", "body", 25, 3, "\u0428\u0443\u0431\u0430 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430", "\u0412 \u043D\u0435\u0439 \u043D\u0435 \u0441\u0442\u0440\u0430\u0448\u043D\u0430 \u0434\u0430\u0436\u0435 \u0447\u0443\u0436\u0430\u044F \u0437\u0438\u043C\u0430.", { def: 26, hp: 0.1 }, { g: [["jacket", { open: 0.2, slv: 3, wide: 0.1, lining: "#ffffff", tex: { a: "#5a6a8a", b: "#5a6a8a", style: "folk", trim: "#ffffff", trim2: "#a8d0f0" } }], ["tails", { open: 0.3, hem: 0.28, flare: 0.13, lining: "#ffffff", tex: { a: "#5a6a8a", b: "#4c5a78", style: "folk", trim: "#ffffff", trim2: "#a8d0f0" } }], ["mantle", { open: 0.2, drop: 0.2, wide: 0.12, lining: "#ffffff", tex: { a: "#eef4ff", b: "#d0dcf0", style: "ragged" } }], ["belt", { col: "#3a2a20" }]] });
+A("g_furm", "hands", 24, 3, "\u0420\u0443\u043A\u0430\u0432\u0438\u0446\u044B \u043F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u0430", "\u0411\u0435\u043B\u044B\u0439 \u043C\u0435\u0445, \u043A\u0440\u0435\u043F\u043A\u0430\u044F \u043A\u043E\u0436\u0430, \u043D\u0438 \u043E\u0434\u043D\u043E\u0433\u043E \u043E\u0431\u043C\u043E\u0440\u043E\u0436\u0435\u043D\u0438\u044F.", { dmg: 0.08, hp: 0.05 }, { g: [["gloves", { col: "#6a4a34", plate: "#e8f0ff", cuff: 1, trim: "#ffffff" }]] });
+A("f_ice", "feet", 24, 3, "\u0421\u0430\u043F\u043E\u0433\u0438 \u043B\u0435\u0434\u043E\u0445\u043E\u0434\u0430", "\u0428\u0438\u043F\u044B \u043D\u0430 \u043F\u043E\u0434\u043E\u0448\u0432\u0435. \u041D\u0430 \u043F\u0430\u0440\u043A\u0435\u0442 \u043D\u0435 \u043F\u0443\u0441\u043A\u0430\u044E\u0442.", { spd: 0.08, def: 12 }, { g: [["boots", { col: "#4a5a7a", h: 0.84, trim: "#ffffff", strap: "#a8d0f0" }], ["shins", { metal: "#b8d8f0" }]] });
+A("n_ice", "neck", 27, 3, "\u0410\u043C\u0443\u043B\u0435\u0442 \u0432\u0435\u0447\u043D\u043E\u0439 \u043B\u044C\u0434\u0438\u043D\u043A\u0438", "\u041D\u0435 \u0442\u0430\u0435\u0442, \u043D\u043E \u0433\u0440\u0443\u0434\u044C \u0445\u043E\u043B\u043E\u0434\u0438\u0442.", { mag: 0.09, crit: 0.05 }, { g: [["amulet", { gem: "#9ae8ff" }]] });
+A("h_turb", "head", 31, 3, "\u041A\u0430\u043F\u044E\u0448\u043E\u043D \u043F\u0435\u0441\u043A\u043E\u0432", "\u041F\u0435\u0441\u043E\u043A \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0441\u043D\u0430\u0440\u0443\u0436\u0438.", { crit: 0.06, spd: 0.04 }, { hw: [["hood", { col: "#b8482a" }], ["mask", { st: 2, col: "#7a2a1a" }]] });
+A("b_dune", "body", 32, 3, "\u041E\u0434\u0435\u0436\u0434\u044B \u0420\u044B\u0436\u0435\u0433\u043E \u0412\u0435\u0442\u0440\u0430", "\u0428\u0451\u043B\u043A, \u043F\u043E\u0434 \u0448\u0451\u043B\u043A\u043E\u043C \u0447\u0435\u0448\u0443\u044F \u0441\u043A\u043E\u0440\u043F\u0438\u043E\u043D\u0430.", { def: 28, dmg: 0.06, spd: 0.04 }, { g: [["jacket", { open: 0.36, slv: 2, wide: 0.08, lining: "#ffd890", tex: { a: "#b8482a", b: "#b8482a", style: "edge", trim: "#ffd070" } }], ["tails", { open: 0.55, hem: 0.2, flare: 0.16, lining: "#ffd890", tex: { a: "#b8482a", b: "#8a2c1a", style: "hero", trim: "#ffd070", gem: "#4ae0ff", n: 8 } }], ["sash", { col: "#ffd070" }], ["pauldron", { sides: [-1], metal: "#c89a3c", trim: "#ffe8a0", gem: "#4ae0ff", plates: 3 }]] });
+A("b_gold", "body", 38, 4, "\u0417\u043E\u043B\u043E\u0442\u044B\u0435 \u043B\u0430\u0442\u044B \u0441\u0442\u0440\u0430\u0436\u0438", "\u041D\u043E\u0441\u0438\u043B\u0438 \u0442\u0435, \u043A\u0442\u043E \u043E\u0445\u0440\u0430\u043D\u044F\u043B \u0446\u0430\u0440\u044F. \u041D\u0435 \u0443\u0431\u0435\u0440\u0435\u0433\u043B\u0438.", { def: 62, hp: 0.12, spd: -0.02 }, { g: plate("#e8b83a", "#fff0b0", "#4ae0ff", "#5a3a1a") }, { heavy: 1 });
+A("n_scar", "neck", 36, 4, "\u0421\u043A\u0430\u0440\u0430\u0431\u0435\u0439 \u0440\u0430\u0441\u0441\u0432\u0435\u0442\u0430", "\u041B\u0430\u043F\u043A\u0438 \u0448\u0435\u0432\u0435\u043B\u044F\u0442\u0441\u044F, \u0435\u0441\u043B\u0438 \u0434\u043E\u043B\u0433\u043E \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C.", { dmg: 0.08, hp: 0.08 }, { g: [["amulet", { gem: "#ffc83a" }]] }, { uniq: 1, c: 0, s: 16e3 });
+A("r_sun", "ring", 35, 3, "\u041A\u043E\u043B\u044C\u0446\u043E \u0438\u0437 \u0441\u043E\u043B\u043D\u0435\u0447\u043D\u043E\u0433\u043E \u0437\u043E\u043B\u043E\u0442\u0430", "\u0422\u0451\u043F\u043B\u043E\u0435. \u0417\u0438\u043C\u043E\u0439 \u043D\u0435\u0437\u0430\u043C\u0435\u043D\u0438\u043C\u043E.", { dmg: 0.05, crit: 0.04 }, { g: [["fring", { col: "#ffc83a" }]] });
 A("h_band", "head", 1, 0, "\u041F\u043E\u0432\u044F\u0437\u043A\u0430 \u0431\u043E\u0439\u0446\u0430", "\u0427\u0442\u043E\u0431\u044B \u043F\u043E\u0442 \u043D\u0435 \u0437\u0430\u043B\u0438\u0432\u0430\u043B \u0433\u043B\u0430\u0437\u0430.", { crit: 0.02 }, { hw: [["band", { col: "#a8242e" }]] });
 A("h_cap", "head", 3, 0, "\u0414\u043E\u0440\u043E\u0436\u043D\u0430\u044F \u043A\u0435\u043F\u043A\u0430", "\u0421\u043E\u043B\u043D\u0446\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435 \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0430.", { def: 2 }, { hw: [["cap", { col: "#5a4a38" }]] });
 A("h_straw", "head", 4, 0, "\u0421\u043E\u043B\u043E\u043C\u0435\u043D\u043D\u0430\u044F \u0448\u043B\u044F\u043F\u0430", "\u041F\u0430\u0445\u043D\u0435\u0442 \u043F\u043E\u043B\u0435\u043C \u0438 \u043B\u0435\u043D\u044C\u044E.", { stam: 12 }, { hw: [["straw", { band: "#a8323a" }]] });
@@ -4078,6 +4097,18 @@ M("h_grass", "\u041B\u0443\u0433\u043E\u0432\u0430\u044F \u0442\u0440\u0430\u043
 M("h_mint", "\u0413\u043E\u0440\u043D\u0430\u044F \u043C\u044F\u0442\u0430", 7, "\u041E\u0441\u0432\u0435\u0436\u0430\u0435\u0442 \u0438 \u043B\u0435\u0447\u0438\u0442.", { herb: 1 });
 M("h_moon", "\u041B\u0443\u043D\u043D\u0438\u043A", 20, "\u0426\u0432\u0435\u0442\u0451\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0443 \u0432\u043E\u0434\u044B.", { herb: 1, r: 1 });
 M("h_blood", "\u041A\u0440\u043E\u0432\u043E\u0446\u0432\u0435\u0442", 34, "\u0420\u0430\u0441\u0442\u0451\u0442 \u0442\u0430\u043C, \u0433\u0434\u0435 \u0434\u0440\u0430\u043B\u0438\u0441\u044C.", { herb: 1, r: 1 });
+M("m_shell", "\u0412\u0438\u0442\u0430\u044F \u0440\u0430\u043A\u0443\u0448\u043A\u0430", 6, "\u041C\u043E\u0440\u0435 \u0432 \u043D\u0435\u0439 \u0441\u043B\u044B\u0448\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u0431\u0435\u0440\u0435\u0433\u0443.", { herb: 1 });
+M("m_claw", "\u041A\u043B\u0435\u0448\u043D\u044F", 13, "\u0429\u0451\u043B\u043A\u0430\u0435\u0442, \u0435\u0441\u043B\u0438 \u043D\u0430\u0436\u0430\u0442\u044C \u043D\u0430 \u0436\u0438\u043B\u043A\u0443.");
+M("m_jelly", "\u0416\u0433\u0443\u0447\u0430\u044F \u0431\u0430\u0445\u0440\u043E\u043C\u0430", 17, "\u0411\u0440\u0430\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0430\u0445.", { r: 1 });
+M("m_doub", "\u0427\u0443\u0436\u0430\u044F \u043C\u043E\u043D\u0435\u0442\u0430", 24, "\u0422\u0430\u043A\u043E\u0439 \u0447\u0435\u043A\u0430\u043D\u043A\u0438 \u043D\u0435\u0442 \u043D\u0438 \u0432 \u043E\u0434\u043D\u043E\u043C \u043A\u043E\u0440\u043E\u043B\u0435\u0432\u0441\u0442\u0432\u0435.", { r: 1 });
+M("m_ice", "\u0412\u0435\u0447\u043D\u0430\u044F \u043B\u044C\u0434\u0438\u043D\u043A\u0430", 40, "\u041D\u0435 \u0442\u0430\u0435\u0442 \u0434\u0430\u0436\u0435 \u0432 \u043A\u0443\u043B\u0430\u043A\u0435.", { r: 1 });
+M("m_yfur", "\u0411\u0435\u043B\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C", 46, "\u041E\u0434\u043D\u043E\u0439 \u043F\u0440\u044F\u0434\u0438 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043D\u0430 \u0440\u0443\u043A\u0430\u0432\u0438\u0446\u0443.", { r: 1 });
+M("m_sting", "\u0416\u0430\u043B\u043E", 58, "\u041A\u043E\u043D\u0447\u0438\u043A \u043E\u0431\u043B\u043E\u043C\u0430\u043D. \u041D\u0430 \u0432\u0441\u044F\u043A\u0438\u0439 \u0441\u043B\u0443\u0447\u0430\u0439.", { r: 2 });
+M("m_wrap", "\u0414\u0440\u0435\u0432\u043D\u0438\u0439 \u0431\u0438\u043D\u0442", 62, "\u041F\u0438\u0441\u044C\u043C\u0435\u043D\u0430 \u043D\u0430 \u043D\u0451\u043C \u0435\u0449\u0451 \u043C\u043E\u0436\u043D\u043E \u043F\u0440\u043E\u0447\u0435\u0441\u0442\u044C.", { r: 2 });
+M("m_cloth", "\u041A\u0440\u0430\u0441\u043D\u044B\u0439 \u043B\u043E\u0441\u043A\u0443\u0442", 52, "\u0417\u043D\u0430\u043A \u0420\u044B\u0436\u0435\u0433\u043E \u0412\u0435\u0442\u0440\u0430.", { r: 1 });
+M("h_ice", "\u0421\u043D\u0435\u0436\u043D\u043E\u0446\u0432\u0435\u0442", 44, "\u0420\u0430\u0441\u043F\u0443\u0441\u043A\u0430\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u043C\u043E\u0440\u043E\u0437\u0435.", { herb: 1, r: 1 });
+M("h_sun", "\u0421\u043E\u043B\u043D\u0446\u0435\u043B\u0438\u0441\u0442", 66, "\u0412\u0435\u0441\u044C \u0434\u0435\u043D\u044C \u043F\u043E\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0437\u0430 \u0441\u043E\u043B\u043D\u0446\u0435\u043C.", { herb: 1, r: 2 });
+M("o_sun", "\u0421\u043E\u043B\u043D\u0435\u0447\u043D\u043E\u0435 \u0437\u043E\u043B\u043E\u0442\u043E", 96, "\u0422\u0451\u043F\u043B\u043E\u0435 \u0434\u0430\u0436\u0435 \u043D\u043E\u0447\u044C\u044E.", { ore: 1, r: 2 });
 M("o_copper", "\u041C\u0435\u0434\u043D\u0430\u044F \u0440\u0443\u0434\u0430", 5, "\u0420\u044B\u0436\u0430\u044F \u0438 \u0437\u0432\u043E\u043D\u043A\u0430\u044F.", { ore: 1 });
 M("o_iron", "\u0416\u0435\u043B\u0435\u0437\u043D\u0430\u044F \u0440\u0443\u0434\u0430", 10, "\u041A\u0443\u0437\u043D\u0435\u0446 \u0432\u043E\u0437\u044C\u043C\u0451\u0442 \u0432\u0441\u044E.", { ore: 1 });
 M("o_silver", "\u0421\u0435\u0440\u0435\u0431\u0440\u044F\u043D\u0430\u044F \u0440\u0443\u0434\u0430", 28, "\u0420\u0435\u0434\u043A\u0430\u044F \u0436\u0438\u043B\u0430.", { ore: 1, r: 1 });
@@ -4112,6 +4143,11 @@ var RECIPES = [
   { id: "p_xp", n: 1, need: { h_moon: 3, m_ash: 1 }, lv: 14, by: "alch" },
   { id: "food_carrot", n: 2, need: { m_carrot: 4 }, lv: 1, by: "cook" },
   { id: "food_soup", n: 2, need: { m_root: 1, h_grass: 2 }, lv: 5, by: "cook" },
+  { id: "p_hp2", k: "sh", n: 2, need: { m_shell: 6, h_mint: 2 }, lv: 10, by: "alch" },
+  { id: "p_def", k: "cl", n: 2, need: { m_claw: 3, m_shell: 3 }, lv: 12, by: "alch" },
+  { id: "p_hp3", k: "ic", n: 2, need: { h_ice: 3, h_moon: 1 }, lv: 20, by: "alch" },
+  { id: "p_str", k: "st", n: 2, need: { m_sting: 1, h_blood: 1 }, lv: 28, by: "alch" },
+  { id: "p_xp", k: "su", n: 2, need: { h_sun: 4, m_wrap: 1 }, lv: 30, by: "alch" },
   { id: "g_leather", n: 1, need: { m_fur: 8, m_fang: 3 }, lv: 6, by: "tail" },
   { id: "b_shadow", n: 1, need: { m_shadow: 8, m_silk: 3 }, lv: 14, by: "tail" },
   { id: "c_wolf", n: 1, need: { m_shadow: 6, m_fang: 6 }, lv: 14, by: "tail" },
@@ -4120,6 +4156,15 @@ var RECIPES = [
   { id: "b_steel", n: 1, need: { o_iron: 14, o_silver: 6, m_core: 2 }, lv: 14, by: "smith" },
   { id: "b_rune", n: 1, need: { o_rune: 8, o_silver: 10, m_curse: 2 }, lv: 22, by: "smith" },
   { id: "r_silver", n: 1, need: { o_silver: 4 }, lv: 9, by: "smith" },
+  { id: "r_pearl", n: 1, need: { m_shell: 14, m_doub: 5 }, lv: 12, by: "smith" },
+  { id: "n_ice", n: 1, need: { m_ice: 16, o_silver: 8 }, lv: 27, by: "smith" },
+  { id: "r_sun", n: 1, need: { o_sun: 10 }, lv: 35, by: "smith" },
+  { id: "b_gold", n: 1, need: { o_sun: 24, m_core: 6, m_wrap: 10 }, lv: 38, by: "smith" },
+  { id: "b_sea", n: 1, need: { m_doub: 14, m_silk: 6 }, lv: 15, by: "tail" },
+  { id: "b_furc", n: 1, need: { m_yfur: 14, m_fur: 12 }, lv: 25, by: "tail" },
+  { id: "g_furm", n: 1, need: { m_yfur: 8, m_fang: 8 }, lv: 24, by: "tail" },
+  { id: "h_turb", n: 1, need: { m_cloth: 10, m_silk: 4 }, lv: 31, by: "tail" },
+  { id: "b_dune", n: 1, need: { m_cloth: 18, m_sting: 6 }, lv: 32, by: "tail" },
   { id: "n_moon", n: 1, need: { o_silver: 5, h_moon: 4, m_ash: 3 }, lv: 18, by: "smith" }
 ];
 var mobHP = (l) => 46 + l * 26 + l * l * 2.1;
@@ -4180,7 +4225,35 @@ var MOBS = {
   b_enar: { n: "\u042D\u043D\u0430\u0440\u0438\u043E\u043D", v: "vrm", id: "enarion", hum: 1, wp: ["bow", "hand"], boss: 1, hp: 6, dmg: 1.7, sp: 5, agg: 30, far: 9, rad: 0.4, h: 1.8, atk: [shot(20, 0.55, 1.1, "bowS", 1.3, "arrow"), spot(2, 1, 1.4, "castUp", 7, 5), cone(12, 0.6, 0.8, 1.4, "bowS", 6)], drop: [["u_storm", 0.2], ["u_enar", 0.22], ["h_feather", 0.3]] },
   b_kali: { n: "\u041A\u0430\u043B\u0438\u0434\u043E\u0440", v: "vrm", id: "kalidor", hum: 1, boss: 1, hp: 8, dmg: 1.8, sp: 4.6, agg: 30, rad: 0.42, h: 1.8, atk: [shot(14, 0.6, 1.1, "stfC", 1.8, "fire"), line(14, 1.6, 1, 1.7, "castUp", 7, { fx: "fire" }), circ(4.5, 1, 1.5, "castUp", 8)], drop: [["u_moonreap", 0.22], ["g_mage", 0.2], ["r_fate", 0.2]] },
   b_padal: { n: "\u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A", v: "vrm", id: "padal", hum: 1, wp: ["great", "hand"], boss: 1, wb: 1, hp: 30, dmg: 2.2, sp: 5, agg: 22, rad: 0.6, h: 2, atk: [near(0.45, 1, "gsw1", 1.4, 3.1, 2.2), line(12, 1.6, 0.6, 1.7, "dashPunch", 6, { dash: 1 }), circ(5.5, 1.1, 1.6, "gsw3", 8), spot(2, 1, 1.4, "castUp", 9, 5)], drop: [["u_padal", 0.15], ["c_red", 0.3], ["p_xp", 1]] },
-  b_two: { n: "\u0414\u0432\u0443\u043B\u0438\u043A\u0438\u0439", v: "vrm", id: "dvul", hum: 1, boss: 1, wb: 1, hp: 60, dmg: 2.6, sp: 5.2, agg: 26, rad: 0.6, h: 2, atk: [near(0.4, 1, "slash1", 1.2, 2.8, 2), circ(7, 1.2, 1.7, "hammer", 8), spot(2.2, 1, 1.5, "castUp", 6, 8), ring(10, 1.3, 1.7, "castUp", 11), line(16, 2, 0.9, 1.8, "castUp", 7), summ("wisp", 5, 30)], drop: [["u_void", 0.12], ["u_two", 0.12], ["n_heart", 0.2], ["m_fate", 0.7], ["p_xp", 1]] }
+  b_two: { n: "\u0414\u0432\u0443\u043B\u0438\u043A\u0438\u0439", v: "vrm", id: "dvul", hum: 1, boss: 1, wb: 1, hp: 60, dmg: 2.6, sp: 5.2, agg: 26, rad: 0.6, h: 2, atk: [near(0.4, 1, "slash1", 1.2, 2.8, 2), circ(7, 1.2, 1.7, "hammer", 8), spot(2.2, 1, 1.5, "castUp", 6, 8), ring(10, 1.3, 1.7, "castUp", 11), line(16, 2, 0.9, 1.8, "castUp", 7), summ("wisp", 5, 30)], drop: [["u_void", 0.12], ["u_two", 0.12], ["n_heart", 0.2], ["m_fate", 0.7], ["p_xp", 1]] },
+  // ---- Солёный берег
+  crab: { n: "\u0411\u0435\u0440\u0435\u0433\u043E\u0432\u043E\u0439 \u043A\u0440\u0430\u0431", v: "crab", col: "#d8583a", hp: 1.1, dmg: 1, sp: 3.8, agg: 6, rad: 0.55, h: 0.8, def: 8, atk: [near(0.5, 1, "atk", 1.6, 1.9), line(4.5, 1.2, 0.6, 1.3, "leap", 6, { dash: 1 })], drop: [["m_claw", 0.5], ["m_shell", 0.3]] },
+  ecrab: { n: "\u041A\u0440\u0430\u0431-\u043E\u0442\u0448\u0435\u043B\u044C\u043D\u0438\u043A", v: "crab", col: "#4a62c8", sc: 1.7, hp: 3, dmg: 1.4, sp: 3.4, agg: 8, rad: 0.9, h: 1.4, def: 16, elite: 1, xp: 2.8, atk: [near(0.6, 1.1, "atk", 1.8, 2.5, 2), cone(6.5, 1.1, 0.9, 1.1, "cast", 6)], drop: [["m_claw", 1], ["m_shell", 1], ["m_jelly", 0.4]] },
+  jelly: { n: "\u0416\u0433\u0443\u0447\u0430\u044F \u043C\u0435\u0434\u0443\u0437\u0430", v: "jelly", col: "#b48aff", hp: 0.85, dmg: 1, sp: 2.8, agg: 7, rad: 0.45, h: 1.5, fly: 0.6, atk: [near(0.45, 1, "atk", 1.7, 1.8), circ(3, 0.9, 1.2, "cast", 7)], drop: [["m_jelly", 0.45], ["m_goo", 0.3]] },
+  pirate: { n: "\u0411\u0435\u0440\u0435\u0433\u043E\u0432\u043E\u0439 \u043F\u0438\u0440\u0430\u0442", v: "vrm", id: "n_pir1", hum: 1, wp: ["saber", "hand"], hp: 1.05, dmg: 1.05, sp: 4.7, agg: 11, rad: 0.38, h: 1.75, atk: [near(0.4, 1, "slash1", 1.5, 2.2), cone(4.5, 1, 0.6, 0.7, "castFwd", 7)], drop: [["m_doub", 0.4], ["m_tag", 0.2], ["p_hp1", 0.1]] },
+  pirateA: { n: "\u041F\u0438\u0440\u0430\u0442-\u0441\u0442\u0440\u0435\u043B\u043E\u043A", v: "vrm", id: "n_pir2", hum: 1, wp: ["bow", "hand"], hp: 0.85, dmg: 1.05, sp: 4.3, agg: 13, far: 9, rad: 0.38, h: 1.75, atk: [shot(16, 0.6, 1.15, "bowS", 2.2, "arrow")], drop: [["m_doub", 0.4], ["m_tag", 0.2]] },
+  pirateB: { n: "\u0411\u043E\u0446\u043C\u0430\u043D", v: "vrm", id: "n_pir3", hum: 1, sc: 1.12, wp: ["great", "hand"], hp: 2.6, dmg: 1.45, sp: 4.2, agg: 12, rad: 0.45, h: 1.95, elite: 1, xp: 2.6, atk: [near(0.6, 1.1, "gsw1", 1.8, 2.9, 2.2), line(9, 1.2, 0.8, 1.4, "gsw3", 7)], drop: [["m_doub", 1], ["p_hp2", 0.4], ["r_silver", 0.06]] },
+  // ---- Белый перевал
+  iwolf: { n: "\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u0432\u043E\u043B\u043A", v: "wolf", wk: "snow", hp: 1.05, dmg: 1.1, sp: 5.8, agg: 10, rad: 0.5, h: 1.05, atk: [near(0.38, 1, "atk", 1.4, 1.9), cone(5.5, 0.9, 0.8, 1, "roar", 7)], drop: [["m_fang", 0.5], ["m_yfur", 0.15], ["m_ice", 0.1]] },
+  fwisp: { n: "\u0421\u0442\u0443\u0436\u0430", v: "wisp", col: "#d8f6ff", hp: 0.85, dmg: 1.1, sp: 3.8, agg: 10, rad: 0.4, h: 1.7, fly: 0.5, far: 6, atk: [shot(13, 0.7, 1.1, "cast", 2.6, "ice"), circ(3.2, 0.9, 1.2, "cast", 8)], drop: [["m_ice", 0.4], ["m_ash", 0.3], ["h_ice", 0.1]] },
+  igolem: { n: "\u041B\u0435\u0434\u044F\u043D\u043E\u0439 \u0433\u043E\u043B\u0435\u043C", v: "golem", tint: "#a8dcff", hp: 1.9, dmg: 1.4, sp: 2.4, agg: 9, rad: 0.7, h: 2, def: 18, atk: [near(0.8, 1, "atk", 2.3, 2.4, 2), line(9, 1.5, 1, 1.5, "slam", 7)], drop: [["m_ice", 0.7], ["o_silver", 0.4], ["m_core", 0.1]] },
+  yeti: { n: "\u0419\u0435\u0442\u0438", v: "yeti", col: "#eef4ff", hp: 2, dmg: 1.45, sp: 4.2, agg: 10, rad: 0.7, h: 2.1, atk: [near(0.55, 1, "atk", 1.7, 2.4, 2), circ(3.4, 1, 1.5, "slam", 6)], drop: [["m_yfur", 0.55], ["m_ice", 0.3]] },
+  eyeti: { n: "\u0421\u0435\u0434\u043E\u0439 \u0439\u0435\u0442\u0438", v: "yeti", col: "#a8b4cc", sc: 1.4, hp: 3.4, dmg: 1.65, sp: 4.2, agg: 12, rad: 1, h: 2.9, elite: 1, xp: 3, atk: [near(0.55, 1.1, "atk", 1.7, 2.9, 2), shot(15, 0.9, 1.4, "cast", 5, "snow"), cone(7, 1.2, 1, 1.3, "scream", 9)], drop: [["m_yfur", 1], ["m_ice", 1], ["p_hp3", 0.3], ["m_core", 0.4]] },
+  // ---- Красные пески
+  scorp: { n: "\u041A\u0440\u0430\u0441\u043D\u044B\u0439 \u0441\u043A\u043E\u0440\u043F\u0438\u043E\u043D", v: "scorp", col: "#b8452a", hp: 1.2, dmg: 1.15, sp: 5, agg: 9, rad: 0.6, h: 0.9, def: 10, atk: [near(0.42, 1, "atk", 1.5, 1.9), line(4.2, 0.9, 0.55, 1.4, "leap", 5)], drop: [["m_sting", 0.35], ["m_claw", 0.4]] },
+  escorp: { n: "\u0427\u0451\u0440\u043D\u044B\u0439 \u0441\u043A\u043E\u0440\u043F\u0438\u043E\u043D", v: "scorp", col: "#3a2c4a", sc: 1.7, hp: 3.2, dmg: 1.6, sp: 4.8, agg: 11, rad: 1, h: 1.5, def: 20, elite: 1, xp: 3, atk: [near(0.45, 1.1, "atk", 1.6, 2.5, 2), line(6, 1.3, 0.6, 1.6, "leap", 5), cone(7.5, 1, 0.9, 1.2, "cast", 7)], drop: [["m_sting", 1], ["p_hp3", 0.3], ["o_sun", 0.5]] },
+  sgolem: { n: "\u041F\u0435\u0441\u0447\u0430\u043D\u044B\u0439 \u0438\u0441\u0442\u0443\u043A\u0430\u043D", v: "golem", tint: "#ffcf8a", hp: 2, dmg: 1.45, sp: 2.6, agg: 9, rad: 0.7, h: 2, def: 20, atk: [near(0.75, 1, "atk", 2.2, 2.4, 2), circ(4, 1, 1.4, "slam", 7)], drop: [["m_stone", 0.6], ["o_sun", 0.15], ["m_core", 0.15]] },
+  nomad: { n: "\u041D\u0430\u043B\u0451\u0442\u0447\u0438\u043A \u0420\u044B\u0436\u0435\u0433\u043E \u0412\u0435\u0442\u0440\u0430", v: "vrm", id: "n_nom1", hum: 1, wp: ["saber", "hand"], hp: 1.2, dmg: 1.2, sp: 5, agg: 12, rad: 0.38, h: 1.75, atk: [near(0.4, 1, "slash2", 1.4, 2.3), line(7, 1.2, 0.55, 1.5, "dashPunch", 6, { dash: 1 })], drop: [["m_cloth", 0.5], ["p_hp2", 0.12], ["o_rune", 0.08]] },
+  nomadA: { n: "\u041C\u0435\u0442\u0430\u0442\u0435\u043B\u044C \u043D\u043E\u0436\u0435\u0439", v: "vrm", id: "n_nom2", hum: 1, hp: 1, dmg: 1.2, sp: 5, agg: 13, far: 7, rad: 0.38, h: 1.75, atk: [cone(11, 0.55, 0.6, 1.1, "batToss", 2.6)], drop: [["m_cloth", 0.5], ["p_mp1", 0.2]] },
+  nomadB: { n: "\u0420\u044B\u0436\u0438\u0439 \u0412\u0435\u0442\u0435\u0440", v: "vrm", id: "n_nom3", hum: 1, sc: 1.08, wp: ["saber", "hand"], hp: 3, dmg: 1.6, sp: 5.6, agg: 13, rad: 0.42, h: 1.9, elite: 1, xp: 3, atk: [near(0.34, 1, "slash1", 1.1, 2.5, 2), circ(4, 0.9, 1.4, "stfSweep", 6)], drop: [["m_cloth", 1], ["p_hp3", 0.4], ["r_fate", 0.02], ["o_sun", 0.6]] },
+  mummy: { n: "\u0421\u043F\u0435\u043B\u0435\u043D\u0430\u0442\u044B\u0439 \u0441\u0442\u0440\u0430\u0436", v: "vrm", id: "n_mum", cl: "gb", hp: 1.6, dmg: 1.3, sp: 3.6, agg: 9, rad: 0.42, h: 1.8, def: 8, atk: [near(0.55, 1, "slash1", 1.7, 2.1), line(8, 0.9, 0.8, 1.1, "castFwd", 6)], drop: [["m_wrap", 0.4], ["m_curse", 0.12], ["o_rune", 0.1]] },
+  // ---- хозяева новых земель
+  b_crab: { n: "\u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A", v: "crab", col: "#b8322a", sc: 3.4, boss: 1, wb: 1, hp: 28, dmg: 2.1, sp: 4, agg: 22, rad: 1.8, h: 2.8, def: 20, atk: [near(0.6, 1, "atk", 1.7, 3.8, 2), circ(5.5, 1.1, 1.6, "slam", 7), cone(9, 1.1, 1, 1.3, "cast", 8), spot(2, 1.1, 1.4, "cast", 9, 5), summ("crab", 3, 24)], drop: [["u_crab", 0.16], ["r_pearl", 0.3], ["m_claw", 1], ["m_doub", 1], ["p_xp", 1]] },
+  b_capt: { n: "\u041A\u0430\u043F\u0438\u0442\u0430\u043D \u0413\u043D\u0438\u043B\u043E\u0437\u0443\u0431", v: "vrm", id: "n_capt", hum: 1, wp: ["saber", "hand"], boss: 1, hp: 13, dmg: 1.9, sp: 5, agg: 22, rad: 0.5, h: 1.95, atk: [near(0.38, 1, "slash1", 1.2, 2.6, 1.8), line(11, 1.4, 0.6, 1.6, "dashPunch", 6, { dash: 1 }), spot(2, 1, 1.4, "castUp", 7, 5), summ("pirate", 2, 26)], drop: [["u_capt", 0.22], ["b_sea", 0.3], ["h_tri", 0.3], ["m_doub", 1], ["r_silver", 0.4], ["b_steel", 0.2]] },
+  b_yeti: { n: "\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u0441\u0442\u0430\u0440\u0435\u0446", v: "yeti", col: "#dfeaff", sc: 2.1, boss: 1, wb: 1, hp: 42, dmg: 2.4, sp: 4.6, agg: 24, rad: 1.5, h: 4.3, def: 14, atk: [near(0.6, 1, "atk", 1.7, 3.7, 2.2), line(13, 2, 0.8, 1.7, "leap", 7, { dash: 1 }), spot(2, 1.1, 1.4, "slam", 8, 6), ring(8, 1.2, 1.6, "scream", 11), summ("iwolf", 3, 26)], drop: [["u_yeti", 0.16], ["b_furc", 0.25], ["g_furm", 0.2], ["m_yfur", 1], ["m_ice", 1], ["p_xp", 1]] },
+  b_frost: { n: "\u0425\u043E\u0437\u044F\u0438\u043D \u043B\u0435\u0434\u043D\u0438\u043A\u0430", v: "elite", tint: "#8ed4ff", sc: 1.7, boss: 1, hp: 18, dmg: 2.2, sp: 3.2, agg: 24, rad: 1.4, h: 4.2, def: 22, atk: [near(0.75, 1, "atk", 1.9, 3.6, 2.2), line(15, 2, 1.1, 1.7, "slam", 8), spot(1.9, 1, 1.4, "slam", 8, 6), circ(6, 1.2, 1.7, "slam", 9), summ("igolem", 2, 28)], drop: [["u_frost", 0.22], ["n_ice", 0.25], ["f_ice", 0.25], ["m_ice", 1], ["m_core", 1], ["b_rune", 0.15]] },
+  b_scorp: { n: "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043C\u0430\u0442\u044C", v: "scorp", col: "#c03a22", sc: 3, boss: 1, wb: 1, hp: 56, dmg: 2.6, sp: 5.2, agg: 26, rad: 1.7, h: 2.7, def: 24, atk: [near(0.5, 1, "atk", 1.6, 3.7, 2), line(8.5, 1.7, 0.6, 1.8, "leap", 5), spot(3, 1.2, 1.7, "cast", 9, 3), cone(10, 1, 1, 1.4, "cast", 8), summ("scorp", 3, 26)], drop: [["u_scorp", 0.16], ["h_turb", 0.25], ["b_dune", 0.2], ["m_sting", 1], ["o_sun", 1], ["p_xp", 1]] },
+  b_phar: { n: "\u0426\u0430\u0440\u044C \u0431\u0435\u0437 \u0438\u043C\u0435\u043D\u0438", v: "vrm", id: "n_phar", hum: 1, wp: ["pole", "hand"], boss: 1, hp: 24, dmg: 2.5, sp: 4.6, agg: 26, rad: 0.6, h: 2.4, def: 20, atk: [near(0.42, 1, "stfSweep", 1.4, 3.2, 2.2), line(15, 1.8, 1, 1.7, "castFwd", 7), spot(2.2, 1, 1.5, "castUp", 7, 7), ring(10, 1.2, 1.7, "castUp", 11), summ("mummy", 3, 28)], drop: [["n_scar", 0.2], ["b_gold", 0.22], ["u_phar", 0.16], ["u_phar2", 0.16], ["m_wrap", 1], ["o_sun", 1], ["m_fate", 0.5]] }
 };
 var SPAWNS = [
   ["rabbit", 1, 2, -18, -86, 13, 7],
@@ -4242,7 +4315,7 @@ var NODES = [
   ["m_carrot", 28, 34, 8, 6]
 ];
 var REGIONS = [["\u041D\u0438\u0440\u043C\u0430\u0442", -64, -64, 64, 60, 0], ["\u041A\u0440\u043E\u043B\u0438\u0447\u044C\u0435 \u043F\u043E\u043B\u0435", -60, -126, 48, -66, 1], ["\u0420\u0443\u0434\u043D\u0430\u044F \u0433\u043E\u0440\u0430", 48, -150, 150, -66, 6], ["\u0421\u0442\u0430\u0440\u0430\u044F \u0440\u043E\u0449\u0430", -150, -200, -70, -66, 5], ["\u0422\u043E\u043F\u0438", -16, -240, 70, -166, 8], ["\u0412\u043E\u043B\u0447\u044C\u044F \u0434\u043E\u0440\u043E\u0433\u0430", -60, -262, -16, -166, 11], ["\u0414\u0435\u0440\u0435\u0432\u043D\u044F \u0443 \u0434\u043E\u0440\u043E\u0433\u0438", -126, -218, -70, -176, 0], ["\u041B\u0430\u0433\u0435\u0440\u044C \u0433\u043E\u0431\u043B\u0438\u043D\u043E\u0432", -90, -300, -40, -244, 13], ["\u041F\u043E\u043B\u0435 \u0431\u0438\u0442\u0432\u044B", -40, -312, 34, -262, 16], ["\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u0447\u0438\u0439 \u0442\u0440\u0430\u043A\u0442", 70, -200, 150, -150, 15], ["\u0422\u0438\u0445\u0438\u0439 \u0414\u043E\u043B", 118, -250, 150, -206, 20], ["\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u0439 \u043B\u0435\u0441", 34, -312, 150, -240, 22]];
-var WB = [{ m: "b_padal", lv: 18, at: [98, -200], n: "\u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A \u0432\u044B\u0448\u0435\u043B \u043D\u0430 \u0442\u0440\u0430\u043A\u0442" }, { m: "b_two", lv: 28, at: [70, -270], n: "\u0414\u0432\u0443\u043B\u0438\u043A\u0438\u0439 \u043F\u043E\u043A\u0430\u0437\u0430\u043B \u0441\u0432\u043E\u0451 \u043B\u0438\u0446\u043E" }];
+var WB = [{ m: "b_padal", lv: 18, at: [98, -200], n: "\u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A \u0432\u044B\u0448\u0435\u043B \u043D\u0430 \u0442\u0440\u0430\u043A\u0442" }, { m: "b_two", lv: 28, at: [70, -270], n: "\u0414\u0432\u0443\u043B\u0438\u043A\u0438\u0439 \u043F\u043E\u043A\u0430\u0437\u0430\u043B \u0441\u0432\u043E\u0451 \u043B\u0438\u0446\u043E" }, { m: "b_crab", lv: 17, z: "n_coast", at: [2, 44], n: "\u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u043C\u043E\u0440\u044F \u043D\u0430 \u0421\u043E\u043B\u0451\u043D\u044B\u0439 \u0431\u0435\u0440\u0435\u0433" }, { m: "b_yeti", lv: 29, z: "n_frost", at: [-30, -84], n: "\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u0441\u0442\u0430\u0440\u0435\u0446 \u0441\u043F\u0443\u0441\u0442\u0438\u043B\u0441\u044F \u043D\u0430 \u0411\u0435\u043B\u044B\u0439 \u043F\u0435\u0440\u0435\u0432\u0430\u043B" }, { m: "b_scorp", lv: 38, z: "n_sand", at: [-72, -30], n: "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043C\u0430\u0442\u044C \u043F\u043E\u0434\u043D\u044F\u043B\u0430\u0441\u044C \u0438\u0437-\u043F\u043E\u0434 \u041A\u0440\u0430\u0441\u043D\u044B\u0445 \u043F\u0435\u0441\u043A\u043E\u0432" }];
 
 // src/net/data2.js
 var data2_exports = {};
@@ -4403,10 +4476,13 @@ var INST = {
   trial: { n: "\u0418\u0441\u043F\u044B\u0442\u0430\u043D\u0438\u0435 \u0410\u0444\u043E\u043D\u0435\u0441\u044B", lv: 19, to: 24, world: "hall", in: [0, 11], min: 1, time: 900, d: "\u0411\u043E\u0433\u0438\u043D\u044F \u0441\u0443\u0434\u044C\u0431\u044B \u043F\u0440\u0435\u0434\u043B\u0430\u0433\u0430\u0435\u0442 \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u0442\u044C\u0441\u044F \u0441 \u0441\u043E\u0431\u043E\u0439.", gate: "temple", st: [{ t: "\u0412\u044B\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0440\u0443\u0433", at: [0, -2], r: 9, m: [["statue", 4]] }, { t: "\u0412\u044B\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0432\u0442\u043E\u0440\u043E\u0439 \u043A\u0440\u0443\u0433", at: [0, -2], r: 10, m: [["statue", 3], ["wisp", 5]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0441\u0432\u043E\u044E \u0422\u0435\u043D\u044C", at: [0, -4], boss: "b_shade", m: [] }] },
   pack: { n: "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u0435 \u0441\u0442\u0430\u0438", lv: 22, to: 27, world: "pack", in: [0, 2], min: 1, time: 2100, d: "\u041E\u043D \u0445\u043E\u0442\u0435\u043B \u0441\u043F\u0430\u0441\u0442\u0438 \u0441\u0442\u0430\u044E \u0438 \u0437\u0430\u043A\u043B\u044E\u0447\u0438\u043B \u0441\u0434\u0435\u043B\u043A\u0443. \u0421\u0442\u0430\u044F \u043F\u043E\u043C\u043D\u0438\u0442.", gate: "bfGate", st: [{ t: "\u041F\u0440\u043E\u0439\u0442\u0438 \u043B\u0435\u0441", at: [0, -34], r: 6, m: [["werem", 3], ["werew", 2]] }, { t: "\u041A\u043E\u0441\u0442\u0451\u0440 \u0441\u0442\u0430\u0438", at: [-4, -98], r: 7, m: [["werem", 4], ["werew", 3]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0410\u043B\u044C\u0444\u0443", at: [-4, -100], boss: "b_alpha", m: [] }, { t: "\u041F\u0435\u0449\u0435\u0440\u0430", at: [4, -150], r: 5, m: [["werew", 5], ["knight", 1]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0422\u0435\u043D\u0435\u043F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E", at: [4, -198], boss: "b_cursed", m: [] }] },
   demon: { n: "\u0425\u0440\u0430\u043C \u0434\u043E\u0433\u043E\u0432\u043E\u0440\u0430", lv: 28, to: 34, world: "n_demon", in: [0, 34], min: 1, time: 2400, d: "\u0414\u0435\u043C\u043E\u043D, \u0441 \u043A\u043E\u0442\u043E\u0440\u044B\u043C \u0442\u043E\u0440\u0433\u043E\u0432\u0430\u043B\u0441\u044F \u0432\u043E\u0436\u0430\u043A, \u0432\u0441\u0451 \u0435\u0449\u0451 \u0436\u0434\u0451\u0442 \u043D\u043E\u0432\u044B\u0445 \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0432.", gate: "bfOut", st: [{ t: "\u041C\u043E\u0441\u0442", at: [0, 16], r: 5, m: [["imp", 6]] }, { t: "\u0417\u0430\u043B \u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439", at: [0, -4], r: 8, m: [["cult", 4], ["knight", 2]] }, { t: "\u041A\u0440\u043E\u0432\u0430\u0432\u044B\u0435 \u043F\u0435\u0447\u0438", at: [0, -22], r: 8, m: [["imp", 5], ["cult", 3], ["knight", 2]] }, { t: "\u0420\u0430\u0437\u043E\u0440\u0432\u0430\u0442\u044C \u0434\u043E\u0433\u043E\u0432\u043E\u0440", at: [0, -44], boss: "b_demon", m: [] }] },
+  wreck: { n: "\u041A\u043B\u0430\u0434\u0431\u0438\u0449\u0435 \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439", lv: 15, to: 19, world: "n_coast", in: [44, 40], priv: 1, min: 1, time: 1500, d: "\u041A\u043E\u0440\u0430\u0431\u043B\u0438 \u0432\u044B\u043D\u0435\u0441\u043B\u043E \u043D\u0430 \u0431\u0435\u0440\u0435\u0433. \u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u043E\u0441\u0442\u0430\u043B\u0430\u0441\u044C \u043D\u0430 \u0441\u043B\u0443\u0436\u0431\u0435.", gate: "wreckG", st: [{ t: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043E\u0442\u043C\u0435\u043B\u044C", at: [58, 46], r: 5, m: [["ecrab", 1], ["crab", 5], ["jelly", 2]] }, { t: "\u0421\u043D\u044F\u0442\u044C \u0432\u0430\u0445\u0442\u0443", at: [76, 42], r: 6, m: [["pirate", 5], ["pirateA", 3]] }, { t: "\u041F\u0440\u043E\u0440\u0432\u0430\u0442\u044C\u0441\u044F \u043C\u0438\u043C\u043E \u0431\u043E\u0446\u043C\u0430\u043D\u0430", at: [94, 40], r: 6, m: [["pirateB", 1], ["pirate", 4], ["jelly", 3]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u0430 \u0413\u043D\u0438\u043B\u043E\u0437\u0443\u0431\u0430", at: [100, 30], boss: "b_capt", m: [] }] },
+  ice: { n: "\u0421\u0435\u0440\u0434\u0446\u0435 \u043B\u0435\u0434\u043D\u0438\u043A\u0430", lv: 26, to: 31, world: "n_frost", in: [14, -44], priv: 1, min: 1, time: 1800, d: "\u041F\u043E\u0434 \u043B\u044C\u0434\u043E\u043C \u0441\u0442\u0443\u0447\u0438\u0442. \u0420\u0430\u0437 \u0432 \u043C\u0438\u043D\u0443\u0442\u0443, \u043D\u043E \u0432\u0441\u0451 \u0447\u0430\u0449\u0435.", gate: "iceG", st: [{ t: "\u041F\u0440\u043E\u0439\u0442\u0438 \u043F\u043E\u043B\u0435 \u043B\u0435\u0434\u044F\u043D\u044B\u0445 \u0433\u043B\u044B\u0431", at: [34, -56], r: 7, m: [["igolem", 3], ["fwisp", 4]] }, { t: "\u0421\u043E\u0433\u043D\u0430\u0442\u044C \u0441\u0442\u0430\u044E", at: [12, -76], r: 7, m: [["iwolf", 7], ["yeti", 1]] }, { t: "\u0423\u0441\u043C\u0438\u0440\u0438\u0442\u044C \u0441\u0435\u0434\u043E\u0433\u043E", at: [-14, -88], r: 6, m: [["eyeti", 1], ["yeti", 3]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D\u0430 \u043B\u0435\u0434\u043D\u0438\u043A\u0430", at: [0, -98], boss: "b_frost", m: [] }] },
+  tomb: { n: "\u0423\u0441\u044B\u043F\u0430\u043B\u044C\u043D\u0438\u0446\u0430 \u0446\u0430\u0440\u044F \u0431\u0435\u0437 \u0438\u043C\u0435\u043D\u0438", lv: 35, to: 40, world: "n_sand", in: [2, -8], priv: 1, min: 1, time: 2100, d: "\u0418\u043C\u044F \u0441\u0442\u0451\u0440\u043B\u0438, \u0447\u0442\u043E\u0431\u044B \u043E\u043D \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u041E\u043D \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F \u0435\u0433\u043E \u0438\u0441\u043A\u0430\u0442\u044C.", gate: "tombG", st: [{ t: "\u0410\u043B\u043B\u0435\u044F \u0441\u0442\u043E\u043B\u043F\u043E\u0432", at: [2, -30], r: 6, m: [["mummy", 6]] }, { t: "\u0418\u0441\u0442\u0443\u043A\u0430\u043D\u044B \u0443 \u0441\u0442\u0435\u043D\u044B", at: [2, -54], r: 7, m: [["sgolem", 3], ["mummy", 3]] }, { t: "\u041F\u043E\u0440\u043E\u0433", at: [2, -78], r: 7, m: [["escorp", 1], ["mummy", 5], ["scorp", 3]] }, { t: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0446\u0430\u0440\u044F \u0431\u0435\u0437 \u0438\u043C\u0435\u043D\u0438", at: [2, -92], boss: "b_phar", m: [] }] },
   tower: { n: "\u0411\u0430\u0448\u043D\u044F \u0421\u0443\u0434\u044C\u0431\u044B", lv: 12, to: 40, world: "hall", in: [0, 11], min: 1, time: 5400, d: "\u042D\u0442\u0430\u0436 \u0437\u0430 \u044D\u0442\u0430\u0436\u043E\u043C, \u043F\u043E\u043A\u0430 \u0434\u0435\u0440\u0436\u0430\u0442 \u043D\u043E\u0433\u0438. \u041B\u0443\u0447\u0448\u0438\u0435 \u2014 \u043D\u0430 \u0434\u043E\u0441\u043A\u0435 \u043F\u043E\u0447\u0451\u0442\u0430.", gate: "arenaOut", tower: 1, st: [] }
 };
-var TOWER = [["slime", "rabbit", "bat"], ["wolf", "mandr", "spider"], ["goblin", "goblinA", "goblinB"], ["golem", "treant", "bslime"], ["bandit", "banditA", "wisp"], ["swolf", "statue", "emandr"], ["werem", "werew", "imp"], ["knight", "cult", "imp"]];
-var TBOSS = ["b_golem", "b_urfeya", "b_kutan", "b_vorduk", "b_orb", "b_shade", "b_alpha", "b_cursed", "b_demon"];
+var TOWER = [["slime", "rabbit", "bat"], ["wolf", "mandr", "spider"], ["goblin", "goblinA", "goblinB"], ["golem", "treant", "bslime"], ["bandit", "banditA", "wisp"], ["swolf", "statue", "emandr"], ["werem", "werew", "imp"], ["knight", "cult", "imp"], ["crab", "jelly", "pirate"], ["iwolf", "yeti", "fwisp"], ["igolem", "yeti", "iwolf"], ["scorp", "nomad", "nomadA"], ["mummy", "sgolem", "scorp"]];
+var TBOSS = ["b_golem", "b_urfeya", "b_kutan", "b_vorduk", "b_orb", "b_shade", "b_alpha", "b_cursed", "b_capt", "b_frost", "b_demon", "b_phar"];
 var tier = (ks, a2, b) => ks.flatMap((k) => [0, 1, 2, 3, 4, 5].slice(a2, b).map((t) => k + t));
 var slotOf = (s2, max = 9) => Object.keys(ITEMS).filter((i) => s2.includes(ITEMS[i].slot) && ITEMS[i].c > 0 && !ITEMS[i].cos && ITEMS[i].r <= max);
 var SHOPS = {
@@ -4419,7 +4495,10 @@ var SHOPS = {
   alch: { n: "\u041D\u044D\u043B\u043B\u0430", t: "\u0442\u0440\u0430\u0432\u043D\u0438\u0446\u0430", sell: ["p_hp1", "p_hp2", "p_hp3", "p_mp1", "p_str", "p_def", "p_spd", "p_xp", "h_grass", "h_mint"] },
   food: { n: "\u0422\u043E\u0431\u0438", t: "\u043F\u0435\u043A\u0430\u0440\u044C", sell: ["food_carrot", "food_soup", "p_home"] },
   fancy: { n: "\u0421\u0430\u0439\u0440\u0430", t: "\u0434\u0438\u043A\u043E\u0432\u0438\u043D\u044B \u0438 \u043D\u0430\u0440\u044F\u0434\u044B", sell: Object.keys(ITEMS).filter((i) => ITEMS[i].cos) },
-  master: { n: "\u0410\u043A\u0441\u0435\u043B\u043B", t: "\u043B\u0443\u0447\u0448\u0435\u0435 \u043E\u0440\u0443\u0436\u0438\u0435 \u0410\u0440\u043A\u0430\u043D\u0443\u043C\u0430", sell: tier(WTK, 5, 6), lv: 27 }
+  master: { n: "\u0410\u043A\u0441\u0435\u043B\u043B", t: "\u043B\u0443\u0447\u0448\u0435\u0435 \u043E\u0440\u0443\u0436\u0438\u0435 \u0410\u0440\u043A\u0430\u043D\u0443\u043C\u0430", sell: tier(WTK, 5, 6), lv: 27 },
+  sea: { n: "\u0422\u0438\u043C\u043E", t: "\u0440\u044B\u0431\u0430\u043A \u0438 \u0442\u043E\u0440\u0433\u043E\u0432\u0435\u0446", sell: ["p_hp1", "p_hp2", "p_mp1", "p_home", "food_soup", "h_tri", "r_pearl", "b_sea"] },
+  furs: { n: "\u0421\u043E\u0439\u043A\u0430", t: "\u0442\u0440\u0430\u0432\u043D\u0438\u0446\u0430 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430", sell: ["p_hp2", "p_hp3", "p_mp1", "p_def", "p_home", "food_soup", "g_furm", "f_ice", "b_furc"] },
+  sands: { n: "\u0414\u0430\u0440\u0438\u043D", t: "\u0442\u043E\u0440\u0433\u043E\u0432\u0435\u0446 \u043A\u0430\u0440\u0430\u0432\u0430\u043D\u043E\u0432", sell: ["p_hp2", "p_hp3", "p_mp1", "p_str", "p_spd", "p_xp", "p_home", "h_turb", "b_dune", "r_sun"] }
 };
 var NPCS = {
   smith: ["borg", "n_market", "smith", { shop: "smith", forge: 1 }],
@@ -4440,7 +4519,13 @@ var NPCS = {
   train: ["brus", "n_market", "train", { train: 1, n: "\u0411\u0440\u044E\u0441", t: "\u043C\u0430\u0441\u0442\u0435\u0440 \u043D\u0430\u0432\u044B\u043A\u043E\u0432" }],
   brun: ["brun", "n_market", "brun", { q: 1, n: "\u0411\u0440\u0443\u043D", t: "\u0438\u0441\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043B\u0438" }],
   cook: ["marta", "n_market", "cook", { q: 1, n: "\u041C\u0430\u0440\u0442\u0430", t: "\u0442\u0440\u0430\u043A\u0442\u0438\u0440\u0449\u0438\u0446\u0430" }],
-  bard: ["jonas", "n_market", "bard", { q: 1, n: "\u0419\u043E\u043D\u0430\u0441", t: "\u0441\u0442\u0440\u0430\u043D\u043D\u0438\u043A" }]
+  bard: ["jonas", "n_market", "bard", { q: 1, n: "\u0419\u043E\u043D\u0430\u0441", t: "\u0441\u0442\u0440\u0430\u043D\u043D\u0438\u043A" }],
+  agna: ["n_agna", "n_coast", "fish1", { q: 1, n: "\u0410\u0433\u043D\u0430", t: "\u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u0438\u0446\u0430 \u043F\u0440\u0438\u0441\u0442\u0430\u043D\u0438" }],
+  timo: ["n_timo", "n_coast", "fish2", { shop: "sea" }],
+  yurga: ["n_yurga", "n_frost", "cold1", { q: 1, n: "\u042E\u0440\u0433\u0430", t: "\u0441\u0442\u0430\u0440\u0448\u0430\u044F \u043F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u043E\u0432" }],
+  soika: ["n_soika", "n_frost", "cold2", { shop: "furs" }],
+  safir: ["n_safir", "n_sand", "dry1", { q: 1, n: "\u0421\u0430\u0444\u0438\u0440", t: "\u0445\u0440\u0430\u043D\u0438\u0442\u0435\u043B\u044C \u0448\u0430\u0442\u0440\u043E\u0432" }],
+  darin: ["n_darin", "n_sand", "dry2", { shop: "sands" }]
 };
 var RESET_COST = 300;
 var QUESTS = {};
@@ -4504,6 +4589,28 @@ Q("s37", "fancy", 10, "\u0425\u043E\u0434\u044F\u0447\u0438\u0439 \u0441\u0443\u
 Q("s38", "mage", 13, "\u0427\u0443\u0436\u0438\u0435 \u0441\u043D\u044B", "\xAB\u042F \u0441\u043B\u044B\u0448\u0443 \u0431\u0430\u0448\u043D\u044E \u0432\u043E \u0441\u043D\u0435. \u041F\u043E\u0434\u043D\u0438\u043C\u0438\u0441\u044C \u043D\u0430 \u0432\u043E\u0441\u044C\u043C\u043E\u0439 \u044D\u0442\u0430\u0436 \u0438 \u0441\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u0442\u0430\u043C \u043F\u0443\u0441\u0442\u043E\xBB.", [["do", "floor", 8]], [2600, 500, { g_mage: 1 }]);
 Q("s39", "armor", 17, "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0435 \u0436\u0435\u043B\u0435\u0437\u043E", "\xAB\u0421\u0433\u0443\u0441\u0442\u043E\u043A \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u044F. \u0427\u0435\u0442\u044B\u0440\u0435. \u041D\u0430\u0434\u0435\u043D\u0443 \u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438 \u0438 \u043D\u0435 \u0431\u0443\u0434\u0443 \u0434\u044B\u0448\u0430\u0442\u044C\xBB.", [["get", "m_curse", 4]], [2900, 700, { b_steel: 1 }]);
 Q("s40", "food", 1, "\u041F\u0440\u043E\u0431\u0435\u0436\u043A\u0430 \u043F\u0435\u0440\u0435\u0434 \u0437\u0430\u0432\u0442\u0440\u0430\u043A\u043E\u043C", "\xAB\u0410\u043F\u043F\u0435\u0442\u0438\u0442 \u043B\u0435\u0436\u0438\u0442 \u0432\u043E\u043D \u0442\u0430\u043C, \u0443 \u0440\u0430\u0437\u0432\u0438\u043B\u043A\u0438. \u0421\u0431\u0435\u0433\u0430\u0439 \u0437\u0430 \u043D\u0438\u043C\xBB.", [["go", "arkanum", -40, -138, 8]], [160, 18, { food_carrot: 2 }]);
+Q("c1", "guild", 9, "\u041F\u0438\u0441\u044C\u043C\u043E \u043A \u043C\u043E\u0440\u044E", "\xAB\u041D\u0430 \u043F\u043E\u0431\u0435\u0440\u0435\u0436\u044C\u0435 \u0436\u0434\u0443\u0442 \u043D\u0430\u0448\u0435\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430. \u0414\u043E\u0440\u043E\u0433\u0430 \u0437\u0430 \u0421\u0442\u0430\u0440\u043E\u0439 \u0440\u043E\u0449\u0435\u0439, \u0441\u043F\u0440\u043E\u0441\u0438 \u0410\u0433\u043D\u0443. \u0421\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u043E\u0442 \u0421\u0442\u0435\u0444\u0430\u043D\u0430. \u041D\u0435\u0442, \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\xBB.", [["talk", "agna"]], [900, 120, { p_hp2: 2 }]);
+kq("c2", "agna", 10, "\u0411\u043E\u043A\u043E\u043C, \u0431\u043E\u043A\u043E\u043C", "\xAB\u0421\u0435\u0442\u0438 \u0440\u0435\u0436\u0443\u0442. \u0414\u0443\u043C\u0430\u043B\u0430, \u0441\u043E\u0441\u0435\u0434\u0438. \u041E\u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C, \u043A\u0440\u0430\u0431\u044B. \u041F\u0435\u0440\u0435\u0434 \u0441\u043E\u0441\u0435\u0434\u044F\u043C\u0438 \u0443\u0436\u0435 \u0438\u0437\u0432\u0438\u043D\u0438\u043B\u0430\u0441\u044C\xBB.", "crab", 12, 1500, 220, { r_pearl: 1 });
+gq("c3", "agna", 10, "\u0427\u0442\u043E \u0448\u0435\u043F\u0447\u0435\u0442 \u0440\u0430\u043A\u0443\u0448\u043A\u0430", "\xAB\u0421\u043E\u0431\u0435\u0440\u0438 \u0432\u0438\u0442\u044B\u0445, \u0448\u0442\u0443\u043A \u0434\u0435\u0441\u044F\u0442\u044C. \u0421\u0435\u0441\u0442\u0440\u0430 \u0431\u0443\u0441\u044B \u043F\u0440\u043E\u0441\u0438\u0442, \u0430 \u043C\u043D\u0435 \u043E\u0442 \u043F\u0440\u0438\u0441\u0442\u0430\u043D\u0438 \u043D\u0435 \u043E\u0442\u043E\u0439\u0442\u0438\xBB.", "m_shell", 10, 1200, 180, { p_hp2: 3 });
+kq("c4", "agna", 12, "\u041D\u0435 \u0442\u0440\u043E\u0433\u0430\u0439, \u0436\u0436\u0451\u0442\u0441\u044F", "\xAB\u041A\u0440\u0430\u0441\u0438\u0432\u044B\u0435, \u0434\u0430. \u0411\u0440\u0430\u0442 \u0442\u043E\u0436\u0435 \u0442\u0430\u043A \u0441\u043A\u0430\u0437\u0430\u043B. \u041C\u0435\u0441\u044F\u0446 \u043B\u043E\u0436\u043A\u0443 \u043B\u0435\u0432\u043E\u0439 \u0434\u0435\u0440\u0436\u0430\u043B\xBB.", "jelly", 12, 1900, 300, { p_def: 2 });
+kq("c5", "agna", 14, "\u0427\u0443\u0436\u043E\u0439 \u0444\u043B\u0430\u0433", "\xAB\u0412\u0441\u0442\u0430\u043B\u0438 \u0432 \u0431\u0443\u0445\u0442\u0435, \u0436\u0433\u0443\u0442 \u043A\u043E\u0441\u0442\u0440\u044B, \u0441\u043C\u0435\u044E\u0442\u0441\u044F. \u0421\u043C\u0435\u044F\u0442\u044C\u0441\u044F \u0443 \u043D\u0430\u0441 \u0438 \u0441\u0432\u043E\u0438\u043C \u0435\u0441\u0442\u044C \u043A\u043E\u043C\u0443\xBB.", "pirate", 14, 2500, 420, { h_tri: 1 });
+Q("c6", "agna", 15, "\u041A\u043E\u0440\u0430\u0431\u043B\u0438 \u043D\u0435 \u0441\u043F\u044F\u0442", "\xAB\u041F\u043E \u043D\u043E\u0447\u0430\u043C \u043D\u0430 \u0440\u0430\u0437\u0431\u0438\u0442\u044B\u0445 \u0431\u043E\u0440\u0442\u0430\u0445 \u0433\u043E\u0440\u044F\u0442 \u0444\u043E\u043D\u0430\u0440\u0438. \u041C\u0430\u0441\u043B\u0430 \u0442\u0430\u043C \u043D\u0435\u0442 \u043B\u0435\u0442 \u0441\u043E\u0440\u043E\u043A. \u0421\u0445\u043E\u0434\u0438\u0448\u044C?\xBB", [["kill", "pirateB", 1], ["inst", "wreck"]], [3600, 700, { b_sea: 1 }], { after: "c5" });
+Q("c7", "agna", 17, "\u0421\u0442\u0430\u0440\u044B\u0439 \u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439", "\xAB\u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A. \u0414\u0435\u0434 \u043F\u0440\u043E \u043D\u0435\u0433\u043E \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u043B. \u0414\u0435\u0434 \u0432\u0440\u0430\u043B \u043F\u0440\u043E \u0432\u0441\u0451, \u043A\u0440\u043E\u043C\u0435 \u044D\u0442\u043E\u0433\u043E\xBB.", [["kill", "b_crab", 1]], [5200, 1200, { p_xp: 2 }]);
+Q("f1", "guild", 19, "\u0422\u0443\u0434\u0430, \u0433\u0434\u0435 \u0441\u043D\u0435\u0433", "\xAB\u0417\u0430 \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u043C \u043B\u0435\u0441\u043E\u043C \u0442\u0440\u043E\u043F\u0430 \u0432\u0432\u0435\u0440\u0445. \u041F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u0438 \u043F\u0440\u043E\u0441\u044F\u0442 \u043F\u043E\u043C\u043E\u0449\u0438, \u0430 \u043E\u043D\u0438 \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u043F\u0440\u043E\u0441\u044F\u0442. \u0421\u043F\u0440\u043E\u0441\u0438 \u042E\u0440\u0433\u0443. \u0418 \u0448\u0430\u0440\u0444 \u0432\u043E\u0437\u044C\u043C\u0438\xBB.", [["talk", "yurga"]], [2600, 400, { p_hp3: 1 }]);
+kq("f2", "yurga", 20, "\u0411\u0435\u043B\u043E\u0435 \u043D\u0430 \u0431\u0435\u043B\u043E\u043C", "\xAB\u0421\u0442\u0430\u044F \u0445\u043E\u0434\u0438\u0442 \u0437\u0430 \u0441\u0442\u0430\u0434\u043E\u043C. \u0412\u0438\u0434\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0433\u043B\u0430\u0437\u0430. \u041F\u043E \u0433\u043B\u0430\u0437\u0430\u043C \u0438 \u0431\u0435\u0439\xBB.", "iwolf", 14, 4200, 760, { g_furm: 1 });
+gq("f3", "yurga", 21, "\u0426\u0432\u0435\u0442\u043E\u043A, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0435 \u043C\u0451\u0440\u0437\u043D\u0435\u0442", "\xAB\u0421\u043D\u0435\u0436\u043D\u043E\u0446\u0432\u0435\u0442. \u0420\u0430\u0441\u0442\u0451\u0442 \u0443 \u043E\u0437\u0435\u0440\u0430 \u0438 \u043F\u043E\u0434 \u0433\u043B\u044B\u0431\u0430\u043C\u0438. \u0412\u043E\u0441\u0435\u043C\u044C, \u0438 \u0443 \u0434\u0435\u0442\u0435\u0439 \u0441\u043F\u0430\u0434\u0451\u0442 \u0436\u0430\u0440\xBB.", "h_ice", 8, 3800, 640, { p_hp3: 3 });
+kq("f4", "yurga", 22, "\u0414\u044B\u0445\u0430\u043D\u0438\u0435 \u0441\u0442\u0443\u0436\u0438", "\xAB\u041E\u043D\u0438 \u0431\u044B\u043B\u0438 \u043B\u044E\u0434\u044C\u043C\u0438, \u043F\u043E\u043A\u0430 \u043D\u0435 \u043B\u0435\u0433\u043B\u0438 \u043E\u0442\u0434\u043E\u0445\u043D\u0443\u0442\u044C \u0432 \u0441\u043D\u0435\u0433. \u0422\u0435\u043F\u0435\u0440\u044C \u0437\u043E\u0432\u0443\u0442 \u0434\u0440\u0443\u0433\u0438\u0445\xBB.", "fwisp", 12, 4600, 840, { p_mp1: 5 });
+kq("f5", "yurga", 24, "\u0411\u043E\u043B\u044C\u0448\u043E\u0439, \u0431\u0435\u043B\u044B\u0439, \u0437\u043B\u043E\u0439", "\xAB\u0419\u0435\u0442\u0438. \u041D\u0435 \u0434\u0440\u0430\u0437\u043D\u0438. \u0410, \u0442\u044B \u0437\u0430 \u044D\u0442\u0438\u043C \u0438 \u043F\u0440\u0438\u0448\u0451\u043B\xBB.", "yeti", 10, 5600, 1050, { f_ice: 1 });
+Q("f6", "yurga", 26, "\u0421\u0442\u0443\u043A \u043F\u043E\u0434\u043E \u043B\u044C\u0434\u043E\u043C", "\xAB\u0421\u0442\u0430\u0440\u0438\u043A\u0438 \u0433\u043E\u0432\u043E\u0440\u044F\u0442: \u0443 \u043B\u0435\u0434\u043D\u0438\u043A\u0430 \u0435\u0441\u0442\u044C \u0441\u0435\u0440\u0434\u0446\u0435. \u041F\u043E\u043A\u0430 \u0441\u0442\u0443\u0447\u0438\u0442 \u0440\u0435\u0434\u043A\u043E, \u0436\u0438\u0432\u0451\u043C. \u041E\u043D\u043E \u0447\u0430\u0441\u0442\u0438\u0442\xBB.", [["kill", "igolem", 8], ["inst", "ice"]], [9e3, 1900, { n_ice: 1 }], { after: "f5" });
+Q("f7", "yurga", 28, "\u0421\u0442\u0430\u0440\u0435\u0446", "\xAB\u041E\u043D \u0441\u0442\u0430\u0440\u0448\u0435 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430. \u041C\u044B \u0435\u043C\u0443 \u043A\u043B\u0430\u043D\u044F\u0435\u043C\u0441\u044F. \u0412 \u044D\u0442\u043E\u043C \u0433\u043E\u0434\u0443 \u043F\u043E\u043A\u043B\u043E\u043D\u0430 \u0435\u043C\u0443 \u043C\u0430\u043B\u043E\xBB.", [["kill", "b_yeti", 1]], [12e3, 2600, { b_furc: 1 }]);
+Q("d1", "guild", 27, "\u0413\u043E\u0440\u044F\u0447\u0438\u0439 \u043F\u0435\u0441\u043E\u043A", "\xAB\u041A\u0430\u0440\u0430\u0432\u0430\u043D \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u0422\u0438\u0445\u043E\u0433\u043E \u0414\u043E\u043B\u0430 \u0438 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u0412\u0442\u043E\u0440\u043E\u0439 \u0442\u043E\u0436\u0435. \u0422\u0440\u0435\u0442\u0438\u0439 \u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E \u0432 \u0442\u0432\u043E\u0451\u043C \u043B\u0438\u0446\u0435. \u0421\u043F\u0440\u043E\u0441\u0438 \u0421\u0430\u0444\u0438\u0440\u0430\xBB.", [["talk", "safir"]], [6e3, 900, { p_spd: 3 }]);
+kq("d2", "safir", 28, "\u0412\u043E\u0441\u0435\u043C\u044C \u043D\u043E\u0433, \u043E\u0434\u0438\u043D \u0445\u0432\u043E\u0441\u0442", "\xAB\u0413\u043E\u0441\u0442\u044C, \u0442\u0435\u043D\u044C, \u0432\u043E\u0434\u0430. \u0422\u0440\u0438 \u0432\u0435\u0449\u0438, \u043A\u043E\u0442\u043E\u0440\u044B\u043C\u0438 \u043C\u044B \u0434\u0435\u043B\u0438\u043C\u0441\u044F. \u0421\u043A\u043E\u0440\u043F\u0438\u043E\u043D\u0430\u043C\u0438 \u043D\u0435 \u0434\u0435\u043B\u0438\u043C\u0441\u044F, \u0437\u0430\u0431\u0438\u0440\u0430\u0439 \u0432\u0441\u0435\u0445\xBB.", "scorp", 14, 9500, 1700, { p_str: 3 });
+gq("d3", "safir", 28, "\u041B\u0438\u0441\u0442, \u0447\u0442\u043E \u0441\u043C\u043E\u0442\u0440\u0438\u0442 \u043D\u0430 \u0441\u043E\u043B\u043D\u0446\u0435", "\xAB\u0421\u043E\u043B\u043D\u0446\u0435\u043B\u0438\u0441\u0442 \u0441\u0443\u0448\u0430\u0442, \u043F\u043E\u043A\u0430 \u043E\u043D \u043D\u0435 \u043E\u0442\u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F. \u0421\u0435\u043C\u044C \u043B\u0438\u0441\u0442\u044C\u0435\u0432, \u0438 \u044F \u0437\u0430\u0431\u0443\u0434\u0443, \u0447\u0442\u043E \u0442\u044B \u0447\u0443\u0436\u043E\u0439\xBB.", "h_sun", 7, 8800, 1500, { p_xp: 1 });
+kq("d4", "safir", 30, "\u041A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u043B\u0430\u0442\u043A\u0438", "\xAB\u0420\u044B\u0436\u0438\u0439 \u0412\u0435\u0442\u0435\u0440. \u0420\u0430\u043D\u044C\u0448\u0435 \u043E\u043D\u0438 \u0432\u043E\u0437\u0438\u043B\u0438 \u0441\u043E\u043B\u044C. \u041F\u043E\u0442\u043E\u043C \u0440\u0435\u0448\u0438\u043B\u0438, \u0447\u0442\u043E \u043F\u0440\u043E\u0449\u0435 \u0432\u043E\u0437\u0438\u0442\u044C \u0447\u0443\u0436\u0443\u044E\xBB.", "nomad", 16, 11e3, 2100, { h_turb: 1 });
+Q("d5", "safir", 33, "\u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u0441 \u0412\u0435\u0442\u0440\u043E\u043C", "\xAB\u0423 \u043D\u0430\u043B\u0451\u0442\u0447\u0438\u043A\u043E\u0432 \u043E\u0434\u0438\u043D \u0433\u043E\u043B\u043E\u0441. \u0421\u0434\u0435\u043B\u0430\u0439 \u0442\u0430\u043A, \u0447\u0442\u043E\u0431\u044B \u043E\u043D \u0437\u0430\u043C\u043E\u043B\u0447\u0430\u043B\xBB.", [["kill", "nomadB", 2]], [13e3, 2700, { b_dune: 1 }], { after: "d4" });
+kq("d6", "safir", 34, "\u0421\u0442\u043E\u0440\u043E\u0436\u0430 \u0431\u0435\u0437 \u0441\u043C\u0435\u043D\u044B", "\xAB\u0418\u0445 \u0437\u0430\u0432\u0435\u0440\u043D\u0443\u043B\u0438, \u0447\u0442\u043E\u0431\u044B \u043E\u043D\u0438 \u043F\u043E\u043C\u043D\u0438\u043B\u0438 \u043F\u0440\u0438\u043A\u0430\u0437. \u041F\u0440\u0438\u043A\u0430\u0437 \u0434\u0430\u0432\u043D\u043E \u043D\u0438\u043A\u043E\u043C\u0443 \u043D\u0435 \u043D\u0443\u0436\u0435\u043D. \u041E\u0442\u043F\u0443\u0441\u0442\u0438 \u0438\u0445\xBB.", "mummy", 18, 14500, 2900, { r_sun: 1 });
+Q("d7", "safir", 36, "\u0418\u043C\u044F, \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u043D\u0435\u0442", "\xAB\u041D\u0430 \u0432\u043E\u0440\u043E\u0442\u0430\u0445 \u0432\u044B\u0431\u0438\u043B\u0438 \u0438\u043C\u044F. \u041A\u0442\u043E \u0432\u043E\u0439\u0434\u0451\u0442 \u0438 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F, \u0442\u043E\u0442 \u043F\u0443\u0441\u0442\u044C \u0441\u043A\u0430\u0436\u0435\u0442, \u043A\u0430\u043A\u043E\u0435\xBB.", [["inst", "tomb"]], [22e3, 5200, { n_scar: 1 }], { after: "d6" });
+Q("d8", "safir", 37, "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043C\u0430\u0442\u044C", "\xAB\u041E\u043D\u0430 \u0441\u043F\u0438\u0442 \u043F\u043E\u0434 \u0433\u0440\u0435\u0431\u043D\u0435\u043C. \u041C\u044B \u0445\u043E\u0434\u0438\u043C \u0442\u0438\u0445\u043E. \u0422\u044B \u0442\u0438\u0445\u043E \u043D\u0435 \u0443\u043C\u0435\u0435\u0448\u044C, \u044F \u0432\u0438\u0434\u0435\u043B\xBB.", [["kill", "b_scorp", 1]], [24e3, 6e3, { p_xp: 3 }]);
 var DAILY = [["\u041E\u0445\u043E\u0442\u0430 \u0434\u043D\u044F", "kill", null, 25], ["\u0414\u043E\u0431\u044B\u0447\u0430 \u0434\u043D\u044F", "do", "gather", 15], ["\u0418\u043D\u0441\u0442\u0430\u043D\u0441 \u0434\u043D\u044F", "do", "inst", 1], ["\u0412\u043C\u0435\u0441\u0442\u0435 \u0432\u0435\u0441\u0435\u043B\u0435\u0435", "do", "pkill", 30], ["\u0411\u0430\u0448\u043D\u044F \u0437\u043E\u0432\u0451\u0442", "do", "floor", 3], ["\u0421\u043F\u0430\u0440\u0440\u0438\u043D\u0433", "do", "duel", 1], ["\u041A\u043E\u0442\u0451\u043B \u043A\u0438\u043F\u0438\u0442", "do", "craft", 4], ["\u041A\u043B\u0430\u043D\u043E\u0432\u044B\u0439 \u0432\u043A\u043B\u0430\u0434", "do", "cpt", 50]];
 var EVENTS = [{ id: "xp", n: "\u0411\u043B\u0430\u0433\u043E\u0441\u043B\u043E\u0432\u0435\u043D\u0438\u0435 \u0410\u0444\u043E\u043D\u0435\u0441\u044B", d: "\u041E\u043F\u044B\u0442 +50% \u043D\u0430 \u0434\u0435\u0441\u044F\u0442\u044C \u043C\u0438\u043D\u0443\u0442", t: 600, xp: 0.5 }, { id: "loot", n: "\u0429\u0435\u0434\u0440\u044B\u0439 \u0434\u0435\u043D\u044C", d: "\u0414\u043E\u0431\u044B\u0447\u0430 +60% \u043D\u0430 \u0434\u0435\u0441\u044F\u0442\u044C \u043C\u0438\u043D\u0443\u0442", t: 600, loot: 0.6 }, { id: "moon", n: "\u0411\u0430\u0433\u0440\u043E\u0432\u0430\u044F \u043B\u0443\u043D\u0430", d: "\u0412\u0440\u0430\u0433\u0438 \u0441\u0438\u043B\u044C\u043D\u0435\u0435, \u043D\u0430\u0433\u0440\u0430\u0434\u0430 \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0435", t: 600, xp: 1, loot: 0.5, hard: 0.35 }];
 var RIGHTS = { inv: "\u0437\u0432\u0430\u0442\u044C \u0432 \u043A\u043B\u0430\u043D", kick: "\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u0442\u044C", bank: "\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u043A\u0430\u0437\u043D\u044B", desc: "\u043C\u0435\u043D\u044F\u0442\u044C \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435", roles: "\u043D\u0430\u0437\u043D\u0430\u0447\u0430\u0442\u044C \u0440\u043E\u043B\u0438", duty: "\u0434\u0430\u0432\u0430\u0442\u044C \u043F\u043E\u0440\u0443\u0447\u0435\u043D\u0438\u044F", build: "\u0443\u043B\u0443\u0447\u0448\u0430\u0442\u044C \u043A\u043B\u0430\u043D", war: "\u043E\u0431\u044A\u044F\u0432\u043B\u044F\u0442\u044C \u0432\u043E\u0439\u043D\u0443" };
@@ -4541,10 +4648,16 @@ var W = "#9adcff";
 var B = "#ffe2b0";
 var ADA = {};
 var ADK = {};
+var ALIAS = {};
 var M2 = (kind, ...L) => {
   ADK[kind] = [];
   L.forEach((a2, i) => {
-    const [o, n, d, z, c, P, hits, cd, T, p = {}] = a2, k = kind + "_" + i, id = "ad_" + k;
+    if (typeof a2 === "string") {
+      ALIAS[kind + "_" + i] = a2;
+      ADK[kind].push(a2);
+      return;
+    }
+    const [o, n, d, z, c, P0, hits, cd0, T, p = {}] = a2, k = kind + "_" + i, id = "ad_" + k, P = P0 * (kind.startsWith("b_") ? 1.6 : 1.4), cd = cd0 >= 9 ? Math.round(cd0 * 0.85) : cd0;
     ADA[k] = { k, kind, i, o, n, d, z };
     ADK[kind].push(k);
     const mp = Math.round(4 + cd * 0.7);
@@ -4802,6 +4915,116 @@ M2(
   ["\u041B\u0443\u0447 \u0441\u0443\u0434\u044C\u0431\u044B", "\u041F\u0440\u044F\u043C\u0430\u044F", "\u041E\u0434\u0438\u043D \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u044B\u0439 \u043F\u0440\u044F\u043C\u043E\u0439. \u0428\u0435\u0441\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043C\u0435\u0442\u0440\u043E\u0432 \u0442\u0438\u0448\u0438\u043D\u044B \u043F\u0435\u0440\u0435\u0434 \u043A\u0443\u043B\u0430\u043A\u043E\u043C.", "\u0420\u0443\u043A\u0430 \u043D\u0435\u043C\u0435\u0435\u0442: \u0447\u0435\u0442\u044B\u0440\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0432\u044B \u0431\u044C\u0451\u0442\u0435 \u043D\u0430 20% \u0441\u043B\u0430\u0431\u0435\u0435.", "#ffffff", 8, 1, 18, 0.8, { r: 1.3, L: 15.5, wind: 0.32, kb: 18, pen: 1, po: 110, buff: { dmg: -0.2 }, t: 4, lag: 0.5 }],
   ["\u0425\u043E\u0440 \u043E\u0442\u0433\u043E\u043B\u043E\u0441\u043A\u043E\u0432", "\u041F\u044F\u0442\u0435\u0440\u043E \u0437\u0430 \u0441\u043F\u0438\u043D\u043E\u0439", "\u041F\u044F\u0442\u044C \u0432\u0430\u0448\u0438\u0445 \u043E\u0442\u0433\u043E\u043B\u043E\u0441\u043A\u043E\u0432 \u0432\u0441\u0442\u0430\u044E\u0442 \u0440\u044F\u0434\u043E\u043C \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u044F\u044E\u0442 \u043A\u0430\u0436\u0434\u044B\u0439 \u0443\u0434\u0430\u0440.", "\u0421\u0435\u043C\u044C \u0441\u0435\u043A\u0443\u043D\u0434: \u0443\u0440\u043E\u043D +30%, \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0443\u0434\u0430\u0440\u043E\u0432 \u0442\u0430 \u0436\u0435.", N, 0, 0, 24, 0.7, { buff: { dmg: 0.3, crit: 0.1 }, t: 7 }]
 );
+M2(
+  "crab",
+  ["\u041A\u043B\u0435\u0448\u043D\u044F", "\u0429\u0438\u043F\u043E\u043A \u043A\u043B\u0435\u0449\u0430\u043C\u0438", "\u0414\u0432\u0430 \u043F\u0430\u043B\u044C\u0446\u0430 \u0441\u043C\u044B\u043A\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0441\u0430\u043C\u043E\u043C \u0431\u043E\u043B\u044C\u043D\u043E\u043C \u043C\u0435\u0441\u0442\u0435 \u0438 \u043D\u0435 \u0440\u0430\u0437\u0436\u0438\u043C\u0430\u044E\u0442\u0441\u044F.", "\u0414\u0435\u0440\u0436\u0438\u0442 \u0432\u0440\u0430\u0433\u0430 \u043D\u0430 \u043C\u0435\u0441\u0442\u0435.", K2, 2.9, 1, 5, 0.55, { r: 2.3, arc: 1.1, near: 1.7, wind: 0.2, kb: 0, po: 24, st: { root: 1.2, bleed: 3 } }],
+  ["\u0411\u043E\u043A\u043E\u043C", "\u0411\u043E\u043A\u043E\u043C, \u043F\u043E-\u043A\u0440\u0430\u0431\u044C\u0438", "\u041F\u0440\u0438\u0441\u0442\u0430\u0432\u043D\u044B\u043C \u0448\u0430\u0433\u043E\u043C \u043C\u0438\u043C\u043E \u0432\u0440\u0430\u0433\u0430, \u043B\u043E\u043A\u043E\u0442\u044C \u0432\u043F\u0435\u0440\u0435\u0434\u0438.", "\u041F\u043E\u043A\u0430 \u0431\u0435\u0436\u0438\u0442\u0435 \u0431\u043E\u043A\u043E\u043C, \u0443\u0434\u0430\u0440\u044B \u0441\u043A\u043E\u043B\u044C\u0437\u044F\u0442 \u043C\u0438\u043C\u043E.", B, 3.5, 1, 8, 0.55, { r: 1.8, D: 5, near: 4.5, kb: 6, inv: 0.45, po: 34 }]
+);
+M2("ecrab", "crab_0", ["\u041F\u0443\u0437\u044B\u0440\u0438", "\u041C\u044B\u043B\u044C\u043D\u044B\u0439 \u0432\u044B\u0434\u043E\u0445", "\u041F\u043E\u043B\u043D\u044B\u0439 \u0440\u043E\u0442 \u0441\u043B\u044E\u043D\u044B, \u0434\u043E\u043B\u0433\u0438\u0439 \u0432\u044B\u0434\u043E\u0445, \u0438 \u0432\u043F\u0435\u0440\u0435\u0434\u0438 \u0432\u0441\u0451 \u0432 \u0441\u043A\u043E\u043B\u044C\u0437\u043A\u043E\u0439 \u043F\u0435\u043D\u0435.", "\u0412\u0440\u0430\u0433\u0438 \u0441\u043A\u043E\u043B\u044C\u0437\u044F\u0442 \u0438 \u0431\u044C\u044E\u0442 \u0432\u043F\u043E\u043B\u0441\u0438\u043B\u044B.", W, 3.2, 4, 9, 0.8, { r: 5.6, arc: 1.2, dt: 0.13, wind: 0.2, kb: 1, po: 8, st: { slow: 4, weak: 4 } }]);
+M2(
+  "jelly",
+  ["\u041E\u0436\u043E\u0433 \u0449\u0443\u043F\u0430\u043B\u044C\u0446\u0435\u043C", "\u0416\u0430\u043B\u044F\u0449\u0430\u044F \u043B\u0430\u0434\u043E\u043D\u044C", "\u041B\u0430\u0434\u043E\u043D\u044C \u043A\u0430\u0441\u0430\u0435\u0442\u0441\u044F \u0435\u0434\u0432\u0430-\u0435\u0434\u0432\u0430. \u0411\u043E\u043B\u044C\u043D\u043E \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u043F\u043E\u0442\u043E\u043C.", "\u0412\u0440\u0430\u0433 \u0432\u0437\u0434\u0440\u0430\u0433\u0438\u0432\u0430\u0435\u0442 \u0438 \u0440\u043E\u043D\u044F\u0435\u0442 \u043F\u0440\u0438\u0451\u043C.", N, 2.7, 1, 5, 0.45, { r: 2.4, arc: 1.3, near: 1.8, wind: 0.16, kb: 0, st: { stun: 0.6, poison: 4 } }],
+  ["\u0420\u0430\u0437\u0440\u044F\u0434", "\u0421\u0442\u0430\u0442\u0438\u043A\u0430", "\u041F\u043E\u0434\u043E\u0448\u0432\u044B \u0442\u0440\u0443\u0442\u0441\u044F \u043E \u0437\u0435\u043C\u043B\u044E, \u0432\u043E\u043B\u043E\u0441\u044B \u0432\u0441\u0442\u0430\u044E\u0442 \u0434\u044B\u0431\u043E\u043C, \u0438 \u0432\u0441\u0451 \u044D\u0442\u043E \u0443\u0445\u043E\u0434\u0438\u0442 \u0432 \u0445\u043B\u043E\u043F\u043E\u043A.", "\u0418\u0441\u043A\u0440\u0430 \u043F\u0440\u044B\u0433\u0430\u0435\u0442 \u043D\u0430 \u0432\u0441\u0435\u0445 \u0440\u044F\u0434\u043E\u043C.", "#c8d8ff", 3.4, 1, 9, 0.8, { r: 3.6, wind: 0.42, kb: 3, po: 30, st: { stun: 0.9 } }]
+);
+M2(
+  "pirate",
+  ["\u0421\u0430\u0431\u043B\u044F", "\u0421\u0430\u0431\u043B\u044F \u0431\u0435\u0437 \u0441\u0430\u0431\u043B\u0438", "\u041F\u0440\u0435\u0434\u043F\u043B\u0435\u0447\u044C\u0435 \u0440\u0435\u0436\u0435\u0442 \u0432\u043E\u0437\u0434\u0443\u0445 \u043D\u0430\u0438\u0441\u043A\u043E\u0441\u044C: \u0442\u0443\u0434\u0430 \u0438 \u0441\u0440\u0430\u0437\u0443 \u043E\u0431\u0440\u0430\u0442\u043D\u043E.", "", A2, 2.9, 2, 5, 0.55, { r: 2.8, arc: 1.9, near: 2, wind: 0.17, kb: 2, po: 18, st: { bleed: 3 } }],
+  ["\u041F\u0435\u0441\u043E\u043A \u0432 \u0433\u043B\u0430\u0437\u0430", "\u0413\u043E\u0440\u0441\u0442\u044C \u043F\u0435\u0441\u043A\u0430", "\u041D\u043E\u0441\u043E\u043A \u043F\u043E\u0434\u0434\u0435\u0432\u0430\u0435\u0442 \u0437\u0435\u043C\u043B\u044E, \u043B\u0430\u0434\u043E\u043D\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442 \u0435\u0451 \u0432 \u0433\u043B\u0430\u0437\u0430.", "\u0421\u043B\u0435\u043F\u044B\u0435 \u0432\u0440\u0430\u0433\u0438 \u043D\u0435 \u043F\u043E\u043C\u043D\u044F\u0442 \u0441\u0432\u043E\u0438\u0445 \u043F\u0440\u0438\u0451\u043C\u043E\u0432.", S, 2.2, 1, 9, 0.5, { r: 4.8, arc: 1.2, wind: 0.18, kb: 1, st: { mute: 3, weak: 4 } }]
+);
+M2("pirateA", ["\u0412\u044B\u0441\u0442\u0440\u0435\u043B", "\u041F\u0440\u043E\u0431\u043A\u0430 \u043E\u0442 \u0431\u0443\u0442\u044B\u043B\u043A\u0438", "\u0412\u043E\u0437\u0434\u0443\u0445 \u043A\u043E\u043F\u0438\u0442\u0441\u044F \u0437\u0430 \u0431\u043E\u043B\u044C\u0448\u0438\u043C \u043F\u0430\u043B\u044C\u0446\u0435\u043C, \u043F\u043E\u043A\u0430 \u043D\u0435 \u0445\u043B\u043E\u043F\u043D\u0435\u0442.", "\u0425\u043B\u043E\u043F\u043E\u043A \u043E\u0433\u043B\u0443\u0448\u0430\u0435\u0442.", A2, 3, 1, 5.5, 0.5, { r: 0.5, L: 17, wind: 0.3, kb: 7, po: 34, st: { stun: 0.5 } }]);
+M2(
+  "pirateB",
+  ["\u042F\u043A\u043E\u0440\u044C", "\u042F\u043A\u043E\u0440\u044C", "\u041E\u0431\u0435 \u0440\u0443\u043A\u0438 \u0442\u044F\u043D\u0443\u0442\u0441\u044F \u0437\u0430 \u0441\u043F\u0438\u043D\u0443, \u0431\u0443\u0434\u0442\u043E \u0442\u0430\u043C \u0446\u0435\u043F\u044C, \u0438 \u043E\u0431\u0440\u0443\u0448\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0434\u0443\u0433\u043E\u0439.", "\u0427\u0435\u043C \u0431\u043B\u0438\u0436\u0435 \u0432\u0440\u0430\u0433, \u0442\u0435\u043C \u0433\u043B\u0443\u0431\u0436\u0435 \u0432 \u0437\u0435\u043C\u043B\u044E.", S, 3.6, 1, 7, 0.8, { r: 3.2, arc: 1.8, near: 2, wind: 0.36, kb: 2, po: 80, st: { stun: 0.7 } }],
+  ["\u0411\u0440\u043E\u0441\u043E\u043A \u044F\u043A\u043E\u0440\u044F", "\u041D\u0430 \u043A\u0440\u044E\u0447\u043E\u043A", "\u0420\u0443\u043A\u0430 \u0432\u044B\u043B\u0435\u0442\u0430\u0435\u0442, \u043F\u0430\u043B\u044C\u0446\u044B \u0446\u0435\u043F\u043B\u044F\u044E\u0442 \u0432\u043E\u0440\u043E\u0442\u043D\u0438\u043A, \u0438 \u0432\u0440\u0430\u0433\u0430 \u0432\u0435\u0437\u0451\u0442 \u043A \u0432\u0430\u043C.", "\u0422\u0430\u0449\u0438\u0442 \u0432\u0441\u0435\u0445, \u043A\u0442\u043E \u0441\u0442\u043E\u0438\u0442 \u043D\u0430 \u043F\u0443\u0442\u0438.", B, 3.6, 1, 10, 0.7, { r: 1.2, L: 9, wind: 0.2, kb: 0, pullR: 9, po: 40, st: { stun: 0.7 } }]
+);
+M2(
+  "iwolf",
+  ["\u041B\u0435\u0434\u044F\u043D\u043E\u0439 \u0443\u043A\u0443\u0441", "\u041C\u043E\u0440\u043E\u0437\u043D\u0430\u044F \u0445\u0432\u0430\u0442\u043A\u0430", "\u041F\u0430\u043B\u044C\u0446\u044B \u0445\u043E\u043B\u043E\u0434\u043D\u044B\u0435, \u043A\u0430\u043A \u0436\u0435\u043B\u0435\u0437\u043E \u0437\u0438\u043C\u043E\u0439. \u0425\u0432\u0430\u0442\u043A\u0430 \u043D\u0435 \u043E\u0442\u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u0442\u0435\u043F\u043B\u043E.", "\u0412\u0440\u0430\u0433 \u0437\u0430\u043C\u0435\u0440\u0437\u0430\u0435\u0442 \u043D\u0430 \u0445\u043E\u0434\u0443.", "#b8ecff", 2.9, 1, 5, 0.55, { r: 2.5, arc: 1.2, near: 1.8, wind: 0.18, kb: 0, st: { slow: 5, bleed: 3 } }],
+  ["\u0414\u044B\u0445\u0430\u043D\u0438\u0435 \u0432\u044C\u044E\u0433\u0438", "\u0412\u044B\u0434\u043E\u0445 \u043D\u0430 \u0441\u0442\u0435\u043A\u043B\u043E", "\u041B\u0451\u0433\u043A\u0438\u0435 \u043E\u0442\u0434\u0430\u044E\u0442 \u0432\u0441\u0451 \u0442\u0435\u043F\u043B\u043E, \u043D\u0430\u0440\u0443\u0436\u0443 \u0432\u044B\u0445\u043E\u0434\u0438\u0442 \u0438\u043D\u0435\u0439.", "\u041D\u043E\u0433\u0438 \u0432\u0440\u0430\u0433\u043E\u0432 \u043F\u0440\u0438\u0445\u0432\u0430\u0442\u044B\u0432\u0430\u0435\u0442 \u043A \u0437\u0435\u043C\u043B\u0435.", "#d8f6ff", 3.2, 1, 9, 0.75, { r: 5.4, arc: 1, wind: 0.34, kb: 1, st: { root: 1.6, slow: 4 } }]
+);
+M2(
+  "fwisp",
+  ["\u041B\u0435\u0434\u044F\u043D\u0430\u044F \u0441\u0442\u0440\u0435\u043B\u0430", "\u0421\u043E\u0441\u0443\u043B\u044C\u043A\u0430 \u0441 \u043F\u0430\u043B\u044C\u0446\u0430", "\u041F\u043E\u0442 \u043D\u0430 \u043F\u0430\u043B\u044C\u0446\u0435 \u0437\u0430\u043C\u0435\u0440\u0437\u0430\u0435\u0442 \u0438 \u0441\u0440\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0438\u0433\u043B\u043E\u0439.", "\u041F\u0440\u043E\u0448\u0438\u0432\u0430\u0435\u0442 \u043D\u0430\u0441\u043A\u0432\u043E\u0437\u044C.", "#b8ecff", 2.9, 1, 5, 0.45, { r: 0.5, L: 16, wind: 0.22, kb: 2, pen: 1, crit: 0.15, st: { slow: 3 } }],
+  ["\u0421\u0442\u0443\u0436\u0430", "\u041E\u0437\u043D\u043E\u0431", "\u041C\u044B\u0448\u0446\u044B \u0434\u0440\u043E\u0436\u0430\u0442 \u0442\u0430\u043A \u0431\u044B\u0441\u0442\u0440\u043E, \u0447\u0442\u043E \u0432\u043E\u043A\u0440\u0443\u0433 \u043F\u0430\u0434\u0430\u0435\u0442 \u0442\u0435\u043C\u043F\u0435\u0440\u0430\u0442\u0443\u0440\u0430.", "\u0414\u0432\u0435 \u0432\u043E\u043B\u043D\u044B \u0445\u043E\u043B\u043E\u0434\u0430 \u043F\u043E\u0434\u0440\u044F\u0434.", "#d8f6ff", 3.2, 2, 9, 0.9, { r: 3.4, dt: 0.3, wind: 0.2, kb: 1, st: { slow: 4, weak: 3 } }]
+);
+M2("igolem", "golem_0", ["\u041B\u0435\u0434\u044F\u043D\u044B\u0435 \u0448\u0438\u043F\u044B", "\u041C\u043E\u0440\u043E\u0437 \u043F\u043E \u0437\u0435\u043C\u043B\u0435", "\u041F\u044F\u0442\u043A\u0430 \u0441\u043A\u0440\u0435\u0431\u0451\u0442 \u0437\u0435\u043C\u043B\u044E, \u0438 \u0437\u0430 \u043D\u0435\u0439 \u0440\u0430\u0441\u0442\u0443\u0442 \u0438\u0433\u043B\u044B \u0438\u043D\u0435\u044F.", "\u041A\u0442\u043E \u043D\u0430\u0441\u0442\u0443\u043F\u0438\u043B, \u0442\u043E\u0442 \u0441\u0442\u043E\u0438\u0442.", "#a8e4ff", 4, 1, 10, 0.75, { r: 1.5, L: 9.5, wind: 0.24, kb: 2, po: 40, st: { root: 1.8 } }]);
+M2(
+  "yeti",
+  ["\u041B\u0430\u043F\u0430", "\u041C\u0435\u0434\u0432\u0435\u0436\u0438\u0439 \u0445\u0443\u043A", "\u041F\u043B\u0435\u0447\u043E, \u0441\u043F\u0438\u043D\u0430 \u0438 \u0431\u0435\u0434\u0440\u043E \u0431\u044C\u044E\u0442 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u043A\u0443\u043B\u0430\u043A\u043E\u043C.", "\u041B\u043E\u043C\u0430\u0435\u0442 \u0441\u0442\u043E\u0439\u043A\u0443.", B, 3.4, 1, 6, 0.65, { r: 2.6, arc: 2, near: 1.8, wind: 0.28, kb: 10, po: 70 }],
+  ["\u041F\u0440\u044B\u0436\u043E\u043A \u0439\u0435\u0442\u0438", "\u0421\u0443\u0433\u0440\u043E\u0431", "\u041F\u0440\u044B\u0436\u043E\u043A, \u0438 \u043F\u043E\u0434 \u0432\u0430\u043C\u0438 \u0432\u0437\u0434\u044B\u043C\u0430\u0435\u0442\u0441\u044F \u0432\u0441\u0451, \u0447\u0442\u043E \u043B\u0435\u0436\u0430\u043B\u043E \u043D\u0430 \u0437\u0435\u043C\u043B\u0435.", "\u0417\u0430\u0441\u044B\u043F\u0430\u0435\u0442 \u0432\u0440\u0430\u0433\u043E\u0432: \u0443\u0434\u0430\u0440 \u0441\u043B\u0430\u0431\u0435\u0435, \u0437\u0430\u0442\u043E \u043D\u0430\u0434\u043E\u043B\u0433\u043E.", "#e8f6ff", 3.6, 1, 9, 0.9, { r: 3.4, wind: 0.48, kb: 3, po: 45, st: { slow: 5, stun: 0.7 } }]
+);
+M2(
+  "eyeti",
+  "yeti_0",
+  ["\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u043A\u043E\u043C", "\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u043A\u043E\u043C", "\u041B\u0430\u0434\u043E\u043D\u0438 \u043A\u0430\u0442\u044F\u0442 \u0432\u043E\u0437\u0434\u0443\u0445 \u0441 \u043F\u044B\u043B\u044C\u044E, \u043F\u043E\u043A\u0430 \u0448\u0430\u0440 \u043D\u0435 \u0441\u0442\u0430\u043D\u0435\u0442 \u0432\u044B\u0448\u0435 \u043F\u043E\u044F\u0441\u0430.", "\u041A\u043E\u043C \u0440\u0430\u0441\u0442\u0451\u0442 \u043D\u0430 \u0445\u043E\u0434\u0443 \u0438 \u0441\u043E\u0431\u0438\u0440\u0430\u0435\u0442 \u0432\u0440\u0430\u0433\u043E\u0432.", "#eef8ff", 4.4, 2, 11, 0.85, { r: 1.6, L: 13, wind: 0.4, kb: 8, po: 45, st: { stun: 0.6, slow: 3 } }],
+  ["\u0420\u0451\u0432 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430", "\u041B\u0430\u0432\u0438\u043D\u0430 \u0432 \u0433\u043E\u0440\u043B\u0435", "\u041D\u0438\u0437\u043A\u0438\u0439 \u0440\u0451\u0432, \u043E\u0442 \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u0441 \u043A\u0440\u044B\u0448 \u0441\u044A\u0435\u0437\u0436\u0430\u0435\u0442 \u0441\u043D\u0435\u0433.", "\u0412\u0440\u0430\u0433\u0438 \u0432\u043F\u0435\u0440\u0435\u0434\u0438 \u043F\u044F\u0442\u044F\u0442\u0441\u044F \u0438 \u0431\u044C\u044E\u0442 \u0441\u043B\u0430\u0431\u0435\u0435.", Z, 2.8, 1, 13, 1, { r: 6.6, arc: 1.3, wind: 0.42, kb: 9, st: { weak: 6, stun: 0.6 } }]
+);
+M2("scorp", "crab_0", ["\u0416\u0430\u043B\u043E", "\u0416\u0430\u043B\u043E", "\u0420\u0443\u043A\u0438 \u0432 \u043F\u043E\u043B, \u0442\u0435\u043B\u043E \u0441\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0435\u0442\u0441\u044F, \u0438 \u043F\u044F\u0442\u043A\u0430 \u043F\u0440\u0438\u043B\u0435\u0442\u0430\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u0443\u044E \u0433\u043E\u043B\u043E\u0432\u0443.", "\u0413\u043B\u0443\u0431\u043E\u043A\u0438\u0439 \u044F\u0434.", Y, 3.6, 1, 7, 0.7, { r: 1.5, L: 3.6, near: 2.6, wind: 0.32, kb: 2, crit: 0.25, po: 40, st: { poison: 8 } }]);
+M2("escorp", "crab_0", "scorp_1", ["\u0412\u0435\u0435\u0440 \u044F\u0434\u0430", "\u041F\u043B\u0435\u0432\u043E\u043A \u043A\u043E\u0431\u0440\u044B", "\u0413\u043E\u043B\u043E\u0432\u0430 \u043E\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0442 \u0434\u0443\u0433\u0443, \u043A\u0430\u043F\u043B\u0438 \u043B\u0435\u0442\u044F\u0442 \u0432\u0435\u0435\u0440\u043E\u043C.", "\u041A\u0430\u0436\u0434\u0430\u044F \u043F\u0440\u043E\u0436\u0438\u0433\u0430\u0435\u0442 \u043F\u043E-\u0441\u0432\u043E\u0435\u043C\u0443.", Y, 3.8, 3, 10, 0.65, { r: 7, arc: 1.1, dt: 0.1, wind: 0.22, kb: 0, st: { poison: 6, weak: 3 } }]);
+M2("sgolem", "golem_0", ["\u041F\u0435\u0441\u0447\u0430\u043D\u0430\u044F \u0431\u0443\u0440\u044F", "\u041F\u0435\u0441\u0447\u0430\u043D\u044B\u0439 \u0432\u043E\u043B\u0447\u043E\u043A", "\u0412\u0440\u0430\u0449\u0435\u043D\u0438\u0435 \u043F\u043E\u0434\u043D\u0438\u043C\u0430\u0435\u0442 \u043F\u044B\u043B\u044C, \u043F\u044B\u043B\u044C \u0440\u0435\u0436\u0435\u0442, \u043A\u0430\u043A \u0442\u0451\u0440\u043A\u0430.", "\u0412\u043D\u0443\u0442\u0440\u0438 \u0432\u0438\u0445\u0440\u044F \u043F\u043E \u0432\u0430\u043C \u043F\u043E\u043F\u0430\u0434\u0430\u0435\u0442 \u0432\u0434\u0432\u043E\u0435 \u043C\u0435\u043D\u044C\u0448\u0435.", S, 4.4, 5, 11, 1.2, { r: 3.6, dt: 0.2, kb: 1, po: 10, buff: { def: 0.5 }, t: 1.4, st: { slow: 2 } }]);
+M2(
+  "nomad",
+  ["\u041A\u0440\u0438\u0432\u043E\u0439 \u043A\u043B\u0438\u043D\u043E\u043A", "\u041F\u043E\u043B\u0443\u043C\u0435\u0441\u044F\u0446", "\u0420\u0443\u043A\u0430 \u0438\u0434\u0451\u0442 \u0441\u043D\u0438\u0437\u0443 \u0432\u0432\u0435\u0440\u0445 \u043F\u043E \u043A\u0440\u0443\u0433\u0443, \u043B\u0430\u0434\u043E\u043D\u044C \u0440\u0435\u0431\u0440\u043E\u043C.", "\u041F\u043E\u0434\u0431\u0440\u0430\u0441\u044B\u0432\u0430\u0435\u0442.", A2, 3.2, 1, 5, 0.55, { r: 3, arc: 1.5, near: 2, wind: 0.2, kb: 2, po: 36, st: { stun: 0.4, bleed: 3 } }],
+  ["\u041D\u0430\u0431\u0435\u0433", "\u041D\u0430\u0431\u0435\u0433", "\u0421\u043A\u0432\u043E\u0437\u044C \u0441\u0442\u0440\u043E\u0439, \u0440\u0430\u0437\u0432\u043E\u0440\u043E\u0442 \u043D\u0430 \u043F\u044F\u0442\u043A\u0435, \u0438 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0441\u043A\u0432\u043E\u0437\u044C \u0441\u0442\u0440\u043E\u0439.", "\u0414\u0432\u0430 \u043F\u0440\u043E\u0445\u043E\u0434\u0430 \u0437\u0430 \u043E\u0434\u0438\u043D \u0432\u0434\u043E\u0445.", F, 4.4, 2, 10, 0.85, { r: 1.7, D: 6.5, near: 6, kb: 3, inv: 0.75, po: 28 }]
+);
+M2("nomadA", ["\u0412\u0435\u0435\u0440 \u043D\u043E\u0436\u0435\u0439", "\u0422\u0440\u0438 \u0449\u0435\u043F\u043A\u0438", "\u0422\u0440\u0438 \u043A\u0430\u043C\u0435\u0448\u043A\u0430 \u043C\u0435\u0436\u0434\u0443 \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438, \u043E\u0434\u0438\u043D \u0432\u0437\u043C\u0430\u0445.", "\u0412 \u0443\u043F\u043E\u0440 \u043F\u043E\u043F\u0430\u0434\u0430\u044E\u0442 \u0432\u0441\u0435 \u0442\u0440\u0438.", S, 3.4, 3, 5.5, 0.45, { r: 0.45, L: 13, wind: 0.17, kb: 1, crit: 0.2, po: 12, st: { bleed: 3 } }]);
+M2(
+  "nomadB",
+  ["\u0421\u0435\u0447\u044C \u0432\u0435\u0442\u0440\u0430", "\u0420\u044B\u0436\u0438\u0439 \u0432\u0435\u0442\u0435\u0440", "\u0427\u0435\u0442\u044B\u0440\u0435 \u0443\u0434\u0430\u0440\u0430, \u043A\u0430\u0436\u0434\u044B\u0439 \u0441 \u0434\u0440\u0443\u0433\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B, \u0438 \u043D\u043E\u0433\u0438 \u043D\u0438 \u0440\u0430\u0437\u0443 \u043D\u0435 \u0432\u0441\u0442\u0430\u044E\u0442 \u043D\u0430 \u043C\u0435\u0441\u0442\u043E.", "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0443\u0434\u0430\u0440\u043E\u0432 \u0440\u0430\u0441\u0442\u0451\u0442 \u043D\u0430 \u0433\u043B\u0430\u0437\u0430\u0445.", F, 4, 4, 7, 0.8, { r: 2.6, arc: 1.8, near: 1.9, grow: 0.2, kb: 1, po: 14 }],
+  ["\u0421\u0430\u043C\u0443\u043C", "\u0421\u0430\u043C\u0443\u043C", "\u041E\u0434\u0438\u043D \u043E\u0431\u043E\u0440\u043E\u0442, \u0438 \u0433\u043E\u0440\u044F\u0447\u0438\u0439 \u0432\u043E\u0437\u0434\u0443\u0445 \u0441\u043C\u0435\u0442\u0430\u0435\u0442 \u0432\u0441\u0435\u0445 \u0441 \u043D\u043E\u0433.", "\u041F\u043E\u0434\u0436\u0438\u0433\u0430\u0435\u0442.", F, 4, 1, 10, 0.7, { r: 4.2, wind: 0.28, kb: 9, po: 50, st: { burn: 4 } }]
+);
+M2(
+  "mummy",
+  ["\u0423\u0434\u0430\u0440 \u0432 \u0431\u0438\u043D\u0442\u0430\u0445", "\u041A\u0443\u043B\u0430\u043A \u0432 \u0431\u0438\u043D\u0442\u0430\u0445", "\u0420\u0443\u043A\u0430 \u0431\u0443\u0434\u0442\u043E \u0447\u0443\u0436\u0430\u044F \u0438 \u0442\u044F\u0436\u0451\u043B\u0430\u044F. \u0417\u0430\u0442\u043E \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0447\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0442.", "\u0414\u0432\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0443\u0440\u043E\u043D \u043F\u043E \u0432\u0430\u043C \u043D\u0438\u0436\u0435 \u043D\u0430 30%.", "#e8d8a8", 3.2, 1, 6, 0.65, { r: 2.5, arc: 1.4, near: 1.8, wind: 0.3, kb: 5, po: 44, buff: { def: 0.3 }, t: 2 }],
+  ["\u0411\u0438\u043D\u0442\u044B", "\u0420\u0430\u0437\u043C\u043E\u0442\u0430\u0442\u044C", "\u041F\u0430\u043B\u044C\u0446\u044B \u0445\u0432\u0430\u0442\u0430\u044E\u0442 \u043A\u0440\u0430\u0439 \u043D\u0435\u0432\u0438\u0434\u0438\u043C\u043E\u0439 \u043B\u0435\u043D\u0442\u044B \u0438 \u0440\u0432\u0443\u0442 \u043D\u0430 \u0441\u0435\u0431\u044F.", "\u0412\u0440\u0430\u0433 \u043A\u0440\u0443\u0442\u0438\u0442\u0441\u044F \u0432\u043E\u043B\u0447\u043A\u043E\u043C \u0438 \u0435\u0434\u0435\u0442 \u043A \u0432\u0430\u043C.", "#f0e0b0", 3.4, 1, 9, 0.7, { r: 1, L: 9, wind: 0.24, kb: 0, pullR: 9, po: 30, st: { slow: 4, mute: 2 } }]
+);
+M2(
+  "b_crab",
+  ["\u041A\u043B\u0435\u0448\u043D\u044F-\u0433\u0438\u043B\u044C\u043E\u0442\u0438\u043D\u0430", "\u0413\u0438\u043B\u044C\u043E\u0442\u0438\u043D\u0430", "\u0414\u0432\u0435 \u0440\u0443\u043A\u0438 \u0441\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u043D\u043E\u0436\u043D\u0438\u0446\u0430\u043C\u0438 \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 \u0448\u0435\u0438.", "\u0420\u0430\u043D\u0435\u043D\u044B\u043C \u043D\u0438\u0436\u0435 \u0442\u0440\u0435\u0442\u0438 \u2014 \u043D\u0430 60% \u0431\u043E\u043B\u044C\u043D\u0435\u0435.", K2, 4.2, 1, 7, 0.7, { r: 3, arc: 1.4, near: 2.1, wind: 0.3, kb: 0, exec: 0.6, po: 60, st: { bleed: 6 } }],
+  ["\u041F\u0430\u043D\u0446\u0438\u0440\u0435\u043C \u043E\u0437\u0435\u043C\u044C", "\u041F\u0430\u043D\u0446\u0438\u0440\u0435\u043C \u043E\u0437\u0435\u043C\u044C", "\u041F\u0440\u044B\u0436\u043E\u043A \u0441\u043F\u0438\u043D\u043E\u0439 \u0432\u043D\u0438\u0437. \u0421\u043F\u0438\u043D\u0430 \u0432\u044B\u0434\u0435\u0440\u0436\u0438\u0442, \u0437\u0435\u043C\u043B\u044F \u043D\u0435\u0442.", "\u0429\u0438\u0442 \u0432 12% \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F.", S, 5.2, 1, 13, 1, { r: 5, wind: 0.46, kb: 5, po: 80, shield: 0.12, t: 6, st: { stun: 1.2 } }],
+  "ecrab_1",
+  ["\u0413\u0435\u0439\u0437\u0435\u0440\u044B", "\u041F\u0440\u0438\u0431\u043E\u0439", "\u041E\u0431\u0435 \u043B\u0430\u0434\u043E\u043D\u0438 \u0442\u043E\u043B\u043A\u0430\u044E\u0442 \u0437\u0435\u043C\u043B\u044E, \u0438 \u0432\u043E\u043B\u043D\u0430 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442 \u0441\u0430\u043C\u0430.", "\u0422\u0440\u0438 \u0432\u0430\u043B\u0430 \u043F\u043E\u0434\u0440\u044F\u0434, \u043A\u0430\u0436\u0434\u044B\u0439 \u0434\u0430\u043B\u044C\u0448\u0435 \u043F\u0440\u043E\u0448\u043B\u043E\u0433\u043E.", W, 5.4, 3, 14, 1, { r: 2, L: 13, dt: 0.22, wind: 0.3, kb: 7, po: 30, st: { slow: 3 } }],
+  ["\u0412\u044B\u0432\u043E\u0434\u043E\u043A \u043A\u0440\u0430\u0431\u043E\u0432", "\u0421\u043E\u0442\u043D\u044F \u0449\u0438\u043F\u043A\u043E\u0432", "\u041F\u0430\u043B\u044C\u0446\u044B \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u0441\u0430\u043C\u0438. \u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0431\u0435\u0441\u043F\u043E\u043B\u0435\u0437\u043D\u043E.", "\u0420\u0432\u0451\u0442 \u0431\u0440\u043E\u043D\u044E: \u0432\u0440\u0430\u0433 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0431\u043E\u043B\u044C\u0448\u0435 \u0443\u0440\u043E\u043D\u0430.", K2, 5.6, 10, 16, 1.2, { r: 2.5, arc: 1.4, near: 1.8, dt: 0.09, kb: 0, po: 7, st: { bleed: 5, weak: 3 } }]
+);
+M2(
+  "b_capt",
+  ["\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0434\u043E\u0432\u043E\u0434", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0434\u043E\u0432\u043E\u0434", "\u041F\u043E\u043A\u043B\u043E\u043D, \u0448\u0430\u0433 \u0438 \u0443\u043A\u043E\u043B \u0434\u0432\u0443\u043C\u044F \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438 \u043F\u043E\u0434 \u0440\u0451\u0431\u0440\u0430.", "+50% \u043A \u0448\u0430\u043D\u0441\u0443 \u043A\u0440\u0438\u0442\u0430.", "#8affd8", 4, 1, 7, 0.6, { r: 1, L: 4.4, near: 2.6, wind: 0.24, kb: 3, crit: 0.5, po: 40 }],
+  ["\u0410\u0431\u043E\u0440\u0434\u0430\u0436", "\u0410\u0431\u043E\u0440\u0434\u0430\u0436", "\u0420\u0430\u0437\u0431\u0435\u0433, \u043F\u0440\u044B\u0436\u043E\u043A \u043D\u0430 \u043F\u043B\u0435\u0447\u0438 \u0438 \u0443\u0434\u0430\u0440 \u0441 \u0434\u0432\u0443\u0445 \u043D\u043E\u0433.", "\u041B\u0435\u0442\u0438\u0442 \u0447\u0435\u0440\u0435\u0437 \u0433\u043E\u043B\u043E\u0432\u044B.", B, 5.2, 1, 12, 0.8, { r: 2, D: 11, near: 10, wind: 0.3, kb: 9, inv: 0.5, po: 70, st: { stun: 0.9 } }],
+  ["\u0411\u043E\u0440\u0442\u043E\u0432\u043E\u0439 \u0437\u0430\u043B\u043F", "\u0411\u043E\u0440\u0442\u043E\u0432\u043E\u0439 \u0437\u0430\u043B\u043F", "\u041F\u044F\u0442\u044C \u0445\u043B\u043E\u043F\u043A\u043E\u0432, \u043A\u0430\u043A \u043F\u044F\u0442\u044C \u043F\u0443\u0448\u0435\u043A, \u0441\u043B\u0435\u0432\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043E.", "\u041A\u0430\u0436\u0434\u044B\u0439 \u043D\u0430\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0441\u0432\u043E\u0451 \u043C\u0435\u0441\u0442\u043E.", F, 5.6, 2, 14, 1.1, { r: 2.1, L: 13, wind: 0.24, kb: 4, po: 26, st: { burn: 3 } }],
+  ["\u041A\u043E\u043C\u0430\u043D\u0434\u0430 \u043D\u0430 \u043F\u0430\u043B\u0443\u0431\u0443", "\u0421\u0432\u0438\u0441\u0442\u0430\u0442\u044C \u0432\u0441\u0435\u0445", "\u0421\u0432\u0438\u0441\u0442, \u0438 \u0440\u044F\u0434\u043E\u043C \u0432\u0441\u0442\u0430\u044E\u0442 \u0434\u0432\u043E\u0435, \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0443\u0436\u0435 \u043D\u0435\u0442.", "\u0412\u043E\u0441\u0435\u043C\u044C \u0441\u0435\u043A\u0443\u043D\u0434: +25% \u0443\u0440\u043E\u043D\u0430, \u043A\u0430\u0436\u0434\u044B\u0439 \u0443\u0434\u0430\u0440 \u043B\u0435\u0447\u0438\u0442.", "#8affd8", 0, 0, 22, 0.8, { r: 7, buff: { dmg: 0.25, leech: 0.08 }, t: 8 }]
+);
+M2(
+  "b_yeti",
+  ["\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043C\u043E\u043B\u043E\u0442", "\u0414\u0432\u0443\u043C\u044F \u043A\u0443\u043B\u0430\u043A\u0430\u043C\u0438 \u043F\u043E \u043B\u044C\u0434\u0443", "\u041A\u0443\u043B\u0430\u043A\u0438 \u043F\u0430\u0434\u0430\u044E\u0442 \u043F\u043E \u043E\u0447\u0435\u0440\u0435\u0434\u0438, \u043B\u0435\u0432\u044B\u0439, \u043F\u0440\u0430\u0432\u044B\u0439, \u0438 \u043B\u0451\u0434 \u0440\u0430\u0441\u0445\u043E\u0434\u0438\u0442\u0441\u044F.", "\u0412\u0442\u043E\u0440\u043E\u0439 \u0443\u0434\u0430\u0440 \u0431\u044C\u0451\u0442 \u0432\u0441\u0435\u0445 \u0432\u043E\u043A\u0440\u0443\u0433.", "#d8f0ff", 4.4, 2, 7, 0.85, { r: 3.4, arc: 1.8, near: 2.2, wind: 0.24, kb: 5, po: 40 }],
+  ["\u041B\u0430\u0432\u0438\u043D\u0430", "\u041B\u0430\u0432\u0438\u043D\u0430", "\u0411\u0435\u0433 \u0441 \u0433\u043E\u0440\u044B \u0431\u0435\u0437 \u0433\u043E\u0440\u044B. \u041E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u044F \u0432\u0441\u0451 \u0440\u0430\u0432\u043D\u043E \u043D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u0441\u044F.", "\u0421\u0433\u0440\u0435\u0431\u0430\u0435\u0442 \u0432\u0441\u0435\u0445 \u0438 \u043D\u0435\u0441\u0451\u0442 \u0441 \u0441\u043E\u0431\u043E\u0439.", "#eef8ff", 5.4, 2, 13, 0.9, { r: 2, D: 10, near: 9, kb: 12, inv: 0.5, po: 50, st: { slow: 4 } }],
+  ["\u041E\u0431\u0432\u0430\u043B \u0441\u043E\u0441\u0443\u043B\u0435\u043A", "\u0421\u043E\u0441\u0443\u043B\u044C\u043A\u0438 \u0441 \u043A\u0440\u044B\u0448\u0438", "\u0423\u0434\u0430\u0440 \u043F\u043E \u0432\u043E\u0437\u0434\u0443\u0445\u0443 \u043D\u0430\u0434 \u0433\u043E\u043B\u043E\u0432\u043E\u0439, \u0438 \u0441\u0432\u0435\u0440\u0445\u0443 \u0441\u044B\u043F\u043B\u0435\u0442\u0441\u044F \u043B\u0451\u0434.", "\u041F\u0430\u0434\u0430\u044E\u0442 \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0441\u0442\u043E\u044F\u0442 \u0432\u0440\u0430\u0433\u0438.", "#a8e4ff", 5.4, 3, 14, 1.2, { r: 1.8, L: 13, wind: 0.3, kb: 1, po: 24, st: { slow: 4, stun: 0.4 } }],
+  ["\u0411\u0435\u043B\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E", "\u0411\u0435\u043B\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E", "\u041A\u0440\u0438\u043A \u0443\u0445\u043E\u0434\u0438\u0442 \u043A\u0440\u0443\u0433\u043E\u043C, \u0438 \u043A\u0440\u0443\u0433 \u0431\u0435\u043B\u0435\u0435\u0442.", "\u0414\u0430\u043B\u044C\u043D\u0438\u0435 \u043C\u0451\u0440\u0437\u043D\u0443\u0442 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u0431\u043B\u0438\u0436\u043D\u0438\u0445.", "#ffffff", 5, 1, 14, 1, { r: 7.6, r0: 1.5, wind: 0.4, kb: 2, far: 0.08, po: 50, st: { root: 2, slow: 4 } }],
+  "b_vorduk_3"
+);
+M2(
+  "b_frost",
+  ["\u041A\u0443\u043B\u0430\u043A \u043B\u0435\u0434\u043D\u0438\u043A\u0430", "\u041A\u0443\u043B\u0430\u043A \u043B\u0435\u0434\u043D\u0438\u043A\u0430", "\u041A\u0443\u043B\u0430\u043A \u043E\u0431\u0440\u0430\u0441\u0442\u0430\u0435\u0442 \u0438\u0437\u043C\u043E\u0440\u043E\u0437\u044C\u044E \u0435\u0449\u0451 \u043D\u0430 \u0437\u0430\u043C\u0430\u0445\u0435.", "\u0417\u0430\u043C\u0435\u0434\u043B\u0435\u043D\u043D\u044B\u043C \u0438 \u043F\u0440\u0438\u043C\u0451\u0440\u0437\u0448\u0438\u043C \u0432\u0440\u0430\u0433\u0430\u043C \u2014 \u0432 \u043F\u043E\u043B\u0442\u043E\u0440\u0430 \u0440\u0430\u0437\u0430 \u0431\u043E\u043B\u044C\u043D\u0435\u0435.", "#8ed4ff", 4.2, 1, 7, 0.8, { r: 3.2, arc: 1.7, near: 2, wind: 0.36, kb: 8, coldk: 0.5, po: 70, st: { slow: 5 } }],
+  ["\u0422\u0440\u0435\u0449\u0438\u043D\u0430", "\u0422\u0440\u0435\u0449\u0438\u043D\u0430 \u0432\u043E \u043B\u044C\u0434\u0443", "\u0423\u0434\u0430\u0440 \u043F\u044F\u0442\u043A\u043E\u0439, \u0442\u0440\u0435\u0441\u043A, \u0438 \u0437\u0435\u043C\u043B\u044F \u0440\u0430\u0441\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0432\u0435\u0442\u0432\u044F\u043C\u0438.", "\u0422\u0440\u0438 \u0432\u0435\u0442\u0432\u0438, \u0442\u0440\u0438 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F.", "#a8e4ff", 5.4, 1, 14, 0.95, { r: 1.5, L: 13, wind: 0.34, kb: 3, po: 60, st: { root: 1.6, stun: 0.6 } }],
+  ["\u0413\u0440\u0430\u0434", "\u0413\u0440\u0430\u0434", "\u041A\u0430\u043C\u0435\u0448\u043A\u0438 \u0432 \u0433\u043E\u0440\u0441\u0442\u0438 \u0437\u0430\u043C\u0435\u0440\u0437\u0430\u044E\u0442 \u043D\u0430 \u043B\u0435\u0442\u0443 \u0438 \u0431\u044C\u044E\u0442, \u043A\u0430\u043A \u0433\u0440\u0430\u0434.", "\u041F\u044F\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043F\u043E\u043F\u0430\u0434\u0430\u043D\u0438\u0439.", "#d8f6ff", 5.6, 5, 15, 1.4, { r: 2.6, L: 12, dt: 0.16, wind: 0.4, kb: 0, po: 10, st: { slow: 3 } }],
+  ["\u041B\u0435\u0434\u044F\u043D\u043E\u0439 \u043A\u0443\u043F\u043E\u043B", "\u041B\u0435\u0434\u044F\u043D\u0430\u044F \u0431\u0440\u043E\u043D\u044F", "\u041A\u043E\u0436\u0430 \u043A\u0430\u043C\u0435\u043D\u0435\u0435\u0442 \u043E\u0442 \u0445\u043E\u043B\u043E\u0434\u0430, \u0430 \u043F\u043E\u0442\u043E\u043C \u043E\u0441\u043A\u043E\u043B\u043A\u0438 \u043B\u0435\u0442\u044F\u0442 \u0432\u043E \u0432\u0441\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B.", "\u0429\u0438\u0442 \u0432 20% \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F \u043D\u0430 \u0448\u0435\u0441\u0442\u044C \u0441\u0435\u043A\u0443\u043D\u0434.", "#c8f0ff", 3.6, 1, 18, 0.95, { r: 4.6, wind: 0.5, shield: 0.2, t: 6, kb: 6, po: 40, st: { slow: 4 } }],
+  "b_golem_4"
+);
+M2(
+  "b_scorp",
+  ["\u0422\u0438\u0441\u043A\u0438", "\u0422\u0438\u0441\u043A\u0438", "\u041B\u043E\u043A\u0442\u0438 \u0441\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u0437\u0430 \u0441\u043F\u0438\u043D\u043E\u0439 \u0432\u0440\u0430\u0433\u0430. \u0414\u044B\u0448\u0430\u0442\u044C \u0435\u043C\u0443 \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435\u0447\u0435\u043C.", "\u0414\u0435\u0440\u0436\u0438\u0442 \u0434\u0432\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0438 \u043B\u043E\u043C\u0430\u0435\u0442 \u0441\u0442\u043E\u0439\u043A\u0443.", K2, 4.2, 3, 7.5, 0.85, { r: 2.6, arc: 1.4, near: 1.9, dt: 0.2, wind: 0.22, kb: 0, po: 40, st: { root: 2 } }],
+  ["\u0416\u0430\u043B\u043E \u043C\u0430\u0442\u0435\u0440\u0438", "\u041F\u043E\u0446\u0435\u043B\u0443\u0439 \u043C\u0430\u0442\u0435\u0440\u0438", "\u041F\u0440\u044B\u0436\u043E\u043A, \u043F\u0435\u0440\u0435\u0432\u043E\u0440\u043E\u0442, \u0438 \u043E\u0431\u0435 \u043F\u044F\u0442\u043A\u0438 \u043D\u0430\u0445\u043E\u0434\u044F\u0442 \u043E\u0434\u043D\u0443 \u0442\u043E\u0447\u043A\u0443.", "\u0421\u0430\u043C\u044B\u0439 \u0434\u043E\u043B\u0433\u0438\u0439 \u044F\u0434 \u0438\u0437 \u0432\u0441\u0435\u0445.", Y, 5.2, 1, 12, 0.9, { r: 1.9, D: 7.5, near: 7, wind: 0.42, kb: 2, inv: 0.5, crit: 0.3, po: 60, st: { poison: 14, stun: 0.5 } }],
+  ["\u0418\u0437-\u043F\u043E\u0434 \u043F\u0435\u0441\u043A\u0430", "\u041D\u044B\u0440\u043E\u043A \u0432 \u043F\u0435\u0441\u043E\u043A", "\u0412\u044B \u0443\u0445\u043E\u0434\u0438\u0442\u0435 \u0432 \u0437\u0435\u043C\u043B\u044E \u043F\u043E \u043C\u0430\u043A\u0443\u0448\u043A\u0443 \u0438 \u0432\u044B\u043D\u044B\u0440\u0438\u0432\u0430\u0435\u0442\u0435 \u043F\u043E\u0434 \u0432\u0440\u0430\u0433\u043E\u043C.", "\u041F\u043E\u0434 \u0437\u0435\u043C\u043B\u0451\u0439 \u0432\u0430\u0441 \u043D\u0435 \u0434\u043E\u0441\u0442\u0430\u0442\u044C.", S, 5.8, 1, 15, 1.1, { r: 3, L: 12, wind: 0.62, kb: 4, inv: 0.9, po: 80, st: { stun: 1.3 } }],
+  "escorp_2",
+  ["\u0412\u044B\u0432\u043E\u0434\u043E\u043A", "\u0429\u0435\u043A\u043E\u0442\u043A\u0430", "\u041F\u043E \u0432\u0440\u0430\u0433\u0443 \u0431\u0435\u0433\u0430\u044E\u0442 \u0434\u0432\u0430\u0434\u0446\u0430\u0442\u044C \u043F\u0430\u043B\u044C\u0446\u0435\u0432, \u0438 \u043A\u0430\u0436\u0434\u044B\u0439 \u0436\u0430\u043B\u0438\u0442.", "\u0412\u0440\u0430\u0433 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u043D\u0438 \u0431\u0438\u0442\u044C, \u043D\u0438 \u0441\u0442\u043E\u044F\u0442\u044C.", N, 5, 8, 16, 1, { r: 2.4, arc: 1.4, near: 1.8, dt: 0.1, kb: 0, po: 8, st: { mute: 3, weak: 4, poison: 4 } }]
+);
+M2(
+  "b_phar",
+  ["\u041F\u043E\u0441\u043E\u0445 \u0446\u0430\u0440\u044F", "\u0426\u0430\u0440\u0441\u043A\u0438\u0439 \u0436\u0435\u0441\u0442", "\u041E\u0434\u043D\u0430 \u0440\u0443\u043A\u0430, \u043E\u0434\u0438\u043D \u043B\u0435\u043D\u0438\u0432\u044B\u0439 \u0432\u0437\u043C\u0430\u0445. \u041E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435 \u0434\u0435\u043B\u0430\u044E\u0442 \u0434\u0440\u0443\u0433\u0438\u0435, \u0430 \u0438\u0445 \u043D\u0435\u0442.", "\u0421\u043D\u043E\u0441\u0438\u0442 \u0432\u0441\u0435\u0445 \u043F\u0435\u0440\u0435\u0434 \u0432\u0430\u043C\u0438.", "#ffd86a", 4.4, 1, 7, 0.65, { r: 3.8, arc: 2.6, near: 2.3, wind: 0.26, kb: 11, po: 50 }],
+  ["\u041B\u0443\u0447 \u0440\u0430\u0441\u0441\u0432\u0435\u0442\u0430", "\u041B\u0443\u0447 \u0440\u0430\u0441\u0441\u0432\u0435\u0442\u0430", "\u041B\u0430\u0434\u043E\u043D\u0438 \u043B\u043E\u0432\u044F\u0442 \u0441\u0432\u0435\u0442 \u0438 \u043E\u0442\u043F\u0443\u0441\u043A\u0430\u044E\u0442 \u0435\u0433\u043E \u043F\u043E \u043F\u0440\u044F\u043C\u043E\u0439.", "\u041F\u0440\u043E\u0448\u0438\u0432\u0430\u0435\u0442 \u0441\u0442\u0440\u043E\u0439 \u0438 \u043E\u0431\u0436\u0438\u0433\u0430\u0435\u0442.", "#ffe08a", 6, 4, 15, 1.1, { r: 1.3, L: 15, dt: 0.14, wind: 0.4, kb: 2, pen: 1, po: 20, st: { burn: 5 } }],
+  ["\u0421\u0443\u0434", "\u0421\u0443\u0434", "\u041F\u0430\u043B\u0435\u0446 \u0432\u0432\u0435\u0440\u0445, \u043F\u0430\u0443\u0437\u0430, \u043F\u0430\u043B\u0435\u0446 \u0432\u043D\u0438\u0437.", "\u0421\u0435\u043C\u044C \u0441\u0442\u043E\u043B\u043F\u043E\u0432 \u0431\u044C\u044E\u0442 \u043F\u043E \u0432\u0438\u043D\u043E\u0432\u0430\u0442\u044B\u043C.", "#ffd86a", 6, 3, 16, 1.3, { r: 2.1, L: 14, dt: 0.11, wind: 0.42, kb: 2, po: 26, st: { stun: 0.5 } }],
+  ["\u041F\u0435\u0441\u043E\u0447\u043D\u044B\u0435 \u0447\u0430\u0441\u044B", "\u041F\u0435\u0441\u043E\u0447\u043D\u044B\u0435 \u0447\u0430\u0441\u044B", "\u041A\u0440\u0443\u0433 \u043B\u0430\u0434\u043E\u043D\u044F\u043C\u0438 \u0432 \u043E\u0434\u043D\u0443 \u0441\u0442\u043E\u0440\u043E\u043D\u0443, \u043A\u0440\u0443\u0433 \u0432 \u0434\u0440\u0443\u0433\u0443\u044E. \u0412\u0440\u0435\u043C\u044F \u043F\u0443\u0442\u0430\u0435\u0442\u0441\u044F.", "\u0412\u0440\u0430\u0433\u0438 \u0437\u0430\u043C\u0438\u0440\u0430\u044E\u0442 \u043D\u0430 \u0442\u0440\u0438 \u0441\u0435\u043A\u0443\u043D\u0434\u044B.", "#e8d090", 4, 1, 20, 1.2, { r: 9, wind: 0.55, kb: 0, halt: 3, po: 30, st: { slow: 6 } }],
+  ["\u0412\u0435\u0447\u043D\u0430\u044F \u0441\u0442\u0440\u0430\u0436\u0430", "\u0412\u0435\u0447\u043D\u043E\u0441\u0442\u044C", "\u0414\u044B\u0445\u0430\u043D\u0438\u0435 \u043E\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442\u0441\u044F, \u0438 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u043D\u0438\u043C \u043E\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0441\u043C\u0435\u0440\u0442\u044C.", "\u0421\u0435\u043C\u044C \u0441\u0435\u043A\u0443\u043D\u0434: \u043B\u0435\u0447\u0438\u0442 \u043F\u043E 3% \u0438 \u0433\u0430\u0441\u0438\u0442 40% \u0443\u0440\u043E\u043D\u0430.", "#ffd86a", 0, 0, 26, 0.9, { buff: { regen: 0.03, def: 0.4 }, t: 7 }]
+);
 for (const r of "rabbit aKick|slime aWhip|bslime aPalm goo|bat aFinger|wolf aJaws aDash|swolf aJaws aGhost|golem fist aStomp|egolem aFall aStomp aCrack|mandr aKick aSpit|emandr aWhip shout aSpit|spider aFinger trap|wisp aPalm aFlick|treant aElbow aCrack|mimic aClap grab|statue aPalm aElbow|goblin aPalm fist|goblinA aRock|goblinB fist aFall|bandit aPalm aFinger|banditA multi aDash|banditB aPalm aKick aElbow|knight slash whirl|imp fire fire|werem aClaw aDash|werew aClaw aKick|cult wave aFall heal|b_golem fist quake aCrack aRock aRock|b_graz aFlicks hand aRing aGhost breath|b_urfeya aKick aDash shout goo|b_krok aJaws whirl rage aClap|b_queen aWhip shout aSpit orbit leaf|b_kutan aFlick aFlicks aClap shout aStomp|b_vorduk aJaws aFall rage aGhost|b_orb aCouple aCouple dashcut aRing aFall aFlicks|b_shade multi aGhost hole aBarrage|b_alpha goo aHeart breath quake|b_cursed aClaw aFall goo aRing multi|b_demon fire fist fire multi aRing aRock|b_akio fist bolt orbit|b_chakan fist whirl storm|b_enar bow aBarrage aFlicks|b_kali fire fire whirl|b_padal bone grab aPalm multi|b_two aCouple hole aGhost aRing wave duo".split("|")) {
   const [k, ...L] = r.split(" ");
   L.forEach((c, i) => {
@@ -4810,7 +5033,10 @@ for (const r of "rabbit aKick|slime aWhip|bslime aPalm goo|bat aFinger|wolf aJaw
   });
 }
 var ADL = Object.keys(ADA);
-var adaptOf = (kind, i) => ADA[kind + "_" + i] ? kind + "_" + i : null;
+var adaptOf = (kind, i) => {
+  const k = kind + "_" + i;
+  return ADA[k] ? k : ALIAS[k] || null;
+};
 var OLD = { flick: "b_kutan_0", barrage: "b_enar_1", godspeed: "b_akio_1", gaze: "b_vorduk_2", fear: "b_queen_1", blast: "cult_0", breath: "b_alpha_2", rush: "werem_1", spinfist: "b_chakan_1", quake: "b_alpha_3", vanish: "b_alpha_1", bone: "b_padal_0" };
 function migrateAd(c) {
   if (!c.kn && !c.cp) return;
@@ -4827,7 +5053,7 @@ var import_fs2 = __toESM(require("fs"));
 var import_path2 = __toESM(require("path"));
 var import_crypto2 = __toESM(require("crypto"));
 
-// ../../../home/claude/ark/node_modules/ws/wrapper.mjs
+// node_modules/ws/wrapper.mjs
 var import_stream = __toESM(require_stream(), 1);
 var import_extension = __toESM(require_extension(), 1);
 var import_permessage_deflate = __toESM(require_permessage_deflate(), 1);
@@ -4836,6 +5062,69 @@ var import_sender = __toESM(require_sender(), 1);
 var import_subprotocol = __toESM(require_subprotocol(), 1);
 var import_websocket = __toESM(require_websocket(), 1);
 var import_websocket_server = __toESM(require_websocket_server(), 1);
+
+// src/net/ldata.js
+var LANDS = {
+  n_coast: {
+    n: "\u0421\u043E\u043B\u0451\u043D\u044B\u0439 \u0431\u0435\u0440\u0435\u0433",
+    lv: 10,
+    tele: { n: "\u0421\u043E\u043B\u0451\u043D\u044B\u0439 \u0431\u0435\u0440\u0435\u0433: \u043F\u0440\u0438\u0441\u0442\u0430\u043D\u044C", lv: 9, c: 12, at: [-46, 34] },
+    safe: [[-50, 36, 25]],
+    box: [-128, -126, 128, 100],
+    env: "coast",
+    music: "net_field",
+    amb: { wind: 0.4, birds: 0.35 },
+    gates: [[0, -108, "coastA", "\u0414\u043E\u0440\u043E\u0433\u0430 \u043A \u0421\u0442\u0430\u0440\u043E\u0439 \u0440\u043E\u0449\u0435"]],
+    reg: [["\u0420\u044B\u0431\u0430\u0446\u043A\u0430\u044F \u043F\u0440\u0438\u0441\u0442\u0430\u043D\u044C", -76, 10, -24, 62, 0], ["\u041A\u0440\u0430\u0431\u044C\u0438 \u043E\u0442\u043C\u0435\u043B\u0438", -24, 24, 44, 90, 10], ["\u041A\u043B\u0430\u0434\u0431\u0438\u0449\u0435 \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439", 44, 10, 124, 92, 13], ["\u041C\u0430\u044F\u0447\u043D\u044B\u0439 \u043C\u044B\u0441", -124, 0, -76, 90, 12], ["\u0421\u043E\u043B\u0451\u043D\u044B\u0435 \u0445\u043E\u043B\u043C\u044B", -124, -60, 20, 10, 11], ["\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u0447\u044C\u044F \u0431\u0443\u0445\u0442\u0430", 20, -70, 124, 10, 15], ["\u0414\u043E\u0440\u043E\u0433\u0430 \u043A \u043C\u043E\u0440\u044E", -124, -124, 124, -60, 9]],
+    spawns: [["crab", 10, 12, 8, 46, 15, 7], ["crab", 11, 13, 30, 52, 12, 6], ["slime", 9, 10, -30, -84, 14, 5], ["wolf", 9, 11, 34, -88, 15, 6], ["bslime", 10, 12, -64, -24, 14, 5], ["jelly", 11, 13, -96, 44, 14, 6], ["jelly", 13, 15, 84, 58, 12, 5], ["mandr", 10, 12, -20, -30, 16, 6], ["pirate", 14, 16, 66, -20, 13, 6], ["pirateA", 14, 16, 74, -28, 11, 3], ["pirate", 15, 17, 98, -8, 11, 5], ["pirateA", 15, 17, 94, 6, 9, 3], ["crab", 13, 15, 68, 44, 13, 6], ["ecrab", 15, 15, 104, 40, 6, 1], ["pirateB", 17, 17, 88, -34, 5, 1], ["bat", 11, 13, -100, -20, 12, 5], ["mimic", 14, 14, 112, 24, 4, 1]],
+    nodes: [["h_mint", -40, -60, 34, 6], ["h_grass", 30, -60, 34, 7], ["o_iron", 90, -60, 24, 6], ["o_copper", -90, -50, 24, 5], ["h_moon", -96, 30, 18, 4], ["m_shell", 20, 48, 30, 9], ["m_shell", 80, 48, 22, 6]]
+  },
+  n_frost: {
+    n: "\u0411\u0435\u043B\u044B\u0439 \u043F\u0435\u0440\u0435\u0432\u0430\u043B",
+    lv: 20,
+    tele: { n: "\u0411\u0435\u043B\u044B\u0439 \u043F\u0435\u0440\u0435\u0432\u0430\u043B: \u0441\u0442\u043E\u044F\u043D\u043A\u0430", lv: 19, c: 30, at: [0, 96] },
+    safe: [[0, 98, 20]],
+    box: [-124, -126, 124, 118],
+    env: "frost",
+    music: "mystic2",
+    amb: { wind: 0.8 },
+    gates: [[0, 113, "frostA", "\u0422\u0440\u043E\u043F\u0430 \u0432 \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u0439 \u043B\u0435\u0441"]],
+    reg: [["\u0421\u0442\u043E\u044F\u043D\u043A\u0430 \u043F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u043E\u0432", -26, 74, 26, 120, 0], ["\u0417\u0430\u043C\u0451\u0440\u0437\u0448\u0435\u0435 \u043E\u0437\u0435\u0440\u043E", -84, -4, -16, 54, 21], ["\u0415\u043B\u043E\u0432\u044B\u0439 \u0440\u0430\u0441\u043F\u0430\u0434\u043E\u043A", 16, -10, 122, 76, 21], ["\u0412\u043E\u043B\u0447\u0438\u0439 \u0441\u043A\u043B\u043E\u043D", -122, -70, -16, -4, 23], ["\u041F\u043E\u043B\u0435 \u043B\u0435\u0434\u044F\u043D\u044B\u0445 \u0433\u043B\u044B\u0431", 16, -74, 122, -10, 25], ["\u041B\u0435\u0434\u044F\u043D\u0430\u044F \u043F\u0430\u0441\u0442\u044C", -60, -124, 60, -70, 27]],
+    spawns: [["iwolf", 20, 22, 34, 58, 15, 6], ["iwolf", 22, 24, -70, -30, 16, 7], ["iwolf", 23, 25, -94, -50, 14, 6], ["fwisp", 21, 23, -48, 26, 17, 7], ["igolem", 23, 25, 62, -34, 14, 4], ["igolem", 25, 27, 92, -50, 13, 4], ["treant", 21, 23, 78, 40, 15, 5], ["yeti", 24, 26, 34, -58, 14, 4], ["yeti", 26, 28, -34, -84, 13, 4], ["fwisp", 25, 27, 26, -92, 13, 6], ["knight", 25, 27, 70, 4, 12, 4], ["swolf", 21, 23, -86, 68, 14, 6], ["eyeti", 27, 27, -92, -92, 6, 1], ["mimic", 24, 24, 104, 62, 4, 1]],
+    nodes: [["h_moon", -50, 60, 26, 5], ["h_ice", -48, 26, 28, 7], ["h_ice", 0, -80, 34, 6], ["o_silver", 80, -30, 26, 7], ["o_rune", 60, -60, 26, 5], ["o_rune", -90, -80, 18, 3]]
+  },
+  n_sand: {
+    n: "\u041A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u0435\u0441\u043A\u0438",
+    lv: 28,
+    tele: { n: "\u041A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u0435\u0441\u043A\u0438: \u0448\u0430\u0442\u0440\u044B", lv: 27, c: 50, at: [0, 98] },
+    safe: [[0, 100, 20]],
+    box: [-126, -126, 126, 120],
+    env: "sand",
+    music: "war",
+    amb: { wind: 0.7 },
+    gates: [[0, 114, "sandA", "\u0422\u0440\u043E\u043F\u0430 \u043A \u0422\u0438\u0445\u043E\u043C\u0443 \u0414\u043E\u043B\u0443"]],
+    reg: [["\u0428\u0430\u0442\u0440\u044B \u043A\u043E\u0447\u0435\u0432\u043D\u0438\u043A\u043E\u0432", -26, 78, 26, 122, 0], ["\u0417\u0435\u043B\u0451\u043D\u044B\u0439 \u0433\u043B\u0430\u0437", -92, 4, -28, 60, 28], ["\u041A\u043E\u0441\u0442\u044F\u043D\u0430\u044F \u0433\u0440\u044F\u0434\u0430", 26, 0, 124, 76, 30], ["\u0421\u043A\u043E\u0440\u043F\u0438\u043E\u043D\u044C\u0435 \u0434\u043D\u043E", -124, -66, -20, 4, 32], ["\u0410\u043B\u043B\u0435\u044F \u0441\u0442\u043E\u043B\u043F\u043E\u0432", -20, -86, 24, 0, 33], ["\u0421\u0442\u0430\u043D \u0420\u044B\u0436\u0435\u0433\u043E \u0412\u0435\u0442\u0440\u0430", 24, -86, 124, 0, 34], ["\u0423\u0441\u044B\u043F\u0430\u043B\u044C\u043D\u0438\u0446\u0430", -50, -124, 50, -86, 37]],
+    spawns: [["scorp", 28, 30, 40, 52, 16, 6], ["scorp", 31, 33, -70, -26, 17, 7], ["scorp", 33, 35, -92, -48, 13, 6], ["sgolem", 30, 32, 84, 36, 15, 4], ["nomad", 29, 31, -66, 60, 12, 5], ["nomad", 33, 35, 66, -40, 13, 6], ["nomadA", 33, 35, 76, -50, 11, 4], ["mummy", 33, 35, 0, -30, 13, 6], ["mummy", 35, 37, 4, -66, 14, 7], ["imp", 32, 34, 100, -10, 13, 6], ["sgolem", 36, 38, -40, -96, 13, 4], ["mummy", 37, 39, 34, -100, 12, 6], ["escorp", 36, 36, -104, -72, 6, 1], ["nomadB", 36, 36, 92, -66, 5, 1], ["mimic", 34, 34, 112, 66, 4, 1]],
+    nodes: [["h_blood", -58, 30, 24, 6], ["h_mint", -62, 34, 18, 5], ["h_sun", 40, 30, 46, 8], ["h_sun", -50, -50, 40, 6], ["o_rune", 84, 50, 26, 6], ["o_sun", 60, -60, 30, 5], ["o_sun", -70, -80, 26, 4]]
+  }
+};
+var ROADS = { coastA: { z: "n_coast", at: [0, -100], from: [-143, -138], back: [-137, -138], n: "\u0414\u043E\u0440\u043E\u0433\u0430 \u043A \u0421\u043E\u043B\u0451\u043D\u043E\u043C\u0443 \u0431\u0435\u0440\u0435\u0433\u0443", n2: "\u0421\u0442\u0430\u0440\u0430\u044F \u0440\u043E\u0449\u0430", lv: 9 }, frostA: { z: "n_frost", at: [0, 104], from: [96, -305], back: [96, -300], n: "\u0422\u0440\u043E\u043F\u0430 \u043D\u0430 \u0411\u0435\u043B\u044B\u0439 \u043F\u0435\u0440\u0435\u0432\u0430\u043B", n2: "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u0439 \u043B\u0435\u0441", lv: 19 }, sandA: { z: "n_sand", at: [0, 106], from: [146, -196], back: [140, -196], n: "\u0422\u0440\u043E\u043F\u0430 \u0432 \u041A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u0435\u0441\u043A\u0438", n2: "\u0422\u0438\u0445\u0438\u0439 \u0414\u043E\u043B", lv: 27 } };
+var landSafe = (w, x, z) => {
+  const L = LANDS[w];
+  return !!L && L.safe.some((s2) => Math.hypot(x - s2[0], z - s2[1]) < s2[2]);
+};
+var safeAt = (w, x, z) => w === "arkanum" ? z > -63 && Math.abs(x) < 64 || Math.hypot(x + 98, z + 196) < 24 || Math.hypot(x - 150, z + 226) < 16 : landSafe(w, x, z);
+var TELE = { market: { z: "n_market", at: null, lv: 1, n: "\u0411\u043E\u043B\u044C\u0448\u043E\u0439 \u0440\u044B\u043D\u043E\u043A" }, city: { z: "arkanum", at: [0, 16], lv: 1, n: "\u041D\u0438\u0440\u043C\u0430\u0442, \u043F\u043B\u043E\u0449\u0430\u0434\u044C" }, gate: { z: "arkanum", at: [0, -60], lv: 1, n: "\u0421\u0435\u0432\u0435\u0440\u043D\u044B\u0435 \u0432\u043E\u0440\u043E\u0442\u0430" }, village: { z: "arkanum", at: [-99, -186], lv: 5, c: 8, n: "\u0414\u0435\u0440\u0435\u0432\u043D\u044F \u0443 \u0434\u043E\u0440\u043E\u0433\u0438" }, swamp: { z: "arkanum", at: [7, -170], lv: 7, c: 8, n: "\u0411\u043E\u043B\u043E\u0442\u0430" }, road: { z: "arkanum", at: [84, -152], lv: 12, c: 15, n: "\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u0447\u0438\u0439 \u0442\u0440\u0430\u043A\u0442" }, dol: { z: "arkanum", at: [146, -211], lv: 17, c: 25, n: "\u0422\u0438\u0445\u0438\u0439 \u0414\u043E\u043B" } };
+for (const k in LANDS) {
+  const T = LANDS[k].tele;
+  TELE[k] = { z: k, at: T.at, lv: T.lv, c: T.c, n: T.n };
+}
+var ROAD = {};
+for (const k in ROADS) {
+  const r = ROADS[k];
+  ROAD[k] = { z: r.z, at: r.at, lv: r.lv, from: "arkanum", p: r.from };
+  ROAD[k + "B"] = { z: "arkanum", at: r.back, lv: 1, from: r.z, p: LANDS[r.z].gates[0] };
+}
 
 // src/net/data3.js
 var VAR = {
@@ -5004,11 +5293,11 @@ PT("duelist", ["\u0410\u0437\u0430\u0440\u0442", "#ffb0a0", { dodge: 18, crit: 6
   [30, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043F\u043E\u043A\u043B\u043E\u043D", "strike", 1.2, 45, 20, "lungeStab", "multi", "#ffb090", "\u0414\u0435\u0432\u044F\u0442\u044C \u0443\u043A\u043E\u043B\u043E\u0432 \u0438 \u043F\u043E\u043A\u043B\u043E\u043D.", { rng: 3.4, arc: 1.2, n: 9, dt: 0.13, inv: 1, ult: 1, crit: 0.3, seq: ["lungeStab", "stab", "dag1", "stab"] }]
 ], [["\u0424\u0435\u0445\u0442\u043E\u0432\u0430\u043B\u044C\u0449\u0438\u043A", "\u041A\u0440\u0430\u0441\u0438\u0432\u043E \u0438 \u0431\u043E\u043B\u044C\u043D\u043E", "crit", "\u0422\u0443\u0448\u0435", "\u041F\u0435\u0440\u0432\u044B\u0439 \u0443\u0434\u0430\u0440 \u043F\u043E \u043F\u043E\u043B\u043D\u043E\u0439 \u0436\u0438\u0437\u043D\u0438 \u0432\u0441\u0435\u0433\u0434\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439", { firstcrit: 1 }], ["\u0418\u0433\u0440\u043E\u043A", "\u0420\u0438\u0441\u043A\u043E\u0432\u0430\u0442\u044C \u043E\u0441\u043E\u0437\u043D\u0430\u043D\u043D\u043E", "counter", "\u0412\u0430-\u0431\u0430\u043D\u043A", "\u041F\u043E\u0441\u043B\u0435 \u043F\u0435\u0440\u0435\u043A\u0430\u0442\u0430 \u0443\u0440\u043E\u043D +30% \u043D\u0430 \u0434\u0432\u0435 \u0441\u0435\u043A\u0443\u043D\u0434\u044B", { rolldmg: 0.3 }], ["\u0427\u0435\u043C\u043F\u0438\u043E\u043D", "\u041E\u0434\u0438\u043D \u043F\u0440\u043E\u0442\u0438\u0432 \u043E\u0434\u043D\u043E\u0433\u043E", "solo", "\u041D\u0438\u043A\u0442\u043E \u043D\u0435 \u043C\u0435\u0448\u0430\u0435\u0442", "\u0415\u0441\u043B\u0438 \u0432\u0440\u0430\u0433 \u043E\u0434\u0438\u043D, \u0443\u0440\u043E\u043D +20%", { duelk: 0.2 }]], ["agi", "per"]);
 PT("genius", ["\u0410\u043D\u0430\u043B\u0438\u0437", "#c8a8ff", { dodge: 18, hurt: 5, hit: 2 }, { dmg: 0.22 }], [
-  [12, "\u0420\u0430\u0437\u0431\u043E\u0440", "proj", 1.4, 7, 6, "point", "eye", "#d8c0ff", "\u0423\u0432\u0438\u0434\u0435\u0442\u044C, \u0433\u0434\u0435 \u0442\u043E\u043D\u043A\u043E. \u0426\u0435\u043B\u044C \u043F\u043E\u043C\u0435\u0447\u0435\u043D\u0430.", { r: 0.4, v: 40, L: 20, look: "rune", st: { mark: 8 }, rg: 20 }],
-  [15, "\u0427\u0443\u0436\u0430\u044F \u0441\u0442\u043E\u0439\u043A\u0430", "buff", 0, 16, 8, "fightO", "duel", "#c0a0ff", "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043B\u0443\u0447\u0448\u0435\u0435 \u0438\u0437 \u0443\u0432\u0438\u0434\u0435\u043D\u043D\u043E\u0433\u043E: \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0438 \u043A\u0440\u0438\u0442\u044B.", { t: 9, buff: { spd: 0.15, crit: 0.15, dmg: 0.1 }, rg: 10 }],
-  [19, "\u041A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u044B\u0439", "strike", 3.2, 10, 8, "heavyHit", "break", "#d0b0ff", "\u0423\u0434\u0430\u0440 \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u0430\u0441 \u0443\u0436\u0435 \u0436\u0434\u0430\u043B\u0438. \u0421 \u0434\u0440\u0443\u0433\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B.", { rng: 2.8, arc: 1.4, wind: 0.28, kb: 9, rc: 25, ra: 1.2 }],
-  [24, "\u0421\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439 \u043F\u043E\u0447\u0435\u0440\u043A", "strike", 0.9, 15, 12, "bigPunch", "multi", "#b890ff", "\u0427\u0443\u0436\u0438\u0435 \u043F\u0440\u0438\u0451\u043C\u044B, \u0441\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0435 \u043F\u043E-\u0441\u0432\u043E\u0435\u043C\u0443.", { rng: 3, arc: 1.8, n: 8, dt: 0.16, jump: 1, rc: 35, seq: ["jab", "elbowSp", "kick", "palm", "upper", "axeKick"] }],
-  [30, "\u0413\u0435\u043D\u0438\u0439", "buff", 0, 55, 20, "rage", "eye", "#e0c8ff", "\u0414\u0435\u0441\u044F\u0442\u044C \u0441\u0435\u043A\u0443\u043D\u0434 \u0432\u0438\u0434\u0438\u0442\u0435 \u0432\u0441\u0451 \u043D\u0430\u043F\u0435\u0440\u0451\u0434: \u043E\u0442\u043A\u0430\u0442\u044B \u0432\u0434\u0432\u043E\u0435 \u0431\u044B\u0441\u0442\u0440\u0435\u0435, \u0443\u0434\u0430\u0440\u044B \u043C\u0438\u043C\u043E.", { t: 10, ult: 1, evade: 0.5, buff: { dmg: 0.3, spd: 0.2, cdr: 0.5 } }]
+  [12, "\u0420\u0430\u0437\u0431\u043E\u0440", "study", 1.2, 9, 6, "gzLook", "eye", "#d8c0ff", "\u0420\u0430\u0441\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432\u0440\u0430\u0433\u0430 \u0434\u043E \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u043C\u044B\u0448\u0446\u044B. \u0412\u0441\u0435 \u0435\u0433\u043E \u043F\u0440\u0438\u0451\u043C\u044B \u0441\u0440\u0430\u0437\u0443 \u0432 \u043F\u0430\u043C\u044F\u0442\u0438 (\u0443 \u0431\u043E\u0441\u0441\u0430 \u2014 \u043F\u043E \u043E\u0434\u043D\u043E\u043C\u0443 \u0437\u0430 \u0440\u0430\u0437), \u0434\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u0441\u0435\u043A\u0443\u043D\u0434 \u043E\u043D \u0431\u044C\u0451\u0442 \u0432\u0430\u0441 \u043D\u0430 40% \u0441\u043B\u0430\u0431\u0435\u0435, \u0430 \u0432\u044B \u0435\u0433\u043E \u0447\u0430\u0449\u0435 \u043A\u0440\u0438\u0442\u0443\u0435\u0442\u0435.", { L: 18, t: 12, know: 0.4, kcrit: 0.25, rg: 20 }],
+  [15, "\u0417\u0435\u0440\u043A\u0430\u043B\u043E", "mirror", 0, 11, 8, "gzMirror", "duel", "#c0a0ff", "\u041F\u043E\u043B\u0442\u043E\u0440\u044B \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0436\u0434\u0430\u0442\u044C \u0447\u0443\u0436\u043E\u0433\u043E \u0443\u0434\u0430\u0440\u0430. \u041E\u043D \u043F\u0440\u043E\u0439\u0434\u0451\u0442 \u043C\u0438\u043C\u043E, \u0430 \u0432\u0440\u0430\u0433 \u0442\u0443\u0442 \u0436\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u0442 \u0441\u0432\u043E\u0439 \u0436\u0435 \u043F\u0440\u0438\u0451\u043C \u043E\u0431\u0440\u0430\u0442\u043D\u043E: \u0432 \u043F\u043E\u043B\u0442\u043E\u0440\u0430 \u0440\u0430\u0437\u0430 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u0438 \u0431\u0435\u0437 \u043E\u0442\u043A\u0430\u0442\u0430.", { t: 1.6, k: 1.5, rg: 10 }],
+  [19, "\u0413\u0434\u0435 \u0442\u043E\u043D\u043A\u043E", "weak", 4.4, 12, 8, "gzWeak", "break", "#d0b0ff", "\u0428\u0430\u0433 \u0437\u0430 \u0441\u043F\u0438\u043D\u0443 \u0438 \u043E\u0434\u0438\u043D \u0443\u0434\u0430\u0440 \u0432 \u0441\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E. \u0422\u0440\u0438 \u043F\u0440\u0438\u0451\u043C\u0430 \u0432 \u044F\u0447\u0435\u0439\u043A\u0430\u0445 \xAB\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u0438\xBB \u0441\u043D\u043E\u0432\u0430 \u0433\u043E\u0442\u043E\u0432\u044B.", { D: 13, rng: 3.4, crit: 0.5, kb: 7, rc: 25, ra: 0.8 }],
+  [24, "\u0421\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439 \u043F\u043E\u0447\u0435\u0440\u043A", "sign", 0, 20, 12, "gzSign", "multi", "#b890ff", "\u0412\u0441\u0435 \u043F\u0440\u0438\u0451\u043C\u044B \u0438\u0437 \u044F\u0447\u0435\u0435\u043A \u043F\u043E\u0434\u0440\u044F\u0434, \u043E\u0434\u043D\u0438\u043C \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435\u043C: \u0431\u0435\u0437 \u043E\u0442\u043A\u0430\u0442\u0430 \u0438 \u0431\u0435\u0437 \u0446\u0435\u043D\u044B.", { k: 1.15, rc: 30 }],
+  [30, "\u0413\u0435\u043D\u0438\u0439", "buff", 0, 55, 20, "gzGenius", "eye", "#e0c8ff", "\u0414\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u0441\u0435\u043A\u0443\u043D\u0434 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u043F\u0440\u0438\u0451\u043C\u044B \u043D\u0435 \u0437\u043D\u0430\u044E\u0442 \u043E\u0442\u043A\u0430\u0442\u0430, \u043C\u0430\u043D\u044B \u0438 \u0440\u0430\u0441\u043F\u043B\u0430\u0442\u044B. \u0423\u0440\u043E\u043D +25%, \u043A\u0430\u0436\u0434\u044B\u0439 \u0442\u0440\u0435\u0442\u0438\u0439 \u0443\u0434\u0430\u0440 \u043F\u043E \u0432\u0430\u043C \u043C\u0438\u043C\u043E.", { t: 12, ult: 1, gen: 1, evade: 0.35, buff: { dmg: 0.25, spd: 0.2 } }]
 ], [["\u041F\u0430\u043C\u044F\u0442\u044C", "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043B\u0443\u0447\u0448\u0435 \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B\u0430", "resource", "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0430\u044F", "\xAB\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F\xBB \u043F\u043E\u043C\u043D\u0438\u0442 \u0442\u0440\u0438 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0445 \u043F\u0440\u0438\u0451\u043C\u0430 \u0438 \u0431\u044C\u0451\u0442 \u0432 \u043F\u043E\u043B\u0442\u043E\u0440\u0430 \u0440\u0430\u0437\u0430 \u0441\u0438\u043B\u044C\u043D\u0435\u0435", { copyk: 0.5 }], ["\u0420\u0435\u0430\u043A\u0446\u0438\u044F", "\u041D\u0435 \u043F\u043E\u043F\u0430\u0434\u0430\u0442\u044C\u0441\u044F \u0434\u0432\u0430\u0436\u0434\u044B", "counter", "\u0423\u0436\u0435 \u0432\u0438\u0434\u0435\u043B", "\u041F\u043E\u0432\u0442\u043E\u0440\u043D\u044B\u0439 \u0443\u0434\u0430\u0440 \u0442\u043E\u0433\u043E \u0436\u0435 \u0432\u0440\u0430\u0433\u0430 \u043D\u0430 25% \u0441\u043B\u0430\u0431\u0435\u0435", { seen: 0.25 }], ["\u0418\u043C\u043F\u0440\u043E\u0432\u0438\u0437\u0430\u0446\u0438\u044F", "\u041D\u0438\u043A\u0430\u043A\u043E\u0433\u043E \u043F\u043B\u0430\u043D\u0430", "burst", "\u0418\u043D\u0430\u0447\u0435", "\u041A\u0430\u0436\u0434\u044B\u0439 \u043D\u043E\u0432\u044B\u0439 \u043D\u0430\u0432\u044B\u043A \u043F\u043E\u0434\u0440\u044F\u0434 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0433\u043E \u043D\u0430 10%", { variety: 0.1 }]], ["agi", "str"]);
 PT("shieldw", ["\u041D\u0430\u043F\u043E\u0440", "#ffd070", { hit: 5, hurt: 3, block: 6 }, { dmg: 0.12, def: 0.08 }], [
   [12, "\u0411\u0440\u043E\u0441\u043E\u043A \u0449\u0438\u0442\u0430", "proj", 1.7, 7, 6, "throwOver", "shield", "#ffe0a0", "\u041B\u0435\u0442\u0438\u0442, \u0437\u0432\u0435\u043D\u0438\u0442, \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F.", { r: 0.7, v: 22, L: 14, chain: 4, look: "shield", rg: 14 }],
@@ -5149,7 +5438,7 @@ var stepOf = (l) => {
   });
   return n;
 };
-var TUNE = { street: 2.11, monk: 3.13, duo: 1.89, berserk: 0.69, warden: 3.2, blade: 0.56, crusher: 0.58, hunter: 0.82, elem: 1.33, scribe: 0.55, healer: 1.95, shadow: 1.36, lancer: 0.75, hero: 1.11, dungeon: 3.2, duelist: 1.31, genius: 2.61, shieldw: 0.59, apostle: 0.73, pacifist: 3.2, merchantc: 1.75, necrop: 0.65, night: 0.87, marathon: 1.6, talker: 3.2, poly: 0.65, gourmet: 1.27, miner: 0.73, lucky: 0.87, hermit: 1.44 };
+var TUNE = { street: 2.11, monk: 3.13, duo: 1.89, berserk: 0.69, warden: 3.2, blade: 0.56, crusher: 0.58, hunter: 0.82, elem: 1.33, scribe: 0.55, healer: 1.95, shadow: 1.36, lancer: 0.75, hero: 1.11, dungeon: 3.2, duelist: 1.31, genius: 1, shieldw: 0.59, apostle: 0.73, pacifist: 3.2, merchantc: 1.75, necrop: 0.65, night: 0.87, marathon: 1.6, talker: 3.2, poly: 0.65, gourmet: 1.27, miner: 0.73, lucky: 0.87, hermit: 1.44 };
 for (const id in TUNE) for (const q of PATHS[id].sk) SKILLS[q].mul = +(SKILLS[q].mul * TUNE[id]).toFixed(2);
 
 // src/net/data4.js
@@ -5249,6 +5538,7 @@ var OUTR = 6.5;
 var OUTT = 40;
 var FREE_LV = 12;
 var FREEB = { xp: 0.2, luck: 0.2 };
+var AFF = { fury: { n: "\u044F\u0440\u043E\u0441\u0442\u044C", c: "#ff6a3a", d: "\u0431\u044C\u0451\u0442 \u0447\u0430\u0449\u0435 \u0438 \u0431\u044B\u0441\u0442\u0440\u0435\u0435 \u0431\u0435\u0433\u0430\u0435\u0442" }, armor: { n: "\u043F\u0430\u043D\u0446\u0438\u0440\u044C", c: "#b8c8e0", d: "\u0443\u0440\u043E\u043D \u043D\u0438\u0436\u0435 \u043D\u0430 40%, \u043F\u043E\u043A\u0430 \u043D\u0435 \u0441\u043B\u043E\u043C\u0430\u043D\u0430 \u0441\u0442\u043E\u0439\u043A\u0430" }, vamp: { n: "\u0436\u0430\u0436\u0434\u0430", c: "#e0305a", d: "\u043B\u0435\u0447\u0438\u0442\u0441\u044F \u043A\u0430\u0436\u0434\u044B\u043C \u043F\u043E\u043F\u0430\u0434\u0430\u043D\u0438\u0435\u043C \u043F\u043E \u0432\u0430\u043C" }, boom: { n: "\u0432\u0437\u0440\u044B\u0432", c: "#ffb03a", d: "\u043F\u043E\u0441\u043B\u0435 \u0441\u043C\u0435\u0440\u0442\u0438 \u0432\u0437\u0440\u044B\u0432\u0430\u0435\u0442\u0441\u044F, \u043E\u0442\u043E\u0439\u0434\u0438\u0442\u0435" }, split: { n: "\u0440\u0430\u0441\u043A\u043E\u043B", c: "#a86aff", d: "\u043F\u043E\u0441\u043B\u0435 \u0441\u043C\u0435\u0440\u0442\u0438 \u0440\u0430\u0441\u043F\u0430\u0434\u0430\u0435\u0442\u0441\u044F \u043D\u0430 \u0434\u0432\u043E\u0438\u0445" }, haunt: { n: "\u043E\u0445\u043E\u0442\u043D\u0438\u043A", c: "#6affc8", d: "\u043F\u0440\u044B\u0433\u0430\u0435\u0442 \u043A \u0432\u0430\u043C, \u0435\u0441\u043B\u0438 \u043E\u0442\u0431\u0435\u0436\u0430\u0442\u044C" } };
 
 // src/net/calc.js
 var eqItem = (e) => e && ITEMS[e.i];
@@ -5479,7 +5769,7 @@ var same = (a2, b) => {
 };
 
 // net/grids.json
-var grids_default = { arkanum: { st: 1.5, x0: -100, z0: -208, w: 201, h: 244, n: 43567, b: "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////j////////////////////////////////x////////////////////////////////87/v//////////////////////////////f/z///////////////////////9////////////////////////////////////////////////////////////////////7/////////////////////////////////////////////////////////////////9/////8///////////////////////////v////+P////////////////////////////////P///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8/////////////////////////////////f/7///////////////////////////////////////////////////////////////////7/////////////////////////////7/////+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+/////////////////////////v///////////////////////////////////7////////////////////////////////////////v//////////////////////////////////////////////////////////////////////////////////////////37////9//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////n////////////////////////////////D////////////////////////////////w////////////////////////////////8f/v////////////////////////////////7///////////////////////////////////////////////////8D/P//////////////////////////////AMD/////////////////////////////fwAA/P/////////n/////////////////z8AAPD/////////x/////////////////8/AACA/////////4//////////////////PwAAAP7///////8f/////////////////z8AAAD4//////////////////////////8/AAAA4P//////////////////////////PwAAAMD/////////+////////////////z8AAAAA/////////+P///////////////9/AAAAAPz///////+D////////////////fwAAAAD4////////D//////7//////////8AAAAA4P///////z//////x///////////AAAAAMD//////////////wf//////////wEAAACA//////////////8P/v////////8DAAAAAP7/////////////f/7/////////AwAAAAD8/////////////////////////wMAAAAA+P////////////////////////8PAAAAAPD/////////////////////////HwAAAADg/////////////////////////z8AAAAAwP////////////////////////9/AAAAAID/////////////P/z//////////wAAAAAA/////////////3/4//////////8BAAAAAP7/////////////8P//////////BwAAAAD8/////////////+Pf/////////w8AAAAA/P////////////////9//P////8fAAAAAPj///////////////////j/////fwAAAADw///////////////////x//////8AAAAA8P//////////////////4///////AQAAAOD/////////////5////////////wcAAADg/////////////4/P//////////8fAAAAwP////////////8PH//////////7PwAAAMD/////////////Px/+//////////8AAADA//////////////8//P//////////AwAAwP////////////////z//////////w8AAMD///////////////////////////9/AADA//////////////////8//v///////wEA4P//////////////////f/z///////8PAPD////////////////////w/////////wD8////////////////////8/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////H/7/////////////////////AAD8/////z/8/////////////////////wEA+P////8/+P////////////////////8HAPD///////D/////////////////////DwDg///////7///////////////n/////x8AwP//////////////////////z/////8/AID//////////////////////5//////QQAA//////////////////////8//weAA4MAAP7/////////////////////f/4PAAf+AQD8///////////////////////8/////wMA+P///////////////////w8A+P//4+cHAPD//////////////////////wOA/8fPDwDg//////////////////////8HAP///x8AwL////////////////////////////8/AID/////////////////////////////fwAA//////////////////////////////8AAP7/////////////////////fwDw//j/AQD8//////////////////////8A4P/x8wMA+P//////////////////////+f///+cHAPD///////7///////////////P/////DwDg///////////////////////n/wBwYBAAwP//////////////////////z/8B4MAgAID//////////////////////5//////fwAA//////////////////////8///////8AAP7/////////B///////////////////AQD8/////////w/+/////////////////wMA+P////////8f/P////////////////8DAPD/////////P/j/////////////////BwDg//9/AP/////4////////////////////////fwD4///////////////x/////////////z8A4P//////////////4/////////////8/AID//////////////8f/////////////PwAA/v////////////+P/////////////z8AAPj/////////////H/////////////9/AADw///w///3////////////////////fwAAwP//4f////////////////////////8AAID//8P/////////////////////////AAAA/v+H/////////////////////////wEAAPz/D/////////////////////////8DAAD4////////////////////////////BwAA8P///////////////////////////w8AAOD///////////////////////////8fAADA////////////////////////////PwAAgP8P/////8/n/////+H///////////8AAID/HwAAAACADwAAAADA////////////AQAA/zv8////Hx//////h////////////wMAAP5//P///////////x////////////8PAAD+//3///////8H//9/////////////HwAA/P/7////g/8PDv7///7//////////38AAPz/9////wf/Hxz8///9////////////AQD8/+////8P/j84+P//+////////////wcA/P/f////H/x/8P////f///////////8/AP7/v///////////H/zv/////////////+P//3//g//g///+/z/43////////////////////gf/wf////9/8L////////////////////0P/oPh/geD/+B///////////////////87HPwHw/8PBv/B4f7/////////////////dzj4D4b/Hwz+/8P9/////////////////+/w//8P/z8Y/P+H+//////////////////f4f//////////D/f/////////////////v//////////////v/////////////////3/////g/////z/43////////////////////gf/wf////9/8L////////////////////0P/oPB/wf//+B////////////////////7H/wHg/8P/v/B//7/////////////////dzj4Dwb/H/z/g//9/////////////////+9w8P8P/j/4////+//////////////////f4eD/////////D/f/////////////////v8P//////////x/u/////////////wf4/3+H//////8H8P8/3P////////////8BAP///v//////D+B/cLj///////////9/AAD4//0P/oPB/x/A/+B/////////////fwAAwP/7H/wHg/8/gP/B//7//////////z8AAAD/9z/4Dwb/fwD/g//9//////////8/AAAA/O9/8B8M/v8A/gf/+///////////PwAAAPDf/+D/////Afz///f//////////z8AAADAv4fB/////wP4///v//////////8/AAAAAH8P////////////3///////////fwAAAAD8Hv4/4P///////7///////////38AAAAA+D3wYcD//////w9///////////9/AAAAAOB74MOA//////8f/v7//////////wAAAADA98GHAb//////P/z9//////////8BAAAAAO+DDwP+/////3/4+///////////AQAAAAAO/////////////+H//////////wMAAAAAHP7////////////D//////////8HAAAAADD8//////H/////h///////////BwAAAABg/P/////B/////x///////////w8AAAAAwP3/////g/////9///////////8fAAAAAID7/////wf///////7/////////PwAAAAAA1/////8f///////9/////////38AAAAAAO7/////////////+///////////AAAAAADcHxz8////////8Pf//////////wEAAAAAuD84+P///////+Hv//////////8DAAAAAHB/cPD////3///D3///////////DwAAAADg/uDg/////9//h7///////////x8AAAAAwP3///9///v///9///////////8/AAAAAMD7/9///9//H/7///7/////////fwAAAACA9///////Pxz8f/D9//////////8BAAAAgO///////z84+P/g+///////////AwAAAADf//////9/cPD/wff//////////w8AAAAAvj8YeDD4/+D//4Pv//////////8fAAAAAH5/MPBg8P/B//8H3///////////fwAAAAD+/mDgweD//////7////////////8BAAAA/v3BwIPB//////9/////////////BwAAAPz7//////////////7//////////x8AAAD89//////////////9//////////9/AAAA/u//////////////+////////////wEAAP7f////////////B/f///////////8PAAD+v////////////w/u////////////fwCA/3//Hzxw8P/D//8f3P////////////8HwP//Pjh44OD/h///P7j//////////////////31w8MDB/w////9////////////////////74OCBg/8f/v////7/////////////////98HBAwf/P/z////9/////////////////++D/////////w//+//////////////////f//////////8f/vf/////////////////v///////////P/zv/////////////////3///////////3/43////////////////////v8f/OD/g////7////////////////////3/P/jB/wf///9////////////////////7/3/wg/8P/v////7/////////////////9//////////////9/////////////////8//////////////+f///////w8=", pts: { gate: [0, -64, 0], gateIn: [0, -58, 3.14], gateOut: [0, -70, 0], guildDoor: [19.5, 0, 1.57], hallIn: [24.4, 0, 1.57], reception: [29.5, -6.5, 0], read00: [29.4, 5.7, 0], read01: [30.6, 5.7, 0], read20: [32.9, 5.7, 0], read21: [34.1, 5.7, 0], officeDoor: [36.9, 1.6, 1.57], officeIn: [39.6, 1.6, 1.57], armchair: [43.6, -8.3, -0.75], clerk: [-12.2, -10.1, 0.88], reg: [-10.7, -8.8, 4.02], board: [-9, -58.6, 3.14], tavernDoor: [-27, -5.2, 0], merchant: [0, 12.3, 3.14], market: [0, 10, 0], bench: [-9.6, 6.4, -4.13], farmer: [25.4, 31.5, 1.57], garden: [34, 34, 0], cellar: [12.2, -12.2, 3.14], cellarOut: [12.2, -11.8, 0], temple: [5.4, -18.6, 1.57], templeFront: [4.6, -21.6, 1.57], crate: [15.4, -12.9, 0], train: [-34, -51.6, 3.14], trainIn: [-32.8, -55.6, 3.14], meadow: [-55, -150, 0], meadowIn: [-40, -138, -2.4], mine: [61, -110, 1.57], mineOut: [52, -110, -1.57], fieldSpawn: [0, -72, 3.14], grave: [-28, -75.2, 1.57], mineSpawn: [68, -110, 1.57], swamp: [8.5, -175.8, 2.72], swampOut: [7.3, -173.2, -0.42], bard: [-81.7, -201.9, -2.3], tavOut: [-88, -195.3, 3.14], tavIn: [-88, -201.3, 3.14], tavBar: [-88.5, -209.2, 3.14], tavMaid: [-90.4, -210.9, 0], vboard: [-95.5, -197.4, 2.44], kutan: [-62, -277.6, 0], camp: [-62, -270, 0], campGate: [-62, -251, 3.14], bfGate: [14.6, -299.8, 0], bfStone: [13, -288.8, 3.14], bfIn: [2, -280, 0], bfEnter: [-30, -276, 1.57], bfOut: [44, -268, 1.57], village: [-99, -186, 3.14], vilOut: [-96, -214, 3.14], wolfRoad: [-42, -262, 1.57], caveW: [30, -300, 2.4], den: [31, -299, 2.6], arena: [-59.6, 0, -1.57], arenaOut: [-57.2, 0, 1.57], dvStatue: [150, -232.8, 3.14], dvIn: [146, -211, 3.14], dvWall: [148.3, -236.6, 3.14], road3: [97, -166, 1], stone3: [104, -159, 0], slayDoor: [40.4, -36, 1.57], dojoDoor: [39.9, -22, 1.57] } }, crypt: { st: 1, x0: -12, z0: -3, w: 25, h: 82, n: 880, b: "ADgAAHAAAOAAAMABAIADAAAHAAAOAAAcAAA4AABwAADgAADAAQDABwCADwAAHwAAPgAAfAAA+AAA8AEA4AMAwAcAgA8AAB8AAD4AAHwAAPgAAPABAOADAMAHAIAPAAAfAAA+AAB8AAD4AADwAQDgAwDABwCADwAAHwAAPgAAfAAA+AAA8AEA4AMAwAcAgA8AAB8AAD4AAHwAAPgAAPABAOADAMAHAIAPAAAOgP///////////5//P6///9r//7f//+/////////3/9/L/5/2///t///7////////////8v+n/f9/+////v//////////v/z/af//3/7/v////////wM=", pts: { in: [0, -1.4, 0], stairsEnd: [0, 11, 0], doors: [0, 49.6, 0], hallIn: [0, 53, 0], boss: [0, 65, 3.14], portal: [0, 72.8, 3.14] } }, swamp: { st: 1, x0: -44, z0: -44, w: 89, h: 89, n: 5500, b: "AAAAAMD/BwAAAAAAAAAA/P//AQAAAAAAAAD///8fAAAAAAAAwP////8BAAAAAADg/////w8AAAAAAPD/////fwAAAAAA+P//////AwAAAAD4//////8PAAAAAPz//////38AAAAA/P///////wEAAAD8////////BwAAAPz///////8fAAAA/P///////38AAAD8/////////wEAAPz/7////f//BwAA/P////////8fAAD8/////////38AAPz//////////wEA/P//7///////BwD4//////////8PAPj//f///////z8A+P///f///////wDw////////////AfD////////v//8H4P/////////+/w/g////////////P8D///////////9/wP//+/////////+B/////////////wP/////h+//////B/////8BgP////8f/v///wEA/P///z/8////AQDw////f/z///8DAMD/v///+f///wcAAP/////z//7/DwAA/v///+f/+/8PAAD4////z//v/z8AAOD////f/7//fwAAwP/f////////AAAA/v////////8BAAD8/////9///wMAAPD/////////AwAAwP////////8HAACA/////////wcAAAD+////////DwAAAPz///////8PAAAA8P///////x8AAADg///////1PwAAAOD///////9/AAAAwP////////8AAADA//7/9////wEAAMD////n////AwAAwP///8////8PAADg////n////y8AAPj//v4//////wAA/P///3/8////AwD8////f/j///8/APz/////8P////8B/v/////B/////////////4H/////////////A/////////////8H/P/+/////////wf4////////////D+D//9////////8PwP///////////x8A/////v//////HwD+//////9///8/APj//////////z8A4P//////+///PwDA///7//9///9/AAD//////////38AAPz//3//////fwAA8P////////9/AADA/////////38AAAD///v/////fwAAAPz///////9/AAAA8P///////38AAADA////////fwAAAAD///////9/AAAAAPz//////38AAAAA4P//////PwAAAACA//////8/AAAAAAD8/////x8AAAAAAOD/////DwAAAAAAAP////8HAAAAAAAA8P///wEAAAAAAAAA//9/AAAAAAAAAADA/wcAAAAAAA==", pts: { log1: [-22, 23.1, 2.93], in: [0, 41, 3.14], shore: [0, 18.6, 3.14], rest: [-20.4, 21.4, 0], portal: [5, 38, 0], lag: [0, 0, 0] } }, sewer: { st: 1, x0: -23, z0: -106, w: 75, h: 114, n: 1521, b: "ABAEAAAAAAAAAIAgAAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+P////9/AAAAwP//////BwAAAP7/////PwAAAPD//////wEAAID//////w8AAAD8/////38AAADA//////8DAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACA//9/AAAAAAAA/P//BwAAAAAA4P//PwAAAAAAAP///wEAAAAAAPj//w8AAAAAAMD//38AAAAAAAD+//8BAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAD/////////AAD8////////BwDg////////PwAA/////////wEA+P///////w8AwP///////38AAPz///////8BAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAAAAHwAAAAAAAA==", pts: { in: [-2.6, 1.4, 3.14], p1: [2.6, -20, 3.14], p2: [14, -31.6, 1.57], p3: [27.5, -52, 3.14], p4: [10, -76.6, -1.57], heap: [-5.4, -99, 3.14], dead1: [-16, -34, 0], dead2: [44, -56, 0], orb: [-8, -119.3, 3.14], ruin: [-8, -110.4, 3.14] } }, pack: { st: 1, x0: -17, z0: -170, w: 30, h: 182, n: 2118, b: "AAD8AAAAfwAAwB8AAPADAAD8AAAAfwAAwB8AAPAHAAD/AwDg/wMA/P8BAP9/AOD/PwD4/w8A/v8DgP//AOD/PwD4/w8A/v8DgP//AOD/PwDw/wcA/P8BAP4/AAD+BwCA/wAA4D8AAPgPAAD+AwCA/wAAwD8AAPAPAAD8AwAA/wEAwH8AAPAfAAD8BwAA/wEAwH8AAPAfAAD8AwAA/wAA4B8AAPwDAAD/AADgHwAA+AcAAP4AAMA/AADwBwAA/gEAgH8AAPAPAAD8AwCAfwAA4B8AAP4DAOD/AwD+/wNA//8B+P//AP//f8D//x/4//8P/v//w/////H//3/4//8f/v//x/////H//3/8//8P////h/////H//3/8//8f/v//g////8D//x/w//8H+P//APT/HwD8fwMA/j8AAP4DAIA/AADgBwAA+AEAAH4AAIAfAADwBwAA/AEAAH8AAMAPAADwAwAA/AAAAD8AAOAPAAD4AwAA/AAAgB8AAOAHAAD4AQAAfgAAwA8AAPAHAAD8AQAAPwAAwA8AAPADAAD8AACAPwAA4A8AAPgHAAD8AQAA/wAAgD8AAMAfAADwBwAA/AMAAP4AAIB/AADAHwAA8A8AAPgDAAD+AQAAfwAAwP8AAPj/AAD/fwDg/z8A/P8fAP//B+D//wP4//8A/v8/wP//H/D//wf8//8B//9/gP//D+D//wP4//8A/P8fAP//B4D//wDA/x8A4P8DAOA/AADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADgBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAIAPAADAAQA=", pts: { camp: [-4, -100, 0], torch: [3.8, -106.3, 0], rot: [2, -88.6, 3.14], door: [4, -168.4, 3.14], throne: [4, -211.6, 0], hall: [4, -178, 3.14], boss: [4, -197, 0], in: [0, 4, 3.14], c1: [0, -32, 3.14], rest: [7.4, -27.6, -2.2], tun: [-9, -60, 3.14], m1: [4.6, -131, 3.14], cave: [4, -152, 3.14] } }, hall: { st: 1, x0: -16, z0: -16, w: 33, h: 33, n: 1089, b: "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wE=", pts: { in: [0, 11, 3.14], c: [0, 0, 0] } }, arena: { st: 1, x0: -17, z0: -13, w: 35, h: 27, n: 745, b: "AOA/AADg/w8A4P//A4D//z8A////B/z//3/w////h//+/z/+9///8////9/////////////////////////////////////////3////n//////4///8w////x/8//9/wP///wH4//8DgP//DwDg/w8AAPgPAAA=", pts: { bnL0: [-7.8, 67.8, 1.57], bnL1: [-7.8, 72.2, 1.57], bnR0: [7.8, 67.8, -1.57], bnR1: [7.8, 72.2, -1.57], desk: [3.4, 69.7, 3.14], girl: [3.4, 67.4, 0], in: [0, 74.6, 3.14], ready: [0, 65.4, 3.14], L: [-10, 0, 1.57], R: [10, 0, -1.57], c: [0, 0, 0] } }, guild: { st: 1, x0: -12, z0: -29, w: 25, h: 36, n: 731, b: "///////////////////////////////////////////////////////////////////////v//////////////////8/8P8B4P8DwP8HgP8PAP8fAP4/APx/APj/APD/AeD/A8D/B4D/DwD/HwD+PwA=", pts: { desk: [2.6, -0.2, 3.14], brun: [2.6, -2.7, 0], in: [0, 5.4, 3.14], yard: [0, -10.6, 3.14], troll: [5, -23, 0], dojo: [80, 7.6, 3.14], ringA: [80, 1, 3.14], ringB: [80, -2.8, 0] } }, n_market: { st: 1, x0: -53, z0: -54, w: 108, h: 109, n: 8817, b: "AAAAAAAw/GEAAAAAAAAAAAAA8MMffgAAAAAAAAAAAPA//OF/AAAAAAAAAADA/8Mf/h8AAAAAAAAAgP8//OH/DwAAAAAAAAD+/8Mf/v8DAAAAAAAA+P///////wAAAAAAAOD///////8/AAAAAAAA////////3wcAAAAAAPz/////////AQAAAADg/////////z8AAAAAAP//////////BwAAAAD8//////////8BAAAA4P//////////PwAAAAD//7/9//+///8HAAAA+P//+////////wAAAMD///////////8fAAAA/v///////9///wMAAPD///////////9/AACA/////////////w8AAPj/////////////AADA/////////////x8AAP7/////////////AwDw//7//////////38AAP/3////////////BwD4v///3///3/////8AwP///3/////3////HwD8//////////////8B4P//////////////PwD+////////////f/8D8Pf/////////////fwD///////////////8H+P/////////////f/4D///////////////8P+P//5////////////8D//3/6//////////8f/P///////////////+H///////////////8//v///////////////+P////7//////////8//v//v///////7/////P////7///////+//9/////v///////7/////f////7//////////9////////f/9///////weA//////j/+P//////APj///+H/w///////w+A///7//j/+P/+////APj/v///////7////w+A///7///////+////APj/v///j///7////w+A/////z/g////////APj/////A/7//////w+A/////x/A////////APj/////Afz//////w+A/////x/A////////APj/////A/7//////w+A/////z/g////////APj/v///j///7////w+A///7///////+////APj/v///////7////w+A///7//j/+P/+////APj///+H/w///////w+A///v//j/+P/3///////////f/9////////f///////////////9/////v///////7/////f////7///////+//9//v//v///////7////+P///////////////8//v///////////////+P///////////////8//P///////////////8H7//////////////8fOP///////////////4D7//////////////8P+P///////////////wD///////////////8H8P//////////////fwD+//////////////8D4P///////////v//PwD8//v///////////8BwP///9//////////HwD4////v/////////8AAP/////////z////BwDw/////////////38AAP7/////////////AwDA////////////+x8AAPj///////////vzAACA//////////8fHg8AAPD///////////BhAAAA/v//////fwAIMQAAAMD///////8HABgDAAAA+P/f////fwDYcQAAAAD///////8HgB8HAAAA4P///v//fwD4MQAAAAD8v/////8HgP8BAAAAAP////3/fwD4BwAAAADg//////8HgD8AAAAAAPz/////fwD4AQAAAAAA/////////wcAAAAAAOD///////8/AAAAAAAA+P///////wAAAAAAAAD+//////8DAAAAAAAAgP//////DwAAAAAAAADA/////x8AAAAAAAAAAPD/3/9/AAAAAAAAAAAA8P//fwAAAAAAAAAAAADw/38AAAAAAAA=", pts: { smith: [-23.9, -13, 1.57], armor: [-23.9, -5.4, 1.57], tailor: [-23.9, 5.4, 1.57], jewel: [-23.9, 13, 1.57], bower: [23.9, -13, -1.57], mage: [23.9, -5.4, -1.57], alch: [23.9, 5.4, -1.57], food: [23.9, 13, -1.57], fancy: [-13.7, -29.3, 0.5], master: [13.7, -29.3, -0.5], auc: [-13.5, 29.3, 3.14], clan: [-42.3, 0, 1.57], bank: [-31.3, -31.4, 0.78], guild: [13.5, 31.1, 3.14], brun: [18.9, 28.6, 2.64], cook: [-30.4, 34.5, 3.14], bard: [-39.4, 22.6, 2.4], tele: [30, -30, -0.79], train: [29.9, 5.4, -1.97], gate: [0, -53.6, 0], in: [0, 26, 3.14], ring: [44, 0, 0] } }, n_garden: { st: 1, x0: -27, z0: -43, w: 55, h: 83, n: 1976, b: "AAAAPgAAAAAA4P8AAAAAAPz/AQAAAAD//wEAAADg//8DAAAA8P//AQAAAPz//wEAAAD///8BAACA////AAAA4P///wAAAPD//38AAAD4//8/AAAA/v//PwAAAP///x8AAID///8PAADA////BwAA4P///wMAAPD///8BAADw//9/AAAA+P//PwAAAPz//x8AAAD8//8HAAAA/v//AwAAAP7//wMAAAD+//8HAAAA/////wAAAP7///8BAAD+////AQAA/P///wEAAPDh//8BAAAA4P//AAAAAOD//wAAAADw/3/gDwDg//8//B/A////H/+f/////8/////////3////////+////////////////3////////+//////+//z////x/g/+P//z8A4P/w/38AAMAf+P8/AAAAAPz/PwAAAAD8/z8AAAAA/v9/AAAAAP7//z8AAAD+//9/AAAA/v//fwAAAPz//38AAAAA/v9/AAAAAPz/PwAAAAD8/z8AAAAA/P8fAAAAAP7/DwAAAAD//wcAAACA//8DAAAAwP//AQAAAOD//wAAAADw/38AAAAA8P8fAAAAAPj/DwAAAAD4/wMAAAAA+P8AAAAAAPg/AAAAAAD8HwAAAAAA/g8AAAAAAP8HAAAAAID/AwAAAADA/wEAAAAA4P8AAAAAAPB/AAAAAAD4PwAAAAAA/B8AAAAAAP4PAAAAAAD/BwAAAAAA/wEAAAAAgP8AAAAAAIA/AAAAAAAABwAAAA==", pts: { in: [0, 30, 3.14] } }, n_demon: { st: 1, x0: -15, z0: -60, w: 31, h: 105, n: 1837, b: "APgPAID/PwDg/z8A/P9/AP//f8D//3/g//8/+P//P/7//z////+f////L/////n/////////////////////////////////////////////l///P/n////8//9//P//H/z//wf+//8D/v//AP7/PwD8/wcA//8HwP//B6D//wLw//8B/P//Af7//wDn/3OA8/85wPn/HOD8fw7w//8H+P//A/j//wD0/18A/v8/AP7/DwD+/wMA//8BwP//AeD//wD4//8A/P9/APz/H4D//z/A//8f4P//D/D//wf4//8D/P//Af7//wD8/x8A//8fgP//D4D//wPA//8BwP9/AMD/HwDA/wcAgP8AAAAfAACADwAAwAcAAOADAADwAQAA+AAAAHwAAAA+AAAAHwAAgA8AAMAHAADgAwAA8AEAAPgAAAB8AAAAPgAAAB8AAIAPAADgDwAA+A8AAP4PAAD/BwDA/wcA4P8DAPD/AQD4/wAA/H8AAP4/AAD/HwCA/w8AwP8HAMD/AQDg/wAA4D8AAOAPAADAAQA=", pts: { in: [0, 34, 3.14] } } };
+var grids_default = { arkanum: { st: 1.5, x0: -100, z0: -208, w: 201, h: 244, n: 43567, b: "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////j////////////////////////////////x////////////////////////////////87/v//////////////////////////////f/z///////////////////////9////////////////////////////////////////////////////////////////////7/////////////////////////////////////////////////////////////////9/////8///////////////////////////v////+P////////////////////////////////P///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8/////////////////////////////////f/7///////////////////////////////////////////////////////////////////7/////////////////////////////7/////+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+/////////////////////////v///////////////////////////////////7////////////////////////////////////////v//////////////////////////////////////////////////////////////////////////////////////////37////9//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////n////////////////////////////////D////////////////////////////////w////////////////////////////////8f/v////////////////////////////////7///////////////////////////////////////////////////8D/P//////////////////////////////AMD/////////////////////////////fwAA/P/////////n/////////////////z8AAPD/////////x/////////////////8/AACA/////////4//////////////////PwAAAP7///////8f/////////////////z8AAAD4//////////////////////////8/AAAA4P//////////////////////////PwAAAMD/////////+////////////////z8AAAAA/////////+P///////////////9/AAAAAPz///////+D////////////////fwAAAAD4////////D//////7//////////8AAAAA4P///////z//////x///////////AAAAAMD//////////////wf//////////wEAAACA//////////////8P/v////////8DAAAAAP7/////////////f/7/////////AwAAAAD8/////////////////////////wMAAAAA+P////////////////////////8PAAAAAPD/////////////////////////HwAAAADg/////////////////////////z8AAAAAwP////////////////////////9/AAAAAID/////////////P/z//////////wAAAAAA/////////////3/4//////////8BAAAAAP7/////////////8P//////////BwAAAAD8/////////////+Pf/////////w8AAAAA/P////////////////9//P////8fAAAAAPj///////////////////j/////fwAAAADw///////////////////x//////8AAAAA8P//////////////////4///////AQAAAOD/////////////5////////////wcAAADg/////////////4/P//////////8fAAAAwP////////////8PH//////////7PwAAAMD/////////////Px/+//////////8AAADA//////////////8//P//////////AwAAwP////////////////z//////////w8AAMD///////////////////////////9/AADA//////////////////8//v///////wEA4P//////////////////f/z///////8PAPD////////////////////w/////////wD8////////////////////8/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////H/7/////////////////////AAD8/////z/8/////////////////////wEA+P////8/+P////////////////////8HAPD///////D/////////////////////DwDg///////7///////////////n/////x8AwP//////////////////////z/////8/AID//////////////////////5//////QQAA//////////////////////8//weAA4MAAP7/////////////////////f/4PAAf+AQD8///////////////////////8/////wMA+P///////////////////w8A+P//4+cHAPD//////////////////////wOA/8fPDwDg//////////////////////8HAP///x8AwL////////////////////////////8/AID/////////////////////////////fwAA//////////////////////////////8AAP7/////////////////////fwDw//j/AQD8//////////////////////8A4P/x8wMA+P//////////////////////+f///+cHAPD///////7///////////////P/////DwDg///////////////////////n/wBwYBAAwP//////////////////////z/8B4MAgAID//////////////////////5//////fwAA//////////////////////8///////8AAP7/////////B///////////////////AQD8/////////w/+/////////////////wMA+P////////8f/P////////////////8DAPD/////////P/j/////////////////BwDg//9/AP/////4////////////////////////fwD4///////////////x/////////////z8A4P//////////////4/////////////8/AID//////////////8f/////////////PwAA/v////////////+P/////////////z8AAPj/////////////H/////////////9/AADw///w///3////////////////////fwAAwP//4f////////////////////////8AAID//8P/////////////////////////AAAA/v+H/////////////////////////wEAAPz/D/////////////////////////8DAAD4////////////////////////////BwAA8P///////////////////////////w8AAOD///////////////////////////8fAADA////////////////////////////PwAAgP8P/////8/n/////+H///////////8AAID/HwAAAACADwAAAADA////////////AQAA/zv8////Hx//////h////////////wMAAP5//P///////////x////////////8PAAD+//3///////8H//9/////////////HwAA/P/7////g/8PDv7///7//////////38AAPz/9////wf/Hxz8///9////////////AQD8/+////8P/j84+P//+////////////wcA/P/f////H/x/8P////f///////////8/AP7/v///////////H/zv/////////////+P//3//g//g///+/z/43////////////////////gf/wf////9/8L////////////////////0P/oPh/geD/+B///////////////////87HPwHw/8PBv/B4f7/////////////////dzj4D4b/Hwz+/8P9/////////////////+/w//8P/z8Y/P+H+//////////////////f4f//////////D/f/////////////////v//////////////v/////////////////3/////g/////z/43////////////////////gf/wf////9/8L////////////////////0P/oPB/wf//+B////////////////////7H/wHg/8P/v/B//7/////////////////dzj4Dwb/H/z/g//9/////////////////+9w8P8P/j/4////+//////////////////f4eD/////////D/f/////////////////v8P//////////x/u/////////////wf4/3+H//////8H8P8/3P////////////8BAP///v//////D+B/cLj///////////9/AAD4//0P/oPB/x/A/+B/////////////fwAAwP/7H/wHg/8/gP/B//7//////////z8AAAD/9z/4Dwb/fwD/g//9//////////8/AAAA/O9/8B8M/v8A/gf/+///////////PwAAAPDf/+D/////Afz///f//////////z8AAADAv4fB/////wP4///v//////////8/AAAAAH8P////////////3///////////fwAAAAD8Hv4/4P///////7///////////38AAAAA+D3wYcD//////w9///////////9/AAAAAOB74MOA//////8f/v7//////////wAAAADA98GHAb//////P/z9//////////8BAAAAAO+DDwP+/////3/4+///////////AQAAAAAO/////////////+H//////////wMAAAAAHP7////////////D//////////8HAAAAADD8//////H/////h///////////BwAAAABg/P/////B/////x///////////w8AAAAAwP3/////g/////9///////////8fAAAAAID7/////wf///////7/////////PwAAAAAA1/////8f///////9/////////38AAAAAAO7/////////////+///////////AAAAAADcHxz8////////8Pf//////////wEAAAAAuD84+P///////+Hv//////////8DAAAAAHB/cPD////3///D3///////////DwAAAADg/uDg/////9//h7///////////x8AAAAAwP3///9///v///9///////////8/AAAAAMD7/9///9//H/7///7/////////fwAAAACA9///////Pxz8f/D9//////////8BAAAAgO///////z84+P/g+///////////AwAAAADf//////9/cPD/wff//////////w8AAAAAvj8YeDD4/+D//4Pv//////////8fAAAAAH5/MPBg8P/B//8H3///////////fwAAAAD+/mDgweD//////7////////////8BAAAA/v3BwIPB//////9/////////////BwAAAPz7//////////////7//////////x8AAAD89//////////////9//////////9/AAAA/u//////////////+////////////wEAAP7f////////////B/f///////////8PAAD+v////////////w/u////////////fwCA/3//Hzxw8P/D//8f3P////////////8HwP//Pjh44OD/h///P7j//////////////////31w8MDB/w////9////////////////////74OCBg/8f/v////7/////////////////98HBAwf/P/z////9/////////////////++D/////////w//+//////////////////f//////////8f/vf/////////////////v///////////P/zv/////////////////3///////////3/43////////////////////v8f/OD/g////7////////////////////3/P/jB/wf///9////////////////////7/3/wg/8P/v////7/////////////////9//////////////9/////////////////8//////////////+f///////w8=", pts: { gate: [0, -64, 0], gateIn: [0, -58, 3.14], gateOut: [0, -70, 0], guildDoor: [19.5, 0, 1.57], hallIn: [24.4, 0, 1.57], reception: [29.5, -6.5, 0], read00: [29.4, 5.7, 0], read01: [30.6, 5.7, 0], read20: [32.9, 5.7, 0], read21: [34.1, 5.7, 0], officeDoor: [36.9, 1.6, 1.57], officeIn: [39.6, 1.6, 1.57], armchair: [43.6, -8.3, -0.75], clerk: [-12.2, -10.1, 0.88], reg: [-10.7, -8.8, 4.02], board: [-9, -58.6, 3.14], tavernDoor: [-27, -5.2, 0], merchant: [0, 12.3, 3.14], market: [0, 10, 0], bench: [-9.6, 6.4, -4.13], farmer: [25.4, 31.5, 1.57], garden: [34, 34, 0], cellar: [12.2, -12.2, 3.14], cellarOut: [12.2, -11.8, 0], temple: [5.4, -18.6, 1.57], templeFront: [4.6, -21.6, 1.57], crate: [15.4, -12.9, 0], train: [-34, -51.6, 3.14], trainIn: [-32.8, -55.6, 3.14], meadow: [-55, -150, 0], meadowIn: [-40, -138, -2.4], mine: [61, -110, 1.57], mineOut: [52, -110, -1.57], fieldSpawn: [0, -72, 3.14], grave: [-28, -75.2, 1.57], mineSpawn: [68, -110, 1.57], swamp: [8.5, -175.8, 2.72], swampOut: [7.3, -173.2, -0.42], bard: [-81.7, -201.9, -2.3], tavOut: [-88, -195.3, 3.14], tavIn: [-88, -201.3, 3.14], tavBar: [-88.5, -209.2, 3.14], tavMaid: [-90.4, -210.9, 0], vboard: [-95.5, -197.4, 2.44], kutan: [-62, -277.6, 0], camp: [-62, -270, 0], campGate: [-62, -251, 3.14], bfGate: [14.6, -299.8, 0], bfStone: [13, -288.8, 3.14], bfIn: [2, -280, 0], bfEnter: [-30, -276, 1.57], bfOut: [44, -268, 1.57], village: [-99, -186, 3.14], vilOut: [-96, -214, 3.14], wolfRoad: [-42, -262, 1.57], caveW: [30, -300, 2.4], den: [31, -299, 2.6], arena: [-59.6, 0, -1.57], arenaOut: [-57.2, 0, 1.57], dvStatue: [150, -232.8, 3.14], dvIn: [146, -211, 3.14], dvWall: [148.3, -236.6, 3.14], road3: [97, -166, 1], stone3: [104, -159, 0], slayDoor: [40.4, -36, 1.57], dojoDoor: [39.9, -22, 1.57] } }, crypt: { st: 1, x0: -12, z0: -3, w: 25, h: 82, n: 880, b: "ADgAAHAAAOAAAMABAIADAAAHAAAOAAAcAAA4AABwAADgAADAAQDABwCADwAAHwAAPgAAfAAA+AAA8AEA4AMAwAcAgA8AAB8AAD4AAHwAAPgAAPABAOADAMAHAIAPAAAfAAA+AAB8AAD4AADwAQDgAwDABwCADwAAHwAAPgAAfAAA+AAA8AEA4AMAwAcAgA8AAB8AAD4AAHwAAPgAAPABAOADAMAHAIAPAAAOgP///////////5//P6///9r//7f//+/////////3/9/L/5/2///t///7////////////8v+n/f9/+////v//////////v/z/af//3/7/v////////wM=", pts: { in: [0, -1.4, 0], stairsEnd: [0, 11, 0], doors: [0, 49.6, 0], hallIn: [0, 53, 0], boss: [0, 65, 3.14], portal: [0, 72.8, 3.14] } }, swamp: { st: 1, x0: -44, z0: -44, w: 89, h: 89, n: 5500, b: "AAAAAMD/BwAAAAAAAAAA/P//AQAAAAAAAAD///8fAAAAAAAAwP////8BAAAAAADg/////w8AAAAAAPD/////fwAAAAAA+P//////AwAAAAD4//////8PAAAAAPz//////38AAAAA/P///////wEAAAD8////////BwAAAPz///////8fAAAA/P///////38AAAD8/////////wEAAPz/7////f//BwAA/P////////8fAAD8/////////38AAPz//////////wEA/P//7///////BwD4//////////8PAPj//f///////z8A+P///f///////wDw////////////AfD////////v//8H4P/////////+/w/g////////////P8D///////////9/wP//+/////////+B/////////////wP/////h+//////B/////8BgP////8f/v///wEA/P///z/8////AQDw////f/z///8DAMD/v///+f///wcAAP/////z//7/DwAA/v///+f/+/8PAAD4////z//v/z8AAOD////f/7//fwAAwP/f////////AAAA/v////////8BAAD8/////9///wMAAPD/////////AwAAwP////////8HAACA/////////wcAAAD+////////DwAAAPz///////8PAAAA8P///////x8AAADg///////1PwAAAOD///////9/AAAAwP////////8AAADA//7/9////wEAAMD////n////AwAAwP///8////8PAADg////n////y8AAPj//v4//////wAA/P///3/8////AwD8////f/j///8/APz/////8P////8B/v/////B/////////////4H/////////////A/////////////8H/P/+/////////wf4////////////D+D//9////////8PwP///////////x8A/////v//////HwD+//////9///8/APj//////////z8A4P//////+///PwDA///7//9///9/AAD//////////38AAPz//3//////fwAA8P////////9/AADA/////////38AAAD///v/////fwAAAPz///////9/AAAA8P///////38AAADA////////fwAAAAD///////9/AAAAAPz//////38AAAAA4P//////PwAAAACA//////8/AAAAAAD8/////x8AAAAAAOD/////DwAAAAAAAP////8HAAAAAAAA8P///wEAAAAAAAAA//9/AAAAAAAAAADA/wcAAAAAAA==", pts: { log1: [-22, 23.1, 2.93], in: [0, 41, 3.14], shore: [0, 18.6, 3.14], rest: [-20.4, 21.4, 0], portal: [5, 38, 0], lag: [0, 0, 0] } }, sewer: { st: 1, x0: -23, z0: -106, w: 75, h: 114, n: 1521, b: "ABAEAAAAAAAAAIAgAAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+AMAAAAAAAAAwB8AAAAAAAAAAP4AAAAAAAAAAPAHAAAAAAAAAIA/AAAAAAAAAAD8AQAAAAAAAADgDwAAAAAAAAAAfwAAAAAAAAAA+P////9/AAAAwP//////BwAAAP7/////PwAAAPD//////wEAAID//////w8AAAD8/////38AAADA//////8DAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACA//9/AAAAAAAA/P//BwAAAAAA4P//PwAAAAAAAP///wEAAAAAAPj//w8AAAAAAMD//38AAAAAAAD+//8BAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAD/////////AAD8////////BwDg////////PwAA/////////wEA+P///////w8AwP///////38AAPz///////8BAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAACAPwAAAAAAAAAA/AEAAAAAAAAA4A8AAAAAAAAAAH8AAAAAAAAAAPgDAAAAAAAAAMAfAAAAAAAAAAD+AAAAAAAAAADwBwAAAAAAAAAAHwAAAAAAAA==", pts: { in: [-2.6, 1.4, 3.14], p1: [2.6, -20, 3.14], p2: [14, -31.6, 1.57], p3: [27.5, -52, 3.14], p4: [10, -76.6, -1.57], heap: [-5.4, -99, 3.14], dead1: [-16, -34, 0], dead2: [44, -56, 0], orb: [-8, -119.3, 3.14], ruin: [-8, -110.4, 3.14] } }, pack: { st: 1, x0: -17, z0: -170, w: 30, h: 182, n: 2118, b: "AAD8AAAAfwAAwB8AAPADAAD8AAAAfwAAwB8AAPAHAAD/AwDg/wMA/P8BAP9/AOD/PwD4/w8A/v8DgP//AOD/PwD4/w8A/v8DgP//AOD/PwDw/wcA/P8BAP4/AAD+BwCA/wAA4D8AAPgPAAD+AwCA/wAAwD8AAPAPAAD8AwAA/wEAwH8AAPAfAAD8BwAA/wEAwH8AAPAfAAD8AwAA/wAA4B8AAPwDAAD/AADgHwAA+AcAAP4AAMA/AADwBwAA/gEAgH8AAPAPAAD8AwCAfwAA4B8AAP4DAOD/AwD+/wNA//8B+P//AP//f8D//x/4//8P/v//w/////H//3/4//8f/v//x/////H//3/8//8P////h/////H//3/8//8f/v//g////8D//x/w//8H+P//APT/HwD8fwMA/j8AAP4DAIA/AADgBwAA+AEAAH4AAIAfAADwBwAA/AEAAH8AAMAPAADwAwAA/AAAAD8AAOAPAAD4AwAA/AAAgB8AAOAHAAD4AQAAfgAAwA8AAPAHAAD8AQAAPwAAwA8AAPADAAD8AACAPwAA4A8AAPgHAAD8AQAA/wAAgD8AAMAfAADwBwAA/AMAAP4AAIB/AADAHwAA8A8AAPgDAAD+AQAAfwAAwP8AAPj/AAD/fwDg/z8A/P8fAP//B+D//wP4//8A/v8/wP//H/D//wf8//8B//9/gP//D+D//wP4//8A/P8fAP//B4D//wDA/x8A4P8DAOA/AADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADgBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAMAfAADwBwAA/AEAAH8AAIAPAADAAQA=", pts: { camp: [-4, -100, 0], torch: [3.8, -106.3, 0], rot: [2, -88.6, 3.14], door: [4, -168.4, 3.14], throne: [4, -211.6, 0], hall: [4, -178, 3.14], boss: [4, -197, 0], in: [0, 4, 3.14], c1: [0, -32, 3.14], rest: [7.4, -27.6, -2.2], tun: [-9, -60, 3.14], m1: [4.6, -131, 3.14], cave: [4, -152, 3.14] } }, hall: { st: 1, x0: -16, z0: -16, w: 33, h: 33, n: 1089, b: "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wE=", pts: { in: [0, 11, 3.14], c: [0, 0, 0] } }, arena: { st: 1, x0: -17, z0: -13, w: 35, h: 27, n: 745, b: "AOA/AADg/w8A4P//A4D//z8A////B/z//3/w////h//+/z/+9///8////9/////////////////////////////////////////3////n//////4///8w////x/8//9/wP///wH4//8DgP//DwDg/w8AAPgPAAA=", pts: { bnL0: [-7.8, 67.8, 1.57], bnL1: [-7.8, 72.2, 1.57], bnR0: [7.8, 67.8, -1.57], bnR1: [7.8, 72.2, -1.57], desk: [3.4, 69.7, 3.14], girl: [3.4, 67.4, 0], in: [0, 74.6, 3.14], ready: [0, 65.4, 3.14], L: [-10, 0, 1.57], R: [10, 0, -1.57], c: [0, 0, 0] } }, guild: { st: 1, x0: -12, z0: -29, w: 25, h: 36, n: 731, b: "///////////////////////////////////////////////////////////////////////v//////////////////8/8P8B4P8DwP8HgP8PAP8fAP4/APx/APj/APD/AeD/A8D/B4D/DwD/HwD+PwA=", pts: { desk: [2.6, -0.2, 3.14], brun: [2.6, -2.7, 0], in: [0, 5.4, 3.14], yard: [0, -10.6, 3.14], troll: [5, -23, 0], dojo: [80, 7.6, 3.14], ringA: [80, 1, 3.14], ringB: [80, -2.8, 0] } }, n_market: { st: 1, x0: -53, z0: -54, w: 108, h: 109, n: 8817, b: "AAAAAAAw/GEAAAAAAAAAAAAA8MMffgAAAAAAAAAAAPA//OF/AAAAAAAAAADA/8Mf/h8AAAAAAAAAgP8//OH/DwAAAAAAAAD+/8Mf/v8DAAAAAAAA+P///////wAAAAAAAOD///////8/AAAAAAAA////////3wcAAAAAAPz/////////AQAAAADg/////////z8AAAAAAP//////////BwAAAAD8//////////8BAAAA4P//////////PwAAAAD//7/9//+///8HAAAA+P//+////////wAAAMD///////////8fAAAA/v///////9///wMAAPD///////////9/AACA/////////////w8AAPj/////////////AADA/////////////x8AAP7/////////////AwDw//7//////////38AAP/3////////////BwD4v///3///3/////8AwP///3/////3////HwD8//////////////8B4P//////////////PwD+////////////f/8D8Pf/////////////fwD///////////////8H+P/////////////f/4D///////////////8P+P//5////////////8D//3/6//////////8f/P///////////////+H///////////////8//v///////////////+P////7//////////8//v//v///////7/////P////7///////+//9/////v///////7/////f////7//////////9////////f/9///////weA//////j/+P//////APj///+H/w///////w+A///7//j/+P/+////APj/v///////7////w+A///7///////+////APj/v///j///7////w+A/////z/g////////APj/////A/7//////w+A/////x/A////////APj/////Afz//////w+A/////x/A////////APj/////A/7//////w+A/////z/g////////APj/v///j///7////w+A///7///////+////APj/v///////7////w+A///7//j/+P/+////APj///+H/w///////w+A///v//j/+P/3///////////f/9////////f///////////////9/////v///////7/////f////7///////+//9//v//v///////7////+P///////////////8//v///////////////+P///////////////8//P///////////////8H7//////////////8fOP///////////////4D7//////////////8P+P///////////////wD///////////////8H8P//////////////fwD+//////////////8D4P///////////v//PwD8//v///////////8BwP///9//////////HwD4////v/////////8AAP/////////z////BwDw/////////////38AAP7/////////////AwDA////////////+x8AAPj///////////vzAACA//////////8fHg8AAPD///////////BhAAAA/v//////fwAIMQAAAMD///////8HABgDAAAA+P/f////fwDYcQAAAAD///////8HgB8HAAAA4P///v//fwD4MQAAAAD8v/////8HgP8BAAAAAP////3/fwD4BwAAAADg//////8HgD8AAAAAAPz/////fwD4AQAAAAAA/////////wcAAAAAAOD///////8/AAAAAAAA+P///////wAAAAAAAAD+//////8DAAAAAAAAgP//////DwAAAAAAAADA/////x8AAAAAAAAAAPD/3/9/AAAAAAAAAAAA8P//fwAAAAAAAAAAAADw/38AAAAAAAA=", pts: { smith: [-23.9, -13, 1.57], armor: [-23.9, -5.4, 1.57], tailor: [-23.9, 5.4, 1.57], jewel: [-23.9, 13, 1.57], bower: [23.9, -13, -1.57], mage: [23.9, -5.4, -1.57], alch: [23.9, 5.4, -1.57], food: [23.9, 13, -1.57], fancy: [-13.7, -29.3, 0.5], master: [13.7, -29.3, -0.5], auc: [-13.5, 29.3, 3.14], clan: [-42.3, 0, 1.57], bank: [-31.3, -31.4, 0.78], guild: [13.5, 31.1, 3.14], brun: [18.9, 28.6, 2.64], cook: [-30.4, 34.5, 3.14], bard: [-39.4, 22.6, 2.4], tele: [30, -30, -0.79], train: [29.9, 5.4, -1.97], gate: [0, -53.6, 0], in: [0, 26, 3.14], ring: [44, 0, 0] } }, n_garden: { st: 1, x0: -27, z0: -43, w: 55, h: 83, n: 1976, b: "AAAAPgAAAAAA4P8AAAAAAPz/AQAAAAD//wEAAADg//8DAAAA8P//AQAAAPz//wEAAAD///8BAACA////AAAA4P///wAAAPD//38AAAD4//8/AAAA/v//PwAAAP///x8AAID///8PAADA////BwAA4P///wMAAPD///8BAADw//9/AAAA+P//PwAAAPz//x8AAAD8//8HAAAA/v//AwAAAP7//wMAAAD+//8HAAAA/////wAAAP7///8BAAD+////AQAA/P///wEAAPDh//8BAAAA4P//AAAAAOD//wAAAADw/3/gDwDg//8//B/A////H/+f/////8/////////3////////+////////////////3////////+//////+//z////x/g/+P//z8A4P/w/38AAMAf+P8/AAAAAPz/PwAAAAD8/z8AAAAA/v9/AAAAAP7//z8AAAD+//9/AAAA/v//fwAAAPz//38AAAAA/v9/AAAAAPz/PwAAAAD8/z8AAAAA/P8fAAAAAP7/DwAAAAD//wcAAACA//8DAAAAwP//AQAAAOD//wAAAADw/38AAAAA8P8fAAAAAPj/DwAAAAD4/wMAAAAA+P8AAAAAAPg/AAAAAAD8HwAAAAAA/g8AAAAAAP8HAAAAAID/AwAAAADA/wEAAAAA4P8AAAAAAPB/AAAAAAD4PwAAAAAA/B8AAAAAAP4PAAAAAAD/BwAAAAAA/wEAAAAAgP8AAAAAAIA/AAAAAAAABwAAAA==", pts: { in: [0, 30, 3.14] } }, n_demon: { st: 1, x0: -15, z0: -60, w: 31, h: 105, n: 1837, b: "APgPAID/PwDg/z8A/P9/AP//f8D//3/g//8/+P//P/7//z////+f////L/////n/////////////////////////////////////////////l///P/n////8//9//P//H/z//wf+//8D/v//AP7/PwD8/wcA//8HwP//B6D//wLw//8B/P//Af7//wDn/3OA8/85wPn/HOD8fw7w//8H+P//A/j//wD0/18A/v8/AP7/DwD+/wMA//8BwP//AeD//wD4//8A/P9/APz/H4D//z/A//8f4P//D/D//wf4//8D/P//Af7//wD8/x8A//8fgP//D4D//wPA//8BwP9/AMD/HwDA/wcAgP8AAAAfAACADwAAwAcAAOADAADwAQAA+AAAAHwAAAA+AAAAHwAAgA8AAMAHAADgAwAA8AEAAPgAAAB8AAAAPgAAAB8AAIAPAADgDwAA+A8AAP4PAAD/BwDA/wcA4P8DAPD/AQD4/wAA/H8AAP4/AAD/HwCA/w8AwP8HAMD/AQDg/wAA4D8AAOAPAADAAQA=", pts: { in: [0, 34, 3.14] } }, n_coast: { st: 1.5, x0: -80, z0: -77, w: 161, h: 136, n: 19054, b: "AAAAx/8BwP///c/HHwDg/////wcAAAD+//eP////Px88AOD/////DwH8+/////////////wTwP/////fA/7/////////////+//A//////8H//////////7//////4H//////w/+////////////////////////H/j///////////////////////9/8P/////////////////////////w//////////////////////////H/////////////////////////+/////////////////////////+X/////////////////////////4//////////////////////////H/////////////////////////8//////////////v///////////3/+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f//////////////////////////////////////////////////////////////////////////7///////////////////////////////////////////////////////////9////////////////////////////////////////3//////////////////////////////////////////7///////////////////////////////////////////+f///////9///////////////////////////////////////////////////////////////////////////////////////////////////////////////////7//////////////////////////f////////////////9///////9//////////////////////////j///////////////////////9/8P/////////////////////////h/////////////////////////8P/////////////////////////h/////////////////////////8f//+//////////////////////z/+/////////9/////////+7///f/z////////////////////P////+P///////////////////5/////w3////////////////////////+P/////////////////////////x/////////////////////////+P////////////////////////9x//////////////////////////P/7///////////////////////8//P///////////////////////3/4////////+///////////////f/D/////////////////////////4///////////////////////j/+H/////////////////////////4//////////////////////////H//////////////////////f//8P/v///////////////////z///x/8////////////////////f/7/f/j/////////////////////////8P/////////////////////////v////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f///////////////////////////////////////////////////////////P/////////////////////////8//////////////////////////3////////////////////////////+f/////////////////////////z//////////////////////////f/7//////////////////////////P//////A//////////////////B/////+cH/v///////////////8P//f//ww/8////////////////h/////8HH/j///////////////8B/////x/+/////////////////4P+////P///9///////////////B//////////D////////f/////8P/v////v//wf///////3//////x/8v///w///H/7/////////////P/j///+H//9////////////v//9/8P///w/////////////////////g////D/7//////////////////8H///9//v//////////////////D/////////////////////////8f/v/////////+/////////////z/4////////P/z/////////////f/D///////9/+P///////3//////wP/////////w///////////////h/////////+P//////////////+P////h////////////////////z////8P///////////////////+/////h//////////////////////+//8P//////////////////////3/////////////////////////+//////////////////////////3/////////////////////////+//////////////////////////3////////////////////////////////////////////////////3/////////v//////////////////////////////////////////////H///3//////////////////+7/w//////////////////H////+P+H////DwD8////9////wf////g/5////8NALj////////vB/z//8D/////PxgAcPj///////8f8P//wH////8fMADggP///////3/A///Ag////x9gAMAB+P///////4D//8AA////HwAAAAIAn/8B/P//A/7/AwD+//8fAAAAAAAAAAAA/v8P+P8PAPz//x8AAAAAAAAAAADg/z/4/wcA+P/fHwAAAAAAAAAAAAD+//j/AQDw//8fAAAAAAAAAAAAAMD//38AAOD//x8AAAAAAAAAAAAAAPz/DwAAwP//HwAAAAAAAAAAAAAAAHgAAACA//8fAAAAAAAAAAAAAAAAAAAAAAD//z8AAAAAAAAAAAAAAAAAAAAAAP7/PwAAAAAAAAAAAAAAAAAAAAAA8P8/AAAAAAAAAAAAAAAAAAAAAADA/z8AAAAAAAAAAAAAAAAAAAAAAAD/PwAAAAAAAAAAAAAAAAAAAAAAAPwfAAAAAAAAAAAAAAAAAAAAAAAA4B8AAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAA==", pts: { fish1: [-53, 30, 0.5], fish2: [-45, 27, -0.3], in: [0, -100, 0], coastA: [0, -108, 0], wreckG: [76, 40, 2.4] } }, n_frost: { st: 1.5, x0: -77, z0: -78, w: 155, h: 156, n: 21636, b: "AAAAAAAAcP4HAAAAAAAAzg94AAAAAAIAAMD/fwAAAAAAAPz/zwEAAAAQAAD4//8/AADgAAD8//8HAAAAgP8AAP///wMABB4A+P//PwAADuD/PwD5//8/ADzwAcD/////APD///8B+P///+/9/w8A/7///z+A////////////////Af7//f//Afz//////////////z/4/////w/g////////////////7///////gf///////////////////////w/8//////////////////////9/8P///////////////////////8P///////P///////////////8f/v////////////////////////P//7//////7/+/////////f/8f//////////////z////////7f/j////////////////////////D+//////////////////3///+P/7////////////3///////////x////////////////////////j////////////////////////3/8///////////+/v/f////////y////////////////////////////////////////////7//////////////3/////////////////v///////////////+////////f//////////////////////////7////////////////////////3////////////////////////v/////7////////////////////9/////////////////////////////////////////////////////////7//f/7//////////////////////+////////////////////////9/////////////////////////////////////////////////v/8///////////////e////////////3////////////+/3/////////v//////////////n////////////////////////H//////////////////////////4////////////////f///////g///////////////9////////w/4///////3/////7////////9/wP////f//////////////////wP8/////////f////////////8fwP///////+//////////////fwD///////////////////////8D/P//////////////////////H+D///////////////////////+A//////////////////////v/H/7////////////////////////g//////////////////v/////A///////////////////////vx/4////////////////////////wP///////////////v3//////w/+//////////////////////9/4P/f/////////////////////8H///////////////////////8f/v////////////////////////D///////////////////////4B////////////////////////D/j//////////////////////3/A////////////////////////A/7//////////////////////x/Q///////3////////////3///AP7/////P////////////////wfw////////////////7///////gP7//////////////3///////wf8/v3///////////////////8/4Pfv/////////////////////wH///////////////////////8P+P//////////////+////////8D//////////////9//+/////8P/v////////////////////////j//////////////////3/////n////////////////////+///f////////////////+/////////7f/////////////9/////////n////////////////////////3/8////////////////////////w////////////////////////w/+//////////////////////9/8P8//////////////////////wH///////////////////////8f+P///////////////////////4D//////////////////////38A/v//////////////////////A/D//////////////////////x+AP///////////////////////APz//////////////////////wfg//////////////////////8/gP///////////7///////////wH8/////////////P3///////8P8P/////////////v/////v//f4D///////////////////f///8H+P//////////////////////P4Df//////////////////////8D/P//////////////////////H8T///////////////////////9x////////////////////////j////////////////////////3/8////////////////////////x//////////////////////////+////////////////////////8////////////////////////7//////////////////////////////////////+////////////////////////9////////////////////////////////////////////////////////////////////////////////////////////////////////////////////83/v//////////////////////v/H//////////////3//7/////+N/////////////////3//z///T/z//////////////////////3/i//+//////////////////+//g/////////////////////9//R/4/////////////////////+//wP/////////////v/////////wf+/////////////////////98/8P///////////////////////wH////////////////////3//8P+P///3//////////////////f8D///////////////////////8D/v///+///////3//////////H/D///////////////////////+A////////////////////////B/z//////////////////////z/g////////////////////////Af////7//////////////////w/4///n//////////////////9/4P///////////////////////wP///////////////////////8P+P//////////////////////P8D/////////H/////////////8A///////////4//H/////////A/j/////////z/2P/////////w/A////////////f/z/////////AP7/7////////////////////wfg/3////////////////////8/gP///////////+///////////wH+//////////////////////8f8P/////////H/////////////8D/////////P/7//P////////8H//9//P3////4/8H///////n/f/wf8ABgAOz/h/8H/h/4H/8H/P/jH4ABAAAg4B/wP/D/AHAAAeB/Hx8AAAAAAAD/AP6APwSAAwgABPJ5AAAAAAAA+APgBxgAAAAAAAAAzAMAAAAAAAAAgD8AAAAAAAAAAAAGAAAAAAAAAAD8AQAAAAAAAAAAEAAAAAAAAAAA8A8AAAAAAAAAAAAAAAAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAA/AMAAAAAAAAAAAA=", pts: { in: [0, 104, 3.14], frostA: [0, 113, 3.14], cold1: [-4, 95, 0.6], cold2: [5.4, 93, -0.7], iceG: [0, -78, 0] } }, n_sand: { st: 1.5, x0: -78, z0: -78, w: 157, h: 157, n: 21467, b: "AAAAAAAAAPwPAAAAAABA+D8QAAAAADAAAA/s/wMAAAAAAPz//w8AAAAAzgHg4f//AwAAAACA////AwAADOD/4T////8HHDBwAPj///9hAODh/////////4AP/h8A/////x/A//////////8f/uf/A/D/////A/j/////////f3z8//8A/v////8A/P////////+Pj////+//////H8D///////////Hx//////////8H+P/////////////////D/////4D/////////////////P/j///8/+P////////////////+B/////wf/////////////////P8D/////8P////////////////8D0P///z/8////////////////fwAw/P//h/////////////////8HAAD//P9Q/////////////////wEAwB//H/D///////////////8/AAD4w/8B/v/3/////////////wEAAH7gP+D///7/////////f/8/AACAC/wH/P/////////////7/w8AAHCA/4T/////////////////AQAAHvif+P///////////////38AAOg3/x//////////////////nwCA/+f///////////////////8z4PP//////////////////////z/+///////////////////////////////////////////97//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7////////////////////////P/9///r///////////////////////////////////////////////////////////////////////9///////////////////////9/4P+/////////////v////////w/4////////////////////////Af/v///+/////////////////z/w////////////////5//////////////////7/////3/8///////f///////+////////g/////////v/////3////////3/g////////////////////////D/j////////n//+///////////8B//////////3//////9//////P+D//////////////8////////8H/P//////////////+f///////4H///////////////////////8f8P//////////////////////HwP+//////////////////////9DwP/////////////////3////fwD4//////////////////////8HwP///////////////////////wDw/////////////3////////8PAP7////////////f7////////wHA//////////////////////9/APj//////////////////////w8A////////////////////////AOD//////////////////////z8A/P//////////////////v///D4D/////////////9/////+H//8D8P///////////////////4D//wD+//////////////////8H4P8/wP///////////////////wD8/w/4///////z//////////8fAP//A/7//////////////////wPA/3+A/v////////+///3///x/APj/D9D//////////////////z8A/v8Df//8////////////////B8D//8D//////////////////38A+P8f+P//////////////////DwD+/4f////////////////+//8B+P//+P//////////73//////P4D//x////////////////////8P8P//8/////////f//////////wP+//////////////////////9/8P///////////////////8//////////////////////////+f//8f////7///////////5//////2/+//+P///////////f/+f/////3f///+H//////////////////7////8/+P///////////////////////wP///n///////////////////9/4P///////////////////////wf+//////////////////////9/4P///////////////////////wf4//////////////////////9/AP///////////////////////x/g3///////////////////////B/z///////////////////////+A////////////////////////B/j//////////////////////38A/////wf+//////z/////////H+D///9/gP//////P/////f///8H/P///wfg/////////////v///4D///9/APz///////////////8/+P///w8A/////////////////4f/////AeD//P//////////////wf///z8A/L///////////////3/4////B4D/////////////////D/////8A+P/////////////////j////PwD/////////////////f/7///8P8P/////////////////f/////4f///////////////////v///////////////////////+/////////////////////////////////////////////////////////////////9//////////////////////////////////////////////////////////////////////////g////////////////////////D/x/4P////////////+////////gPQ/8//////////////D/////H6D7/v////////////8//v////8H9P///////////////8H//////4D//Pn///////8///8/+P////8f4J8//////////////wf+/////wP49+f/////////D/v/wP//////4X///P/////////B/R/4/////38f/v7/////////P/D/A/////////Pv//////////8P/n/g//////////n//////////+P/D/7///////8///////////////8B/////////Of/////////3///P+D/////+b9//v////////////8H/P//////98///////////////4D/////8//+/P////////////8f+P//////x5///////////////wP////////88/////////////9/wP//////n3/+/////////////w/4///////zz///////////////gf//////f/74/////////////z/w//+f//8Pj///////////////B/7//////5/7/////////////3/A////////////////////////B/z//////////////////////3/g////////////////////////B/z///////////////////////8A/v//////////////////////D8D///////////////////////8B/P+///////////////f/////f9H///P///////////////////9//v/////////////////+/////8//////////////////////////+f///////////////////////7//7/+P///////+////////7///8/+Bf/DP///////h////z//5/z/+D/ADLBg4///jB/j/P374A/yAx38AGAAAAIT8Y/wA/wfAAQYAD/D4DwAAAAAAAA+AD4AHAABwAAAAHv8AAAAAAACAAfABAAAAAAAAAAAAAAAAAAAAACAA/gAAAAAAAAAAAAAAAAAAAAAAAMAXAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAA==", pts: { in: [0, 106, 3.14], sandA: [0, 114, 3.14], dry1: [-4, 95, 0.6], dry2: [4.6, 96.6, -1.2], tombG: [0, -101, 0] } } };
 
 // src/net/fdata.js
 var GD = { fist: 0.6, sword: 0.82, great: 0.74, katana: 0.66, daggers: 0.5, spear: 0.66, hammer: 0.74, bow: 0.42, staff: 0.56, tome: 0.52, scythe: 0.66, rapier: 0.62, axes: 0.6, fans: 0.58, chakram: 0.48 };
@@ -5796,12 +6086,19 @@ var serverFight = {
     const c = p.c, now = this.now;
     if (c.cls !== "genius" || p.dead) return;
     const w = String(m.k), j = w.lastIndexOf("."), k = w.slice(0, j), id = adaptOf(k, +w.slice(j + 1) | 0);
-    if (!id || (c.kn || []).includes(id)) return;
-    if (![...p.zone.mobs.values()].some((q) => q.kind === k && d2(q, p) < 45)) return;
-    p.cpT = (p.cpT || []).filter((t) => now - t < 60);
-    if (p.cpT.length >= 3) return this.err(p, "\u0411\u043E\u043B\u044C\u0448\u0435 \u0442\u0440\u0451\u0445 \u043A\u043E\u043F\u0438\u0439 \u0432 \u043C\u0438\u043D\u0443\u0442\u0443 \u0440\u0430\u0437\u0443\u043C \u043D\u0435 \u0432\u044B\u0434\u0435\u0440\u0436\u0438\u0442");
+    if (!id) return;
+    if ((c.kn || []).includes(id)) return this.self(p, "kn", "cp");
+    const sh = (p.zone.shown || {})[w];
+    if (!(sh && now - sh[0] < 25 && Math.hypot(sh[1] - p.x, sh[2] - p.z) < 70)) return this.send(p, { t: "cpno", id });
+    const e = this.cpLeft(p);
+    if (e > 0) return this.send(p, { t: "cpno", id, s: Math.ceil(e) });
     p.cpT.push(now);
     this.learnAd(p, id);
+  },
+  cpLeft(p) {
+    const now = this.now;
+    p.cpT = (p.cpT || []).filter((t) => now - t < 60);
+    return p.cpT.length >= 3 ? 60 - (now - p.cpT[0]) : 0;
   },
   learnAd(p, id, mute2) {
     const c = p.c;
@@ -5815,6 +6112,64 @@ var serverFight = {
     this.self(p, "kn", "cp");
     this.send(p, { t: "adn", id, j });
     this.castSeen(p, { t: "fxp", p: p.id, k: "adapt" });
+  },
+  // приём без отката, маны и расплаты: «Зеркало», «Собственный почерк», «Гений»
+  freeAd(p, s2, use3) {
+    const now = this.now;
+    if (s2.ty !== "ad") return 0;
+    const L = p.frL = (p.frL || []).filter((q) => q.t > now), i = L.findIndex((q) => q.id === s2.ad);
+    if (i >= 0) {
+      const k = L[i].k;
+      if (use3) L.splice(i, 1);
+      return k;
+    }
+    return p.gen > now ? 1 : 0;
+  },
+  // собственные навыки «Гения адаптации»
+  castGen(p, s2, now, m) {
+    const c = p.c, Z2 = p.zone;
+    if (s2.gen) {
+      p.gen = now + s2.t;
+      for (const k in p.cdT) if (k.startsWith("ad_")) p.cdT[k].t = 0;
+      this.send(p, { t: "gen", d: s2.t });
+    }
+    if (s2.ty === "study") {
+      const q = Z2.mobs.get(m.g | 0);
+      if (!q || q.hp <= 0 || d2(q, p) > s2.L + 4) return;
+      q.ef.known = { t: s2.t, by: p, k: s2.know, c: s2.kcrit };
+      Z2.castNear(q, 60, { t: "known", m: q.id, d: s2.t, by: p.id });
+      const L = q.K.atk.map((a2, i) => adaptOf(q.kind, i)).filter((id) => id && !(c.kn || []).includes(id));
+      for (const id of q.K.boss ? L.slice(0, 1) : L) this.learnAd(p, id);
+    }
+    if (s2.ty === "mirror") p.mir = { t: now + s2.t, k: s2.k };
+    if (s2.ty === "weak") {
+      p.tpT = now + 1.6;
+      p.inv = now + 0.45;
+      for (const id of c.cp || []) if (id && p.cdT["ad_" + id]) p.cdT["ad_" + id].t = 0;
+      this.send(p, { t: "cdad" });
+    }
+    if (s2.ty === "sign") {
+      for (const id of c.cp || []) if (id) (p.frL = p.frL || []).push({ id, k: s2.k, t: now + 9 });
+    }
+  },
+  // чужой удар в «Зеркало»: мимо, и тут же обратно
+  mirrored(p, m, wi) {
+    const now = this.now, M3 = p.mir;
+    if (!M3 || M3.t < now) return false;
+    p.mir = null;
+    p.inv = now + 1.1;
+    const id = m.K && adaptOf(m.kind, wi);
+    if (id) {
+      this.learnAd(p, id);
+      (p.frL = p.frL || []).push({ id, k: M3.k, t: now + 3 });
+    }
+    if (m.K && !m.K.boss) {
+      m.ef.stun = { t: 1 };
+      m.wind = null;
+    }
+    this.castSeen(p, { t: "mirr", p: p.id, m: m.id, id: id || void 0 });
+    this.rg(p, "dodge");
+    return true;
   },
   // скопированный приём: что происходит с самим героем
   castAd(p, s2, now) {
@@ -5863,6 +6218,7 @@ var serverFight = {
     if (s2.crowd) k *= 1 + Math.min(0.6, s2.crowd * Math.max(0, N2 - 1));
     if (s2.low) k *= 1 + s2.low * (1 - p.hp / p.cs.hp);
     if (s2.hurtk && q.ef && q.ef.bleed) k *= 1 + s2.hurtk;
+    if (s2.coldk && q.ef && (q.ef.slow || q.ef.root)) k *= 1 + s2.coldk;
     return k;
   },
   m_cpset(p, m) {
@@ -5894,6 +6250,139 @@ var serverFight = {
   },
   haltAt(p, r, t) {
     for (const q of p.zone.mobs.values()) if (q.hp > 0 && d2(q, p) < r) q.ef.halt = { t: q.K.boss ? t * 0.6 : t, by: p };
+  }
+};
+
+// server/diff.js
+var rnd2 = (a2 = 1, b) => b === void 0 ? Math.random() * a2 : a2 + Math.random() * (b - a2);
+var d22 = (a2, b) => Math.hypot(a2.x - b.x, a2.z - b.z);
+var lerp = (a2, b, k) => a2 + (b - a2) * k;
+var EASY = { mob: 1, hp: 0.9, cnt: 1, boss: 1, bhp: 1, capM: 0.1, capE: 0.13, capB: 0.14, crowd: 0.13, cmin: 0.5, graze: 0.45, wind: 1, rest: 1, ph: [0.5], aff: 0, baff: 0, combo: 0, rain: 0 };
+var NORM = { mob: 1.5, hp: 1.4, cnt: 1.3, boss: 1.7, bhp: 1.85, capM: 0.15, capE: 0.2, capB: 0.24, crowd: 0.08, cmin: 0.62, graze: 0.7, wind: 0.95, rest: 0.85, ph: [0.66, 0.33], aff: 1, baff: 0, combo: 0.3, rain: 0 };
+var HARD = { mob: 1.9, hp: 1.8, cnt: 1.5, boss: 2.1, bhp: 2.3, capM: 0.18, capE: 0.27, capB: 0.34, crowd: 0.07, cmin: 0.65, graze: 0.75, wind: 0.85, rest: 0.75, ph: [0.75, 0.5, 0.25], aff: 3, baff: 2, combo: 0.5, rain: 1 };
+var mix = (A3, B2, k) => {
+  const o = {};
+  for (const q in B2) o[q] = Array.isArray(B2[q]) ? k > 0.5 ? B2[q] : A3[q] : ["aff", "baff", "rain"].includes(q) ? k > 0.5 ? B2[q] : A3[q] : lerp(A3[q], B2[q], k);
+  return o;
+};
+var difOf = (Z2) => Z2.hard ? mix(NORM, HARD, Math.max(0, Math.min(1, (Z2.lv - 4) / 10))) : mix(EASY, NORM, Math.max(0, Math.min(1, (Z2.lv - 4) / 8)));
+var difTower = (f) => f <= 20 ? mix(EASY, NORM, Math.max(0, (f - 5) / 15)) : mix(NORM, HARD, Math.min(1, (f - 20) / 20));
+var KEYS = Object.keys(AFF);
+var zoneDiff = {
+  affix(m, n, not = []) {
+    const L = KEYS.filter((k) => !not.includes(k));
+    m.af = m.af || {};
+    for (let i = 0; i < n && L.length; i++) m.af[L.splice(Math.floor(Math.random() * L.length), 1)[0]] = 1;
+    m.name = m.K.n + " \xB7 " + Object.keys(m.af).map((k) => AFF[k].n).join(", ");
+  },
+  // волна: часть сразу, остальные подходят, когда первых поубавилось
+  fillHard(s2) {
+    const I = this.I, Q2 = this.dif = this.dif || difOf(this), n = this.partyN(), k = 1 + (n - 1) * 0.34, L = [];
+    this.go = 1;
+    const lv = this.lv;
+    for (const [m, c] of s2.m) {
+      const b = MOBS[m].boss, cnt = b || MOBS[m].elite ? c : Math.round(c * (1 + (n - 1) * 0.25) * Q2.cnt);
+      for (let i = 0; i < cnt; i++) L.push(m);
+    }
+    const el = L.filter((m) => MOBS[m].elite || MOBS[m].boss), ord = L.filter((m) => !MOBS[m].elite && !MOBS[m].boss).sort(() => Math.random() - 0.5), first = ord.length > 6 ? Math.ceil(ord.length * 0.6) : ord.length, now = [...el, ...ord.slice(0, first)];
+    this.res = ord.slice(first);
+    let af = Q2.aff;
+    for (const m of now) {
+      const q = this.instMob(m, s2, Q2, k, n, lv);
+      if (af > 0 && !MOBS[m].boss) {
+        af--;
+        q.elite = q.elite || !MOBS[m].elite;
+        if (!MOBS[m].elite) {
+          q.hpMax = Math.round(q.hpMax * 1.7);
+          q.hp = q.hpMax;
+          q.dmg *= 1.15;
+        }
+        this.affix(q, this.hard ? 2 : 1);
+      }
+    }
+    this.resN = Math.max(2, Math.ceil(now.length * 0.4));
+    if (s2.boss) {
+      const q = this.spawn(s2.boss, lv + 1, s2.at[0], s2.at[1], { r: 0.5, scale: (1 + (n - 1) * 0.66) * Q2.bhp, dk: Q2.boss, inst: 1, noscale: 1 });
+      q.yaw = 0;
+      q.ph = 0;
+      this.bossId = q.id;
+      if (Q2.baff) this.affix(q, Q2.baff, ["split", "boom"]);
+    }
+  },
+  instMob(m, s2, Q2, k, n, lv, w = 1) {
+    const b = MOBS[m].boss, q = this.spawn(m, lv, s2.at[0], s2.at[1], { r: s2.r || 5, scale: (b ? (1 + (n - 1) * 0.66) * Q2.bhp : k * Q2.hp) * w, dk: b ? Q2.boss : Q2.mob, inst: 1, noscale: 1 });
+    q.wr = 3;
+    if (b) q.ph = 0;
+    return q;
+  },
+  diffTick(dt) {
+    const Q2 = this.dif, s2 = this.cur;
+    if (!Q2 || !s2 || !this.go) return;
+    let n = 0, B2 = null;
+    for (const m of this.mobs.values()) if (m.inst && m.hp > 0) {
+      n++;
+      if (m.K.boss) B2 = m;
+    }
+    if (this.res && this.res.length && n <= this.resN) {
+      const L = this.res;
+      this.res = [];
+      const pn = this.partyN(), k = 1 + (pn - 1) * 0.34, T = [...this.players].find((p) => !p.dead);
+      for (const m of L) {
+        const q = this.instMob(m, s2, Q2, k, pn, this.lv);
+        if (T) {
+          q.thr.set(T, 1);
+          q.st = "chase";
+        }
+      }
+      this.cast({ t: "wave", n: L.length });
+    }
+    if (B2 && Q2.rain && B2.ph >= Q2.ph.length - 1) {
+      this.rnT = (this.rnT ?? 2) - dt;
+      if (this.rnT <= 0) {
+        this.rnT = rnd2(3.4, 4.6);
+        for (const p of this.players) if (!p.dead && d22(p, B2) < 40) {
+          this.danger(B2, p.x + rnd2(-0.6, 0.6), p.z + rnd2(-0.6, 0.6), 2.1, 1.05, 0.8);
+          const a2 = rnd2(6.28), l = rnd2(3, 5.5);
+          this.danger(B2, p.x + Math.sin(a2) * l, p.z + Math.cos(a2) * l, 2.1, 1.25, 0.8);
+        }
+      }
+    }
+  },
+  // опасное место: видно заранее, потом бьёт
+  danger(m, x, z, r, T, k) {
+    this.castNear({ x, z }, 60, { t: "dz", x: +x.toFixed(1), z: +z.toFixed(1), r, d: T, m: m.id, k: m.kind });
+    this.fx.push({ t: 0, fn: (f) => {
+      if (f.t < T) return false;
+      for (const p of this.players) if (!p.dead && Math.hypot(p.x - x, p.z - z) < r + 0.2) this.hitPlayer(p, m, m.dmg * k, "circle", -1);
+      return true;
+    } });
+  },
+  // босс потерял очередную часть здоровья
+  phase(m) {
+    const Q2 = this.dif;
+    if (!Q2 || m.ph === void 0 || m.hp <= 0) return;
+    const h = m.hp / m.hpMax;
+    if (m.ph >= Q2.ph.length || h > Q2.ph[m.ph]) return;
+    m.ph++;
+    m.wind = null;
+    m.cd = 1.5;
+    m.ef.imm = { t: 6 };
+    delete m.ef.stun;
+    delete m.ef.root;
+    this.cast({ t: "phase", m: m.id, i: m.ph, n: Q2.ph.length });
+    this.danger(m, m.x, m.z, this.hard ? 6.5 : 5, 1.25, 1.5);
+    const seen = /* @__PURE__ */ new Set();
+    for (const s2 of this.I.st || []) for (const [k] of s2.m) if (!MOBS[k].elite && !MOBS[k].boss) seen.add(k);
+    const L = [...seen], pn = this.partyN(), al = [...this.mobs.values()].filter((q) => q.owner === m.id && q.hp > 0).length, c = Math.min((this.hard ? 3 : 2) + pn - 1, 5 + pn - al);
+    if (L.length) for (let i = 0; i < c; i++) {
+      const q = this.instMob(L[Math.floor(Math.random() * L.length)], { at: [m.x, m.z], r: 5 }, Q2, 1 + (pn - 1) * 0.3, pn, this.lv, 0.6), T = this.target(m);
+      q.owner = m.id;
+      q.noLoot = 1;
+      if (T) {
+        q.thr.set(T, 5);
+        q.st = "chase";
+      }
+    }
   }
 };
 
@@ -5962,7 +6451,7 @@ var Zone = class {
     return m;
   }
   mobInfo(m) {
-    return { id: m.id, k: m.kind, lv: m.lv, hp: m.hpMax, c: m.hp, x: +m.x.toFixed(1), z: +m.z.toFixed(1), el: m.elite ? 1 : void 0, nm: m.name, sd: m.shade ? 1 : void 0, ch: m.champ ? 1 : void 0 };
+    return { id: m.id, k: m.kind, lv: m.lv, hp: m.hpMax, c: m.hp, x: +m.x.toFixed(1), z: +m.z.toFixed(1), el: m.elite ? 1 : void 0, nm: m.name, af: m.af ? Object.keys(m.af) : void 0, sd: m.shade ? 1 : void 0, ch: m.champ ? 1 : void 0 };
   }
   near(x, z, r) {
     const L = [];
@@ -6107,7 +6596,7 @@ var Zone = class {
     }
     if (T && m.st !== "ret") {
       const home = Math.hypot(m.x - m.hx, m.z - m.hz), lim = m.K.boss ? 60 : 34;
-      if (home > lim && !m.rf || T.safe && this.id === "arkanum" || T.ef.stealth && !m.K.boss) {
+      if (home > lim && !m.rf || T.safe && this.type === "wild" || T.ef.stealth && !m.K.boss) {
         m.st = "ret";
         m.thr.clear();
         m.dmgBy.clear();
@@ -6152,7 +6641,20 @@ var Zone = class {
         go = true;
       }
       if (e.root) go = false;
-      const v = k.sp * slow * (m.rage ? 1.2 : 1);
+      if (m.af && m.af.haunt && d > 6.5 && !e.root && this.S.now > (m.hnT || 0)) {
+        m.hnT = this.S.now + 4.5;
+        const T1 = this.target(m);
+        if (T1) {
+          const a2 = Math.atan2(m.x - T1.x, m.z - T1.z), X = T1.x + Math.sin(a2) * 1.8, Z2 = T1.z + Math.cos(a2) * 1.8;
+          if (freeAt(this.world, X, Z2)) {
+            this.castNear(m, 60, { t: "mjump", m: m.id, x: +X.toFixed(1), z: +Z2.toFixed(1) });
+            m.x = X;
+            m.z = Z2;
+            m.cd = Math.max(m.cd, 0.5);
+          }
+        }
+      }
+      const v = k.sp * slow * (m.rage ? 1.2 : 1) * (m.af && m.af.fury ? 1.2 : 1);
       if (go) this.move(m, ma, Math.min(v * dt, Math.abs(d - stop) + 0.05), dt);
       else {
         m.spd = 0;
@@ -6233,9 +6735,11 @@ var Zone = class {
   }
   // ---------- приём врага: сначала замах с показом области, потом урон ----------
   windup(m, i, T) {
-    const a2 = m.K.atk[i], [sh, r, w, wd0, k, an, cd] = a2, o = a2[7], wind = Math.max(wd0, m.K.boss ? BAL.bossWind : BAL.mobWind);
+    const a2 = m.K.atk[i], [sh, r, w, wd0, k, an, cd] = a2, o = a2[7], DQ = this.dif || EASY, fu = m.af && m.af.fury ? 0.72 : 1, cb = m.K.boss && DQ.combo && (m.ph || 0) >= DQ.ph.length - 1 && !m.cmb && Math.random() < DQ.combo ? 1 : 0, wind = Math.max(wd0, m.K.boss ? BAL.bossWind : BAL.mobWind) * DQ.wind;
     m.cds[i] = cd * rnd(0.9, 1.2);
-    m.cd = wind + (m.K.boss ? rnd(0.75, 1.4) : rnd(0.7, 1.5)) * (m.rage ? 0.7 : 1);
+    m.cmb = cb;
+    if (cb) m.cds = m.cds.map((c, j) => j === i ? c : Math.min(c, 0.2));
+    m.cd = wind + (cb ? 0.12 : (m.K.boss ? rnd(0.75, 1.4) : rnd(0.7, 1.5)) * (m.rage ? 0.7 : 1) * DQ.rest * fu);
     m.yaw = Math.atan2(T.x - m.x, T.z - m.z);
     const W2 = { i, sh, r, w, k, t: wind * (m.rage ? 0.9 : 1), x: m.x, z: m.z, yaw: m.yaw, dash: o && o.dash };
     const msg = { t: "ma", m: m.id, i, y: +m.yaw.toFixed(2), w: +W2.t.toFixed(2), x: +m.x.toFixed(2), z: +m.z.toFixed(2) };
@@ -6263,6 +6767,7 @@ var Zone = class {
       W2.fl = d / 16;
     }
     m.wind = W2;
+    (this.shown = this.shown || {})[m.kind + "." + i] = [this.S.now, m.x, m.z];
     this.castNear(m, 70, msg);
   }
   resolve(m, w) {
@@ -6308,13 +6813,14 @@ var Zone = class {
         for (const p of L.slice(0, 1)) q.thr.set(p, 5);
       }
     } else if (w.sh === "heal") {
-      m.hp = Math.min(m.hpMax, m.hp + m.hpMax * w.k);
-      this.castNear(m, 70, { t: "mheal", m: m.id, v: Math.round(m.hpMax * w.k) });
+      const hv = m.hpMax * w.k / (m.K.boss && this.dif ? this.dif.bhp * 1.4 : 1);
+      m.hp = Math.min(m.hpMax, m.hp + hv);
+      this.castNear(m, 70, { t: "mheal", m: m.id, v: Math.round(hv) });
     }
   }
   hitPlayer(p, m, dmg, sh, wi) {
     if (p.c.lvl < 10) dmg *= 0.6 + p.c.lvl * 0.04;
-    const S3 = this.S;
+    const S3 = this.S, DQ = this.dif || EASY;
     if (p.dead || p.zone !== this || p.safe) return;
     const now = S3.now;
     if (p.lastHit && p.lastHit[0] === m.id && now - p.lastHit[1] < 0.12) return;
@@ -6329,11 +6835,13 @@ var Zone = class {
     if (!m.K.boss) {
       let n = 0;
       for (const q of this.mobs.values()) if (q.hp > 0 && q.st === "chase" && q.thr.has(p) && d2(q, p) < 16) n++;
-      dmg *= Math.max(BAL.crowdMin, 1 / (1 + BAL.crowd * Math.max(0, n - 1)));
+      dmg *= Math.max(DQ.cmin, 1 / (1 + DQ.crowd * Math.max(0, n - 1)));
     }
-    if (now - (p.hurtT || -9) < 0.5 && p.hurtBy !== m.id) dmg *= 0.45;
+    if (now - (p.hurtT || -9) < 0.5 && p.hurtBy !== m.id) dmg *= DQ.graze;
     p.hurtT = now;
     p.hurtBy = m.id;
+    if (p.mir && S3.mirrored(p, m, wi)) return;
+    if (m.ef && m.ef.known && m.ef.known.by === p) dmg *= 1 - m.ef.known.k;
     const tk = S3.takeK(p, m, wi);
     if (!tk) return;
     {
@@ -6363,7 +6871,7 @@ var Zone = class {
     }
     {
       const a2 = m.K && m.K.atk[wi], k = a2 ? a2[4] : 1, up = 1 + 0.12 * Math.max(0, m.lv - p.c.lvl - 1);
-      v = Math.min(v, p.cs.hp * (m.K.boss ? BAL.capBoss : m.elite || m.K.elite ? BAL.capElite : BAL.capMob) * Math.max(1, k) * up);
+      v = Math.min(v, p.cs.hp * (m.K.boss ? DQ.capB : m.elite || m.K.elite ? DQ.capE : DQ.capM) * Math.max(1, k) * up);
     }
     v = Math.max(1, Math.round(v));
     if (p.cs.b.thorn && m.hp > 0) this.hurt(m, p, Math.round(v * p.cs.b.thorn * 3), { dot: "thorn" });
@@ -6374,6 +6882,12 @@ var Zone = class {
     p.pain = Math.min(p.cs.hp * 1.5, (p.pain || 0) + v);
     if (ef.weakp) v *= 0.5;
     S3.castSeen(p, { t: "ph", p: p.id, v, m: m.id, hp: Math.max(0, Math.round(p.hp)) });
+    if (m.af && m.af.vamp && m.hp > 0) {
+      const g = Math.round(Math.max(0, Math.min(m.hpMax * (m.K.boss ? 0.012 : 0.07), v * 3, m.hpMax * (m.K.boss ? 0.15 : 0.6) - (m.vs || 0))));
+      m.vs = (m.vs || 0) + g;
+      m.hp = Math.min(m.hpMax, m.hp + g);
+      this.castNear(m, 60, { t: "mheal", m: m.id, v: g });
+    }
     if (p.hp <= 0) S3.die(p, m);
     else p.dirtyV = 1;
   }
@@ -6398,6 +6912,7 @@ var Zone = class {
       m.thr.set(p, (m.thr.get(p) || 0) + v * (p.cls === "warden" || p.cs.W.block ? 2.2 : 1));
       p.combat = S3.now;
     }
+    if (m.af && m.af.armor && !(m.brk > S3.now)) v = Math.max(1, Math.round(v * (m.K.boss ? 0.78 : 0.6)));
     m.hp -= v;
     if (m.st === "idle") m.st = "chase";
     if (p) {
@@ -6416,10 +6931,7 @@ var Zone = class {
     if (p && !o.dot && !m.wind && !m.K.boss) m.cd = Math.max(m.cd, 0.22);
     this.castNear(m, 60, { t: "mh", m: m.id, v, by: p ? p.id : 0, c: o.crit ? 1 : void 0, d: o.dot, o: m.hp > 0 ? this.poisePct(m) : void 0, h: o.big ? 1 : void 0 });
     if (m.hp <= 0) this.kill(m, p);
-    else if (m.K.boss) {
-      const bm = Math.floor(m.hp / m.hpMax * 10);
-      if (bm !== m.bm) m.bm = bm;
-    }
+    else if (m.K.boss) this.phase(m);
     return v;
   }
   effect(m, p, st, mul) {
@@ -6446,6 +6958,14 @@ var Zone = class {
     const S3 = this.S;
     m.hp = 0;
     m.stt = 5;
+    if (m.af) {
+      if (m.af.boom) this.danger(m, m.x, m.z, 3, 1.15, 1.4);
+      if (m.af.split) for (let i = 0; i < 2; i++) {
+        const q = this.spawn(m.kind, m.lv, m.x, m.z, { r: 1.6, scale: 0.5, dk: (this.dif || EASY).mob * 0.75, inst: m.inst, noscale: 1, noLoot: 1 }), T = this.target(m);
+        q.wr = 3;
+        if (T) q.thr.set(T, 5);
+      }
+    }
     this.castNear(m, 80, { t: "mk", m: m.id });
     this.mobs.delete(m.id);
     if (m.K.boss && this.type !== "inst") this.bossDown(m);
@@ -6530,18 +7050,19 @@ var Zone = class {
     this.cur = s2;
   }
   fill(s2) {
-    const I = this.I, n = this.partyN(), k = 1 + (n - 1) * 0.3, el = this.hard ? 1.6 : 1;
+    if (!this.I.tower) return this.fillHard(s2);
+    const I = this.I, n = this.partyN(), k = 1 + (n - 1) * 0.3, DQ = this.dif = difTower(this.stage + 1);
     this.go = 1;
     const lv = this.lv;
     for (const [m, c] of s2.m) {
       const cnt = MOBS3[m].boss ? c : Math.round(c * (1 + (n - 1) * 0.22));
       for (let i = 0; i < cnt; i++) {
-        const q = this.spawn(m, lv, s2.at[0], s2.at[1], { r: s2.r || 5, scale: (MOBS3[m].boss ? 1 + (n - 1) * 0.62 : k) * el * 0.9, dk: el > 1 ? 1.35 : 1, inst: 1, noscale: 1 });
+        const q = this.spawn(m, lv, s2.at[0], s2.at[1], { r: s2.r || 5, scale: MOBS3[m].boss ? (1 + (n - 1) * 0.62) * DQ.bhp : k * DQ.hp, dk: MOBS3[m].boss ? DQ.boss : DQ.mob, inst: 1, noscale: 1 });
         q.wr = 3;
       }
     }
     if (s2.boss) {
-      const q = this.spawn(s2.boss, lv + 1, s2.at[0], s2.at[1], { r: 0.5, scale: (1 + (n - 1) * 0.62) * el, dk: el > 1 ? 1.35 : 1, inst: 1, noscale: 1 });
+      const q = this.spawn(s2.boss, lv + 1, s2.at[0], s2.at[1], { r: 0.5, scale: (1 + (n - 1) * 0.62) * DQ.bhp, dk: DQ.boss, inst: 1, noscale: 1 });
       q.yaw = 0;
       this.bossId = q.id;
     }
@@ -6570,7 +7091,7 @@ var Zone = class {
     if (!s2) return;
     if (!this.go) {
       if (I_near(this, s2)) this.fill(s2);
-    } else if (![...this.mobs.values()].some((m) => m.inst)) {
+    } else if (this.diffTick(dt), !(this.res && this.res.length) && ![...this.mobs.values()].some((m) => m.inst)) {
       for (const m of [...this.mobs.values()]) this.mobs.delete(m.id);
       this.cur = null;
       this.wait = this.I.tower ? 3 : 1.6;
@@ -6600,12 +7121,12 @@ var Zone = class {
     this.S.board("tower");
   }
   done() {
-    const S3 = this.S, I = this.I, n = this.players.size, dp = Math.round(mobXP(this.lv) * 14 * (this.hard ? 1.7 : 1));
+    const S3 = this.S, I = this.I, n = this.players.size, dp = Math.round(mobXP(this.lv) * 14 * (this.hard ? 2.4 : 1.25));
     this.over = 45;
     this.cast({ t: "instdone", id: this.iid, time: Math.round(this.time), n: I.n, hard: this.hard });
     for (const p of this.players) {
-      S3.gain(p, dp, Math.round(mobCoin(this.lv) * 26 * (this.hard ? 1.7 : 1)));
-      S3.chest(p, this.lv, this.hard ? 4 : 2);
+      S3.gain(p, dp, Math.round(mobCoin(this.lv) * 26 * (this.hard ? 2.4 : 1.25)));
+      S3.chest(p, this.lv, this.hard ? 5 : 2);
       p.c.cnt.insts++;
       if (n === 1) p.c.cnt.soloInst = (p.c.cnt.soloInst || 0) + 1;
       p.c.style.inst++;
@@ -6619,7 +7140,7 @@ var Zone = class {
     }
   }
 };
-Object.assign(Zone.prototype, zoneFight);
+Object.assign(Zone.prototype, zoneFight, zoneDiff);
 var I_near = (Z2, s2) => {
   for (const p of Z2.players) if (!p.dead && Math.hypot(p.x - s2.at[0], p.z - s2.at[1]) < Math.max(9, (s2.r || 4) + 7)) return true;
   return false;
@@ -7548,6 +8069,10 @@ var social_default = {
       return say(this.o.guests ? "\u041C\u0438\u0440 \u043E\u0442\u043A\u0440\u044B\u0442 \u0438 \u0434\u043B\u044F \u0442\u0435\u0445, \u043A\u0442\u043E \u043D\u0435 \u043F\u0440\u043E\u0448\u0451\u043B \u0438\u0441\u0442\u043E\u0440\u0438\u044E. \u0417\u0430\u043A\u0440\u044B\u0442\u044C: /guests off" : "\u0412\u0445\u043E\u0434\u044F\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0438\u0435 \u0438\u0441\u0442\u043E\u0440\u0438\u044E. \u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432\u0441\u0435\u043C: /guests on");
     }
     if (k === "say") return this.all({ t: "sys", s: a2.join(" "), big: 1 });
+    if (k === "calm") {
+      for (const m of p.zone.mobs.values()) m.ef.halt = { t: 600, by: p };
+      return;
+    }
     if (k === "adapt") {
       for (const id of ADL) if (!a2[0] || id.startsWith(a2[0])) this.learnAd(p, id, 1);
       this.self(p, "kn", "cp");
@@ -7625,6 +8150,10 @@ var social_default = {
       p.y = 0;
       p.jump = this.now;
       return this.send(p, { t: "pos", x: p.x, z: p.z });
+    }
+    if (k === "hurt") {
+      for (const m of [...p.zone.mobs.values()]) if (Math.hypot(m.x - p.x, m.z - p.z) < 30) p.zone.hurt(m, p, Math.max(1, Math.round(m.hpMax * (+a2[0] || 0.1))), {});
+      return;
     }
     if (k === "clear") {
       for (const m of [...p.zone.mobs.values()]) if (p.zone.type === "inst" || Math.hypot(m.x - p.x, m.z - p.z) < 30) p.zone.hurt(m, p, 1e9, {});
@@ -8437,17 +8966,28 @@ var Server = class {
     };
     this.hub = Z2("n_market", "n_market", { type: "hub", safe: 1 });
     this.wild = Z2("arkanum", "arkanum", { type: "wild" });
-    this.wild.spawns = SPAWNS.map((s2) => ({ kind: s2[0], k: MOBS5[s2[0]], a: s2[1], b: s2[2], x: s2[3], z: s2[4], r: s2[5], n: s2[6], slow: MOBS5[s2[0]].elite || s2[6] === 1, L: [] }));
+    const spn = (L) => L.map((s2) => ({ kind: s2[0], k: MOBS5[s2[0]], a: s2[1], b: s2[2], x: s2[3], z: s2[4], r: s2[5], n: s2[6], slow: MOBS5[s2[0]].elite || s2[6] === 1, L: [] }));
     let nid = 1;
-    for (const [it, x, z, r, n] of NODES) for (let i = 0; i < n; i++) {
-      let X, Q2, g = 0;
-      do {
-        const a2 = rnd(6.28), q = Math.sqrt(Math.random()) * r;
-        X = x + Math.cos(a2) * q;
-        Q2 = z + Math.sin(a2) * q;
-      } while (!freeAt("arkanum", X, Q2) && ++g < 40);
-      this.wild.nodes.set(nid, { id: nid, it, x: +X.toFixed(1), z: +Q2.toFixed(1), up: 0, ax: x, az: z, r });
-      nid++;
+    const nds = (Z3, L) => {
+      for (const [it, x, z, r, n] of L) for (let i = 0; i < n; i++) {
+        let X, Q2, g = 0;
+        do {
+          const a2 = rnd(6.28), q = Math.sqrt(Math.random()) * r;
+          X = x + Math.cos(a2) * q;
+          Q2 = z + Math.sin(a2) * q;
+        } while (!freeAt(Z3.world, X, Q2) && ++g < 40);
+        Z3.nodes.set(nid, { id: nid, it, x: +X.toFixed(1), z: +Q2.toFixed(1), up: 0, ax: x, az: z, r });
+        nid++;
+      }
+    };
+    this.wild.spawns = spn(SPAWNS);
+    nds(this.wild, NODES);
+    this.lands = [this.wild];
+    for (const k in LANDS) {
+      const z = Z2(k, k, { type: "wild" });
+      z.spawns = spn(LANDS[k].spawns);
+      nds(z, LANDS[k].nodes);
+      this.lands.push(z);
     }
   }
   nid() {
@@ -8619,11 +9159,14 @@ var Server = class {
     this.all({ t: "event", e: { id, n: e.n, d: e.d, left: e.t } });
   }
   worldBoss(i) {
-    const W2 = WB[i ?? ri(0, WB.length - 1)];
-    if ([...this.wild.mobs.values()].some((m2) => m2.kind === W2.m)) return;
-    const m = this.wild.spawn(W2.m, W2.lv, W2.at[0], W2.at[1], { r: 4 });
+    const live = WB.map((w, j) => j).filter((j) => {
+      const z = this.zones.get(WB[j].z || "arkanum");
+      return z.players.size;
+    }), W2 = WB[i ?? (live.length ? live[ri(0, live.length - 1)] : ri(0, WB.length - 1))], ZW = this.zones.get(W2.z || "arkanum");
+    if ([...ZW.mobs.values()].some((m2) => m2.kind === W2.m)) return;
+    const m = ZW.spawn(W2.m, W2.lv, W2.at[0], W2.at[1], { r: 4 });
     m.wr = 12;
-    this.all({ t: "sys", s: W2.n + "! \u041C\u0438\u0440\u043E\u0432\u043E\u0439 \u0431\u043E\u0441\u0441, " + W2.lv + " \u0443\u0440\u043E\u0432\u0435\u043D\u044C.", big: 1, at: W2.at });
+    this.all({ t: "sys", s: W2.n + "! \u041C\u0438\u0440\u043E\u0432\u043E\u0439 \u0431\u043E\u0441\u0441, " + W2.lv + " \u0443\u0440\u043E\u0432\u0435\u043D\u044C.", big: 1, at: W2.at, z: ZW.id });
   }
   // ---------- связь ----------
   connect(ws, q) {
@@ -8823,8 +9366,8 @@ var Server = class {
     if (this.taint) this.send(p, { t: "taint", o: { n: this.taint.n, x: this.taint.x, z: this.taint.z, r: this.taint.r, left: Math.round(this.taint.end - this.now) } });
     this.send(p, { t: "outs", L: this.outInfo() });
     p.dirtyR = 1;
-    const back = c.z === "arkanum";
-    this.toZone(p, back ? this.wild : this.hub, back ? [c.x, c.zz] : null);
+    const bz = this.lands.find((z) => z.id === c.z), back = bz && Number.isFinite(c.x) && Number.isFinite(c.zz);
+    this.toZone(p, back ? bz : this.hub, back ? [c.x, c.zz] : null);
   }
   daily(p) {
     const c = p.c, d = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
@@ -8838,8 +9381,8 @@ var Server = class {
     c.dq = [...DAILY].sort(() => Math.random() - 0.5).slice(0, 3).map((q) => {
       let [n, k, a2, t] = q;
       if (k === "kill") {
-        const L = SPAWNS.filter((s2) => Math.abs(s2[1] - c.lvl) < 5 && s2[6] > 3);
-        a2 = (pick(L) || SPAWNS[0])[0];
+        const L = ALLSP.filter((s2) => Math.abs((s2[1] + s2[2]) / 2 - c.lvl) < 5 && s2[6] > 3);
+        a2 = (pick(L) || ALLSP.filter((s2) => s2[6] > 3).sort((q2, w) => Math.abs(q2[2] - c.lvl) - Math.abs(w[2] - c.lvl))[0])[0];
       }
       return { n, k, a: a2, t, v: 0 };
     });
@@ -8920,7 +9463,7 @@ var Server = class {
     p.ready = false;
     p.casts.clear();
     p.ef.stealth = void 0;
-    const d = Z2.world === "n_market" ? [rnd(-3, 3), 26 + rnd(-2, 2)] : Z2.world === "arkanum" ? [rnd(-2, 2), -55] : [0, 0];
+    const d = Z2.world === "n_market" ? [rnd(-3, 3), 26 + rnd(-2, 2)] : Z2.world === "arkanum" ? [rnd(-2, 2), -55] : LANDS[Z2.world] ? LANDS[Z2.world].tele.at : [0, 0];
     const q = at || (Z2.I ? Z2.I.in : d);
     p.x = q[0] + (at ? 0 : rnd(-0.8, 0.8));
     p.z = q[1];
@@ -8944,11 +9487,13 @@ var Server = class {
   }
   m_go(p, m) {
     if (p.zone.type === "inst") return this.leaveInst(p);
-    if (p.dead || this.now - (p.combat || 0) < 6 && !p.zone.safe) return this.err(p, "\u041D\u0435 \u0432\u043E \u0432\u0440\u0435\u043C\u044F \u0431\u043E\u044F");
-    const T = TELE[m.to];
+    if (p.dead || this.now - (p.combat || 0) < 6 && !p.zone.safe && !p.safe) return this.err(p, "\u041D\u0435 \u0432\u043E \u0432\u0440\u0435\u043C\u044F \u0431\u043E\u044F");
+    const rd = ROAD[m.to];
+    if (rd && (p.zone.id !== rd.from || Math.hypot(p.x - rd.p[0], p.z - rd.p[1]) > 9)) return;
+    const T = rd || TELE[m.to];
     if (!T) return;
     if (T.lv > p.c.lvl) return this.err(p, "\u041D\u0443\u0436\u0435\u043D " + T.lv + " \u0443\u0440\u043E\u0432\u0435\u043D\u044C");
-    if (T.c && !p.zone.safe) return;
+    if (T.c && !p.zone.safe && !p.safe) return this.err(p, "\u041F\u043E\u0440\u0442\u0430\u043B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442 \u0438\u0437 \u0433\u043E\u0440\u043E\u0434\u0430, \u0441 \u0440\u044B\u043D\u043A\u0430 \u0438\u043B\u0438 \u0441\u043E \u0441\u0442\u043E\u044F\u043D\u043A\u0438");
     if (T.c) {
       if (p.c.coins < T.c) return this.err(p, "\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043C\u043E\u043D\u0435\u0442");
       p.c.coins -= T.c;
@@ -8993,8 +9538,8 @@ var Server = class {
       }
       if (this.now - p.dg > 0.75) p.f &= ~F2.dodge;
     } else if (p.dg && this.now - p.dg > 0.3) p.dg = 0;
-    if (p.zone.world === "arkanum") {
-      p.safe = p.z > -63 && Math.abs(p.x) < 64 || Math.hypot(p.x + 98, p.z + 196) < 24 || Math.hypot(p.x - 150, p.z + 226) < 16;
+    if (p.zone.type === "wild") {
+      p.safe = safeAt(p.zone.id, p.x, p.z);
       this.goCheck(p);
     }
   }
@@ -9177,7 +9722,7 @@ var Server = class {
   land(p, m, mul, o = {}) {
     const cs2 = p.cs;
     const b0 = cs2.b;
-    let c = cs2.crit + this.buffOf(p, "crit") + (o.crit || 0) + this.rb(p, "crit");
+    let c = cs2.crit + this.buffOf(p, "crit") + (o.crit || 0) + this.rb(p, "crit") + (m.ef && m.ef.known && m.ef.known.by === p ? m.ef.known.c : 0);
     if (b0.firstcrit && m.hp >= m.hpMax * 0.999) c = 1;
     if (p.sure) {
       if (p.sure > this.now) {
@@ -9231,7 +9776,7 @@ var Server = class {
   }
   mobsOf(p, L, r) {
     const o = [];
-    if (!Array.isArray(L) || p.safe && p.zone.id === "arkanum") return o;
+    if (!Array.isArray(L) || p.safe && p.zone.type === "wild") return o;
     for (const id of L.slice(0, 24)) {
       const m = p.zone.mobs.get(id);
       if (m && m.hp > 0 && d2(p, m) < r + m.K.rad + 2.2) o.push(m);
@@ -9248,7 +9793,7 @@ var Server = class {
     if (a2.duel && a2.duel === b.duel && a2.duel.on) return true;
     if (a2.party && a2.party === b.party) return false;
     if (a2.zone.safe) return this.inRing(a2) && this.inRing(b);
-    if (a2.zone.id !== "arkanum" || a2.safe || b.safe) return false;
+    if (a2.zone.type !== "wild" || a2.safe || b.safe) return false;
     return !!(a2.c.free && b.c.free) || !!(this.atWar && this.atWar(a2, b));
   }
   inRing(p) {
@@ -9310,8 +9855,9 @@ var Server = class {
     if (!skillKnown(c, id)) return;
     const kk = c.sk[id] || { r: 1, v: 0 }, s2 = skill(id, kk.v, kk.r, p.cs.b);
     const cdr = 1 - Math.min(0.55, p.cs.b.cdr + this.buffOf(p, "cdr") + this.rb(p, "cdr")), cd = p.cdT[id] || (p.cdT[id] = { n: 0, t: 0 });
-    if (cd.t > now + 0.25) return this.send(p, { t: "nocast", s: id, cd: +(cd.t - now).toFixed(1) });
-    const pf = p.cs.b.peakfree && p.path && p.rs >= this.rsMax(p) - 0.5, mpC = pf ? 0 : s2.mp;
+    const fr = this.freeAd(p, s2, 1);
+    if (!fr && cd.t > now + 0.25) return this.send(p, { t: "nocast", s: id, cd: +(cd.t - now).toFixed(1) });
+    const pf = p.cs.b.peakfree && p.path && p.rs >= this.rsMax(p) - 0.5, mpC = pf || fr ? 0 : s2.mp;
     if (p.mp < mpC) return this.send(p, { t: "nocast", s: id, mp: 1 });
     const rc = p.free1 || !p.path ? 0 : s2.rc || 0;
     if ((p.rs || 0) < rc) return this.send(p, { t: "nocast", s: id, rs: 1 });
@@ -9324,7 +9870,7 @@ var Server = class {
       cd.w = now + 5;
       cd.n = 1;
     } else if (s2.charges && cd.w > now && cd.n < s2.charges - 1) cd.n++;
-    else {
+    else if (!fr) {
       cd.t = now + s2.cd * cdr;
       cd.n = 0;
       cd.w = 0;
@@ -9332,10 +9878,10 @@ var Server = class {
       if (mpC) this.temper(p, "vein", mpC / p.cs.mp * 2.2);
     }
     p.dirtyV = 1;
-    let rk = 1;
+    let rk = fr || 1;
     if (p.path && (s2.rc || s2.ra)) {
       const all = s2.ra ? Math.max(rc, p.rs || 0) : rc;
-      if (s2.ra) rk = 1 + s2.ra * (p.free1 && !p.rs ? 0.3 : (p.rs || 0) / 100);
+      if (s2.ra) rk *= 1 + s2.ra * (p.free1 && !p.rs ? 0.3 : (p.rs || 0) / 100);
       if (p.free1) {
         p.free1 = 0;
         if (s2.ra) this.rsAdd(p, -(p.rs || 0) * 0.5);
@@ -9365,7 +9911,7 @@ var Server = class {
     p.casts.set(cid, { s: s2, t: now, mx: maxHits(s2), h: /* @__PURE__ */ new Map(), end: now + Math.max(4, (s2.dur || 0) + (s2.t && s2.ty === "orbit" ? s2.t : 0) + 3), dice: s2.dice ? rnd(0.5, s2.dice > 1 ? s2.dice : 8) : 1, rk, dbl: p.cs.b.thirdcast && p.castN % 3 === 0, pain: s2.pain ? p.pain || 0 : 0 });
     if (s2.pain) p.pain = 0;
     for (const [k, q] of p.casts) if (q.end < now) p.casts.delete(k);
-    this.send(p, { t: "ok", s: id, c: cid, cd: s2.charges && cd.w > now && cd.n ? 0 : +(s2.cd * cdr).toFixed(2) });
+    this.send(p, { t: "ok", s: id, c: cid, fr: fr ? 1 : void 0, cd: fr ? 0 : s2.charges && cd.w > now && cd.n ? 0 : +(s2.cd * cdr).toFixed(2) });
     const gid = s2.ty === "grab" ? this.grab(p, s2, cid, m) : 0;
     if (s2.ty === "grab" && !gid) p.inv = now + s2.n * s2.dt * 0.6;
     const x = clamp(+m.x || p.x, p.x - 30, p.x + 30), z = clamp(+m.z || p.z, p.z - 30, p.z + 30);
@@ -9373,7 +9919,7 @@ var Server = class {
       const o = JSON.stringify({ t: "cast", p: p.id, s: id, v: kk.v, y: +(+m.y || 0).toFixed(2), x: +x.toFixed(1), z: +z.toFixed(1), g: s2.ty === "grab" ? gid || void 0 : void 0, a: p.cs.b.area ? +p.cs.b.area.toFixed(2) : void 0, pk: p.cs.b.petk || void 0 });
       for (const q of p.zone.players) if (q !== p && q.seen.has(p.id)) q.raw(o);
     }
-    if (s2.cost) {
+    if (s2.cost && !fr) {
       p.hp = Math.max(1, p.hp - p.cs.hp * s2.cost);
     }
     if (s2.inv && s2.ty !== "ad") p.inv = now + 1.2;
@@ -9410,6 +9956,7 @@ var Server = class {
       }
     }
     if (s2.ty === "ad") this.castAd(p, s2, now);
+    else if (s2.gen || ["study", "mirror", "weak", "sign"].includes(s2.ty)) this.castGen(p, s2, now, m);
     if (s2.ty === "guard") {
       p.guard = { t: now + s2.t, k: s2.k, ret: s2.ret };
       if (s2.party) {
@@ -9922,7 +10469,7 @@ var Server = class {
     this.self(p, "inv", "eq", "coins");
   }
   m_craft(p, m) {
-    const R = RECIPES.find((r) => r.id === m.id && r.by === m.by), n = clamp(m.n | 0 || 1, 1, 10);
+    const R = RECIPES.find((r) => r.id === m.id && r.by === m.by && (r.k || "") === (m.k || "")), n = clamp(m.n | 0 || 1, 1, 10);
     if (!R || R.lv > p.c.lvl) return;
     for (const i in R.need) if (this.cnt(p, i) < R.need[i] * n) return this.err(p, "\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442: " + ITEMS6[i].n.toLowerCase());
     for (const i in R.need) this.take(p, i, R.need[i] * n);
@@ -9954,7 +10501,7 @@ var Server = class {
         const a2 = rnd(6.28), r = Math.sqrt(Math.random()) * n.r;
         X = n.ax + Math.cos(a2) * r;
         Q2 = n.az + Math.sin(a2) * r;
-      } while (!freeAt("arkanum", X, Q2) && ++g < 40);
+      } while (!freeAt(Z2.world, X, Q2) && ++g < 40);
       n.x = +X.toFixed(1);
       n.z = +Q2.toFixed(1);
       n.up = 0;
@@ -10029,7 +10576,7 @@ var Server = class {
     this.send(p, { t: "boards", b: this.db.meta.boards, clans: Object.values(this.db.meta.clans).sort((a2, b) => b.lvl - a2.lvl || b.pt - a2.pt).slice(0, 30).map((k) => [k.id, k.n, k.tag, k.lvl, k.m.length, k.col, k.em, k.wins || 0]) });
   }
 };
-var TELE = { market: { z: "n_market", at: null, lv: 1 }, city: { z: "arkanum", at: [0, 16], lv: 1 }, gate: { z: "arkanum", at: [0, -60], lv: 1 }, village: { z: "arkanum", at: [-99, -186], lv: 5, c: 8 }, swamp: { z: "arkanum", at: [7, -170], lv: 7, c: 8 }, road: { z: "arkanum", at: [84, -152], lv: 12, c: 15 }, dol: { z: "arkanum", at: [146, -211], lv: 17, c: 25 } };
+var ALLSP = [...SPAWNS, ...Object.values(LANDS).flatMap((l) => l.spawns)];
 var HEX2 = /^#[0-9a-f]{6}$/i;
 function cleanLook(L) {
   L = L || {};
