@@ -605,14 +605,14 @@
     _cache[message] = true;
     console.warn(message);
   }
-  function probeAsync(gl2, sync, interval) {
+  function probeAsync(gl4, sync, interval) {
     return new Promise(function(resolve, reject) {
       function probe2() {
-        switch (gl2.clientWaitSync(sync, gl2.SYNC_FLUSH_COMMANDS_BIT, 0)) {
-          case gl2.WAIT_FAILED:
+        switch (gl4.clientWaitSync(sync, gl4.SYNC_FLUSH_COMMANDS_BIT, 0)) {
+          case gl4.WAIT_FAILED:
             reject();
             break;
-          case gl2.TIMEOUT_EXPIRED:
+          case gl4.TIMEOUT_EXPIRED:
             setTimeout(probe2, interval);
             break;
           default:
@@ -901,37 +901,37 @@
       }
     };
   }
-  function WebGLAttributes(gl2) {
+  function WebGLAttributes(gl4) {
     const buffers = /* @__PURE__ */ new WeakMap();
     function createBuffer(attribute, bufferType) {
       const array2 = attribute.array;
       const usage = attribute.usage;
       const size = array2.byteLength;
-      const buffer = gl2.createBuffer();
-      gl2.bindBuffer(bufferType, buffer);
-      gl2.bufferData(bufferType, array2, usage);
+      const buffer = gl4.createBuffer();
+      gl4.bindBuffer(bufferType, buffer);
+      gl4.bufferData(bufferType, array2, usage);
       attribute.onUploadCallback();
       let type;
       if (array2 instanceof Float32Array) {
-        type = gl2.FLOAT;
+        type = gl4.FLOAT;
       } else if (array2 instanceof Uint16Array) {
         if (attribute.isFloat16BufferAttribute) {
-          type = gl2.HALF_FLOAT;
+          type = gl4.HALF_FLOAT;
         } else {
-          type = gl2.UNSIGNED_SHORT;
+          type = gl4.UNSIGNED_SHORT;
         }
       } else if (array2 instanceof Int16Array) {
-        type = gl2.SHORT;
+        type = gl4.SHORT;
       } else if (array2 instanceof Uint32Array) {
-        type = gl2.UNSIGNED_INT;
+        type = gl4.UNSIGNED_INT;
       } else if (array2 instanceof Int32Array) {
-        type = gl2.INT;
+        type = gl4.INT;
       } else if (array2 instanceof Int8Array) {
-        type = gl2.BYTE;
+        type = gl4.BYTE;
       } else if (array2 instanceof Uint8Array) {
-        type = gl2.UNSIGNED_BYTE;
+        type = gl4.UNSIGNED_BYTE;
       } else if (array2 instanceof Uint8ClampedArray) {
-        type = gl2.UNSIGNED_BYTE;
+        type = gl4.UNSIGNED_BYTE;
       } else {
         throw new Error("THREE.WebGLAttributes: Unsupported buffer data format: " + array2);
       }
@@ -946,9 +946,9 @@
     function updateBuffer(buffer, attribute, bufferType) {
       const array2 = attribute.array;
       const updateRanges = attribute.updateRanges;
-      gl2.bindBuffer(bufferType, buffer);
+      gl4.bindBuffer(bufferType, buffer);
       if (updateRanges.length === 0) {
-        gl2.bufferSubData(bufferType, 0, array2);
+        gl4.bufferSubData(bufferType, 0, array2);
       } else {
         updateRanges.sort((a, b) => a.start - b.start);
         let mergeIndex = 0;
@@ -968,7 +968,7 @@
         updateRanges.length = mergeIndex + 1;
         for (let i = 0, l = updateRanges.length; i < l; i++) {
           const range = updateRanges[i];
-          gl2.bufferSubData(
+          gl4.bufferSubData(
             bufferType,
             range.start * array2.BYTES_PER_ELEMENT,
             array2,
@@ -988,7 +988,7 @@
       if (attribute.isInterleavedBufferAttribute) attribute = attribute.data;
       const data = buffers.get(attribute);
       if (data) {
-        gl2.deleteBuffer(data.buffer);
+        gl4.deleteBuffer(data.buffer);
         buffers.delete(attribute);
       }
     }
@@ -1176,8 +1176,8 @@
       addToRenderList
     };
   }
-  function WebGLBindingStates(gl2, attributes) {
-    const maxVertexAttributes = gl2.getParameter(gl2.MAX_VERTEX_ATTRIBS);
+  function WebGLBindingStates(gl4, attributes) {
+    const maxVertexAttributes = gl4.getParameter(gl4.MAX_VERTEX_ATTRIBS);
     const bindingStates = {};
     const defaultState = createBindingState(null);
     let currentState = defaultState;
@@ -1192,24 +1192,24 @@
       updateBuffers = needsUpdate(object, geometry, program, index);
       if (updateBuffers) saveCache(object, geometry, program, index);
       if (index !== null) {
-        attributes.update(index, gl2.ELEMENT_ARRAY_BUFFER);
+        attributes.update(index, gl4.ELEMENT_ARRAY_BUFFER);
       }
       if (updateBuffers || forceUpdate) {
         forceUpdate = false;
         setupVertexAttributes(object, material, program, geometry);
         if (index !== null) {
-          gl2.bindBuffer(gl2.ELEMENT_ARRAY_BUFFER, attributes.get(index).buffer);
+          gl4.bindBuffer(gl4.ELEMENT_ARRAY_BUFFER, attributes.get(index).buffer);
         }
       }
     }
     function createVertexArrayObject() {
-      return gl2.createVertexArray();
+      return gl4.createVertexArray();
     }
     function bindVertexArrayObject(vao) {
-      return gl2.bindVertexArray(vao);
+      return gl4.bindVertexArray(vao);
     }
     function deleteVertexArrayObject(vao) {
-      return gl2.deleteVertexArray(vao);
+      return gl4.deleteVertexArray(vao);
     }
     function getBindingState(geometry, program, material) {
       const wireframe = material.wireframe === true;
@@ -1317,11 +1317,11 @@
       const attributeDivisors = currentState.attributeDivisors;
       newAttributes[attribute] = 1;
       if (enabledAttributes[attribute] === 0) {
-        gl2.enableVertexAttribArray(attribute);
+        gl4.enableVertexAttribArray(attribute);
         enabledAttributes[attribute] = 1;
       }
       if (attributeDivisors[attribute] !== meshPerAttribute) {
-        gl2.vertexAttribDivisor(attribute, meshPerAttribute);
+        gl4.vertexAttribDivisor(attribute, meshPerAttribute);
         attributeDivisors[attribute] = meshPerAttribute;
       }
     }
@@ -1330,16 +1330,16 @@
       const enabledAttributes = currentState.enabledAttributes;
       for (let i = 0, il = enabledAttributes.length; i < il; i++) {
         if (enabledAttributes[i] !== newAttributes[i]) {
-          gl2.disableVertexAttribArray(i);
+          gl4.disableVertexAttribArray(i);
           enabledAttributes[i] = 0;
         }
       }
     }
     function vertexAttribPointer(index, size, type, normalized, stride, offset, integer) {
       if (integer === true) {
-        gl2.vertexAttribIPointer(index, size, type, stride, offset);
+        gl4.vertexAttribIPointer(index, size, type, stride, offset);
       } else {
-        gl2.vertexAttribPointer(index, size, type, normalized, stride, offset);
+        gl4.vertexAttribPointer(index, size, type, normalized, stride, offset);
       }
     }
     function setupVertexAttributes(object, material, program, geometry) {
@@ -1363,7 +1363,7 @@
             const buffer = attribute.buffer;
             const type = attribute.type;
             const bytesPerElement = attribute.bytesPerElement;
-            const integer = type === gl2.INT || type === gl2.UNSIGNED_INT || geometryAttribute.gpuType === IntType;
+            const integer = type === gl4.INT || type === gl4.UNSIGNED_INT || geometryAttribute.gpuType === IntType;
             if (geometryAttribute.isInterleavedBufferAttribute) {
               const data = geometryAttribute.data;
               const stride = data.stride;
@@ -1380,7 +1380,7 @@
                   enableAttribute(programAttribute.location + i);
                 }
               }
-              gl2.bindBuffer(gl2.ARRAY_BUFFER, buffer);
+              gl4.bindBuffer(gl4.ARRAY_BUFFER, buffer);
               for (let i = 0; i < programAttribute.locationSize; i++) {
                 vertexAttribPointer(
                   programAttribute.location + i,
@@ -1405,7 +1405,7 @@
                   enableAttribute(programAttribute.location + i);
                 }
               }
-              gl2.bindBuffer(gl2.ARRAY_BUFFER, buffer);
+              gl4.bindBuffer(gl4.ARRAY_BUFFER, buffer);
               for (let i = 0; i < programAttribute.locationSize; i++) {
                 vertexAttribPointer(
                   programAttribute.location + i,
@@ -1423,16 +1423,16 @@
             if (value !== void 0) {
               switch (value.length) {
                 case 2:
-                  gl2.vertexAttrib2fv(programAttribute.location, value);
+                  gl4.vertexAttrib2fv(programAttribute.location, value);
                   break;
                 case 3:
-                  gl2.vertexAttrib3fv(programAttribute.location, value);
+                  gl4.vertexAttrib3fv(programAttribute.location, value);
                   break;
                 case 4:
-                  gl2.vertexAttrib4fv(programAttribute.location, value);
+                  gl4.vertexAttrib4fv(programAttribute.location, value);
                   break;
                 default:
-                  gl2.vertexAttrib1fv(programAttribute.location, value);
+                  gl4.vertexAttrib1fv(programAttribute.location, value);
               }
             }
           }
@@ -1504,18 +1504,18 @@
       disableUnusedAttributes
     };
   }
-  function WebGLBufferRenderer(gl2, extensions, info2) {
+  function WebGLBufferRenderer(gl4, extensions, info2) {
     let mode;
     function setMode(value) {
       mode = value;
     }
     function render(start, count) {
-      gl2.drawArrays(mode, start, count);
+      gl4.drawArrays(mode, start, count);
       info2.update(count, mode, 1);
     }
     function renderInstances(start, count, primcount) {
       if (primcount === 0) return;
-      gl2.drawArraysInstanced(mode, start, count, primcount);
+      gl4.drawArraysInstanced(mode, start, count, primcount);
       info2.update(count, mode, primcount);
     }
     function renderMultiDraw(starts, counts, drawCount) {
@@ -1550,27 +1550,27 @@
     this.renderMultiDraw = renderMultiDraw;
     this.renderMultiDrawInstances = renderMultiDrawInstances;
   }
-  function WebGLCapabilities(gl2, extensions, parameters, utils) {
+  function WebGLCapabilities(gl4, extensions, parameters, utils) {
     let maxAnisotropy;
     function getMaxAnisotropy() {
       if (maxAnisotropy !== void 0) return maxAnisotropy;
       if (extensions.has("EXT_texture_filter_anisotropic") === true) {
         const extension = extensions.get("EXT_texture_filter_anisotropic");
-        maxAnisotropy = gl2.getParameter(extension.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+        maxAnisotropy = gl4.getParameter(extension.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
       } else {
         maxAnisotropy = 0;
       }
       return maxAnisotropy;
     }
     function textureFormatReadable(textureFormat) {
-      if (textureFormat !== RGBAFormat && utils.convert(textureFormat) !== gl2.getParameter(gl2.IMPLEMENTATION_COLOR_READ_FORMAT)) {
+      if (textureFormat !== RGBAFormat && utils.convert(textureFormat) !== gl4.getParameter(gl4.IMPLEMENTATION_COLOR_READ_FORMAT)) {
         return false;
       }
       return true;
     }
     function textureTypeReadable(textureType) {
       const halfFloatSupportedByExt = textureType === HalfFloatType && (extensions.has("EXT_color_buffer_half_float") || extensions.has("EXT_color_buffer_float"));
-      if (textureType !== UnsignedByteType && utils.convert(textureType) !== gl2.getParameter(gl2.IMPLEMENTATION_COLOR_READ_TYPE) && // Edge and Chrome Mac < 52 (#9513)
+      if (textureType !== UnsignedByteType && utils.convert(textureType) !== gl4.getParameter(gl4.IMPLEMENTATION_COLOR_READ_TYPE) && // Edge and Chrome Mac < 52 (#9513)
       textureType !== FloatType && !halfFloatSupportedByExt) {
         return false;
       }
@@ -1578,13 +1578,13 @@
     }
     function getMaxPrecision(precision2) {
       if (precision2 === "highp") {
-        if (gl2.getShaderPrecisionFormat(gl2.VERTEX_SHADER, gl2.HIGH_FLOAT).precision > 0 && gl2.getShaderPrecisionFormat(gl2.FRAGMENT_SHADER, gl2.HIGH_FLOAT).precision > 0) {
+        if (gl4.getShaderPrecisionFormat(gl4.VERTEX_SHADER, gl4.HIGH_FLOAT).precision > 0 && gl4.getShaderPrecisionFormat(gl4.FRAGMENT_SHADER, gl4.HIGH_FLOAT).precision > 0) {
           return "highp";
         }
         precision2 = "mediump";
       }
       if (precision2 === "mediump") {
-        if (gl2.getShaderPrecisionFormat(gl2.VERTEX_SHADER, gl2.MEDIUM_FLOAT).precision > 0 && gl2.getShaderPrecisionFormat(gl2.FRAGMENT_SHADER, gl2.MEDIUM_FLOAT).precision > 0) {
+        if (gl4.getShaderPrecisionFormat(gl4.VERTEX_SHADER, gl4.MEDIUM_FLOAT).precision > 0 && gl4.getShaderPrecisionFormat(gl4.FRAGMENT_SHADER, gl4.MEDIUM_FLOAT).precision > 0) {
           return "mediump";
         }
       }
@@ -1598,16 +1598,16 @@
     }
     const logarithmicDepthBuffer = parameters.logarithmicDepthBuffer === true;
     const reverseDepthBuffer = parameters.reverseDepthBuffer === true && extensions.has("EXT_clip_control");
-    const maxTextures = gl2.getParameter(gl2.MAX_TEXTURE_IMAGE_UNITS);
-    const maxVertexTextures = gl2.getParameter(gl2.MAX_VERTEX_TEXTURE_IMAGE_UNITS);
-    const maxTextureSize = gl2.getParameter(gl2.MAX_TEXTURE_SIZE);
-    const maxCubemapSize = gl2.getParameter(gl2.MAX_CUBE_MAP_TEXTURE_SIZE);
-    const maxAttributes = gl2.getParameter(gl2.MAX_VERTEX_ATTRIBS);
-    const maxVertexUniforms = gl2.getParameter(gl2.MAX_VERTEX_UNIFORM_VECTORS);
-    const maxVaryings = gl2.getParameter(gl2.MAX_VARYING_VECTORS);
-    const maxFragmentUniforms = gl2.getParameter(gl2.MAX_FRAGMENT_UNIFORM_VECTORS);
+    const maxTextures = gl4.getParameter(gl4.MAX_TEXTURE_IMAGE_UNITS);
+    const maxVertexTextures = gl4.getParameter(gl4.MAX_VERTEX_TEXTURE_IMAGE_UNITS);
+    const maxTextureSize = gl4.getParameter(gl4.MAX_TEXTURE_SIZE);
+    const maxCubemapSize = gl4.getParameter(gl4.MAX_CUBE_MAP_TEXTURE_SIZE);
+    const maxAttributes = gl4.getParameter(gl4.MAX_VERTEX_ATTRIBS);
+    const maxVertexUniforms = gl4.getParameter(gl4.MAX_VERTEX_UNIFORM_VECTORS);
+    const maxVaryings = gl4.getParameter(gl4.MAX_VARYING_VECTORS);
+    const maxFragmentUniforms = gl4.getParameter(gl4.MAX_FRAGMENT_UNIFORM_VECTORS);
     const vertexTextures = maxVertexTextures > 0;
-    const maxSamples = gl2.getParameter(gl2.MAX_SAMPLES);
+    const maxSamples = gl4.getParameter(gl4.MAX_SAMPLES);
     return {
       isWebGL2: true,
       // keeping this for backwards compatibility
@@ -1637,12 +1637,12 @@
     this.uniform = uniform;
     this.numPlanes = 0;
     this.numIntersection = 0;
-    this.init = function(planes, enableLocalClipping) {
-      const enabled = planes.length !== 0 || enableLocalClipping || // enable state of previous frame - the clipping code has to
+    this.init = function(planes2, enableLocalClipping) {
+      const enabled = planes2.length !== 0 || enableLocalClipping || // enable state of previous frame - the clipping code has to
       // run another frame in order to reset the state:
       numGlobalPlanes !== 0 || localClippingEnabled;
       localClippingEnabled = enableLocalClipping;
-      numGlobalPlanes = planes.length;
+      numGlobalPlanes = planes2.length;
       return enabled;
     };
     this.beginShadows = function() {
@@ -1652,13 +1652,13 @@
     this.endShadows = function() {
       renderingShadows = false;
     };
-    this.setGlobalState = function(planes, camera2) {
-      globalState = projectPlanes(planes, camera2, 0);
+    this.setGlobalState = function(planes2, camera2) {
+      globalState = projectPlanes(planes2, camera2, 0);
     };
     this.setState = function(material, camera2, useCache) {
-      const planes = material.clippingPlanes, clipIntersection = material.clipIntersection, clipShadows = material.clipShadows;
+      const planes2 = material.clippingPlanes, clipIntersection = material.clipIntersection, clipShadows = material.clipShadows;
       const materialProperties = properties.get(material);
-      if (!localClippingEnabled || planes === null || planes.length === 0 || renderingShadows && !clipShadows) {
+      if (!localClippingEnabled || planes2 === null || planes2.length === 0 || renderingShadows && !clipShadows) {
         if (renderingShadows) {
           projectPlanes(null);
         } else {
@@ -1668,7 +1668,7 @@
         const nGlobal = renderingShadows ? 0 : numGlobalPlanes, lGlobal = nGlobal * 4;
         let dstArray = materialProperties.clippingState || null;
         uniform.value = dstArray;
-        dstArray = projectPlanes(planes, camera2, lGlobal, useCache);
+        dstArray = projectPlanes(planes2, camera2, lGlobal, useCache);
         for (let i = 0; i !== lGlobal; ++i) {
           dstArray[i] = globalState[i];
         }
@@ -1685,8 +1685,8 @@
       scope.numPlanes = numGlobalPlanes;
       scope.numIntersection = 0;
     }
-    function projectPlanes(planes, camera2, dstOffset, skipTransform) {
-      const nPlanes = planes !== null ? planes.length : 0;
+    function projectPlanes(planes2, camera2, dstOffset, skipTransform) {
+      const nPlanes = planes2 !== null ? planes2.length : 0;
       let dstArray = null;
       if (nPlanes !== 0) {
         dstArray = uniform.value;
@@ -1697,7 +1697,7 @@
             dstArray = new Float32Array(flatSize);
           }
           for (let i = 0, i4 = dstOffset; i !== nPlanes; ++i, i4 += 4) {
-            plane2.copy(planes[i]).applyMatrix4(viewMatrix, viewNormalMatrix);
+            plane2.copy(planes2[i]).applyMatrix4(viewMatrix, viewNormalMatrix);
             plane2.normal.toArray(dstArray, i4);
             dstArray[i4 + 3] = plane2.constant;
           }
@@ -1816,11 +1816,11 @@
         const fill2 = [face2, face2, face2, face2, face2, face2];
         faceIndex.set(fill2, faceIndexSize * vertices * face2);
       }
-      const planes = new BufferGeometry();
-      planes.setAttribute("position", new BufferAttribute(position, positionSize));
-      planes.setAttribute("uv", new BufferAttribute(uv, uvSize));
-      planes.setAttribute("faceIndex", new BufferAttribute(faceIndex, faceIndexSize));
-      lodPlanes.push(planes);
+      const planes2 = new BufferGeometry();
+      planes2.setAttribute("position", new BufferAttribute(position, positionSize));
+      planes2.setAttribute("uv", new BufferAttribute(uv, uvSize));
+      planes2.setAttribute("faceIndex", new BufferAttribute(faceIndex, faceIndexSize));
+      lodPlanes.push(planes2);
       if (lod > LOD_MIN) {
         lod--;
       }
@@ -2125,7 +2125,7 @@
       dispose: dispose2
     };
   }
-  function WebGLExtensions(gl2) {
+  function WebGLExtensions(gl4) {
     const extensions = {};
     function getExtension(name) {
       if (extensions[name] !== void 0) {
@@ -2134,19 +2134,19 @@
       let extension;
       switch (name) {
         case "WEBGL_depth_texture":
-          extension = gl2.getExtension("WEBGL_depth_texture") || gl2.getExtension("MOZ_WEBGL_depth_texture") || gl2.getExtension("WEBKIT_WEBGL_depth_texture");
+          extension = gl4.getExtension("WEBGL_depth_texture") || gl4.getExtension("MOZ_WEBGL_depth_texture") || gl4.getExtension("WEBKIT_WEBGL_depth_texture");
           break;
         case "EXT_texture_filter_anisotropic":
-          extension = gl2.getExtension("EXT_texture_filter_anisotropic") || gl2.getExtension("MOZ_EXT_texture_filter_anisotropic") || gl2.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+          extension = gl4.getExtension("EXT_texture_filter_anisotropic") || gl4.getExtension("MOZ_EXT_texture_filter_anisotropic") || gl4.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
           break;
         case "WEBGL_compressed_texture_s3tc":
-          extension = gl2.getExtension("WEBGL_compressed_texture_s3tc") || gl2.getExtension("MOZ_WEBGL_compressed_texture_s3tc") || gl2.getExtension("WEBKIT_WEBGL_compressed_texture_s3tc");
+          extension = gl4.getExtension("WEBGL_compressed_texture_s3tc") || gl4.getExtension("MOZ_WEBGL_compressed_texture_s3tc") || gl4.getExtension("WEBKIT_WEBGL_compressed_texture_s3tc");
           break;
         case "WEBGL_compressed_texture_pvrtc":
-          extension = gl2.getExtension("WEBGL_compressed_texture_pvrtc") || gl2.getExtension("WEBKIT_WEBGL_compressed_texture_pvrtc");
+          extension = gl4.getExtension("WEBGL_compressed_texture_pvrtc") || gl4.getExtension("WEBKIT_WEBGL_compressed_texture_pvrtc");
           break;
         default:
-          extension = gl2.getExtension(name);
+          extension = gl4.getExtension(name);
       }
       extensions[name] = extension;
       return extension;
@@ -2172,7 +2172,7 @@
       }
     };
   }
-  function WebGLGeometries(gl2, attributes, info2, bindingStates) {
+  function WebGLGeometries(gl4, attributes, info2, bindingStates) {
     const geometries = {};
     const wireframeAttributes = /* @__PURE__ */ new WeakMap();
     function onGeometryDispose(event) {
@@ -2212,13 +2212,13 @@
     function update(geometry) {
       const geometryAttributes = geometry.attributes;
       for (const name in geometryAttributes) {
-        attributes.update(geometryAttributes[name], gl2.ARRAY_BUFFER);
+        attributes.update(geometryAttributes[name], gl4.ARRAY_BUFFER);
       }
       const morphAttributes = geometry.morphAttributes;
       for (const name in morphAttributes) {
         const array2 = morphAttributes[name];
         for (let i = 0, l = array2.length; i < l; i++) {
-          attributes.update(array2[i], gl2.ARRAY_BUFFER);
+          attributes.update(array2[i], gl4.ARRAY_BUFFER);
         }
       }
     }
@@ -2274,7 +2274,7 @@
       getWireframeAttribute
     };
   }
-  function WebGLIndexedBufferRenderer(gl2, extensions, info2) {
+  function WebGLIndexedBufferRenderer(gl4, extensions, info2) {
     let mode;
     function setMode(value) {
       mode = value;
@@ -2285,12 +2285,12 @@
       bytesPerElement = value.bytesPerElement;
     }
     function render(start, count) {
-      gl2.drawElements(mode, count, type, start * bytesPerElement);
+      gl4.drawElements(mode, count, type, start * bytesPerElement);
       info2.update(count, mode, 1);
     }
     function renderInstances(start, count, primcount) {
       if (primcount === 0) return;
-      gl2.drawElementsInstanced(mode, count, type, start * bytesPerElement, primcount);
+      gl4.drawElementsInstanced(mode, count, type, start * bytesPerElement, primcount);
       info2.update(count, mode, primcount);
     }
     function renderMultiDraw(starts, counts, drawCount) {
@@ -2326,7 +2326,7 @@
     this.renderMultiDraw = renderMultiDraw;
     this.renderMultiDrawInstances = renderMultiDrawInstances;
   }
-  function WebGLInfo(gl2) {
+  function WebGLInfo(gl4) {
     const memory = {
       geometries: 0,
       textures: 0
@@ -2341,19 +2341,19 @@
     function update(count, mode, instanceCount) {
       render.calls++;
       switch (mode) {
-        case gl2.TRIANGLES:
+        case gl4.TRIANGLES:
           render.triangles += instanceCount * (count / 3);
           break;
-        case gl2.LINES:
+        case gl4.LINES:
           render.lines += instanceCount * (count / 2);
           break;
-        case gl2.LINE_STRIP:
+        case gl4.LINE_STRIP:
           render.lines += instanceCount * (count - 1);
           break;
-        case gl2.LINE_LOOP:
+        case gl4.LINE_LOOP:
           render.lines += instanceCount * count;
           break;
-        case gl2.POINTS:
+        case gl4.POINTS:
           render.points += instanceCount * count;
           break;
         default:
@@ -2376,18 +2376,33 @@
       update
     };
   }
-  function WebGLMorphtargets(gl2, capabilities, textures) {
+  function WebGLMorphtargets(gl4, capabilities, textures) {
     const morphTextures = /* @__PURE__ */ new WeakMap();
     const morph = new Vector4();
     function update(object, geometry, program) {
       const objectInfluences = object.morphTargetInfluences;
       const morphAttribute = geometry.morphAttributes.position || geometry.morphAttributes.normal || geometry.morphAttributes.color;
       const morphTargetsCount = morphAttribute !== void 0 ? morphAttribute.length : 0;
-      let entry = morphTextures.get(geometry);
+      const mkey = morphAttribute ? morphAttribute[0] : geometry;
+      let entry = morphTextures.get(mkey);
+      if (entry !== void 0 && entry.count === morphTargetsCount && !entry.users.has(geometry)) {
+        entry.users.add(geometry);
+        entry.n++;
+        const e0 = entry, f = () => {
+          geometry.removeEventListener("dispose", f);
+          if (--e0.n <= 0) {
+            e0.texture.dispose();
+            morphTextures.delete(mkey);
+          }
+        };
+        geometry.addEventListener("dispose", f);
+      }
       if (entry === void 0 || entry.count !== morphTargetsCount) {
         let disposeTexture = function() {
-          texture.dispose();
-          morphTextures.delete(geometry);
+          if (--e1.n <= 0) {
+            texture.dispose();
+            morphTextures.delete(mkey);
+          }
           geometry.removeEventListener("dispose", disposeTexture);
         };
         if (entry !== void 0) entry.texture.dispose();
@@ -2407,9 +2422,13 @@
           height2 = Math.ceil(width / capabilities.maxTextureSize);
           width = capabilities.maxTextureSize;
         }
-        const buffer = new Float32Array(width * height2 * 4 * morphTargetsCount);
+        const buffer = new Uint16Array(width * height2 * 4 * morphTargetsCount), hf = DataUtils.toHalfFloat, hv = (v3) => v3 === 0 ? 0 : hf(v3);
         const texture = new DataArrayTexture(buffer, width, height2, morphTargetsCount);
-        texture.type = FloatType;
+        texture.type = HalfFloatType;
+        texture.onUpdate = () => {
+          texture.onUpdate = null;
+          texture.image = { data: null, width, height: height2, depth: morphTargetsCount };
+        };
         texture.needsUpdate = true;
         const vertexDataStride = vertexDataCount * 4;
         for (let i = 0; i < morphTargetsCount; i++) {
@@ -2421,54 +2440,57 @@
             const stride = j * vertexDataStride;
             if (hasMorphPosition === true) {
               morph.fromBufferAttribute(morphTarget, j);
-              buffer[offset + stride + 0] = morph.x;
-              buffer[offset + stride + 1] = morph.y;
-              buffer[offset + stride + 2] = morph.z;
+              buffer[offset + stride + 0] = hv(morph.x);
+              buffer[offset + stride + 1] = hv(morph.y);
+              buffer[offset + stride + 2] = hv(morph.z);
               buffer[offset + stride + 3] = 0;
             }
             if (hasMorphNormals === true) {
               morph.fromBufferAttribute(morphNormal, j);
-              buffer[offset + stride + 4] = morph.x;
-              buffer[offset + stride + 5] = morph.y;
-              buffer[offset + stride + 6] = morph.z;
+              buffer[offset + stride + 4] = hv(morph.x);
+              buffer[offset + stride + 5] = hv(morph.y);
+              buffer[offset + stride + 6] = hv(morph.z);
               buffer[offset + stride + 7] = 0;
             }
             if (hasMorphColors === true) {
               morph.fromBufferAttribute(morphColor, j);
-              buffer[offset + stride + 8] = morph.x;
-              buffer[offset + stride + 9] = morph.y;
-              buffer[offset + stride + 10] = morph.z;
-              buffer[offset + stride + 11] = morphColor.itemSize === 4 ? morph.w : 1;
+              buffer[offset + stride + 8] = hv(morph.x);
+              buffer[offset + stride + 9] = hv(morph.y);
+              buffer[offset + stride + 10] = hv(morph.z);
+              buffer[offset + stride + 11] = hv(morphColor.itemSize === 4 ? morph.w : 1);
             }
           }
         }
         entry = {
           count: morphTargetsCount,
           texture,
-          size: new Vector2(width, height2)
+          size: new Vector2(width, height2),
+          n: 1,
+          users: new WeakSet([geometry])
         };
-        morphTextures.set(geometry, entry);
+        morphTextures.set(mkey, entry);
+        const e1 = entry;
         geometry.addEventListener("dispose", disposeTexture);
       }
       if (object.isInstancedMesh === true && object.morphTexture !== null) {
-        program.getUniforms().setValue(gl2, "morphTexture", object.morphTexture, textures);
+        program.getUniforms().setValue(gl4, "morphTexture", object.morphTexture, textures);
       } else {
         let morphInfluencesSum = 0;
         for (let i = 0; i < objectInfluences.length; i++) {
           morphInfluencesSum += objectInfluences[i];
         }
         const morphBaseInfluence = geometry.morphTargetsRelative ? 1 : 1 - morphInfluencesSum;
-        program.getUniforms().setValue(gl2, "morphTargetBaseInfluence", morphBaseInfluence);
-        program.getUniforms().setValue(gl2, "morphTargetInfluences", objectInfluences);
+        program.getUniforms().setValue(gl4, "morphTargetBaseInfluence", morphBaseInfluence);
+        program.getUniforms().setValue(gl4, "morphTargetInfluences", objectInfluences);
       }
-      program.getUniforms().setValue(gl2, "morphTargetsTexture", entry.texture, textures);
-      program.getUniforms().setValue(gl2, "morphTargetsTextureSize", entry.size);
+      program.getUniforms().setValue(gl4, "morphTargetsTexture", entry.texture, textures);
+      program.getUniforms().setValue(gl4, "morphTargetsTextureSize", entry.size);
     }
     return {
       update
     };
   }
-  function WebGLObjects(gl2, geometries, attributes, info2) {
+  function WebGLObjects(gl4, geometries, attributes, info2) {
     let updateMap = /* @__PURE__ */ new WeakMap();
     function update(object) {
       const frame2 = info2.render.frame;
@@ -2483,9 +2505,9 @@
           object.addEventListener("dispose", onInstancedMeshDispose);
         }
         if (updateMap.get(object) !== frame2) {
-          attributes.update(object.instanceMatrix, gl2.ARRAY_BUFFER);
+          attributes.update(object.instanceMatrix, gl4.ARRAY_BUFFER);
           if (object.instanceColor !== null) {
-            attributes.update(object.instanceColor, gl2.ARRAY_BUFFER);
+            attributes.update(object.instanceColor, gl4.ARRAY_BUFFER);
           }
           updateMap.set(object, frame2);
         }
@@ -2554,53 +2576,53 @@
     }
     return r;
   }
-  function setValueV1f(gl2, v3) {
+  function setValueV1f(gl4, v3) {
     const cache2 = this.cache;
     if (cache2[0] === v3) return;
-    gl2.uniform1f(this.addr, v3);
+    gl4.uniform1f(this.addr, v3);
     cache2[0] = v3;
   }
-  function setValueV2f(gl2, v3) {
+  function setValueV2f(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y) {
-        gl2.uniform2f(this.addr, v3.x, v3.y);
+        gl4.uniform2f(this.addr, v3.x, v3.y);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform2fv(this.addr, v3);
+      gl4.uniform2fv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV3f(gl2, v3) {
+  function setValueV3f(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z) {
-        gl2.uniform3f(this.addr, v3.x, v3.y, v3.z);
+        gl4.uniform3f(this.addr, v3.x, v3.y, v3.z);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
       }
     } else if (v3.r !== void 0) {
       if (cache2[0] !== v3.r || cache2[1] !== v3.g || cache2[2] !== v3.b) {
-        gl2.uniform3f(this.addr, v3.r, v3.g, v3.b);
+        gl4.uniform3f(this.addr, v3.r, v3.g, v3.b);
         cache2[0] = v3.r;
         cache2[1] = v3.g;
         cache2[2] = v3.b;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform3fv(this.addr, v3);
+      gl4.uniform3fv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV4f(gl2, v3) {
+  function setValueV4f(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z || cache2[3] !== v3.w) {
-        gl2.uniform4f(this.addr, v3.x, v3.y, v3.z, v3.w);
+        gl4.uniform4f(this.addr, v3.x, v3.y, v3.z, v3.w);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
@@ -2608,92 +2630,92 @@
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform4fv(this.addr, v3);
+      gl4.uniform4fv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueM2(gl2, v3) {
+  function setValueM2(gl4, v3) {
     const cache2 = this.cache;
     const elements = v3.elements;
     if (elements === void 0) {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniformMatrix2fv(this.addr, false, v3);
+      gl4.uniformMatrix2fv(this.addr, false, v3);
       copyArray(cache2, v3);
     } else {
       if (arraysEqual(cache2, elements)) return;
       mat2array.set(elements);
-      gl2.uniformMatrix2fv(this.addr, false, mat2array);
+      gl4.uniformMatrix2fv(this.addr, false, mat2array);
       copyArray(cache2, elements);
     }
   }
-  function setValueM3(gl2, v3) {
+  function setValueM3(gl4, v3) {
     const cache2 = this.cache;
     const elements = v3.elements;
     if (elements === void 0) {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniformMatrix3fv(this.addr, false, v3);
+      gl4.uniformMatrix3fv(this.addr, false, v3);
       copyArray(cache2, v3);
     } else {
       if (arraysEqual(cache2, elements)) return;
       mat3array.set(elements);
-      gl2.uniformMatrix3fv(this.addr, false, mat3array);
+      gl4.uniformMatrix3fv(this.addr, false, mat3array);
       copyArray(cache2, elements);
     }
   }
-  function setValueM4(gl2, v3) {
+  function setValueM4(gl4, v3) {
     const cache2 = this.cache;
     const elements = v3.elements;
     if (elements === void 0) {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniformMatrix4fv(this.addr, false, v3);
+      gl4.uniformMatrix4fv(this.addr, false, v3);
       copyArray(cache2, v3);
     } else {
       if (arraysEqual(cache2, elements)) return;
       mat4array.set(elements);
-      gl2.uniformMatrix4fv(this.addr, false, mat4array);
+      gl4.uniformMatrix4fv(this.addr, false, mat4array);
       copyArray(cache2, elements);
     }
   }
-  function setValueV1i(gl2, v3) {
+  function setValueV1i(gl4, v3) {
     const cache2 = this.cache;
     if (cache2[0] === v3) return;
-    gl2.uniform1i(this.addr, v3);
+    gl4.uniform1i(this.addr, v3);
     cache2[0] = v3;
   }
-  function setValueV2i(gl2, v3) {
+  function setValueV2i(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y) {
-        gl2.uniform2i(this.addr, v3.x, v3.y);
+        gl4.uniform2i(this.addr, v3.x, v3.y);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform2iv(this.addr, v3);
+      gl4.uniform2iv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV3i(gl2, v3) {
+  function setValueV3i(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z) {
-        gl2.uniform3i(this.addr, v3.x, v3.y, v3.z);
+        gl4.uniform3i(this.addr, v3.x, v3.y, v3.z);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform3iv(this.addr, v3);
+      gl4.uniform3iv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV4i(gl2, v3) {
+  function setValueV4i(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z || cache2[3] !== v3.w) {
-        gl2.uniform4i(this.addr, v3.x, v3.y, v3.z, v3.w);
+        gl4.uniform4i(this.addr, v3.x, v3.y, v3.z, v3.w);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
@@ -2701,50 +2723,50 @@
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform4iv(this.addr, v3);
+      gl4.uniform4iv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV1ui(gl2, v3) {
+  function setValueV1ui(gl4, v3) {
     const cache2 = this.cache;
     if (cache2[0] === v3) return;
-    gl2.uniform1ui(this.addr, v3);
+    gl4.uniform1ui(this.addr, v3);
     cache2[0] = v3;
   }
-  function setValueV2ui(gl2, v3) {
+  function setValueV2ui(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y) {
-        gl2.uniform2ui(this.addr, v3.x, v3.y);
+        gl4.uniform2ui(this.addr, v3.x, v3.y);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform2uiv(this.addr, v3);
+      gl4.uniform2uiv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV3ui(gl2, v3) {
+  function setValueV3ui(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z) {
-        gl2.uniform3ui(this.addr, v3.x, v3.y, v3.z);
+        gl4.uniform3ui(this.addr, v3.x, v3.y, v3.z);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform3uiv(this.addr, v3);
+      gl4.uniform3uiv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueV4ui(gl2, v3) {
+  function setValueV4ui(gl4, v3) {
     const cache2 = this.cache;
     if (v3.x !== void 0) {
       if (cache2[0] !== v3.x || cache2[1] !== v3.y || cache2[2] !== v3.z || cache2[3] !== v3.w) {
-        gl2.uniform4ui(this.addr, v3.x, v3.y, v3.z, v3.w);
+        gl4.uniform4ui(this.addr, v3.x, v3.y, v3.z, v3.w);
         cache2[0] = v3.x;
         cache2[1] = v3.y;
         cache2[2] = v3.z;
@@ -2752,19 +2774,19 @@
       }
     } else {
       if (arraysEqual(cache2, v3)) return;
-      gl2.uniform4uiv(this.addr, v3);
+      gl4.uniform4uiv(this.addr, v3);
       copyArray(cache2, v3);
     }
   }
-  function setValueT1(gl2, v3, textures) {
+  function setValueT1(gl4, v3, textures) {
     const cache2 = this.cache;
     const unit = textures.allocateTextureUnit();
     if (cache2[0] !== unit) {
-      gl2.uniform1i(this.addr, unit);
+      gl4.uniform1i(this.addr, unit);
       cache2[0] = unit;
     }
     let emptyTexture2D;
-    if (this.type === gl2.SAMPLER_2D_SHADOW) {
+    if (this.type === gl4.SAMPLER_2D_SHADOW) {
       emptyShadowTexture.compareFunction = LessEqualCompare;
       emptyTexture2D = emptyShadowTexture;
     } else {
@@ -2772,29 +2794,29 @@
     }
     textures.setTexture2D(v3 || emptyTexture2D, unit);
   }
-  function setValueT3D1(gl2, v3, textures) {
+  function setValueT3D1(gl4, v3, textures) {
     const cache2 = this.cache;
     const unit = textures.allocateTextureUnit();
     if (cache2[0] !== unit) {
-      gl2.uniform1i(this.addr, unit);
+      gl4.uniform1i(this.addr, unit);
       cache2[0] = unit;
     }
     textures.setTexture3D(v3 || empty3dTexture, unit);
   }
-  function setValueT6(gl2, v3, textures) {
+  function setValueT6(gl4, v3, textures) {
     const cache2 = this.cache;
     const unit = textures.allocateTextureUnit();
     if (cache2[0] !== unit) {
-      gl2.uniform1i(this.addr, unit);
+      gl4.uniform1i(this.addr, unit);
       cache2[0] = unit;
     }
     textures.setTextureCube(v3 || emptyCubeTexture, unit);
   }
-  function setValueT2DArray1(gl2, v3, textures) {
+  function setValueT2DArray1(gl4, v3, textures) {
     const cache2 = this.cache;
     const unit = textures.allocateTextureUnit();
     if (cache2[0] !== unit) {
-      gl2.uniform1i(this.addr, unit);
+      gl4.uniform1i(this.addr, unit);
       cache2[0] = unit;
     }
     textures.setTexture2DArray(v3 || emptyArrayTexture, unit);
@@ -2884,99 +2906,99 @@
         return setValueT2DArray1;
     }
   }
-  function setValueV1fArray(gl2, v3) {
-    gl2.uniform1fv(this.addr, v3);
+  function setValueV1fArray(gl4, v3) {
+    gl4.uniform1fv(this.addr, v3);
   }
-  function setValueV2fArray(gl2, v3) {
+  function setValueV2fArray(gl4, v3) {
     const data = flatten(v3, this.size, 2);
-    gl2.uniform2fv(this.addr, data);
+    gl4.uniform2fv(this.addr, data);
   }
-  function setValueV3fArray(gl2, v3) {
+  function setValueV3fArray(gl4, v3) {
     const data = flatten(v3, this.size, 3);
-    gl2.uniform3fv(this.addr, data);
+    gl4.uniform3fv(this.addr, data);
   }
-  function setValueV4fArray(gl2, v3) {
+  function setValueV4fArray(gl4, v3) {
     const data = flatten(v3, this.size, 4);
-    gl2.uniform4fv(this.addr, data);
+    gl4.uniform4fv(this.addr, data);
   }
-  function setValueM2Array(gl2, v3) {
+  function setValueM2Array(gl4, v3) {
     const data = flatten(v3, this.size, 4);
-    gl2.uniformMatrix2fv(this.addr, false, data);
+    gl4.uniformMatrix2fv(this.addr, false, data);
   }
-  function setValueM3Array(gl2, v3) {
+  function setValueM3Array(gl4, v3) {
     const data = flatten(v3, this.size, 9);
-    gl2.uniformMatrix3fv(this.addr, false, data);
+    gl4.uniformMatrix3fv(this.addr, false, data);
   }
-  function setValueM4Array(gl2, v3) {
+  function setValueM4Array(gl4, v3) {
     const data = flatten(v3, this.size, 16);
-    gl2.uniformMatrix4fv(this.addr, false, data);
+    gl4.uniformMatrix4fv(this.addr, false, data);
   }
-  function setValueV1iArray(gl2, v3) {
-    gl2.uniform1iv(this.addr, v3);
+  function setValueV1iArray(gl4, v3) {
+    gl4.uniform1iv(this.addr, v3);
   }
-  function setValueV2iArray(gl2, v3) {
-    gl2.uniform2iv(this.addr, v3);
+  function setValueV2iArray(gl4, v3) {
+    gl4.uniform2iv(this.addr, v3);
   }
-  function setValueV3iArray(gl2, v3) {
-    gl2.uniform3iv(this.addr, v3);
+  function setValueV3iArray(gl4, v3) {
+    gl4.uniform3iv(this.addr, v3);
   }
-  function setValueV4iArray(gl2, v3) {
-    gl2.uniform4iv(this.addr, v3);
+  function setValueV4iArray(gl4, v3) {
+    gl4.uniform4iv(this.addr, v3);
   }
-  function setValueV1uiArray(gl2, v3) {
-    gl2.uniform1uiv(this.addr, v3);
+  function setValueV1uiArray(gl4, v3) {
+    gl4.uniform1uiv(this.addr, v3);
   }
-  function setValueV2uiArray(gl2, v3) {
-    gl2.uniform2uiv(this.addr, v3);
+  function setValueV2uiArray(gl4, v3) {
+    gl4.uniform2uiv(this.addr, v3);
   }
-  function setValueV3uiArray(gl2, v3) {
-    gl2.uniform3uiv(this.addr, v3);
+  function setValueV3uiArray(gl4, v3) {
+    gl4.uniform3uiv(this.addr, v3);
   }
-  function setValueV4uiArray(gl2, v3) {
-    gl2.uniform4uiv(this.addr, v3);
+  function setValueV4uiArray(gl4, v3) {
+    gl4.uniform4uiv(this.addr, v3);
   }
-  function setValueT1Array(gl2, v3, textures) {
+  function setValueT1Array(gl4, v3, textures) {
     const cache2 = this.cache;
     const n = v3.length;
     const units = allocTexUnits(textures, n);
     if (!arraysEqual(cache2, units)) {
-      gl2.uniform1iv(this.addr, units);
+      gl4.uniform1iv(this.addr, units);
       copyArray(cache2, units);
     }
     for (let i = 0; i !== n; ++i) {
       textures.setTexture2D(v3[i] || emptyTexture, units[i]);
     }
   }
-  function setValueT3DArray(gl2, v3, textures) {
+  function setValueT3DArray(gl4, v3, textures) {
     const cache2 = this.cache;
     const n = v3.length;
     const units = allocTexUnits(textures, n);
     if (!arraysEqual(cache2, units)) {
-      gl2.uniform1iv(this.addr, units);
+      gl4.uniform1iv(this.addr, units);
       copyArray(cache2, units);
     }
     for (let i = 0; i !== n; ++i) {
       textures.setTexture3D(v3[i] || empty3dTexture, units[i]);
     }
   }
-  function setValueT6Array(gl2, v3, textures) {
+  function setValueT6Array(gl4, v3, textures) {
     const cache2 = this.cache;
     const n = v3.length;
     const units = allocTexUnits(textures, n);
     if (!arraysEqual(cache2, units)) {
-      gl2.uniform1iv(this.addr, units);
+      gl4.uniform1iv(this.addr, units);
       copyArray(cache2, units);
     }
     for (let i = 0; i !== n; ++i) {
       textures.setTextureCube(v3[i] || emptyCubeTexture, units[i]);
     }
   }
-  function setValueT2DArrayArray(gl2, v3, textures) {
+  function setValueT2DArrayArray(gl4, v3, textures) {
     const cache2 = this.cache;
     const n = v3.length;
     const units = allocTexUnits(textures, n);
     if (!arraysEqual(cache2, units)) {
-      gl2.uniform1iv(this.addr, units);
+      gl4.uniform1iv(this.addr, units);
       copyArray(cache2, units);
     }
     for (let i = 0; i !== n; ++i) {
@@ -3094,10 +3116,10 @@
       }
     }
   }
-  function WebGLShader(gl2, type, string) {
-    const shader = gl2.createShader(type);
-    gl2.shaderSource(shader, string);
-    gl2.compileShader(shader);
+  function WebGLShader(gl4, type, string) {
+    const shader = gl4.createShader(type);
+    gl4.shaderSource(shader, string);
+    gl4.compileShader(shader);
     return shader;
   }
   function handleSource(string, errorLine) {
@@ -3124,14 +3146,14 @@
         return [encodingMatrix, "LinearTransferOETF"];
     }
   }
-  function getShaderErrors(gl2, shader, type) {
-    const status = gl2.getShaderParameter(shader, gl2.COMPILE_STATUS);
-    const errors = gl2.getShaderInfoLog(shader).trim();
+  function getShaderErrors(gl4, shader, type) {
+    const status = gl4.getShaderParameter(shader, gl4.COMPILE_STATUS);
+    const errors = gl4.getShaderInfoLog(shader).trim();
     if (status && errors === "") return "";
     const errorMatches = /ERROR: 0:(\d+)/.exec(errors);
     if (errorMatches) {
       const errorLine = parseInt(errorMatches[1]);
-      return type.toUpperCase() + "\n\n" + errors + "\n\n" + handleSource(gl2.getShaderSource(shader), errorLine);
+      return type.toUpperCase() + "\n\n" + errors + "\n\n" + handleSource(gl4.getShaderSource(shader), errorLine);
     } else {
       return errors;
     }
@@ -3202,19 +3224,19 @@
     }
     return chunks.join("\n");
   }
-  function fetchAttributeLocations(gl2, program) {
+  function fetchAttributeLocations(gl4, program) {
     const attributes = {};
-    const n = gl2.getProgramParameter(program, gl2.ACTIVE_ATTRIBUTES);
+    const n = gl4.getProgramParameter(program, gl4.ACTIVE_ATTRIBUTES);
     for (let i = 0; i < n; i++) {
-      const info2 = gl2.getActiveAttrib(program, i);
+      const info2 = gl4.getActiveAttrib(program, i);
       const name = info2.name;
       let locationSize = 1;
-      if (info2.type === gl2.FLOAT_MAT2) locationSize = 2;
-      if (info2.type === gl2.FLOAT_MAT3) locationSize = 3;
-      if (info2.type === gl2.FLOAT_MAT4) locationSize = 4;
+      if (info2.type === gl4.FLOAT_MAT2) locationSize = 2;
+      if (info2.type === gl4.FLOAT_MAT3) locationSize = 3;
+      if (info2.type === gl4.FLOAT_MAT4) locationSize = 4;
       attributes[name] = {
         type: info2.type,
-        location: gl2.getAttribLocation(program, name),
+        location: gl4.getAttribLocation(program, name),
         locationSize
       };
     }
@@ -3249,9 +3271,9 @@
   function unrollLoops(string) {
     return string.replace(unrollLoopPattern, loopReplacer);
   }
-  function loopReplacer(match, start, end2, snippet) {
+  function loopReplacer(match, start, end3, snippet) {
     let string = "";
-    for (let i = parseInt(start); i < parseInt(end2); i++) {
+    for (let i = parseInt(start); i < parseInt(end3); i++) {
       string += snippet.replace(/\[\s*i\s*\]/g, "[ " + i + " ]").replace(/UNROLLED_LOOP_INDEX/g, i);
     }
     return string;
@@ -3347,7 +3369,7 @@
     return { texelWidth, texelHeight, maxMip };
   }
   function WebGLProgram(renderer2, cacheKey, parameters, bindingStates) {
-    const gl2 = renderer2.getContext();
+    const gl4 = renderer2.getContext();
     const defines = parameters.defines;
     let vertexShader = parameters.vertexShader;
     let fragmentShader = parameters.fragmentShader;
@@ -3358,7 +3380,7 @@
     const envMapCubeUVSize = generateCubeUVSize(parameters);
     const customVertexExtensions = generateVertexExtensions(parameters);
     const customDefines = generateDefines(defines);
-    const program = gl2.createProgram();
+    const program = gl4.createProgram();
     let prefixVertex, prefixFragment;
     let versionString = parameters.glslVersion ? "#version " + parameters.glslVersion + "\n" : "";
     if (parameters.isRawShaderMaterial) {
@@ -3629,32 +3651,32 @@
     }
     const vertexGlsl = versionString + prefixVertex + vertexShader;
     const fragmentGlsl = versionString + prefixFragment + fragmentShader;
-    const glVertexShader = WebGLShader(gl2, gl2.VERTEX_SHADER, vertexGlsl);
-    const glFragmentShader = WebGLShader(gl2, gl2.FRAGMENT_SHADER, fragmentGlsl);
-    gl2.attachShader(program, glVertexShader);
-    gl2.attachShader(program, glFragmentShader);
+    const glVertexShader = WebGLShader(gl4, gl4.VERTEX_SHADER, vertexGlsl);
+    const glFragmentShader = WebGLShader(gl4, gl4.FRAGMENT_SHADER, fragmentGlsl);
+    gl4.attachShader(program, glVertexShader);
+    gl4.attachShader(program, glFragmentShader);
     if (parameters.index0AttributeName !== void 0) {
-      gl2.bindAttribLocation(program, 0, parameters.index0AttributeName);
+      gl4.bindAttribLocation(program, 0, parameters.index0AttributeName);
     } else if (parameters.morphTargets === true) {
-      gl2.bindAttribLocation(program, 0, "position");
+      gl4.bindAttribLocation(program, 0, "position");
     }
-    gl2.linkProgram(program);
+    gl4.linkProgram(program);
     function onFirstUse(self2) {
       if (renderer2.debug.checkShaderErrors) {
-        const programLog = gl2.getProgramInfoLog(program).trim();
-        const vertexLog = gl2.getShaderInfoLog(glVertexShader).trim();
-        const fragmentLog = gl2.getShaderInfoLog(glFragmentShader).trim();
+        const programLog = gl4.getProgramInfoLog(program).trim();
+        const vertexLog = gl4.getShaderInfoLog(glVertexShader).trim();
+        const fragmentLog = gl4.getShaderInfoLog(glFragmentShader).trim();
         let runnable = true;
         let haveDiagnostics = true;
-        if (gl2.getProgramParameter(program, gl2.LINK_STATUS) === false) {
+        if (gl4.getProgramParameter(program, gl4.LINK_STATUS) === false) {
           runnable = false;
           if (typeof renderer2.debug.onShaderError === "function") {
-            renderer2.debug.onShaderError(gl2, program, glVertexShader, glFragmentShader);
+            renderer2.debug.onShaderError(gl4, program, glVertexShader, glFragmentShader);
           } else {
-            const vertexErrors = getShaderErrors(gl2, glVertexShader, "vertex");
-            const fragmentErrors = getShaderErrors(gl2, glFragmentShader, "fragment");
+            const vertexErrors = getShaderErrors(gl4, glVertexShader, "vertex");
+            const fragmentErrors = getShaderErrors(gl4, glFragmentShader, "fragment");
             console.error(
-              "THREE.WebGLProgram: Shader Error " + gl2.getError() + " - VALIDATE_STATUS " + gl2.getProgramParameter(program, gl2.VALIDATE_STATUS) + "\n\nMaterial Name: " + self2.name + "\nMaterial Type: " + self2.type + "\n\nProgram Info Log: " + programLog + "\n" + vertexErrors + "\n" + fragmentErrors
+              "THREE.WebGLProgram: Shader Error " + gl4.getError() + " - VALIDATE_STATUS " + gl4.getProgramParameter(program, gl4.VALIDATE_STATUS) + "\n\nMaterial Name: " + self2.name + "\nMaterial Type: " + self2.type + "\n\nProgram Info Log: " + programLog + "\n" + vertexErrors + "\n" + fragmentErrors
             );
           }
         } else if (programLog !== "") {
@@ -3677,10 +3699,10 @@
           };
         }
       }
-      gl2.deleteShader(glVertexShader);
-      gl2.deleteShader(glFragmentShader);
-      cachedUniforms = new WebGLUniforms(gl2, program);
-      cachedAttributes = fetchAttributeLocations(gl2, program);
+      gl4.deleteShader(glVertexShader);
+      gl4.deleteShader(glFragmentShader);
+      cachedUniforms = new WebGLUniforms(gl4, program);
+      cachedAttributes = fetchAttributeLocations(gl4, program);
     }
     let cachedUniforms;
     this.getUniforms = function() {
@@ -3699,13 +3721,13 @@
     let programReady = parameters.rendererExtensionParallelShaderCompile === false;
     this.isReady = function() {
       if (programReady === false) {
-        programReady = gl2.getProgramParameter(program, COMPLETION_STATUS_KHR);
+        programReady = gl4.getProgramParameter(program, COMPLETION_STATUS_KHR);
       }
       return programReady;
     };
     this.destroy = function() {
       bindingStates.releaseStatesOfProgram(this);
-      gl2.deleteProgram(program);
+      gl4.deleteProgram(program);
       this.program = void 0;
     };
     this.type = parameters.shaderType;
@@ -4242,7 +4264,7 @@
     const opaque = [];
     const transmissive = [];
     const transparent = [];
-    function init() {
+    function init2() {
       renderItemsIndex = 0;
       opaque.length = 0;
       transmissive.length = 0;
@@ -4315,7 +4337,7 @@
       opaque,
       transmissive,
       transparent,
-      init,
+      init: init2,
       push,
       unshift,
       finish: finish2,
@@ -4712,7 +4734,7 @@
     const lights = new WebGLLights(extensions);
     const lightsArray = [];
     const shadowsArray = [];
-    function init(camera2) {
+    function init2(camera2) {
       state.camera = camera2;
       lightsArray.length = 0;
       shadowsArray.length = 0;
@@ -4737,7 +4759,7 @@
       transmissionRenderTarget: {}
     };
     return {
-      init,
+      init: init2,
       state,
       setupLights,
       setupLightsView,
@@ -4994,7 +5016,7 @@
       }
     }
   }
-  function WebGLState(gl2, extensions) {
+  function WebGLState(gl4, extensions) {
     function ColorBuffer() {
       let locked2 = false;
       const color = new Vector4();
@@ -5003,7 +5025,7 @@
       return {
         setMask: function(colorMask) {
           if (currentColorMask !== colorMask && !locked2) {
-            gl2.colorMask(colorMask, colorMask, colorMask, colorMask);
+            gl4.colorMask(colorMask, colorMask, colorMask, colorMask);
             currentColorMask = colorMask;
           }
         },
@@ -5018,7 +5040,7 @@
           }
           color.set(r, g, b, a);
           if (currentColorClear.equals(color) === false) {
-            gl2.clearColor(r, g, b, a);
+            gl4.clearColor(r, g, b, a);
             currentColorClear.copy(color);
           }
         },
@@ -5038,11 +5060,11 @@
       return {
         setReversed: function(value) {
           if (reversed !== value) {
-            const ext = extensions.get("EXT_clip_control");
+            const ext3 = extensions.get("EXT_clip_control");
             if (reversed) {
-              ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.ZERO_TO_ONE_EXT);
+              ext3.clipControlEXT(ext3.LOWER_LEFT_EXT, ext3.ZERO_TO_ONE_EXT);
             } else {
-              ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.NEGATIVE_ONE_TO_ONE_EXT);
+              ext3.clipControlEXT(ext3.LOWER_LEFT_EXT, ext3.NEGATIVE_ONE_TO_ONE_EXT);
             }
             const oldDepth = currentDepthClear;
             currentDepthClear = null;
@@ -5055,14 +5077,14 @@
         },
         setTest: function(depthTest) {
           if (depthTest) {
-            enable(gl2.DEPTH_TEST);
+            enable(gl4.DEPTH_TEST);
           } else {
-            disable(gl2.DEPTH_TEST);
+            disable(gl4.DEPTH_TEST);
           }
         },
         setMask: function(depthMask) {
           if (currentDepthMask !== depthMask && !locked2) {
-            gl2.depthMask(depthMask);
+            gl4.depthMask(depthMask);
             currentDepthMask = depthMask;
           }
         },
@@ -5071,31 +5093,31 @@
           if (currentDepthFunc !== depthFunc) {
             switch (depthFunc) {
               case NeverDepth:
-                gl2.depthFunc(gl2.NEVER);
+                gl4.depthFunc(gl4.NEVER);
                 break;
               case AlwaysDepth:
-                gl2.depthFunc(gl2.ALWAYS);
+                gl4.depthFunc(gl4.ALWAYS);
                 break;
               case LessDepth:
-                gl2.depthFunc(gl2.LESS);
+                gl4.depthFunc(gl4.LESS);
                 break;
               case LessEqualDepth:
-                gl2.depthFunc(gl2.LEQUAL);
+                gl4.depthFunc(gl4.LEQUAL);
                 break;
               case EqualDepth:
-                gl2.depthFunc(gl2.EQUAL);
+                gl4.depthFunc(gl4.EQUAL);
                 break;
               case GreaterEqualDepth:
-                gl2.depthFunc(gl2.GEQUAL);
+                gl4.depthFunc(gl4.GEQUAL);
                 break;
               case GreaterDepth:
-                gl2.depthFunc(gl2.GREATER);
+                gl4.depthFunc(gl4.GREATER);
                 break;
               case NotEqualDepth:
-                gl2.depthFunc(gl2.NOTEQUAL);
+                gl4.depthFunc(gl4.NOTEQUAL);
                 break;
               default:
-                gl2.depthFunc(gl2.LEQUAL);
+                gl4.depthFunc(gl4.LEQUAL);
             }
             currentDepthFunc = depthFunc;
           }
@@ -5108,7 +5130,7 @@
             if (reversed) {
               depth = 1 - depth;
             }
-            gl2.clearDepth(depth);
+            gl4.clearDepth(depth);
             currentDepthClear = depth;
           }
         },
@@ -5135,21 +5157,21 @@
         setTest: function(stencilTest) {
           if (!locked2) {
             if (stencilTest) {
-              enable(gl2.STENCIL_TEST);
+              enable(gl4.STENCIL_TEST);
             } else {
-              disable(gl2.STENCIL_TEST);
+              disable(gl4.STENCIL_TEST);
             }
           }
         },
         setMask: function(stencilMask) {
           if (currentStencilMask !== stencilMask && !locked2) {
-            gl2.stencilMask(stencilMask);
+            gl4.stencilMask(stencilMask);
             currentStencilMask = stencilMask;
           }
         },
         setFunc: function(stencilFunc, stencilRef, stencilMask) {
           if (currentStencilFunc !== stencilFunc || currentStencilRef !== stencilRef || currentStencilFuncMask !== stencilMask) {
-            gl2.stencilFunc(stencilFunc, stencilRef, stencilMask);
+            gl4.stencilFunc(stencilFunc, stencilRef, stencilMask);
             currentStencilFunc = stencilFunc;
             currentStencilRef = stencilRef;
             currentStencilFuncMask = stencilMask;
@@ -5157,7 +5179,7 @@
         },
         setOp: function(stencilFail, stencilZFail, stencilZPass) {
           if (currentStencilFail !== stencilFail || currentStencilZFail !== stencilZFail || currentStencilZPass !== stencilZPass) {
-            gl2.stencilOp(stencilFail, stencilZFail, stencilZPass);
+            gl4.stencilOp(stencilFail, stencilZFail, stencilZPass);
             currentStencilFail = stencilFail;
             currentStencilZFail = stencilZFail;
             currentStencilZPass = stencilZPass;
@@ -5168,7 +5190,7 @@
         },
         setClear: function(stencil) {
           if (currentStencilClear !== stencil) {
-            gl2.clearStencil(stencil);
+            gl4.clearStencil(stencil);
             currentStencilClear = stencil;
           }
         },
@@ -5211,10 +5233,10 @@
     let currentLineWidth = null;
     let currentPolygonOffsetFactor = null;
     let currentPolygonOffsetUnits = null;
-    const maxTextures = gl2.getParameter(gl2.MAX_COMBINED_TEXTURE_IMAGE_UNITS);
+    const maxTextures = gl4.getParameter(gl4.MAX_COMBINED_TEXTURE_IMAGE_UNITS);
     let lineWidthAvailable = false;
     let version = 0;
-    const glVersion = gl2.getParameter(gl2.VERSION);
+    const glVersion = gl4.getParameter(gl4.VERSION);
     if (glVersion.indexOf("WebGL") !== -1) {
       version = parseFloat(/^WebGL (\d)/.exec(glVersion)[1]);
       lineWidthAvailable = version >= 1;
@@ -5224,60 +5246,60 @@
     }
     let currentTextureSlot = null;
     let currentBoundTextures = {};
-    const scissorParam = gl2.getParameter(gl2.SCISSOR_BOX);
-    const viewportParam = gl2.getParameter(gl2.VIEWPORT);
+    const scissorParam = gl4.getParameter(gl4.SCISSOR_BOX);
+    const viewportParam = gl4.getParameter(gl4.VIEWPORT);
     const currentScissor = new Vector4().fromArray(scissorParam);
     const currentViewport = new Vector4().fromArray(viewportParam);
     function createTexture(type, target2, count, dimensions) {
       const data = new Uint8Array(4);
-      const texture = gl2.createTexture();
-      gl2.bindTexture(type, texture);
-      gl2.texParameteri(type, gl2.TEXTURE_MIN_FILTER, gl2.NEAREST);
-      gl2.texParameteri(type, gl2.TEXTURE_MAG_FILTER, gl2.NEAREST);
+      const texture = gl4.createTexture();
+      gl4.bindTexture(type, texture);
+      gl4.texParameteri(type, gl4.TEXTURE_MIN_FILTER, gl4.NEAREST);
+      gl4.texParameteri(type, gl4.TEXTURE_MAG_FILTER, gl4.NEAREST);
       for (let i = 0; i < count; i++) {
-        if (type === gl2.TEXTURE_3D || type === gl2.TEXTURE_2D_ARRAY) {
-          gl2.texImage3D(target2, 0, gl2.RGBA, 1, 1, dimensions, 0, gl2.RGBA, gl2.UNSIGNED_BYTE, data);
+        if (type === gl4.TEXTURE_3D || type === gl4.TEXTURE_2D_ARRAY) {
+          gl4.texImage3D(target2, 0, gl4.RGBA, 1, 1, dimensions, 0, gl4.RGBA, gl4.UNSIGNED_BYTE, data);
         } else {
-          gl2.texImage2D(target2 + i, 0, gl2.RGBA, 1, 1, 0, gl2.RGBA, gl2.UNSIGNED_BYTE, data);
+          gl4.texImage2D(target2 + i, 0, gl4.RGBA, 1, 1, 0, gl4.RGBA, gl4.UNSIGNED_BYTE, data);
         }
       }
       return texture;
     }
     const emptyTextures = {};
-    emptyTextures[gl2.TEXTURE_2D] = createTexture(gl2.TEXTURE_2D, gl2.TEXTURE_2D, 1);
-    emptyTextures[gl2.TEXTURE_CUBE_MAP] = createTexture(gl2.TEXTURE_CUBE_MAP, gl2.TEXTURE_CUBE_MAP_POSITIVE_X, 6);
-    emptyTextures[gl2.TEXTURE_2D_ARRAY] = createTexture(gl2.TEXTURE_2D_ARRAY, gl2.TEXTURE_2D_ARRAY, 1, 1);
-    emptyTextures[gl2.TEXTURE_3D] = createTexture(gl2.TEXTURE_3D, gl2.TEXTURE_3D, 1, 1);
+    emptyTextures[gl4.TEXTURE_2D] = createTexture(gl4.TEXTURE_2D, gl4.TEXTURE_2D, 1);
+    emptyTextures[gl4.TEXTURE_CUBE_MAP] = createTexture(gl4.TEXTURE_CUBE_MAP, gl4.TEXTURE_CUBE_MAP_POSITIVE_X, 6);
+    emptyTextures[gl4.TEXTURE_2D_ARRAY] = createTexture(gl4.TEXTURE_2D_ARRAY, gl4.TEXTURE_2D_ARRAY, 1, 1);
+    emptyTextures[gl4.TEXTURE_3D] = createTexture(gl4.TEXTURE_3D, gl4.TEXTURE_3D, 1, 1);
     colorBuffer.setClear(0, 0, 0, 1);
     depthBuffer.setClear(1);
     stencilBuffer.setClear(0);
-    enable(gl2.DEPTH_TEST);
+    enable(gl4.DEPTH_TEST);
     depthBuffer.setFunc(LessEqualDepth);
     setFlipSided(false);
     setCullFace(CullFaceBack);
-    enable(gl2.CULL_FACE);
+    enable(gl4.CULL_FACE);
     setBlending(NoBlending);
     function enable(id) {
       if (enabledCapabilities[id] !== true) {
-        gl2.enable(id);
+        gl4.enable(id);
         enabledCapabilities[id] = true;
       }
     }
     function disable(id) {
       if (enabledCapabilities[id] !== false) {
-        gl2.disable(id);
+        gl4.disable(id);
         enabledCapabilities[id] = false;
       }
     }
     function bindFramebuffer(target2, framebuffer) {
       if (currentBoundFramebuffers[target2] !== framebuffer) {
-        gl2.bindFramebuffer(target2, framebuffer);
+        gl4.bindFramebuffer(target2, framebuffer);
         currentBoundFramebuffers[target2] = framebuffer;
-        if (target2 === gl2.DRAW_FRAMEBUFFER) {
-          currentBoundFramebuffers[gl2.FRAMEBUFFER] = framebuffer;
+        if (target2 === gl4.DRAW_FRAMEBUFFER) {
+          currentBoundFramebuffers[gl4.FRAMEBUFFER] = framebuffer;
         }
-        if (target2 === gl2.FRAMEBUFFER) {
-          currentBoundFramebuffers[gl2.DRAW_FRAMEBUFFER] = framebuffer;
+        if (target2 === gl4.FRAMEBUFFER) {
+          currentBoundFramebuffers[gl4.DRAW_FRAMEBUFFER] = framebuffer;
         }
         return true;
       }
@@ -5293,87 +5315,87 @@
           currentDrawbuffers.set(framebuffer, drawBuffers2);
         }
         const textures = renderTarget.textures;
-        if (drawBuffers2.length !== textures.length || drawBuffers2[0] !== gl2.COLOR_ATTACHMENT0) {
+        if (drawBuffers2.length !== textures.length || drawBuffers2[0] !== gl4.COLOR_ATTACHMENT0) {
           for (let i = 0, il = textures.length; i < il; i++) {
-            drawBuffers2[i] = gl2.COLOR_ATTACHMENT0 + i;
+            drawBuffers2[i] = gl4.COLOR_ATTACHMENT0 + i;
           }
           drawBuffers2.length = textures.length;
           needsUpdate = true;
         }
       } else {
-        if (drawBuffers2[0] !== gl2.BACK) {
-          drawBuffers2[0] = gl2.BACK;
+        if (drawBuffers2[0] !== gl4.BACK) {
+          drawBuffers2[0] = gl4.BACK;
           needsUpdate = true;
         }
       }
       if (needsUpdate) {
-        gl2.drawBuffers(drawBuffers2);
+        gl4.drawBuffers(drawBuffers2);
       }
     }
     function useProgram(program) {
       if (currentProgram !== program) {
-        gl2.useProgram(program);
+        gl4.useProgram(program);
         currentProgram = program;
         return true;
       }
       return false;
     }
     const equationToGL = {
-      [AddEquation]: gl2.FUNC_ADD,
-      [SubtractEquation]: gl2.FUNC_SUBTRACT,
-      [ReverseSubtractEquation]: gl2.FUNC_REVERSE_SUBTRACT
+      [AddEquation]: gl4.FUNC_ADD,
+      [SubtractEquation]: gl4.FUNC_SUBTRACT,
+      [ReverseSubtractEquation]: gl4.FUNC_REVERSE_SUBTRACT
     };
-    equationToGL[MinEquation] = gl2.MIN;
-    equationToGL[MaxEquation] = gl2.MAX;
+    equationToGL[MinEquation] = gl4.MIN;
+    equationToGL[MaxEquation] = gl4.MAX;
     const factorToGL = {
-      [ZeroFactor]: gl2.ZERO,
-      [OneFactor]: gl2.ONE,
-      [SrcColorFactor]: gl2.SRC_COLOR,
-      [SrcAlphaFactor]: gl2.SRC_ALPHA,
-      [SrcAlphaSaturateFactor]: gl2.SRC_ALPHA_SATURATE,
-      [DstColorFactor]: gl2.DST_COLOR,
-      [DstAlphaFactor]: gl2.DST_ALPHA,
-      [OneMinusSrcColorFactor]: gl2.ONE_MINUS_SRC_COLOR,
-      [OneMinusSrcAlphaFactor]: gl2.ONE_MINUS_SRC_ALPHA,
-      [OneMinusDstColorFactor]: gl2.ONE_MINUS_DST_COLOR,
-      [OneMinusDstAlphaFactor]: gl2.ONE_MINUS_DST_ALPHA,
-      [ConstantColorFactor]: gl2.CONSTANT_COLOR,
-      [OneMinusConstantColorFactor]: gl2.ONE_MINUS_CONSTANT_COLOR,
-      [ConstantAlphaFactor]: gl2.CONSTANT_ALPHA,
-      [OneMinusConstantAlphaFactor]: gl2.ONE_MINUS_CONSTANT_ALPHA
+      [ZeroFactor]: gl4.ZERO,
+      [OneFactor]: gl4.ONE,
+      [SrcColorFactor]: gl4.SRC_COLOR,
+      [SrcAlphaFactor]: gl4.SRC_ALPHA,
+      [SrcAlphaSaturateFactor]: gl4.SRC_ALPHA_SATURATE,
+      [DstColorFactor]: gl4.DST_COLOR,
+      [DstAlphaFactor]: gl4.DST_ALPHA,
+      [OneMinusSrcColorFactor]: gl4.ONE_MINUS_SRC_COLOR,
+      [OneMinusSrcAlphaFactor]: gl4.ONE_MINUS_SRC_ALPHA,
+      [OneMinusDstColorFactor]: gl4.ONE_MINUS_DST_COLOR,
+      [OneMinusDstAlphaFactor]: gl4.ONE_MINUS_DST_ALPHA,
+      [ConstantColorFactor]: gl4.CONSTANT_COLOR,
+      [OneMinusConstantColorFactor]: gl4.ONE_MINUS_CONSTANT_COLOR,
+      [ConstantAlphaFactor]: gl4.CONSTANT_ALPHA,
+      [OneMinusConstantAlphaFactor]: gl4.ONE_MINUS_CONSTANT_ALPHA
     };
     function setBlending(blending, blendEquation, blendSrc, blendDst, blendEquationAlpha, blendSrcAlpha, blendDstAlpha, blendColor, blendAlpha, premultipliedAlpha) {
       if (blending === NoBlending) {
         if (currentBlendingEnabled === true) {
-          disable(gl2.BLEND);
+          disable(gl4.BLEND);
           currentBlendingEnabled = false;
         }
         return;
       }
       if (currentBlendingEnabled === false) {
-        enable(gl2.BLEND);
+        enable(gl4.BLEND);
         currentBlendingEnabled = true;
       }
       if (blending !== CustomBlending) {
         if (blending !== currentBlending || premultipliedAlpha !== currentPremultipledAlpha) {
           if (currentBlendEquation !== AddEquation || currentBlendEquationAlpha !== AddEquation) {
-            gl2.blendEquation(gl2.FUNC_ADD);
+            gl4.blendEquation(gl4.FUNC_ADD);
             currentBlendEquation = AddEquation;
             currentBlendEquationAlpha = AddEquation;
           }
           if (premultipliedAlpha) {
             switch (blending) {
               case NormalBlending:
-                gl2.blendFuncSeparate(gl2.ONE, gl2.ONE_MINUS_SRC_ALPHA, gl2.ONE, gl2.ONE_MINUS_SRC_ALPHA);
+                gl4.blendFuncSeparate(gl4.ONE, gl4.ONE_MINUS_SRC_ALPHA, gl4.ONE, gl4.ONE_MINUS_SRC_ALPHA);
                 break;
               case AdditiveBlending:
-                gl2.blendFunc(gl2.ONE, gl2.ONE);
+                gl4.blendFunc(gl4.ONE, gl4.ONE);
                 break;
               case SubtractiveBlending:
-                gl2.blendFuncSeparate(gl2.ZERO, gl2.ONE_MINUS_SRC_COLOR, gl2.ZERO, gl2.ONE);
+                gl4.blendFuncSeparate(gl4.ZERO, gl4.ONE_MINUS_SRC_COLOR, gl4.ZERO, gl4.ONE);
                 break;
               case MultiplyBlending:
-                gl2.blendFuncSeparate(gl2.ZERO, gl2.SRC_COLOR, gl2.ZERO, gl2.SRC_ALPHA);
+                gl4.blendFuncSeparate(gl4.ZERO, gl4.SRC_COLOR, gl4.ZERO, gl4.SRC_ALPHA);
                 break;
               default:
                 console.error("THREE.WebGLState: Invalid blending: ", blending);
@@ -5382,16 +5404,16 @@
           } else {
             switch (blending) {
               case NormalBlending:
-                gl2.blendFuncSeparate(gl2.SRC_ALPHA, gl2.ONE_MINUS_SRC_ALPHA, gl2.ONE, gl2.ONE_MINUS_SRC_ALPHA);
+                gl4.blendFuncSeparate(gl4.SRC_ALPHA, gl4.ONE_MINUS_SRC_ALPHA, gl4.ONE, gl4.ONE_MINUS_SRC_ALPHA);
                 break;
               case AdditiveBlending:
-                gl2.blendFunc(gl2.SRC_ALPHA, gl2.ONE);
+                gl4.blendFunc(gl4.SRC_ALPHA, gl4.ONE);
                 break;
               case SubtractiveBlending:
-                gl2.blendFuncSeparate(gl2.ZERO, gl2.ONE_MINUS_SRC_COLOR, gl2.ZERO, gl2.ONE);
+                gl4.blendFuncSeparate(gl4.ZERO, gl4.ONE_MINUS_SRC_COLOR, gl4.ZERO, gl4.ONE);
                 break;
               case MultiplyBlending:
-                gl2.blendFunc(gl2.ZERO, gl2.SRC_COLOR);
+                gl4.blendFunc(gl4.ZERO, gl4.SRC_COLOR);
                 break;
               default:
                 console.error("THREE.WebGLState: Invalid blending: ", blending);
@@ -5413,19 +5435,19 @@
       blendSrcAlpha = blendSrcAlpha || blendSrc;
       blendDstAlpha = blendDstAlpha || blendDst;
       if (blendEquation !== currentBlendEquation || blendEquationAlpha !== currentBlendEquationAlpha) {
-        gl2.blendEquationSeparate(equationToGL[blendEquation], equationToGL[blendEquationAlpha]);
+        gl4.blendEquationSeparate(equationToGL[blendEquation], equationToGL[blendEquationAlpha]);
         currentBlendEquation = blendEquation;
         currentBlendEquationAlpha = blendEquationAlpha;
       }
       if (blendSrc !== currentBlendSrc || blendDst !== currentBlendDst || blendSrcAlpha !== currentBlendSrcAlpha || blendDstAlpha !== currentBlendDstAlpha) {
-        gl2.blendFuncSeparate(factorToGL[blendSrc], factorToGL[blendDst], factorToGL[blendSrcAlpha], factorToGL[blendDstAlpha]);
+        gl4.blendFuncSeparate(factorToGL[blendSrc], factorToGL[blendDst], factorToGL[blendSrcAlpha], factorToGL[blendDstAlpha]);
         currentBlendSrc = blendSrc;
         currentBlendDst = blendDst;
         currentBlendSrcAlpha = blendSrcAlpha;
         currentBlendDstAlpha = blendDstAlpha;
       }
       if (blendColor.equals(currentBlendColor) === false || blendAlpha !== currentBlendAlpha) {
-        gl2.blendColor(blendColor.r, blendColor.g, blendColor.b, blendAlpha);
+        gl4.blendColor(blendColor.r, blendColor.g, blendColor.b, blendAlpha);
         currentBlendColor.copy(blendColor);
         currentBlendAlpha = blendAlpha;
       }
@@ -5433,7 +5455,7 @@
       currentPremultipledAlpha = false;
     }
     function setMaterial(material, frontFaceCW) {
-      material.side === DoubleSide ? disable(gl2.CULL_FACE) : enable(gl2.CULL_FACE);
+      material.side === DoubleSide ? disable(gl4.CULL_FACE) : enable(gl4.CULL_FACE);
       let flipSided = material.side === BackSide;
       if (frontFaceCW) flipSided = !flipSided;
       setFlipSided(flipSided);
@@ -5450,71 +5472,71 @@
         stencilBuffer.setOp(material.stencilFail, material.stencilZFail, material.stencilZPass);
       }
       setPolygonOffset(material.polygonOffset, material.polygonOffsetFactor, material.polygonOffsetUnits);
-      material.alphaToCoverage === true ? enable(gl2.SAMPLE_ALPHA_TO_COVERAGE) : disable(gl2.SAMPLE_ALPHA_TO_COVERAGE);
+      material.alphaToCoverage === true ? enable(gl4.SAMPLE_ALPHA_TO_COVERAGE) : disable(gl4.SAMPLE_ALPHA_TO_COVERAGE);
     }
     function setFlipSided(flipSided) {
       if (currentFlipSided !== flipSided) {
         if (flipSided) {
-          gl2.frontFace(gl2.CW);
+          gl4.frontFace(gl4.CW);
         } else {
-          gl2.frontFace(gl2.CCW);
+          gl4.frontFace(gl4.CCW);
         }
         currentFlipSided = flipSided;
       }
     }
     function setCullFace(cullFace) {
       if (cullFace !== CullFaceNone) {
-        enable(gl2.CULL_FACE);
+        enable(gl4.CULL_FACE);
         if (cullFace !== currentCullFace) {
           if (cullFace === CullFaceBack) {
-            gl2.cullFace(gl2.BACK);
+            gl4.cullFace(gl4.BACK);
           } else if (cullFace === CullFaceFront) {
-            gl2.cullFace(gl2.FRONT);
+            gl4.cullFace(gl4.FRONT);
           } else {
-            gl2.cullFace(gl2.FRONT_AND_BACK);
+            gl4.cullFace(gl4.FRONT_AND_BACK);
           }
         }
       } else {
-        disable(gl2.CULL_FACE);
+        disable(gl4.CULL_FACE);
       }
       currentCullFace = cullFace;
     }
     function setLineWidth(width) {
       if (width !== currentLineWidth) {
-        if (lineWidthAvailable) gl2.lineWidth(width);
+        if (lineWidthAvailable) gl4.lineWidth(width);
         currentLineWidth = width;
       }
     }
     function setPolygonOffset(polygonOffset, factor, units) {
       if (polygonOffset) {
-        enable(gl2.POLYGON_OFFSET_FILL);
+        enable(gl4.POLYGON_OFFSET_FILL);
         if (currentPolygonOffsetFactor !== factor || currentPolygonOffsetUnits !== units) {
-          gl2.polygonOffset(factor, units);
+          gl4.polygonOffset(factor, units);
           currentPolygonOffsetFactor = factor;
           currentPolygonOffsetUnits = units;
         }
       } else {
-        disable(gl2.POLYGON_OFFSET_FILL);
+        disable(gl4.POLYGON_OFFSET_FILL);
       }
     }
     function setScissorTest(scissorTest) {
       if (scissorTest) {
-        enable(gl2.SCISSOR_TEST);
+        enable(gl4.SCISSOR_TEST);
       } else {
-        disable(gl2.SCISSOR_TEST);
+        disable(gl4.SCISSOR_TEST);
       }
     }
     function activeTexture(webglSlot) {
-      if (webglSlot === void 0) webglSlot = gl2.TEXTURE0 + maxTextures - 1;
+      if (webglSlot === void 0) webglSlot = gl4.TEXTURE0 + maxTextures - 1;
       if (currentTextureSlot !== webglSlot) {
-        gl2.activeTexture(webglSlot);
+        gl4.activeTexture(webglSlot);
         currentTextureSlot = webglSlot;
       }
     }
     function bindTexture(webglType, webglTexture, webglSlot) {
       if (webglSlot === void 0) {
         if (currentTextureSlot === null) {
-          webglSlot = gl2.TEXTURE0 + maxTextures - 1;
+          webglSlot = gl4.TEXTURE0 + maxTextures - 1;
         } else {
           webglSlot = currentTextureSlot;
         }
@@ -5526,10 +5548,10 @@
       }
       if (boundTexture.type !== webglType || boundTexture.texture !== webglTexture) {
         if (currentTextureSlot !== webglSlot) {
-          gl2.activeTexture(webglSlot);
+          gl4.activeTexture(webglSlot);
           currentTextureSlot = webglSlot;
         }
-        gl2.bindTexture(webglType, webglTexture || emptyTextures[webglType]);
+        gl4.bindTexture(webglType, webglTexture || emptyTextures[webglType]);
         boundTexture.type = webglType;
         boundTexture.texture = webglTexture;
       }
@@ -5537,90 +5559,90 @@
     function unbindTexture() {
       const boundTexture = currentBoundTextures[currentTextureSlot];
       if (boundTexture !== void 0 && boundTexture.type !== void 0) {
-        gl2.bindTexture(boundTexture.type, null);
+        gl4.bindTexture(boundTexture.type, null);
         boundTexture.type = void 0;
         boundTexture.texture = void 0;
       }
     }
     function compressedTexImage2D() {
       try {
-        gl2.compressedTexImage2D.apply(gl2, arguments);
+        gl4.compressedTexImage2D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function compressedTexImage3D() {
       try {
-        gl2.compressedTexImage3D.apply(gl2, arguments);
+        gl4.compressedTexImage3D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texSubImage2D() {
       try {
-        gl2.texSubImage2D.apply(gl2, arguments);
+        gl4.texSubImage2D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texSubImage3D() {
       try {
-        gl2.texSubImage3D.apply(gl2, arguments);
+        gl4.texSubImage3D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function compressedTexSubImage2D() {
       try {
-        gl2.compressedTexSubImage2D.apply(gl2, arguments);
+        gl4.compressedTexSubImage2D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function compressedTexSubImage3D() {
       try {
-        gl2.compressedTexSubImage3D.apply(gl2, arguments);
+        gl4.compressedTexSubImage3D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texStorage2D() {
       try {
-        gl2.texStorage2D.apply(gl2, arguments);
+        gl4.texStorage2D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texStorage3D() {
       try {
-        gl2.texStorage3D.apply(gl2, arguments);
+        gl4.texStorage3D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texImage2D() {
       try {
-        gl2.texImage2D.apply(gl2, arguments);
+        gl4.texImage2D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function texImage3D() {
       try {
-        gl2.texImage3D.apply(gl2, arguments);
+        gl4.texImage3D.apply(gl4, arguments);
       } catch (error) {
         console.error("THREE.WebGLState:", error);
       }
     }
     function scissor(scissor2) {
       if (currentScissor.equals(scissor2) === false) {
-        gl2.scissor(scissor2.x, scissor2.y, scissor2.z, scissor2.w);
+        gl4.scissor(scissor2.x, scissor2.y, scissor2.z, scissor2.w);
         currentScissor.copy(scissor2);
       }
     }
     function viewport(viewport2) {
       if (currentViewport.equals(viewport2) === false) {
-        gl2.viewport(viewport2.x, viewport2.y, viewport2.z, viewport2.w);
+        gl4.viewport(viewport2.x, viewport2.y, viewport2.z, viewport2.w);
         currentViewport.copy(viewport2);
       }
     }
@@ -5632,7 +5654,7 @@
       }
       let blockIndex = mapping.get(uniformsGroup);
       if (blockIndex === void 0) {
-        blockIndex = gl2.getUniformBlockIndex(program, uniformsGroup.name);
+        blockIndex = gl4.getUniformBlockIndex(program, uniformsGroup.name);
         mapping.set(uniformsGroup, blockIndex);
       }
     }
@@ -5640,43 +5662,43 @@
       const mapping = uboProgramMap.get(program);
       const blockIndex = mapping.get(uniformsGroup);
       if (uboBindings.get(program) !== blockIndex) {
-        gl2.uniformBlockBinding(program, blockIndex, uniformsGroup.__bindingPointIndex);
+        gl4.uniformBlockBinding(program, blockIndex, uniformsGroup.__bindingPointIndex);
         uboBindings.set(program, blockIndex);
       }
     }
     function reset2() {
-      gl2.disable(gl2.BLEND);
-      gl2.disable(gl2.CULL_FACE);
-      gl2.disable(gl2.DEPTH_TEST);
-      gl2.disable(gl2.POLYGON_OFFSET_FILL);
-      gl2.disable(gl2.SCISSOR_TEST);
-      gl2.disable(gl2.STENCIL_TEST);
-      gl2.disable(gl2.SAMPLE_ALPHA_TO_COVERAGE);
-      gl2.blendEquation(gl2.FUNC_ADD);
-      gl2.blendFunc(gl2.ONE, gl2.ZERO);
-      gl2.blendFuncSeparate(gl2.ONE, gl2.ZERO, gl2.ONE, gl2.ZERO);
-      gl2.blendColor(0, 0, 0, 0);
-      gl2.colorMask(true, true, true, true);
-      gl2.clearColor(0, 0, 0, 0);
-      gl2.depthMask(true);
-      gl2.depthFunc(gl2.LESS);
+      gl4.disable(gl4.BLEND);
+      gl4.disable(gl4.CULL_FACE);
+      gl4.disable(gl4.DEPTH_TEST);
+      gl4.disable(gl4.POLYGON_OFFSET_FILL);
+      gl4.disable(gl4.SCISSOR_TEST);
+      gl4.disable(gl4.STENCIL_TEST);
+      gl4.disable(gl4.SAMPLE_ALPHA_TO_COVERAGE);
+      gl4.blendEquation(gl4.FUNC_ADD);
+      gl4.blendFunc(gl4.ONE, gl4.ZERO);
+      gl4.blendFuncSeparate(gl4.ONE, gl4.ZERO, gl4.ONE, gl4.ZERO);
+      gl4.blendColor(0, 0, 0, 0);
+      gl4.colorMask(true, true, true, true);
+      gl4.clearColor(0, 0, 0, 0);
+      gl4.depthMask(true);
+      gl4.depthFunc(gl4.LESS);
       depthBuffer.setReversed(false);
-      gl2.clearDepth(1);
-      gl2.stencilMask(4294967295);
-      gl2.stencilFunc(gl2.ALWAYS, 0, 4294967295);
-      gl2.stencilOp(gl2.KEEP, gl2.KEEP, gl2.KEEP);
-      gl2.clearStencil(0);
-      gl2.cullFace(gl2.BACK);
-      gl2.frontFace(gl2.CCW);
-      gl2.polygonOffset(0, 0);
-      gl2.activeTexture(gl2.TEXTURE0);
-      gl2.bindFramebuffer(gl2.FRAMEBUFFER, null);
-      gl2.bindFramebuffer(gl2.DRAW_FRAMEBUFFER, null);
-      gl2.bindFramebuffer(gl2.READ_FRAMEBUFFER, null);
-      gl2.useProgram(null);
-      gl2.lineWidth(1);
-      gl2.scissor(0, 0, gl2.canvas.width, gl2.canvas.height);
-      gl2.viewport(0, 0, gl2.canvas.width, gl2.canvas.height);
+      gl4.clearDepth(1);
+      gl4.stencilMask(4294967295);
+      gl4.stencilFunc(gl4.ALWAYS, 0, 4294967295);
+      gl4.stencilOp(gl4.KEEP, gl4.KEEP, gl4.KEEP);
+      gl4.clearStencil(0);
+      gl4.cullFace(gl4.BACK);
+      gl4.frontFace(gl4.CCW);
+      gl4.polygonOffset(0, 0);
+      gl4.activeTexture(gl4.TEXTURE0);
+      gl4.bindFramebuffer(gl4.FRAMEBUFFER, null);
+      gl4.bindFramebuffer(gl4.DRAW_FRAMEBUFFER, null);
+      gl4.bindFramebuffer(gl4.READ_FRAMEBUFFER, null);
+      gl4.useProgram(null);
+      gl4.lineWidth(1);
+      gl4.scissor(0, 0, gl4.canvas.width, gl4.canvas.height);
+      gl4.viewport(0, 0, gl4.canvas.width, gl4.canvas.height);
       enabledCapabilities = {};
       currentTextureSlot = null;
       currentBoundTextures = {};
@@ -5700,8 +5722,8 @@
       currentLineWidth = null;
       currentPolygonOffsetFactor = null;
       currentPolygonOffsetUnits = null;
-      currentScissor.set(0, 0, gl2.canvas.width, gl2.canvas.height);
-      currentViewport.set(0, 0, gl2.canvas.width, gl2.canvas.height);
+      currentScissor.set(0, 0, gl4.canvas.width, gl4.canvas.height);
+      currentViewport.set(0, 0, gl4.canvas.width, gl4.canvas.height);
       colorBuffer.reset();
       depthBuffer.reset();
       stencilBuffer.reset();
@@ -7029,33 +7051,33 @@
     this.setupFrameBufferTexture = setupFrameBufferTexture;
     this.useMultisampledRTT = useMultisampledRTT;
   }
-  function WebGLUtils(gl2, extensions) {
+  function WebGLUtils(gl4, extensions) {
     function convert(p, colorSpace = NoColorSpace) {
       let extension;
       const transfer = ColorManagement.getTransfer(colorSpace);
-      if (p === UnsignedByteType) return gl2.UNSIGNED_BYTE;
-      if (p === UnsignedShort4444Type) return gl2.UNSIGNED_SHORT_4_4_4_4;
-      if (p === UnsignedShort5551Type) return gl2.UNSIGNED_SHORT_5_5_5_1;
-      if (p === UnsignedInt5999Type) return gl2.UNSIGNED_INT_5_9_9_9_REV;
-      if (p === ByteType) return gl2.BYTE;
-      if (p === ShortType) return gl2.SHORT;
-      if (p === UnsignedShortType) return gl2.UNSIGNED_SHORT;
-      if (p === IntType) return gl2.INT;
-      if (p === UnsignedIntType) return gl2.UNSIGNED_INT;
-      if (p === FloatType) return gl2.FLOAT;
-      if (p === HalfFloatType) return gl2.HALF_FLOAT;
-      if (p === AlphaFormat) return gl2.ALPHA;
-      if (p === RGBFormat) return gl2.RGB;
-      if (p === RGBAFormat) return gl2.RGBA;
-      if (p === LuminanceFormat) return gl2.LUMINANCE;
-      if (p === LuminanceAlphaFormat) return gl2.LUMINANCE_ALPHA;
-      if (p === DepthFormat) return gl2.DEPTH_COMPONENT;
-      if (p === DepthStencilFormat) return gl2.DEPTH_STENCIL;
-      if (p === RedFormat) return gl2.RED;
-      if (p === RedIntegerFormat) return gl2.RED_INTEGER;
-      if (p === RGFormat) return gl2.RG;
-      if (p === RGIntegerFormat) return gl2.RG_INTEGER;
-      if (p === RGBAIntegerFormat) return gl2.RGBA_INTEGER;
+      if (p === UnsignedByteType) return gl4.UNSIGNED_BYTE;
+      if (p === UnsignedShort4444Type) return gl4.UNSIGNED_SHORT_4_4_4_4;
+      if (p === UnsignedShort5551Type) return gl4.UNSIGNED_SHORT_5_5_5_1;
+      if (p === UnsignedInt5999Type) return gl4.UNSIGNED_INT_5_9_9_9_REV;
+      if (p === ByteType) return gl4.BYTE;
+      if (p === ShortType) return gl4.SHORT;
+      if (p === UnsignedShortType) return gl4.UNSIGNED_SHORT;
+      if (p === IntType) return gl4.INT;
+      if (p === UnsignedIntType) return gl4.UNSIGNED_INT;
+      if (p === FloatType) return gl4.FLOAT;
+      if (p === HalfFloatType) return gl4.HALF_FLOAT;
+      if (p === AlphaFormat) return gl4.ALPHA;
+      if (p === RGBFormat) return gl4.RGB;
+      if (p === RGBAFormat) return gl4.RGBA;
+      if (p === LuminanceFormat) return gl4.LUMINANCE;
+      if (p === LuminanceAlphaFormat) return gl4.LUMINANCE_ALPHA;
+      if (p === DepthFormat) return gl4.DEPTH_COMPONENT;
+      if (p === DepthStencilFormat) return gl4.DEPTH_STENCIL;
+      if (p === RedFormat) return gl4.RED;
+      if (p === RedIntegerFormat) return gl4.RED_INTEGER;
+      if (p === RGFormat) return gl4.RG;
+      if (p === RGIntegerFormat) return gl4.RG_INTEGER;
+      if (p === RGBAIntegerFormat) return gl4.RGBA_INTEGER;
       if (p === RGB_S3TC_DXT1_Format || p === RGBA_S3TC_DXT1_Format || p === RGBA_S3TC_DXT3_Format || p === RGBA_S3TC_DXT5_Format) {
         if (transfer === SRGBTransfer) {
           extension = extensions.get("WEBGL_compressed_texture_s3tc_srgb");
@@ -7141,8 +7163,8 @@
           return null;
         }
       }
-      if (p === UnsignedInt248Type) return gl2.UNSIGNED_INT_24_8;
-      return gl2[p] !== void 0 ? gl2[p] : null;
+      if (p === UnsignedInt248Type) return gl4.UNSIGNED_INT_24_8;
+      return gl4[p] !== void 0 ? gl4[p] : null;
     }
     return { convert };
   }
@@ -7455,11 +7477,11 @@
       refreshMaterialUniforms
     };
   }
-  function WebGLUniformsGroups(gl2, info2, capabilities, state) {
+  function WebGLUniformsGroups(gl4, info2, capabilities, state) {
     let buffers = {};
     let updateList = {};
     let allocatedBindingPoints = [];
-    const maxBindingPoints = gl2.getParameter(gl2.MAX_UNIFORM_BUFFER_BINDINGS);
+    const maxBindingPoints = gl4.getParameter(gl4.MAX_UNIFORM_BUFFER_BINDINGS);
     function bind(uniformsGroup, program) {
       const webglProgram = program.program;
       state.uniformBlockBinding(uniformsGroup, webglProgram);
@@ -7483,13 +7505,13 @@
     function createBuffer(uniformsGroup) {
       const bindingPointIndex = allocateBindingPointIndex();
       uniformsGroup.__bindingPointIndex = bindingPointIndex;
-      const buffer = gl2.createBuffer();
+      const buffer = gl4.createBuffer();
       const size = uniformsGroup.__size;
       const usage = uniformsGroup.usage;
-      gl2.bindBuffer(gl2.UNIFORM_BUFFER, buffer);
-      gl2.bufferData(gl2.UNIFORM_BUFFER, size, usage);
-      gl2.bindBuffer(gl2.UNIFORM_BUFFER, null);
-      gl2.bindBufferBase(gl2.UNIFORM_BUFFER, bindingPointIndex, buffer);
+      gl4.bindBuffer(gl4.UNIFORM_BUFFER, buffer);
+      gl4.bufferData(gl4.UNIFORM_BUFFER, size, usage);
+      gl4.bindBuffer(gl4.UNIFORM_BUFFER, null);
+      gl4.bindBufferBase(gl4.UNIFORM_BUFFER, bindingPointIndex, buffer);
       return buffer;
     }
     function allocateBindingPointIndex() {
@@ -7506,7 +7528,7 @@
       const buffer = buffers[uniformsGroup.id];
       const uniforms = uniformsGroup.uniforms;
       const cache2 = uniformsGroup.__cache;
-      gl2.bindBuffer(gl2.UNIFORM_BUFFER, buffer);
+      gl4.bindBuffer(gl4.UNIFORM_BUFFER, buffer);
       for (let i = 0, il = uniforms.length; i < il; i++) {
         const uniformArray = Array.isArray(uniforms[i]) ? uniforms[i] : [uniforms[i]];
         for (let j = 0, jl = uniformArray.length; j < jl; j++) {
@@ -7520,7 +7542,7 @@
               const info3 = getUniformSize(value);
               if (typeof value === "number" || typeof value === "boolean") {
                 uniform.__data[0] = value;
-                gl2.bufferSubData(gl2.UNIFORM_BUFFER, offset + arrayOffset, uniform.__data);
+                gl4.bufferSubData(gl4.UNIFORM_BUFFER, offset + arrayOffset, uniform.__data);
               } else if (value.isMatrix3) {
                 uniform.__data[0] = value.elements[0];
                 uniform.__data[1] = value.elements[1];
@@ -7539,11 +7561,11 @@
                 arrayOffset += info3.storage / Float32Array.BYTES_PER_ELEMENT;
               }
             }
-            gl2.bufferSubData(gl2.UNIFORM_BUFFER, offset, uniform.__data);
+            gl4.bufferSubData(gl4.UNIFORM_BUFFER, offset, uniform.__data);
           }
         }
       }
-      gl2.bindBuffer(gl2.UNIFORM_BUFFER, null);
+      gl4.bindBuffer(gl4.UNIFORM_BUFFER, null);
     }
     function hasUniformChanged(uniform, index, indexArray, cache2) {
       const value = uniform.value;
@@ -7639,13 +7661,13 @@
       uniformsGroup.removeEventListener("dispose", onUniformsGroupsDispose);
       const index = allocatedBindingPoints.indexOf(uniformsGroup.__bindingPointIndex);
       allocatedBindingPoints.splice(index, 1);
-      gl2.deleteBuffer(buffers[uniformsGroup.id]);
+      gl4.deleteBuffer(buffers[uniformsGroup.id]);
       delete buffers[uniformsGroup.id];
       delete updateList[uniformsGroup.id];
     }
     function dispose2() {
       for (const id in buffers) {
-        gl2.deleteBuffer(buffers[id]);
+        gl4.deleteBuffer(buffers[id]);
       }
       allocatedBindingPoints = [];
       buffers = {};
@@ -7747,7 +7769,7 @@
   }
   function CubicPoly() {
     let c0 = 0, c1 = 0, c2 = 0, c3 = 0;
-    function init(x0, x1, t0, t1) {
+    function init2(x0, x1, t0, t1) {
       c0 = x0;
       c1 = t0;
       c2 = -3 * x0 + 3 * x1 - 2 * t0 - t1;
@@ -7755,14 +7777,14 @@
     }
     return {
       initCatmullRom: function(x0, x1, x2, x3, tension) {
-        init(x1, x2, tension * (x2 - x0), tension * (x3 - x1));
+        init2(x1, x2, tension * (x2 - x0), tension * (x3 - x1));
       },
       initNonuniformCatmullRom: function(x0, x1, x2, x3, dt0, dt1, dt2) {
         let t1 = (x1 - x0) / dt0 - (x2 - x0) / (dt0 + dt1) + (x2 - x1) / dt1;
         let t2 = (x2 - x1) / dt1 - (x3 - x1) / (dt1 + dt2) + (x3 - x2) / dt2;
         t1 *= dt1;
         t2 *= dt1;
-        init(x1, x2, t1, t2);
+        init2(x1, x2, t1, t2);
       },
       calc: function(t) {
         const t2 = t * t;
@@ -7808,12 +7830,12 @@
   function CubicBezier(t, p0, p12, p2, p32) {
     return CubicBezierP0(t, p0) + CubicBezierP1(t, p12) + CubicBezierP2(t, p2) + CubicBezierP3(t, p32);
   }
-  function linkedList(data, start, end2, dim2, clockwise) {
+  function linkedList(data, start, end3, dim2, clockwise) {
     let i, last2;
-    if (clockwise === signedArea(data, start, end2, dim2) > 0) {
-      for (i = start; i < end2; i += dim2) last2 = insertNode(i, data[i], data[i + 1], last2);
+    if (clockwise === signedArea(data, start, end3, dim2) > 0) {
+      for (i = start; i < end3; i += dim2) last2 = insertNode(i, data[i], data[i + 1], last2);
     } else {
-      for (i = end2 - dim2; i >= start; i -= dim2) last2 = insertNode(i, data[i], data[i + 1], last2);
+      for (i = end3 - dim2; i >= start; i -= dim2) last2 = insertNode(i, data[i], data[i + 1], last2);
     }
     if (last2 && equals(last2, last2.next)) {
       removeNode(last2);
@@ -7821,22 +7843,22 @@
     }
     return last2;
   }
-  function filterPoints(start, end2) {
+  function filterPoints(start, end3) {
     if (!start) return start;
-    if (!end2) end2 = start;
+    if (!end3) end3 = start;
     let p = start, again;
     do {
       again = false;
       if (!p.steiner && (equals(p, p.next) || area(p.prev, p, p.next) === 0)) {
         removeNode(p);
-        p = end2 = p.prev;
+        p = end3 = p.prev;
         if (p === p.next) break;
         again = true;
       } else {
         p = p.next;
       }
-    } while (again || p !== end2);
-    return end2;
+    } while (again || p !== end3);
+    return end3;
   }
   function earcutLinked(ear, triangles, dim2, minX, minY, invSize, pass2) {
     if (!ear) return;
@@ -7939,11 +7961,11 @@
   }
   function eliminateHoles(data, holeIndices, outerNode, dim2) {
     const queue2 = [];
-    let i, len, start, end2, list3;
+    let i, len, start, end3, list3;
     for (i = 0, len = holeIndices.length; i < len; i++) {
       start = holeIndices[i] * dim2;
-      end2 = i < len - 1 ? holeIndices[i + 1] * dim2 : data.length;
-      list3 = linkedList(data, start, end2, dim2, false);
+      end3 = i < len - 1 ? holeIndices[i + 1] * dim2 : data.length;
+      list3 = linkedList(data, start, end3, dim2, false);
       if (list3 === list3.next) list3.steiner = true;
       queue2.push(getLeftmost(list3));
     }
@@ -8166,9 +8188,9 @@
     this.nextZ = null;
     this.steiner = false;
   }
-  function signedArea(data, start, end2, dim2) {
+  function signedArea(data, start, end3, dim2) {
     let sum = 0;
-    for (let i = start, j = end2 - dim2; i < end2; i += dim2) {
+    for (let i = start, j = end3 - dim2; i < end3; i += dim2) {
       sum += (data[j] - data[i]) * (data[i + 1] + data[j + 1]);
       j = i;
     }
@@ -8212,9 +8234,9 @@
     }
     return data;
   }
-  function isUniqueEdge(start, end2, edges) {
-    const hash1 = `${start.x},${start.y},${start.z}-${end2.x},${end2.y},${end2.z}`;
-    const hash2 = `${end2.x},${end2.y},${end2.z}-${start.x},${start.y},${start.z}`;
+  function isUniqueEdge(start, end3, edges) {
+    const hash1 = `${start.x},${start.y},${start.z}-${end3.x},${end3.y},${end3.z}`;
+    const hash2 = `${end3.x},${end3.y},${end3.z}-${start.x},${start.y},${start.z}`;
     if (edges.has(hash1) === true || edges.has(hash2) === true) {
       return false;
     } else {
@@ -12371,11 +12393,11 @@
           scale.z = sz;
           return this;
         }
-        makePerspective(left, right, top, bottom, near8, far, coordinateSystem = WebGLCoordinateSystem) {
+        makePerspective(left2, right, top, bottom, near8, far, coordinateSystem = WebGLCoordinateSystem) {
           const te = this.elements;
-          const x = 2 * near8 / (right - left);
+          const x = 2 * near8 / (right - left2);
           const y = 2 * near8 / (top - bottom);
-          const a = (right + left) / (right - left);
+          const a = (right + left2) / (right - left2);
           const b = (top + bottom) / (top - bottom);
           let c, d;
           if (coordinateSystem === WebGLCoordinateSystem) {
@@ -12405,12 +12427,12 @@
           te[15] = 0;
           return this;
         }
-        makeOrthographic(left, right, top, bottom, near8, far, coordinateSystem = WebGLCoordinateSystem) {
+        makeOrthographic(left2, right, top, bottom, near8, far, coordinateSystem = WebGLCoordinateSystem) {
           const te = this.elements;
-          const w = 1 / (right - left);
+          const w = 1 / (right - left2);
           const h = 1 / (top - bottom);
           const p = 1 / (far - near8);
-          const x = (right + left) * w;
+          const x = (right + left2) * w;
           const y = (top + bottom) * h;
           let z, zInv;
           if (coordinateSystem === WebGLCoordinateSystem) {
@@ -15310,8 +15332,8 @@
                 const group = groups[i];
                 const groupMaterial = material[group.materialIndex];
                 const start = Math.max(group.start, drawRange.start);
-                const end2 = Math.min(index.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
-                for (let j = start, jl = end2; j < jl; j += 3) {
+                const end3 = Math.min(index.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
+                for (let j = start, jl = end3; j < jl; j += 3) {
                   const a = index.getX(j);
                   const b = index.getX(j + 1);
                   const c = index.getX(j + 2);
@@ -15325,8 +15347,8 @@
               }
             } else {
               const start = Math.max(0, drawRange.start);
-              const end2 = Math.min(index.count, drawRange.start + drawRange.count);
-              for (let i = start, il = end2; i < il; i += 3) {
+              const end3 = Math.min(index.count, drawRange.start + drawRange.count);
+              for (let i = start, il = end3; i < il; i += 3) {
                 const a = index.getX(i);
                 const b = index.getX(i + 1);
                 const c = index.getX(i + 2);
@@ -15343,8 +15365,8 @@
                 const group = groups[i];
                 const groupMaterial = material[group.materialIndex];
                 const start = Math.max(group.start, drawRange.start);
-                const end2 = Math.min(position.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
-                for (let j = start, jl = end2; j < jl; j += 3) {
+                const end3 = Math.min(position.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
+                for (let j = start, jl = end3; j < jl; j += 3) {
                   const a = j;
                   const b = j + 1;
                   const c = j + 2;
@@ -15358,8 +15380,8 @@
               }
             } else {
               const start = Math.max(0, drawRange.start);
-              const end2 = Math.min(position.count, drawRange.start + drawRange.count);
-              for (let i = start, il = end2; i < il; i += 3) {
+              const end3 = Math.min(position.count, drawRange.start + drawRange.count);
+              for (let i = start, il = end3; i < il; i += 3) {
                 const a = i;
                 const b = i + 1;
                 const c = i + 2;
@@ -15757,18 +15779,18 @@
           let top = near8 * Math.tan(DEG2RAD * 0.5 * this.fov) / this.zoom;
           let height2 = 2 * top;
           let width = this.aspect * height2;
-          let left = -0.5 * width;
+          let left2 = -0.5 * width;
           const view2 = this.view;
           if (this.view !== null && this.view.enabled) {
             const fullWidth = view2.fullWidth, fullHeight = view2.fullHeight;
-            left += view2.offsetX * width / fullWidth;
+            left2 += view2.offsetX * width / fullWidth;
             top -= view2.offsetY * height2 / fullHeight;
             width *= view2.width / fullWidth;
             height2 *= view2.height / fullHeight;
           }
           const skew = this.filmOffset;
-          if (skew !== 0) left += near8 * skew / this.getFilmWidth();
-          this.projectionMatrix.makePerspective(left, left + width, top, top - height2, near8, this.far, this.coordinateSystem);
+          if (skew !== 0) left2 += near8 * skew / this.getFilmWidth();
+          this.projectionMatrix.makePerspective(left2, left2 + width, top, top - height2, near8, this.far, this.coordinateSystem);
           this.projectionMatrixInverse.copy(this.projectionMatrix).invert();
         }
         toJSON(meta) {
@@ -16102,38 +16124,38 @@
           this.planes = [p0, p12, p2, p32, p4, p5];
         }
         set(p0, p12, p2, p32, p4, p5) {
-          const planes = this.planes;
-          planes[0].copy(p0);
-          planes[1].copy(p12);
-          planes[2].copy(p2);
-          planes[3].copy(p32);
-          planes[4].copy(p4);
-          planes[5].copy(p5);
+          const planes2 = this.planes;
+          planes2[0].copy(p0);
+          planes2[1].copy(p12);
+          planes2[2].copy(p2);
+          planes2[3].copy(p32);
+          planes2[4].copy(p4);
+          planes2[5].copy(p5);
           return this;
         }
         copy(frustum) {
-          const planes = this.planes;
+          const planes2 = this.planes;
           for (let i = 0; i < 6; i++) {
-            planes[i].copy(frustum.planes[i]);
+            planes2[i].copy(frustum.planes[i]);
           }
           return this;
         }
         setFromProjectionMatrix(m2, coordinateSystem = WebGLCoordinateSystem) {
-          const planes = this.planes;
+          const planes2 = this.planes;
           const me2 = m2.elements;
           const me0 = me2[0], me1 = me2[1], me22 = me2[2], me3 = me2[3];
           const me4 = me2[4], me5 = me2[5], me6 = me2[6], me7 = me2[7];
           const me8 = me2[8], me9 = me2[9], me10 = me2[10], me11 = me2[11];
           const me12 = me2[12], me13 = me2[13], me14 = me2[14], me15 = me2[15];
-          planes[0].setComponents(me3 - me0, me7 - me4, me11 - me8, me15 - me12).normalize();
-          planes[1].setComponents(me3 + me0, me7 + me4, me11 + me8, me15 + me12).normalize();
-          planes[2].setComponents(me3 + me1, me7 + me5, me11 + me9, me15 + me13).normalize();
-          planes[3].setComponents(me3 - me1, me7 - me5, me11 - me9, me15 - me13).normalize();
-          planes[4].setComponents(me3 - me22, me7 - me6, me11 - me10, me15 - me14).normalize();
+          planes2[0].setComponents(me3 - me0, me7 - me4, me11 - me8, me15 - me12).normalize();
+          planes2[1].setComponents(me3 + me0, me7 + me4, me11 + me8, me15 + me12).normalize();
+          planes2[2].setComponents(me3 + me1, me7 + me5, me11 + me9, me15 + me13).normalize();
+          planes2[3].setComponents(me3 - me1, me7 - me5, me11 - me9, me15 - me13).normalize();
+          planes2[4].setComponents(me3 - me22, me7 - me6, me11 - me10, me15 - me14).normalize();
           if (coordinateSystem === WebGLCoordinateSystem) {
-            planes[5].setComponents(me3 + me22, me7 + me6, me11 + me10, me15 + me14).normalize();
+            planes2[5].setComponents(me3 + me22, me7 + me6, me11 + me10, me15 + me14).normalize();
           } else if (coordinateSystem === WebGPUCoordinateSystem) {
-            planes[5].setComponents(me22, me6, me10, me14).normalize();
+            planes2[5].setComponents(me22, me6, me10, me14).normalize();
           } else {
             throw new Error("THREE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: " + coordinateSystem);
           }
@@ -16157,11 +16179,11 @@
           return this.intersectsSphere(_sphere$5);
         }
         intersectsSphere(sphere) {
-          const planes = this.planes;
+          const planes2 = this.planes;
           const center = sphere.center;
           const negRadius = -sphere.radius;
           for (let i = 0; i < 6; i++) {
-            const distance = planes[i].distanceToPoint(center);
+            const distance = planes2[i].distanceToPoint(center);
             if (distance < negRadius) {
               return false;
             }
@@ -16169,9 +16191,9 @@
           return true;
         }
         intersectsBox(box3) {
-          const planes = this.planes;
+          const planes2 = this.planes;
           for (let i = 0; i < 6; i++) {
-            const plane2 = planes[i];
+            const plane2 = planes2[i];
             _vector$7.x = plane2.normal.x > 0 ? box3.max.x : box3.min.x;
             _vector$7.y = plane2.normal.y > 0 ? box3.max.y : box3.min.y;
             _vector$7.z = plane2.normal.z > 0 ? box3.max.z : box3.min.z;
@@ -16182,9 +16204,9 @@
           return true;
         }
         containsPoint(point) {
-          const planes = this.planes;
+          const planes2 = this.planes;
           for (let i = 0; i < 6; i++) {
-            if (planes[i].distanceToPoint(point) < 0) {
+            if (planes2[i].distanceToPoint(point) < 0) {
               return false;
             }
           }
@@ -16977,13 +16999,13 @@
       _e1$1 = /* @__PURE__ */ new Euler();
       _m1$1 = /* @__PURE__ */ new Matrix4();
       OrthographicCamera = class extends Camera {
-        constructor(left = -1, right = 1, top = 1, bottom = -1, near8 = 0.1, far = 2e3) {
+        constructor(left2 = -1, right = 1, top = 1, bottom = -1, near8 = 0.1, far = 2e3) {
           super();
           this.isOrthographicCamera = true;
           this.type = "OrthographicCamera";
           this.zoom = 1;
           this.view = null;
-          this.left = left;
+          this.left = left2;
           this.right = right;
           this.top = top;
           this.bottom = bottom;
@@ -17035,19 +17057,19 @@
           const dy = (this.top - this.bottom) / (2 * this.zoom);
           const cx = (this.right + this.left) / 2;
           const cy = (this.top + this.bottom) / 2;
-          let left = cx - dx;
+          let left2 = cx - dx;
           let right = cx + dx;
           let top = cy + dy;
           let bottom = cy - dy;
           if (this.view !== null && this.view.enabled) {
             const scaleW = (this.right - this.left) / this.view.fullWidth / this.zoom;
             const scaleH = (this.top - this.bottom) / this.view.fullHeight / this.zoom;
-            left += scaleW * this.view.offsetX;
-            right = left + scaleW * this.view.width;
+            left2 += scaleW * this.view.offsetX;
+            right = left2 + scaleW * this.view.width;
             top -= scaleH * this.view.offsetY;
             bottom = top - scaleH * this.view.height;
           }
-          this.projectionMatrix.makeOrthographic(left, right, top, bottom, this.near, this.far, this.coordinateSystem);
+          this.projectionMatrix.makeOrthographic(left2, right, top, bottom, this.near, this.far, this.coordinateSystem);
           this.projectionMatrixInverse.copy(this.projectionMatrix).invert();
         }
         toJSON(meta) {
@@ -17467,38 +17489,38 @@
           this.seq = [];
           this.map = {};
         }
-        setValue(gl2, value, textures) {
+        setValue(gl4, value, textures) {
           const seq = this.seq;
           for (let i = 0, n = seq.length; i !== n; ++i) {
             const u = seq[i];
-            u.setValue(gl2, value[u.id], textures);
+            u.setValue(gl4, value[u.id], textures);
           }
         }
       };
       RePathPart = /(\w+)(\])?(\[|\.)?/g;
       WebGLUniforms = class {
-        constructor(gl2, program) {
+        constructor(gl4, program) {
           this.seq = [];
           this.map = {};
-          const n = gl2.getProgramParameter(program, gl2.ACTIVE_UNIFORMS);
+          const n = gl4.getProgramParameter(program, gl4.ACTIVE_UNIFORMS);
           for (let i = 0; i < n; ++i) {
-            const info2 = gl2.getActiveUniform(program, i), addr = gl2.getUniformLocation(program, info2.name);
+            const info2 = gl4.getActiveUniform(program, i), addr = gl4.getUniformLocation(program, info2.name);
             parseUniform(info2, addr, this);
           }
         }
-        setValue(gl2, name, value, textures) {
+        setValue(gl4, name, value, textures) {
           const u = this.map[name];
-          if (u !== void 0) u.setValue(gl2, value, textures);
+          if (u !== void 0) u.setValue(gl4, value, textures);
         }
-        setOptional(gl2, object, name) {
+        setOptional(gl4, object, name) {
           const v3 = object[name];
-          if (v3 !== void 0) this.setValue(gl2, name, v3);
+          if (v3 !== void 0) this.setValue(gl4, name, v3);
         }
-        static upload(gl2, seq, values, textures) {
+        static upload(gl4, seq, values, textures) {
           for (let i = 0, n = seq.length; i !== n; ++i) {
             const u = seq[i], v3 = values[u.id];
             if (v3.needsUpdate !== false) {
-              u.setValue(gl2, v3.value, textures);
+              u.setValue(gl4, v3.value, textures);
             }
           }
         }
@@ -17933,7 +17955,7 @@ void main() {
         }
       };
       WebXRManager = class extends EventDispatcher {
-        constructor(renderer2, gl2) {
+        constructor(renderer2, gl4) {
           super();
           const scope = this;
           let session = null;
@@ -17948,7 +17970,7 @@ void main() {
           let glBaseLayer = null;
           let xrFrame = null;
           const depthSensing = new WebXRDepthSensing();
-          const attributes = gl2.getContextAttributes();
+          const attributes = gl4.getContextAttributes();
           let initialRenderTarget = null;
           let newRenderTarget = null;
           const controllers = [];
@@ -18074,7 +18096,7 @@ void main() {
               session.addEventListener("end", onSessionEnd);
               session.addEventListener("inputsourceschange", onInputSourcesChange);
               if (attributes.xrCompatible !== true) {
-                await gl2.makeXRCompatible();
+                await gl4.makeXRCompatible();
               }
               currentPixelRatio = renderer2.getPixelRatio();
               renderer2.getSize(currentSize);
@@ -18086,7 +18108,7 @@ void main() {
                   stencil: attributes.stencil,
                   framebufferScaleFactor
                 };
-                glBaseLayer = new XRWebGLLayer(session, gl2, layerInit);
+                glBaseLayer = new XRWebGLLayer(session, gl4, layerInit);
                 session.updateRenderState({ baseLayer: glBaseLayer });
                 renderer2.setPixelRatio(1);
                 renderer2.setSize(glBaseLayer.framebufferWidth, glBaseLayer.framebufferHeight, false);
@@ -18105,16 +18127,16 @@ void main() {
                 let depthType = null;
                 let glDepthFormat = null;
                 if (attributes.depth) {
-                  glDepthFormat = attributes.stencil ? gl2.DEPTH24_STENCIL8 : gl2.DEPTH_COMPONENT24;
+                  glDepthFormat = attributes.stencil ? gl4.DEPTH24_STENCIL8 : gl4.DEPTH_COMPONENT24;
                   depthFormat = attributes.stencil ? DepthStencilFormat : DepthFormat;
                   depthType = attributes.stencil ? UnsignedInt248Type : UnsignedIntType;
                 }
                 const projectionlayerInit = {
-                  colorFormat: gl2.RGBA8,
+                  colorFormat: gl4.RGBA8,
                   depthFormat: glDepthFormat,
                   scaleFactor: framebufferScaleFactor
                 };
-                glBinding = new XRWebGLBinding(session, gl2);
+                glBinding = new XRWebGLBinding(session, gl4);
                 glProjLayer = glBinding.createProjectionLayer(projectionlayerInit);
                 session.updateRenderState({ layers: [glProjLayer] });
                 renderer2.setPixelRatio(1);
@@ -18197,7 +18219,7 @@ void main() {
             const bottomFov = (projL[9] - 1) / projL[5];
             const leftFov = (projL[8] - 1) / projL[0];
             const rightFov = (projR[8] + 1) / projR[0];
-            const left = near8 * leftFov;
+            const left2 = near8 * leftFov;
             const right = near8 * rightFov;
             const zOffset = ipd / (-leftFov + rightFov);
             const xOffset = zOffset * -leftFov;
@@ -18212,11 +18234,11 @@ void main() {
             } else {
               const near23 = near8 + zOffset;
               const far2 = far + zOffset;
-              const left2 = left - xOffset;
+              const left22 = left2 - xOffset;
               const right2 = right + (ipd - xOffset);
               const top2 = topFov * far / far2 * near23;
               const bottom2 = bottomFov * far / far2 * near23;
-              camera2.projectionMatrix.makePerspective(left2, right2, top2, bottom2, near23, far2);
+              camera2.projectionMatrix.makePerspective(left22, right2, top2, bottom2, near23, far2);
               camera2.projectionMatrixInverse.copy(camera2.projectionMatrix).invert();
             }
           }
@@ -19862,9 +19884,9 @@ void main() {
         }
         set outputColorSpace(colorSpace) {
           this._outputColorSpace = colorSpace;
-          const gl2 = this.getContext();
-          gl2.drawingBufferColorspace = ColorManagement._getDrawingBufferColorSpace(colorSpace);
-          gl2.unpackColorSpace = ColorManagement._getUnpackColorSpace();
+          const gl4 = this.getContext();
+          gl4.drawingBufferColorspace = ColorManagement._getDrawingBufferColorSpace(colorSpace);
+          gl4.unpackColorSpace = ColorManagement._getUnpackColorSpace();
         }
       };
       FogExp2 = class _FogExp2 {
@@ -21737,8 +21759,8 @@ void main() {
           const positionAttribute = attributes.position;
           if (index !== null) {
             const start = Math.max(0, drawRange.start);
-            const end2 = Math.min(index.count, drawRange.start + drawRange.count);
-            for (let i = start, l = end2 - 1; i < l; i += step4) {
+            const end3 = Math.min(index.count, drawRange.start + drawRange.count);
+            for (let i = start, l = end3 - 1; i < l; i += step4) {
               const a = index.getX(i);
               const b = index.getX(i + 1);
               const intersect2 = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a, b);
@@ -21747,7 +21769,7 @@ void main() {
               }
             }
             if (this.isLineLoop) {
-              const a = index.getX(end2 - 1);
+              const a = index.getX(end3 - 1);
               const b = index.getX(start);
               const intersect2 = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a, b);
               if (intersect2) {
@@ -21756,15 +21778,15 @@ void main() {
             }
           } else {
             const start = Math.max(0, drawRange.start);
-            const end2 = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
-            for (let i = start, l = end2 - 1; i < l; i += step4) {
+            const end3 = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
+            for (let i = start, l = end3 - 1; i < l; i += step4) {
               const intersect2 = checkIntersection(this, raycaster, _ray$1, localThresholdSq, i, i + 1);
               if (intersect2) {
                 intersects2.push(intersect2);
               }
             }
             if (this.isLineLoop) {
-              const intersect2 = checkIntersection(this, raycaster, _ray$1, localThresholdSq, end2 - 1, start);
+              const intersect2 = checkIntersection(this, raycaster, _ray$1, localThresholdSq, end3 - 1, start);
               if (intersect2) {
                 intersects2.push(intersect2);
               }
@@ -21886,16 +21908,16 @@ void main() {
           const positionAttribute = attributes.position;
           if (index !== null) {
             const start = Math.max(0, drawRange.start);
-            const end2 = Math.min(index.count, drawRange.start + drawRange.count);
-            for (let i = start, il = end2; i < il; i++) {
+            const end3 = Math.min(index.count, drawRange.start + drawRange.count);
+            for (let i = start, il = end3; i < il; i++) {
               const a = index.getX(i);
               _position$2.fromBufferAttribute(positionAttribute, a);
               testPoint(_position$2, a, localThresholdSq, matrixWorld, raycaster, intersects2, this);
             }
           } else {
             const start = Math.max(0, drawRange.start);
-            const end2 = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
-            for (let i = start, l = end2; i < l; i++) {
+            const end3 = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
+            for (let i = start, l = end3; i < l; i++) {
               _position$2.fromBufferAttribute(positionAttribute, i);
               testPoint(_position$2, i, localThresholdSq, matrixWorld, raycaster, intersects2, this);
             }
@@ -24858,7 +24880,7 @@ void main() {
             const vertices = [];
             const edges = /* @__PURE__ */ new Set();
             const start = new Vector3();
-            const end2 = new Vector3();
+            const end3 = new Vector3();
             if (geometry.index !== null) {
               const position = geometry.attributes.position;
               const indices = geometry.index;
@@ -24875,10 +24897,10 @@ void main() {
                     const index1 = indices.getX(i + j);
                     const index2 = indices.getX(i + (j + 1) % 3);
                     start.fromBufferAttribute(position, index1);
-                    end2.fromBufferAttribute(position, index2);
-                    if (isUniqueEdge(start, end2, edges) === true) {
+                    end3.fromBufferAttribute(position, index2);
+                    if (isUniqueEdge(start, end3, edges) === true) {
                       vertices.push(start.x, start.y, start.z);
-                      vertices.push(end2.x, end2.y, end2.z);
+                      vertices.push(end3.x, end3.y, end3.z);
                     }
                   }
                 }
@@ -24890,10 +24912,10 @@ void main() {
                   const index1 = 3 * i + j;
                   const index2 = 3 * i + (j + 1) % 3;
                   start.fromBufferAttribute(position, index1);
-                  end2.fromBufferAttribute(position, index2);
-                  if (isUniqueEdge(start, end2, edges) === true) {
+                  end3.fromBufferAttribute(position, index2);
+                  if (isUniqueEdge(start, end3, edges) === true) {
                     vertices.push(start.x, start.y, start.z);
-                    vertices.push(end2.x, end2.y, end2.z);
+                    vertices.push(end3.x, end3.y, end3.z);
                   }
                 }
               }
@@ -25942,7 +25964,7 @@ void main() {
         interpolate_(i1, t0, t, t1) {
           const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, alpha = (t - t0) / (t1 - t0);
           let offset = i1 * stride;
-          for (let end2 = offset + stride; offset !== end2; offset += 4) {
+          for (let end3 = offset + stride; offset !== end3; offset += 4) {
             Quaternion.slerpFlat(result, 0, values, offset - stride, values, offset, alpha);
           }
           return result;
@@ -30599,13 +30621,13 @@ void main() {
       _startP = /* @__PURE__ */ new Vector3();
       _startEnd = /* @__PURE__ */ new Vector3();
       Line3 = class {
-        constructor(start = new Vector3(), end2 = new Vector3()) {
+        constructor(start = new Vector3(), end3 = new Vector3()) {
           this.start = start;
-          this.end = end2;
+          this.end = end3;
         }
-        set(start, end2) {
+        set(start, end3) {
           this.start.copy(start);
-          this.end.copy(end2);
+          this.end.copy(end3);
           return this;
         }
         copy(line3) {
@@ -33159,14 +33181,14 @@ void main() {
             const manager = new VRMExpressionManager();
             yield Promise.all(
               Array.from(nameSchemaExpressionMap.entries()).map((_0) => __async2(this, [_0], function* ([name, schemaExpression]) {
-                var _a22, _b22, _c7, _d2, _e6, _f3, _g;
+                var _a22, _b22, _c7, _d2, _e5, _f3, _g;
                 const expression = new VRMExpression(name);
                 gltf.scene.add(expression);
                 expression.isBinary = (_a22 = schemaExpression.isBinary) != null ? _a22 : false;
                 expression.overrideBlink = (_b22 = schemaExpression.overrideBlink) != null ? _b22 : "none";
                 expression.overrideLookAt = (_c7 = schemaExpression.overrideLookAt) != null ? _c7 : "none";
                 expression.overrideMouth = (_d2 = schemaExpression.overrideMouth) != null ? _d2 : "none";
-                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind) => __async2(this, null, function* () {
+                (_e5 = schemaExpression.morphTargetBinds) == null ? void 0 : _e5.forEach((bind) => __async2(this, null, function* () {
                   var _a32;
                   if (bind.node === void 0 || bind.index === void 0) {
                     return;
@@ -36382,12 +36404,12 @@ void main() {
           });
         }
         _parseV0MToonProperties(materialProperties, schemaMaterial) {
-          var _a4, _b3, _c7, _d2, _e6, _f3, _g, _h, _i3, _j, _k, _l, _m9, _n4, _o, _p3, _q7, _r2, _s3, _t, _u2, _v11, _w, _x2, _y2, _z2, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K, _L, _M, _N, _O, _P, _Q, _R, _S, _T, _U, _V, _W, _X, _Y, _Z, __, _$, _aa;
+          var _a4, _b3, _c7, _d2, _e5, _f3, _g, _h, _i3, _j, _k, _l, _m9, _n5, _o, _p2, _q6, _r3, _s2, _t, _u2, _v11, _w2, _x2, _y2, _z2, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K, _L, _M, _N, _O, _P, _Q, _R, _S, _T, _U, _V, _W, _X, _Y, _Z, __, _$, _aa;
           const isTransparent = (_b3 = (_a4 = materialProperties.keywordMap) == null ? void 0 : _a4["_ALPHABLEND_ON"]) != null ? _b3 : false;
           const enabledZWrite = ((_c7 = materialProperties.floatProperties) == null ? void 0 : _c7["_ZWrite"]) === 1;
           const transparentWithZWrite = enabledZWrite && isTransparent;
           const renderQueueOffsetNumber = this._v0ParseRenderQueue(materialProperties);
-          const isCutoff = (_e6 = (_d2 = materialProperties.keywordMap) == null ? void 0 : _d2["_ALPHATEST_ON"]) != null ? _e6 : false;
+          const isCutoff = (_e5 = (_d2 = materialProperties.keywordMap) == null ? void 0 : _d2["_ALPHATEST_ON"]) != null ? _e5 : false;
           const alphaMode = isTransparent ? "BLEND" : isCutoff ? "MASK" : "OPAQUE";
           const alphaCutoff = isCutoff ? (_g = (_f3 = materialProperties.floatProperties) == null ? void 0 : _f3["_Cutoff"]) != null ? _g : 0.5 : void 0;
           const cullMode = (_i3 = (_h = materialProperties.floatProperties) == null ? void 0 : _h["_CullMode"]) != null ? _i3 : 2;
@@ -36402,22 +36424,22 @@ void main() {
             index: baseColorTextureIndex,
             extensions: __spreadValues2({}, textureTransformExt)
           } : void 0;
-          const normalTextureScale = (_n4 = (_m9 = materialProperties.floatProperties) == null ? void 0 : _m9["_BumpScale"]) != null ? _n4 : 1;
+          const normalTextureScale = (_n5 = (_m9 = materialProperties.floatProperties) == null ? void 0 : _m9["_BumpScale"]) != null ? _n5 : 1;
           const normalTextureIndex = (_o = materialProperties.textureProperties) == null ? void 0 : _o["_BumpMap"];
           const normalTexture = normalTextureIndex != null ? {
             index: normalTextureIndex,
             scale: normalTextureScale,
             extensions: __spreadValues2({}, textureTransformExt)
           } : void 0;
-          const emissiveFactor = ((_q7 = (_p3 = materialProperties.vectorProperties) == null ? void 0 : _p3["_EmissionColor"]) != null ? _q7 : [0, 0, 0, 1]).map(
+          const emissiveFactor = ((_q6 = (_p2 = materialProperties.vectorProperties) == null ? void 0 : _p2["_EmissionColor"]) != null ? _q6 : [0, 0, 0, 1]).map(
             gammaEOTF
           );
-          const emissiveTextureIndex = (_r2 = materialProperties.textureProperties) == null ? void 0 : _r2["_EmissionMap"];
+          const emissiveTextureIndex = (_r3 = materialProperties.textureProperties) == null ? void 0 : _r3["_EmissionMap"];
           const emissiveTexture = emissiveTextureIndex != null ? {
             index: emissiveTextureIndex,
             extensions: __spreadValues2({}, textureTransformExt)
           } : void 0;
-          const shadeColorFactor = ((_t = (_s3 = materialProperties.vectorProperties) == null ? void 0 : _s3["_ShadeColor"]) != null ? _t : [0.97, 0.81, 0.86, 1]).map(
+          const shadeColorFactor = ((_t = (_s2 = materialProperties.vectorProperties) == null ? void 0 : _s2["_ShadeColor"]) != null ? _t : [0.97, 0.81, 0.86, 1]).map(
             gammaEOTF
           );
           const shadeMultiplyTextureIndex = (_u2 = materialProperties.textureProperties) == null ? void 0 : _u2["_ShadeTexture"];
@@ -36425,7 +36447,7 @@ void main() {
             index: shadeMultiplyTextureIndex,
             extensions: __spreadValues2({}, textureTransformExt)
           } : void 0;
-          let shadingShiftFactor = (_w = (_v11 = materialProperties.floatProperties) == null ? void 0 : _v11["_ShadeShift"]) != null ? _w : 0;
+          let shadingShiftFactor = (_w2 = (_v11 = materialProperties.floatProperties) == null ? void 0 : _v11["_ShadeShift"]) != null ? _w2 : 0;
           let shadingToonyFactor = (_y2 = (_x2 = materialProperties.floatProperties) == null ? void 0 : _x2["_ShadeToony"]) != null ? _y2 : 0.9;
           shadingToonyFactor = MathUtils.lerp(shadingToonyFactor, 1, 0.5 + 0.5 * shadingShiftFactor);
           shadingShiftFactor = -shadingShiftFactor - (1 - shadingToonyFactor);
@@ -36515,7 +36537,7 @@ void main() {
           });
         }
         _parseV0UnlitProperties(materialProperties, schemaMaterial) {
-          var _a4, _b3, _c7, _d2, _e6;
+          var _a4, _b3, _c7, _d2, _e5;
           const isTransparentZWrite = materialProperties.shader === "VRM/UnlitTransparentZWrite";
           const isTransparent = materialProperties.shader === "VRM/UnlitTransparent" || isTransparentZWrite;
           const renderQueueOffsetNumber = this._v0ParseRenderQueue(materialProperties);
@@ -36524,7 +36546,7 @@ void main() {
           const alphaCutoff = isCutoff ? (_b3 = (_a4 = materialProperties.floatProperties) == null ? void 0 : _a4["_Cutoff"]) != null ? _b3 : 0.5 : void 0;
           const textureTransformExt = this._portTextureTransform(materialProperties);
           const baseColorFactor = ((_d2 = (_c7 = materialProperties.vectorProperties) == null ? void 0 : _c7["_Color"]) != null ? _d2 : [1, 1, 1, 1]).map(gammaEOTF);
-          const baseColorTextureIndex = (_e6 = materialProperties.textureProperties) == null ? void 0 : _e6["_MainTex"];
+          const baseColorTextureIndex = (_e5 = materialProperties.textureProperties) == null ? void 0 : _e5["_MainTex"];
           const baseColorTexture = baseColorTextureIndex != null ? {
             index: baseColorTextureIndex,
             extensions: __spreadValues2({}, textureTransformExt)
@@ -36553,13 +36575,13 @@ void main() {
          * Create a glTF `KHR_texture_transform` extension from v0 texture transform info.
          */
         _portTextureTransform(materialProperties) {
-          var _a4, _b3, _c7, _d2, _e6;
+          var _a4, _b3, _c7, _d2, _e5;
           const textureTransform = (_a4 = materialProperties.vectorProperties) == null ? void 0 : _a4["_MainTex"];
           if (textureTransform == null) {
             return {};
           }
           const offset = [(_b3 = textureTransform == null ? void 0 : textureTransform[0]) != null ? _b3 : 0, (_c7 = textureTransform == null ? void 0 : textureTransform[1]) != null ? _c7 : 0];
-          const scale = [(_d2 = textureTransform == null ? void 0 : textureTransform[2]) != null ? _d2 : 1, (_e6 = textureTransform == null ? void 0 : textureTransform[3]) != null ? _e6 : 1];
+          const scale = [(_d2 = textureTransform == null ? void 0 : textureTransform[2]) != null ? _d2 : 1, (_e5 = textureTransform == null ? void 0 : textureTransform[3]) != null ? _e5 : 1];
           offset[1] = 1 - scale[1] - offset[1];
           return {
             // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -37801,7 +37823,7 @@ void main() {
           this._initialLocalMatrix = new Matrix4();
           this._initialLocalRotation = new Quaternion();
           this._initialLocalChildPosition = new Vector3();
-          var _a4, _b3, _c7, _d2, _e6, _f3;
+          var _a4, _b3, _c7, _d2, _e5, _f3;
           this.bone = bone2;
           this.bone.matrixAutoUpdate = false;
           this.child = child;
@@ -37809,7 +37831,7 @@ void main() {
             hitRadius: (_a4 = settings.hitRadius) != null ? _a4 : 0,
             stiffness: (_b3 = settings.stiffness) != null ? _b3 : 1,
             gravityPower: (_c7 = settings.gravityPower) != null ? _c7 : 0,
-            gravityDir: (_e6 = (_d2 = settings.gravityDir) == null ? void 0 : _d2.clone()) != null ? _e6 : new Vector3(0, -1, 0),
+            gravityDir: (_e5 = (_d2 = settings.gravityDir) == null ? void 0 : _d2.clone()) != null ? _e5 : new Vector3(0, -1, 0),
             dragForce: (_f3 = settings.dragForce) != null ? _f3 : 0.4
           };
           this.limit = null;
@@ -38201,7 +38223,7 @@ void main() {
         }
         _v1Import(gltf) {
           return __async7(this, null, function* () {
-            var _a4, _b3, _c7, _d2, _e6;
+            var _a4, _b3, _c7, _d2, _e5;
             const json = gltf.parser.json;
             const isSpringBoneUsed = ((_a4 = json.extensionsUsed) == null ? void 0 : _a4.indexOf(_VRMSpringBoneLoaderPlugin2.EXTENSION_NAME)) !== -1;
             if (!isSpringBoneUsed) {
@@ -38221,7 +38243,7 @@ void main() {
               return null;
             }
             const colliders = (_c7 = extension.colliders) == null ? void 0 : _c7.map((schemaCollider, iCollider) => {
-              var _a22, _b22, _c22, _d22, _e22, _f3, _g, _h, _i3, _j, _k, _l, _m9, _n4, _o;
+              var _a22, _b22, _c22, _d22, _e22, _f3, _g, _h, _i3, _j, _k, _l, _m9, _n5, _o;
               const node = threeNodes[schemaCollider.node];
               if (node == null) {
                 console.warn(
@@ -38269,7 +38291,7 @@ void main() {
               } else if (schemaShape.capsule) {
                 return this._importCapsuleCollider(node, {
                   offset: new Vector3().fromArray((_m9 = schemaShape.capsule.offset) != null ? _m9 : [0, 0, 0]),
-                  radius: (_n4 = schemaShape.capsule.radius) != null ? _n4 : 0,
+                  radius: (_n5 = schemaShape.capsule.radius) != null ? _n5 : 0,
                   tail: new Vector3().fromArray((_o = schemaShape.capsule.tail) != null ? _o : [0, 0, 0]),
                   inside: false
                 });
@@ -38295,7 +38317,7 @@ void main() {
                 };
               }
             );
-            (_e6 = extension.springs) == null ? void 0 : _e6.forEach((schemaSpring, iSpring) => {
+            (_e5 = extension.springs) == null ? void 0 : _e5.forEach((schemaSpring, iSpring) => {
               var _a22;
               const schemaJoints = schemaSpring.joints;
               if (schemaJoints == null) {
@@ -38570,7 +38592,7 @@ void main() {
           return "VRMLoaderPlugin";
         }
         constructor(parser, options) {
-          var _a4, _b3, _c7, _d2, _e6, _f3, _g, _h, _i3, _j;
+          var _a4, _b3, _c7, _d2, _e5, _f3, _g, _h, _i3, _j;
           this.parser = parser;
           const helperRoot = options == null ? void 0 : options.helperRoot;
           const autoUpdateHumanBones = options == null ? void 0 : options.autoUpdateHumanBones;
@@ -38581,7 +38603,7 @@ void main() {
             autoUpdateHumanBones
           });
           this.lookAtPlugin = (_d2 = options == null ? void 0 : options.lookAtPlugin) != null ? _d2 : new VRMLookAtLoaderPlugin(parser, { helperRoot });
-          this.metaPlugin = (_e6 = options == null ? void 0 : options.metaPlugin) != null ? _e6 : new VRMMetaLoaderPlugin(parser);
+          this.metaPlugin = (_e5 = options == null ? void 0 : options.metaPlugin) != null ? _e5 : new VRMMetaLoaderPlugin(parser);
           this.mtoonMaterialPlugin = (_f3 = options == null ? void 0 : options.mtoonMaterialPlugin) != null ? _f3 : new MToonMaterialLoaderPlugin(parser);
           this.materialsHDREmissiveMultiplierPlugin = (_g = options == null ? void 0 : options.materialsHDREmissiveMultiplierPlugin) != null ? _g : new VRMMaterialsHDREmissiveMultiplierLoaderPlugin(parser);
           this.materialsV0CompatPlugin = (_h = options == null ? void 0 : options.materialsV0CompatPlugin) != null ? _h : new VRMMaterialsV0CompatPlugin(parser);
@@ -38672,318 +38694,6 @@ void main() {
       VRMUtils.removeUnnecessaryJoints = removeUnnecessaryJoints;
       VRMUtils.removeUnnecessaryVertices = removeUnnecessaryVertices;
       VRMUtils.rotateVRM0 = rotateVRM0;
-    }
-  });
-
-  // src/sunlight.js
-  function farDrop(g) {
-    for (let i = P.length - 1; i >= 0; i--) if (P[i].geometry === g) {
-      sc.remove(P[i]);
-      P.splice(i, 1);
-    }
-  }
-  function depthMat(m2) {
-    const s = m2.side === DoubleSide ? DoubleSide : m2.side === BackSide ? FrontSide : BackSide, at2 = m2.alphaTest > 0 && m2.map ? m2.map.uuid : "", k = s + at2;
-    let q = dm.get(k);
-    if (!q) {
-      q = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, side: s });
-      if (at2) {
-        q.map = m2.map;
-        q.alphaTest = m2.alphaTest;
-      }
-      dm.set(k, q);
-    }
-    return q;
-  }
-  function initFar(scene2, renderer2, size, ext) {
-    FAR.size = size;
-    FAR.ext = ext;
-    FAR.r = renderer2;
-    if (!FAR.light) {
-      const l = FAR.light = new DirectionalLight(16777215, 0);
-      l.name = "sunFar";
-      scene2.add(l);
-      scene2.add(l.target);
-      l.castShadow = true;
-      l.shadow.autoUpdate = false;
-      l.shadow.needsUpdate = false;
-      l.shadow.updateMatrices = () => {
-      };
-      sc = new Scene();
-      sc.matrixWorldAutoUpdate = false;
-      cam = new OrthographicCamera(-1, 1, 1, -1, 1, 340);
-    }
-    if (A) {
-      A.dispose();
-      B.dispose();
-    }
-    A = mk(size);
-    B = mk(size);
-    const s = FAR.light.shadow;
-    s.map = A;
-    s.mapSize.set(size, size);
-    s.bias = -32e-5;
-    s.normalBias = 0.055;
-    FAR.dirty = 2;
-    FAR.tile = -1;
-    FAR.c.x = 1e9;
-  }
-  function gather(W9) {
-    for (const q of P) sc.remove(q);
-    P.length = 0;
-    const R3 = FAR.ext * 1.5 + 60, go2 = (o) => {
-      if (!o.visible) return;
-      if (o.isMesh && isFar(o)) {
-        const g = o.geometry;
-        let s = o.isInstancedMesh ? null : g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere);
-        if (s) {
-          v.copy(s.center).applyMatrix4(o.matrixWorld);
-          const r = s.radius * Math.max(o.matrixWorld.elements[0], 0.01) + R3;
-          if (Math.abs(v.x - cN.x) > r || Math.abs(v.z - cN.z) > r) return;
-        }
-        const L9 = Array.isArray(o.material) ? o.material[0] : o.material;
-        let q;
-        if (o.isInstancedMesh) {
-          q = new InstancedMesh(g, depthMat(L9), 0);
-          q.instanceMatrix = o.instanceMatrix;
-          q.count = o.count;
-          q.frustumCulled = false;
-        } else q = new Mesh(g, depthMat(L9));
-        q.matrixAutoUpdate = q.matrixWorldAutoUpdate = false;
-        q.matrixWorld.copy(o.matrixWorld);
-        q.castShadow = q.receiveShadow = false;
-        P.push(q);
-        sc.add(q);
-      }
-      const c = o.children;
-      for (let i = 0; i < c.length; i++) go2(c[i]);
-    };
-    go2(W9);
-  }
-  function place(dir2, c) {
-    const e = FAR.ext;
-    cam.left = cam.bottom = -e;
-    cam.right = cam.top = e;
-    cam.near = 1;
-    cam.far = 340;
-    cam.position.copy(c).addScaledVector(dir2, 170);
-    cam.up.set(0, 1, 0);
-    cam.lookAt(c);
-    cam.updateMatrixWorld(true);
-    cam.clearViewOffset();
-    cam.updateProjectionMatrix();
-    M2.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    v.set(0, 0, 0).applyMatrix4(M2);
-    const h = FAR.size / 2, dx = Math.round(v.x * h) / h - v.x, dy = Math.round(v.y * h) / h - v.y;
-    cam.projectionMatrix.elements[12] += dx;
-    cam.projectionMatrix.elements[13] += dy;
-    FAR.dx = dx;
-    FAR.dy = dy;
-    M2.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    FAR.m = new Matrix4().multiplyMatrices(BIAS, M2);
-  }
-  function tile(i, N9) {
-    const r = FAR.r, S10 = FAR.size / N9, x = i % N9, y = Math.floor(i / N9), old2 = r.getRenderTarget(), ac = r.autoClear;
-    r.getClearColor(cc);
-    const ca2 = r.getClearAlpha();
-    cam.clearViewOffset();
-    cam.updateProjectionMatrix();
-    const e = cam.projectionMatrix.elements;
-    e[12] += FAR.dx;
-    e[13] += FAR.dy;
-    const ox = -((x + 0.5) / N9 * 2 - 1), oy = -((y + 0.5) / N9 * 2 - 1);
-    for (const k of [0, 4, 8, 12]) {
-      e[k] = (e[k] + ox * e[k + 3]) * N9;
-      e[k + 1] = (e[k + 1] + oy * e[k + 3]) * N9;
-    }
-    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    B.viewport.set(x * S10, y * S10, S10, S10);
-    B.scissor.set(x * S10, y * S10, S10, S10);
-    r.setClearColor(16777215, 1);
-    r.autoClear = true;
-    const sh = r.shadowMap.enabled;
-    r.shadowMap.enabled = false;
-    r.setRenderTarget(B);
-    r.render(sc, cam);
-    r.setRenderTarget(old2);
-    r.shadowMap.enabled = sh;
-    r.setClearColor(cc, ca2);
-    r.autoClear = ac;
-  }
-  function farTick(W9, center, dir2, dt, now4) {
-    const L9 = FAR.light;
-    if (!L9 || !L9.visible || !W9) return;
-    FAR.t += dt;
-    const N9 = 3;
-    if (FAR.W !== W9) {
-      FAR.W = W9;
-      FAR.tile = -1;
-      now4 = 1;
-    }
-    if (FAR.tile >= 0 && !now4) {
-      tile(FAR.tile++, N9);
-      if (FAR.tile >= N9 * N9) {
-        FAR.tile = -1;
-        swap();
-        for (const q of P) sc.remove(q);
-        P.length = 0;
-      }
-      return;
-    }
-    const mv6 = Math.hypot(FAR.c.x - center.x, FAR.c.z - center.z), td = d0.angleTo(dir2);
-    if (!now4 && mv6 < FAR.ext * 0.16 && td < 0.012 && !(FAR.dirty && FAR.t > (FAR.dirty > 1 ? 0.1 : 1.4))) return;
-    FAR.t = 0;
-    FAR.dirty = 0;
-    FAR.c.copy(center);
-    d0.copy(dir2);
-    cN.copy(center);
-    W9.updateMatrixWorld(false);
-    gather(W9);
-    place(dir2, cN);
-    if (now4 || mv6 > FAR.ext * 0.8) {
-      for (let i = 0; i < 4; i++) tile(i, 2);
-      FAR.tile = -1;
-      swap();
-      for (const q of P) sc.remove(q);
-      P.length = 0;
-    } else FAR.tile = 0;
-  }
-  var C2, AIR, share, SUNFN, SHD, mt0, mt, FAR, A, B, sc, cam, dm, P, v, d0, dN, cN, cc, box, M2, BIAS, stat, mk, isFar, swap;
-  var init_sunlight = __esm({
-    "src/sunlight.js"() {
-      init_three_module();
-      init_three_vrm_module();
-      C2 = ShaderChunk;
-      AIR = new Float32Array(16);
-      AIR.set([0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, -50, 0, 0, 0]);
-      share = (u) => {
-        if (u && u.fogColor && !u.uAir) u.uAir = { value: AIR };
-      };
-      for (const k in ShaderLib) share(ShaderLib[k].uniforms);
-      share(UniformsLib.fog);
-      C2.fog_pars_vertex = "#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vFogDir;\n#endif";
-      C2.fog_vertex = "#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vFogDir = ( vec4( mvPosition.xyz, 0. ) * viewMatrix ).xyz;\n#endif";
-      C2.fog_pars_fragment = `#ifdef USE_FOG
-	uniform vec3 fogColor; varying float vFogDepth; varying vec3 vFogDir; uniform vec4 uAir[ 4 ];
-	#ifdef FOG_EXP2
-		uniform float fogDensity;
-	#else
-		uniform float fogNear; uniform float fogFar;
-	#endif
-#endif`;
-      C2.fog_fragment = `#ifdef USE_FOG
-	#ifdef FOG_EXP2
-		float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
-	#else
-		float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
-	#endif
-	{ float al = length( vFogDir ); vec3 ad = vFogDir / max( al, .001 ); float ae = 1. - exp( - max( al - 6., 0. ) * uAir[ 1 ].w ); fogFactor = max( fogFactor, ae );
-	  if ( uAir[ 3 ].y > 0. ) { float hy = cameraPosition.y + vFogDir.y - uAir[ 3 ].x; fogFactor = 1. - ( 1. - fogFactor ) * ( 1. - ( 1. - exp( - al * uAir[ 3 ].y ) ) * exp( - max( hy, 0. ) * uAir[ 3 ].z ) ); }
-	  float sa = max( dot( ad, uAir[ 0 ].xyz ), 0. ), s4 = sa * sa; s4 *= s4; vec3 fc = fogColor + uAir[ 1 ].rgb * ( s4 * s4 * .55 + s4 * .22 ) * uAir[ 0 ].w;
-	  gl_FragColor.rgb = mix( gl_FragColor.rgb, fc, fogFactor ); }
-#endif`;
-      {
-        const s = C2.shadowmap_pars_fragment, i = s.lastIndexOf("#endif");
-        C2.shadowmap_pars_fragment = s.slice(0, i) + `
-	#if NUM_DIR_LIGHT_SHADOWS > 1
-	uniform vec4 uAir2;
-	float arkTap( sampler2D m, vec2 sz, vec3 c ) { vec2 qT = 1. / sz, qP = c.xy * sz - .5, qF = fract( qP ), qB = ( floor( qP ) + .5 ) * qT;
-		vec4 qD = vec4( unpackRGBAToDepth( texture2D( m, qB ) ), unpackRGBAToDepth( texture2D( m, qB + vec2( qT.x, 0. ) ) ), unpackRGBAToDepth( texture2D( m, qB + vec2( 0., qT.y ) ) ), unpackRGBAToDepth( texture2D( m, qB + qT ) ) );
-		vec4 qS = step( vec4( c.z ), qD ); return mix( mix( qS.x, qS.y, qF.x ), mix( qS.z, qS.w, qF.x ), qF.y ); }
-	float arkSun() { float s = 1.; vec3 n = vDirectionalShadowCoord[ 0 ].xyz; n.z += directionalLightShadows[ 0 ].shadowBias; vec2 a = abs( n.xy - .5 ); if ( max( a.x, a.y ) < .495 && n.z < 1. ) s = arkTap( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, n );
-		vec3 f = vDirectionalShadowCoord[ 1 ].xyz; f.z += directionalLightShadows[ 1 ].shadowBias; vec2 b = abs( f.xy - .5 ); float k = max( b.x, b.y );
-		if ( k < .495 && f.z < 1. && s > 0. ) { vec2 z = directionalLightShadows[ 1 ].shadowMapSize; float q;
-			if ( directionalLightShadows[ 1 ].shadowRadius > 1.5 ) { vec2 o = 1.1 / z; q = ( arkTap( directionalShadowMap[ 1 ], z, f + vec3( o.x, o.y * .4, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( - o.x * .4, o.y, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( - o.x, - o.y * .4, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( o.x * .4, - o.y, 0. ) ) ) * .25; }
-			else q = arkTap( directionalShadowMap[ 1 ], z, f );
-			s *= mix( q, 1., smoothstep( .42, .495, k ) ); }
-		return s; }
-	// \u0436\u0438\u0432\u044B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438 \u0431\u0435\u0440\u0443\u0442 \u0442\u0435\u043D\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0442 \u0434\u043E\u043C\u043E\u0432 \u0438 \u0434\u0435\u0440\u0435\u0432\u044C\u0435\u0432: \u0441\u0430\u043C\u0438 \u0441\u0435\u0431\u044F \u043E\u043D\u0438 \u0437\u0430\u0442\u0435\u043D\u044F\u044E\u0442 \u0440\u0438\u0441\u0443\u043D\u043A\u043E\u043C \u0441\u0432\u0435\u0442\u0430
-	float arkFar() { vec3 f = vDirectionalShadowCoord[ 1 ].xyz; f.z -= .0012; vec2 b = abs( f.xy - .5 ); if ( max( b.x, b.y ) > .49 || f.z >= 1. ) return 1.; return arkTap( directionalShadowMap[ 1 ], directionalLightShadows[ 1 ].shadowMapSize, f ); }
-	#endif
-` + s.slice(i);
-        C2.shadowmap_pars_fragment = C2.shadowmap_pars_fragment.replace("	uniform vec4 uAir2;\n", "");
-      }
-      SUNFN = `( receiveShadow ? arkSun() : 1. )`;
-      {
-        const s = C2.lights_fragment_begin, a = s.indexOf("#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )"), b = s.indexOf("#if ( NUM_RECT_AREA_LIGHTS > 0 )");
-        if (a < 0 || b < 0) console.warn("\u0441\u043E\u043B\u043D\u0446\u0435: \u0448\u0435\u0439\u0434\u0435\u0440 \u043D\u0435 \u043F\u043E\u043F\u0440\u0430\u0432\u043B\u0435\u043D");
-        else C2.lights_fragment_begin = s.slice(0, a) + `#if NUM_DIR_LIGHT_SHADOWS > 1 && defined( RE_Direct ) && defined( USE_SHADOWMAP )
-	getDirectionalLightInfo( directionalLights[ 0 ], directLight ); directLight.color *= ${SUNFN};
-	RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
-#else
-` + s.slice(a, b) + "\n#endif\n" + s.slice(b);
-      }
-      SHD = `float getShading( const in float dotNL, const in float shadow, const in float shadingShift ) { float q = dotNL + shadingShift * .35;
-  #if ARKK == 2
-    q = smoothstep( -.34, -.02, q );
-  #elif ARKK == 3
-    q = smoothstep( -.22, .16, q );
-  #elif ARKK == 1
-    q = smoothstep( -.12, .07, q );
-  #else
-    q = smoothstep( -.09, .10, q );
-  #endif
-  return q * shadow; }
-`;
-      mt0 = (f) => {
-        if (!f || f.includes("ARKK")) return f;
-        if (!f.includes("float getShading(")) return f;
-        f = f.replace("BRDF_Lambert( mix( material.shadeColor, material.diffuseColor, shading ) )", "BRDF_Lambert( mix( material.shadeColor * ARKS, material.diffuseColor * .90, shading ) )");
-        const a = f.indexOf("float getShading("), b = f.indexOf("return shading;", a), c = f.indexOf("}", b);
-        return "#ifndef ARKK\n#define ARKK 0\n#endif\n#if ARKK == 2\n#define ARKS .80\n#elif ARKK == 1\n#define ARKS .74\n#elif ARKK == 3\n#define ARKS .60\n#else\n#define ARKS .62\n#endif\n" + f.slice(0, a) + SHD + f.slice(c + 1);
-      };
-      mt = (f) => {
-        f = mt0(f);
-        if (!f || f.includes("arkSun()") || !f.includes("NUM_DIR_LIGHTS")) return f;
-        const a = f.indexOf("#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )"), b = f.indexOf("#pragma unroll_loop_end", a), e = f.indexOf("#endif", b);
-        if (a < 0 || b < 0 || e < 0) return f;
-        const old2 = f.slice(a, e + 6);
-        return f.slice(0, a) + `#if NUM_DIR_LIGHT_SHADOWS > 1 && defined( RE_Direct ) && defined( USE_SHADOWMAP )
-    getDirectionalLightInfo( directionalLights[ 0 ], directLight ); shadow = receiveShadow ? arkFar() : 1.; directLight.color *= .46 + .54 * shadow; RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, shadow, reflectedLight );
-  #else
-  ${old2}
-  #endif` + f.slice(e + 6);
-      };
-      Object.defineProperty(MToonMaterial.prototype, "fragmentShader", { configurable: true, enumerable: true, get() {
-        return this._fsArk;
-      }, set(v3) {
-        this._fsArk = mt(v3);
-      } });
-      FAR = { light: null, ext: 72, size: 2048, c: new Vector3(1e9, 0, 0), dirty: 1, tile: -1, t: 0, n: 0, on: 1 };
-      A = null;
-      B = null;
-      sc = null;
-      cam = null;
-      dm = /* @__PURE__ */ new Map();
-      P = [];
-      v = new Vector3();
-      d0 = new Vector3();
-      dN = new Vector3();
-      cN = new Vector3();
-      cc = new Color();
-      box = new Vector4();
-      M2 = new Matrix4();
-      BIAS = new Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
-      stat = (m2, cast2) => {
-        m2.userData.sc = !!cast2;
-        m2.castShadow = false;
-        return m2;
-      };
-      mk = (S10) => {
-        const r = new WebGLRenderTarget(S10, S10, { minFilter: NearestFilter, magFilter: NearestFilter, generateMipmaps: false, depthBuffer: true });
-        r.scissorTest = true;
-        return r;
-      };
-      isFar = (o) => o.userData.sc && o.geometry;
-      swap = () => {
-        const t = A;
-        A = B;
-        B = t;
-        const s = FAR.light.shadow;
-        s.map = A;
-        s.matrix.copy(FAR.m);
-        FAR.n++;
-      };
     }
   });
 
@@ -40617,11 +40327,11 @@ void main() {
           const extensions = this.extensions;
           this.cache.removeAll();
           this.nodeCache = {};
-          this._invokeAll(function(ext) {
-            return ext._markDefs && ext._markDefs();
+          this._invokeAll(function(ext3) {
+            return ext3._markDefs && ext3._markDefs();
           });
-          Promise.all(this._invokeAll(function(ext) {
-            return ext.beforeRoot && ext.beforeRoot();
+          Promise.all(this._invokeAll(function(ext3) {
+            return ext3.beforeRoot && ext3.beforeRoot();
           })).then(function() {
             return Promise.all([
               parser.getDependencies("scene"),
@@ -40640,8 +40350,8 @@ void main() {
             };
             addUnknownExtensionsToUserData(extensions, result, json);
             assignExtrasToUserData(result, json);
-            return Promise.all(parser._invokeAll(function(ext) {
-              return ext.afterRoot && ext.afterRoot(result);
+            return Promise.all(parser._invokeAll(function(ext3) {
+              return ext3.afterRoot && ext3.afterRoot(result);
             })).then(function() {
               for (const scene2 of result.scenes) {
                 scene2.updateMatrixWorld();
@@ -40743,50 +40453,50 @@ void main() {
                 dependency = this.loadScene(index);
                 break;
               case "node":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadNode && ext.loadNode(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadNode && ext3.loadNode(index);
                 });
                 break;
               case "mesh":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadMesh && ext.loadMesh(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadMesh && ext3.loadMesh(index);
                 });
                 break;
               case "accessor":
                 dependency = this.loadAccessor(index);
                 break;
               case "bufferView":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadBufferView && ext.loadBufferView(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadBufferView && ext3.loadBufferView(index);
                 });
                 break;
               case "buffer":
                 dependency = this.loadBuffer(index);
                 break;
               case "material":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadMaterial && ext.loadMaterial(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadMaterial && ext3.loadMaterial(index);
                 });
                 break;
               case "texture":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadTexture && ext.loadTexture(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadTexture && ext3.loadTexture(index);
                 });
                 break;
               case "skin":
                 dependency = this.loadSkin(index);
                 break;
               case "animation":
-                dependency = this._invokeOne(function(ext) {
-                  return ext.loadAnimation && ext.loadAnimation(index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3.loadAnimation && ext3.loadAnimation(index);
                 });
                 break;
               case "camera":
                 dependency = this.loadCamera(index);
                 break;
               default:
-                dependency = this._invokeOne(function(ext) {
-                  return ext != this && ext.getDependency && ext.getDependency(type, index);
+                dependency = this._invokeOne(function(ext3) {
+                  return ext3 != this && ext3.getDependency && ext3.getDependency(type, index);
                 });
                 if (!dependency) {
                   throw new Error("Unknown type: " + type);
@@ -41149,11 +40859,11 @@ void main() {
               pending.push(parser.assignTexture(materialParams, "metalnessMap", metallicRoughness.metallicRoughnessTexture));
               pending.push(parser.assignTexture(materialParams, "roughnessMap", metallicRoughness.metallicRoughnessTexture));
             }
-            materialType = this._invokeOne(function(ext) {
-              return ext.getMaterialType && ext.getMaterialType(materialIndex);
+            materialType = this._invokeOne(function(ext3) {
+              return ext3.getMaterialType && ext3.getMaterialType(materialIndex);
             });
-            pending.push(Promise.all(this._invokeAll(function(ext) {
-              return ext.extendMaterialParams && ext.extendMaterialParams(materialIndex, materialParams);
+            pending.push(Promise.all(this._invokeAll(function(ext3) {
+              return ext3.extendMaterialParams && ext3.extendMaterialParams(materialIndex, materialParams);
             })));
           }
           if (materialDef.doubleSided === true) {
@@ -41508,8 +41218,8 @@ void main() {
           const nodeDef = json.nodes[nodeIndex];
           const nodeName = nodeDef.name ? parser.createUniqueName(nodeDef.name) : "";
           const pending = [];
-          const meshPromise = parser._invokeOne(function(ext) {
-            return ext.createNodeMesh && ext.createNodeMesh(nodeIndex);
+          const meshPromise = parser._invokeOne(function(ext3) {
+            return ext3.createNodeMesh && ext3.createNodeMesh(nodeIndex);
           });
           if (meshPromise) {
             pending.push(meshPromise);
@@ -41519,8 +41229,8 @@ void main() {
               return parser._getNodeRef(parser.cameraCache, nodeDef.camera, camera2);
             }));
           }
-          parser._invokeAll(function(ext) {
-            return ext.createNodeAttachment && ext.createNodeAttachment(nodeIndex);
+          parser._invokeAll(function(ext3) {
+            return ext3.createNodeAttachment && ext3.createNodeAttachment(nodeIndex);
           }).forEach(function(promise) {
             pending.push(promise);
           });
@@ -41813,21 +41523,21 @@ void main() {
       tracks.push(...expressionTracks.custom.values());
     }
     if (vrm.lookAt != null) {
-      let proxy = vrm.scene.children.find((obj) => obj instanceof VRMLookAtQuaternionProxy);
-      if (proxy == null) {
+      let proxy2 = vrm.scene.children.find((obj) => obj instanceof VRMLookAtQuaternionProxy);
+      if (proxy2 == null) {
         console.warn(
           "createVRMAnimationClip: VRMLookAtQuaternionProxy is not found. Creating a new one automatically. To suppress this warning, create a VRMLookAtQuaternionProxy manually"
         );
-        proxy = new VRMLookAtQuaternionProxy(vrm.lookAt);
-        proxy.name = "VRMLookAtQuaternionProxy";
-        vrm.scene.add(proxy);
-      } else if (proxy.name === "") {
+        proxy2 = new VRMLookAtQuaternionProxy(vrm.lookAt);
+        proxy2.name = "VRMLookAtQuaternionProxy";
+        vrm.scene.add(proxy2);
+      } else if (proxy2.name === "") {
         console.warn(
           "createVRMAnimationClip: VRMLookAtQuaternionProxy is found but its name is not set. Setting the name automatically. To suppress this warning, set the name manually"
         );
-        proxy.name = "VRMLookAtQuaternionProxy";
+        proxy2.name = "VRMLookAtQuaternionProxy";
       }
-      const track2 = createVRMAnimationLookAtTrack(vrmAnimation, `${proxy.name}.quaternion`);
+      const track2 = createVRMAnimationLookAtTrack(vrmAnimation, `${proxy2.name}.quaternion`);
       if (track2 != null) {
         tracks.push(track2);
       }
@@ -42563,14 +42273,14 @@ void main() {
             const manager = new VRMExpressionManager2();
             yield Promise.all(
               Array.from(nameSchemaExpressionMap.entries()).map((_0) => __async22(this, [_0], function* ([name, schemaExpression]) {
-                var _a22, _b22, _c7, _d2, _e6, _f3, _g;
+                var _a22, _b22, _c7, _d2, _e5, _f3, _g;
                 const expression = new VRMExpression2(name);
                 gltf.scene.add(expression);
                 expression.isBinary = (_a22 = schemaExpression.isBinary) != null ? _a22 : false;
                 expression.overrideBlink = (_b22 = schemaExpression.overrideBlink) != null ? _b22 : "none";
                 expression.overrideLookAt = (_c7 = schemaExpression.overrideLookAt) != null ? _c7 : "none";
                 expression.overrideMouth = (_d2 = schemaExpression.overrideMouth) != null ? _d2 : "none";
-                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind) => __async22(this, null, function* () {
+                (_e5 = schemaExpression.morphTargetBinds) == null ? void 0 : _e5.forEach((bind) => __async22(this, null, function* () {
                   var _a32;
                   if (bind.node === void 0 || bind.index === void 0) {
                     return;
@@ -43549,7 +43259,7 @@ void main() {
           });
         }
         _createNodeMap(defExtension) {
-          var _a4, _b3, _c7, _d2, _e6;
+          var _a4, _b3, _c7, _d2, _e5;
           const humanoidIndexToName = /* @__PURE__ */ new Map();
           const expressionsIndexToName = /* @__PURE__ */ new Map();
           const humanBones = (_a4 = defExtension.humanoid) == null ? void 0 : _a4.humanBones;
@@ -43577,7 +43287,7 @@ void main() {
               expressionsIndexToName.set(node, name);
             });
           }
-          const lookAtIndex = (_e6 = (_d2 = defExtension.lookAt) == null ? void 0 : _d2.node) != null ? _e6 : null;
+          const lookAtIndex = (_e5 = (_d2 = defExtension.lookAt) == null ? void 0 : _d2.node) != null ? _e5 : null;
           return { humanoidIndexToName, expressionsIndexToName, lookAtIndex };
         }
         _createBoneWorldMatrixMap(gltf, defExtension) {
@@ -43703,8 +43413,8 @@ void main() {
   function onProgress(cb2) {
     progress.cb = cb2;
   }
-  function tick(add4) {
-    if (add4) progress.total += add4;
+  function tick(add5) {
+    if (add5) progress.total += add5;
     else progress.done++;
     progress.cb && progress.cb(progress.done, progress.total);
   }
@@ -43943,6 +43653,7 @@ void main() {
       sun.shadow.map.dispose();
       sun.shadow.map = null;
     }
+    nearMap(sun);
     scene.traverse((o) => {
       if (o.material && o.material.needsUpdate !== void 0) o.material.needsUpdate = true;
     });
@@ -44064,13 +43775,13 @@ void main() {
     G2.onEnv && G2.onEnv(G2.lightK);
   }
   function updateSun(target2) {
-    const ext = SET.quality === "high" ? 17 : 13, sc3 = sun.shadow.camera;
-    if (sc3.right !== ext) {
-      sc3.left = sc3.bottom = -ext;
-      sc3.right = sc3.top = ext;
+    const ext3 = SET.quality === "high" ? 17 : 13, sc3 = sun.shadow.camera;
+    if (sc3.right !== ext3) {
+      sc3.left = sc3.bottom = -ext3;
+      sc3.right = sc3.top = ext3;
       sc3.updateProjectionMatrix();
     }
-    const g = ext * 2 / sun.shadow.mapSize.x * 4;
+    const g = ext3 * 2 / sun.shadow.mapSize.x * 4;
     tmpV.set(Math.round(target2.x / g) * g, Math.round(target2.y / g) * g, Math.round(target2.z / g) * g);
     sun.position.copy(tmpV).addScaledVector(sunOff, 70);
     sun.target.position.copy(tmpV);
@@ -44334,6 +44045,481 @@ void main() {
     }
   });
 
+  // src/multi.js
+  function cullFlocks(L9) {
+    if (L9) for (const S10 of L9) S10.view(S10.V);
+  }
+  function cullAll(L9) {
+    if (!L9) return;
+    for (const m2 of L9) {
+      if (!m2.parent || !m2.parent.visible) continue;
+      m2.visible = m2.on !== 0 && m2.cull(0) > 0;
+    }
+  }
+  var gl, ext, init, FR, PM, PL, PLN, planes, seen, LOD_D, Multi;
+  var init_multi = __esm({
+    "src/multi.js"() {
+      init_three_module();
+      init_core();
+      gl = null;
+      ext = null;
+      init = () => {
+        gl = renderer.getContext();
+        ext = window.__noMulti ? null : gl.getExtension("WEBGL_multi_draw");
+      };
+      FR = new Frustum();
+      PM = new Matrix4();
+      PL = new Float32Array(24);
+      PLN = { p: PL, n: 0 };
+      planes = (cam6) => {
+        PLN.n++;
+        PM.multiplyMatrices(cam6.projectionMatrix, cam6.matrixWorldInverse);
+        FR.setFromProjectionMatrix(PM);
+        FR.planes.forEach((p, i) => {
+          PL[i * 4] = p.normal.x;
+          PL[i * 4 + 1] = p.normal.y;
+          PL[i * 4 + 2] = p.normal.z;
+          PL[i * 4 + 3] = p.constant;
+        });
+        return PL;
+      };
+      seen = (s) => {
+        for (let i = 0; i < 24; i += 4) {
+          const a = PL[i], b = PL[i + 1], c = PL[i + 2];
+          if (a * s.x + b * s.y + c * s.z + PL[i + 3] < -(Math.abs(a) * s.hx + Math.abs(b) * s.hy + Math.abs(c) * s.hz)) return false;
+        }
+        return true;
+      };
+      LOD_D = [14, 32];
+      Multi = class extends Mesh {
+        // subs: [{ L: [[начало, сколько], …по видам], x, y, z, hx, hy, hz, cast }]
+        constructor(g, m2, subs, px2) {
+          super(g, m2);
+          this.isMulti = true;
+          this.frustumCulled = false;
+          this.subs = subs;
+          const n = subs.length;
+          this.st = new Int32Array(n);
+          this.ct = new Int32Array(n);
+          this.n = 0;
+          this.bpe = g.userData.bpe || (g.userData.bpe = g.index.array.BYTES_PER_ELEMENT);
+          if (!px2) for (const s of subs) s.c = 0;
+        }
+        // подробность участков и порядок от ближних к дальним; k — запас (выше качество — дальше полный вид)
+        level(p, k = 1) {
+          const a = LOD_D[0] * k, b = LOD_D[1] * k;
+          for (const s of this.subs) {
+            const d = s.d = Math.hypot(Math.max(0, Math.abs(s.x - p.x) - s.hx), Math.max(0, Math.abs(s.y - p.y) - s.hy), Math.max(0, Math.abs(s.z - p.z) - s.hz)), h = s.c;
+            s.c = d < a * (h === 0 ? 1.08 : 1) ? 0 : d < b * (h === 1 ? 1.08 : 1) ? 1 : 2;
+          }
+          if (this.subs.length > 1) this.subs.sort((x, y) => x.d - y.d);
+        }
+        // что попадает в кадр (плоскости уже посчитаны planes()); far — вид для карты теней
+        cull(far) {
+          const { st: st4, ct } = this;
+          let n = 0, e = -1;
+          for (const s of this.subs) {
+            if (far && !s.cast || !seen(s)) continue;
+            const q = s.L[far ? s.L.length - 1 : Math.min(s.c, s.L.length - 1)];
+            if (!q[1]) continue;
+            if (q[0] === e) {
+              ct[n - 1] += q[1];
+              e += q[1];
+            } else {
+              st4[n] = q[0];
+              ct[n] = q[1];
+              e = q[0] + q[1];
+              n++;
+            }
+          }
+          this.n = n;
+          if (n) {
+            const r = this.geometry.drawRange;
+            r.start = st4[0];
+            r.count = ct[0];
+          }
+          return n;
+        }
+        onBeforeRender() {
+          if (this.n) {
+            const r = this.geometry.drawRange;
+            r.start = this.st[0];
+            r.count = this.ct[0];
+          }
+        }
+        // сетку делят вид и карта теней — участки у каждого свои
+        onAfterRender() {
+          const n = this.n - 1;
+          if (n < 1) return;
+          if (!gl) init();
+          const T7 = this.bpe === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+          if (!this.of || this.of.length < this.st.length) this.of = new Int32Array(this.st.length);
+          const of = this.of, b = this.bpe;
+          let t = 0;
+          for (let i = 1; i <= n; i++) {
+            of[i] = this.st[i] * b;
+            t += this.ct[i];
+          }
+          renderer.info.render.triangles += t / 3;
+          if (ext) ext.multiDrawElementsWEBGL(gl.TRIANGLES, this.ct, 1, T7, of, 1, n);
+          else for (let i = 1; i <= n; i++) gl.drawElements(gl.TRIANGLES, this.ct[i], T7, of[i]);
+        }
+      };
+    }
+  });
+
+  // src/sunlight.js
+  function farDrop(g) {
+    for (let i = P.length - 1; i >= 0; i--) if (P[i].geometry === g) {
+      P.splice(i, 1);
+      sc.children.splice(i, 1);
+    }
+  }
+  function depthMat(m2) {
+    const s = m2.side === DoubleSide ? DoubleSide : m2.side === BackSide ? FrontSide : BackSide, at2 = m2.alphaTest > 0 && m2.map ? m2.map.uuid : "", k = s + at2;
+    let q = dm.get(k);
+    if (!q) {
+      q = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, side: s });
+      if (at2) {
+        q.map = m2.map;
+        q.alphaTest = m2.alphaTest;
+      }
+      dm.set(k, q);
+    }
+    return q;
+  }
+  function depthMap(S10) {
+    const r = new WebGLRenderTarget(S10, S10, { minFilter: NearestFilter, magFilter: NearestFilter, generateMipmaps: false, depthBuffer: true, format: RedFormat }), d = r.depthTexture = new DepthTexture(S10, S10, UnsignedIntType);
+    d.compareFunction = LessEqualCompare;
+    d.minFilter = d.magFilter = LinearFilter;
+    return r;
+  }
+  function nearMap(light) {
+    const S10 = light.shadow.mapSize.x, r = depthMap(S10), c = r.texture;
+    FAR.r.initRenderTarget(r);
+    r.texture.name = "near";
+    r.inside = 0;
+    Object.defineProperty(r, "texture", { configurable: true, get() {
+      return this.inside ? c : this.depthTexture;
+    }, set() {
+    } });
+    light.shadow.map = r;
+    return r;
+  }
+  function initFar(scene2, renderer2, size, ext3) {
+    FAR.size = size;
+    FAR.ext = ext3;
+    FAR.r = renderer2;
+    if (!FAR.light) {
+      const l = FAR.light = new DirectionalLight(16777215, 0);
+      l.name = "sunFar";
+      scene2.add(l);
+      scene2.add(l.target);
+      l.castShadow = true;
+      l.shadow.autoUpdate = false;
+      l.shadow.needsUpdate = false;
+      l.shadow.updateMatrices = () => {
+      };
+      sc = new Scene();
+      sc.matrixWorldAutoUpdate = false;
+      cam = new OrthographicCamera(-1, 1, 1, -1, 1, 340);
+    }
+    if (A) {
+      A.dispose();
+      B.dispose();
+    }
+    A = mk(size);
+    B = mk(size);
+    const s = FAR.light.shadow;
+    s.map = asMap(A);
+    s.mapSize.set(size, size);
+    s.bias = -32e-5;
+    s.normalBias = 0.055;
+    FAR.dirty = 2;
+    FAR.tile = -1;
+    FAR.c.x = 1e9;
+  }
+  function proxy(o) {
+    const g = o.geometry;
+    let q = PX.get(o);
+    if (!q || q.geometry !== g) {
+      const L9 = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (o.twin) q = o.twin();
+      else if (o.isMulti) q = new Multi(g, depthMat(L9), o.subs, 1);
+      else if (o.isInstancedMesh) {
+        q = new InstancedMesh(g, depthMat(L9), 0);
+        q.frustumCulled = false;
+      } else q = new Mesh(g, depthMat(L9));
+      q.matrixAutoUpdate = q.matrixWorldAutoUpdate = false;
+      q.castShadow = q.receiveShadow = false;
+      q.matrixWorld.copy(o.matrixWorld);
+      PX.set(o, q);
+    }
+    if (o.isInstancedMesh) {
+      q.instanceMatrix = o.instanceMatrix;
+      q.count = o.count;
+    }
+    return q;
+  }
+  function gather(W9) {
+    clearP();
+    const R3 = FAR.ext * 1.5 + 60, go2 = (o) => {
+      if (!o.visible && !o.isMulti) return;
+      if (o.isMesh && o.on !== 0 && isFar(o)) {
+        const g = o.geometry;
+        let s = o.isInstancedMesh || o.isMulti ? null : g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere), ok3 = true;
+        if (s) {
+          v.copy(s.center).applyMatrix4(o.matrixWorld);
+          const r = s.radius * Math.max(o.matrixWorld.elements[0], 0.01) + R3;
+          if (Math.abs(v.x - cN.x) > r || Math.abs(v.z - cN.z) > r) ok3 = false;
+        }
+        if (ok3) {
+          const q = proxy(o);
+          P.push(q);
+          q.parent = sc;
+          sc.children.push(q);
+        }
+      }
+      const c = o.children;
+      for (let i = 0; i < c.length; i++) go2(c[i]);
+    };
+    go2(W9);
+  }
+  function place(dir2, c) {
+    const e = FAR.ext;
+    cam.left = cam.bottom = -e;
+    cam.right = cam.top = e;
+    cam.near = 1;
+    cam.far = 340;
+    cam.position.copy(c).addScaledVector(dir2, 170);
+    cam.up.set(0, 1, 0);
+    cam.lookAt(c);
+    cam.updateMatrixWorld(true);
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    M2.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    v.set(0, 0, 0).applyMatrix4(M2);
+    const h = FAR.size / 2, dx = Math.round(v.x * h) / h - v.x, dy = Math.round(v.y * h) / h - v.y;
+    cam.projectionMatrix.elements[12] += dx;
+    cam.projectionMatrix.elements[13] += dy;
+    FAR.dx = dx;
+    FAR.dy = dy;
+    M2.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    FAR.m = new Matrix4().multiplyMatrices(BIAS, M2);
+  }
+  function tile(i, N9) {
+    const r = FAR.r, S10 = FAR.size / N9, x = i % N9, y = Math.floor(i / N9), old2 = r.getRenderTarget(), ac = r.autoClear;
+    r.getClearColor(cc);
+    const ca2 = r.getClearAlpha();
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    const e = cam.projectionMatrix.elements;
+    e[12] += FAR.dx;
+    e[13] += FAR.dy;
+    const ox = -((x + 0.5) / N9 * 2 - 1), oy = -((y + 0.5) / N9 * 2 - 1);
+    for (const k of [0, 4, 8, 12]) {
+      e[k] = (e[k] + ox * e[k + 3]) * N9;
+      e[k + 1] = (e[k + 1] + oy * e[k + 3]) * N9;
+    }
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    B.viewport.set(x * S10, y * S10, S10, S10);
+    B.scissor.set(x * S10, y * S10, S10, S10);
+    r.setClearColor(16777215, 1);
+    r.autoClear = true;
+    const sh = r.shadowMap.enabled;
+    r.shadowMap.enabled = false;
+    planes(cam);
+    for (const q of P) if (q.isMulti) q.visible = q.cull(1) > 0;
+    r.setRenderTarget(B);
+    r.render(sc, cam);
+    r.setRenderTarget(old2);
+    r.shadowMap.enabled = sh;
+    r.setClearColor(cc, ca2);
+    r.autoClear = ac;
+  }
+  function farTick(W9, center, dir2, dt, now4) {
+    const L9 = FAR.light;
+    if (!L9 || !L9.visible || !W9) return;
+    FAR.t += dt;
+    const N9 = 3;
+    if (FAR.W !== W9) {
+      FAR.W = W9;
+      FAR.tile = -1;
+      now4 = 1;
+    }
+    if (FAR.tile >= 0 && !now4) {
+      tile(FAR.tile++, N9);
+      if (FAR.tile >= N9 * N9) {
+        FAR.tile = -1;
+        swap();
+        clearP();
+      }
+      return;
+    }
+    const mv6 = Math.hypot(FAR.c.x - center.x, FAR.c.z - center.z), td = d0.angleTo(dir2);
+    if (!now4 && mv6 < FAR.ext * 0.2 && td < 0.026 && !(FAR.dirty && FAR.t > (FAR.dirty > 1 ? 0.1 : 5))) return;
+    FAR.t = 0;
+    FAR.dirty = 0;
+    FAR.c.copy(center);
+    d0.copy(dir2);
+    cN.copy(center);
+    W9.updateMatrixWorld(false);
+    gather(W9);
+    place(dir2, cN);
+    if (now4 || mv6 > FAR.ext * 0.8) {
+      for (let i = 0; i < 4; i++) tile(i, 2);
+      FAR.tile = -1;
+      swap();
+      clearP();
+    } else FAR.tile = 0;
+  }
+  var C2, AIR, share, SUNFN, SHD, mt0, mt, FAR, A, B, sc, cam, dm, P, v, d0, dN, cN, cc, box, M2, BIAS, stat, mk, asMap, isFar, PX, clearP, swap;
+  var init_sunlight = __esm({
+    "src/sunlight.js"() {
+      init_three_module();
+      init_three_vrm_module();
+      init_multi();
+      C2 = ShaderChunk;
+      AIR = new Float32Array(16);
+      AIR.set([0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, -50, 0, 0, 0]);
+      share = (u) => {
+        if (u && u.fogColor && !u.uAir) u.uAir = { value: AIR };
+      };
+      for (const k in ShaderLib) share(ShaderLib[k].uniforms);
+      share(UniformsLib.fog);
+      C2.fog_pars_vertex = "#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vFogDir;\n#endif";
+      C2.fog_vertex = "#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vFogDir = ( vec4( mvPosition.xyz, 0. ) * viewMatrix ).xyz;\n#endif";
+      C2.fog_pars_fragment = `#ifdef USE_FOG
+	uniform vec3 fogColor; varying float vFogDepth; varying vec3 vFogDir; uniform vec4 uAir[ 4 ];
+	#ifdef FOG_EXP2
+		uniform float fogDensity;
+	#else
+		uniform float fogNear; uniform float fogFar;
+	#endif
+#endif`;
+      C2.fog_fragment = `#ifdef USE_FOG
+	#ifdef FOG_EXP2
+		float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+	#else
+		float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+	#endif
+	{ float al = length( vFogDir ); vec3 ad = vFogDir / max( al, .001 ); float ae = 1. - exp( - max( al - 6., 0. ) * uAir[ 1 ].w ); fogFactor = max( fogFactor, ae );
+	  if ( uAir[ 3 ].y > 0. ) { float hy = cameraPosition.y + vFogDir.y - uAir[ 3 ].x; fogFactor = 1. - ( 1. - fogFactor ) * ( 1. - ( 1. - exp( - al * uAir[ 3 ].y ) ) * exp( - max( hy, 0. ) * uAir[ 3 ].z ) ); }
+	  float sa = max( dot( ad, uAir[ 0 ].xyz ), 0. ), s4 = sa * sa; s4 *= s4; vec3 fc = fogColor + uAir[ 1 ].rgb * ( s4 * s4 * .55 + s4 * .22 ) * uAir[ 0 ].w;
+	  gl_FragColor.rgb = mix( gl_FragColor.rgb, fc, fogFactor ); }
+#endif`;
+      {
+        const s = C2.shadowmap_pars_fragment, i = s.lastIndexOf("#endif");
+        C2.shadowmap_pars_fragment = s.slice(0, i) + `
+	#if NUM_DIR_LIGHT_SHADOWS > 1
+	uniform vec4 uAir2;
+	#define arkTap( m, sz, c ) texture( m, c )
+	float arkSun() { float s = 1.; vec3 n = vDirectionalShadowCoord[ 0 ].xyz; n.z += directionalLightShadows[ 0 ].shadowBias; vec2 a = abs( n.xy - .5 ); if ( max( a.x, a.y ) < .495 && n.z < 1. ) s = arkTap( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, n );
+		vec3 f = vDirectionalShadowCoord[ 1 ].xyz; f.z += directionalLightShadows[ 1 ].shadowBias; vec2 b = abs( f.xy - .5 ); float k = max( b.x, b.y );
+		if ( k < .495 && f.z < 1. && s > 0. ) { vec2 z = directionalLightShadows[ 1 ].shadowMapSize; float q;
+			if ( directionalLightShadows[ 1 ].shadowRadius > 1.5 ) { vec2 o = 1.1 / z; q = ( arkTap( directionalShadowMap[ 1 ], z, f + vec3( o.x, o.y * .4, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( - o.x * .4, o.y, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( - o.x, - o.y * .4, 0. ) ) + arkTap( directionalShadowMap[ 1 ], z, f + vec3( o.x * .4, - o.y, 0. ) ) ) * .25; }
+			else q = arkTap( directionalShadowMap[ 1 ], z, f );
+			s *= mix( q, 1., smoothstep( .42, .495, k ) ); }
+		return s; }
+	// \u0436\u0438\u0432\u044B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438 \u0431\u0435\u0440\u0443\u0442 \u0442\u0435\u043D\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0442 \u0434\u043E\u043C\u043E\u0432 \u0438 \u0434\u0435\u0440\u0435\u0432\u044C\u0435\u0432: \u0441\u0430\u043C\u0438 \u0441\u0435\u0431\u044F \u043E\u043D\u0438 \u0437\u0430\u0442\u0435\u043D\u044F\u044E\u0442 \u0440\u0438\u0441\u0443\u043D\u043A\u043E\u043C \u0441\u0432\u0435\u0442\u0430
+	float arkFar() { vec3 f = vDirectionalShadowCoord[ 1 ].xyz; f.z -= .0012; vec2 b = abs( f.xy - .5 ); if ( max( b.x, b.y ) > .49 || f.z >= 1. ) return 1.; return arkTap( directionalShadowMap[ 1 ], directionalLightShadows[ 1 ].shadowMapSize, f ); }
+	#endif
+` + s.slice(i);
+        C2.shadowmap_pars_fragment = C2.shadowmap_pars_fragment.replace("	uniform vec4 uAir2;\n", "").replace("uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];", "#if NUM_DIR_LIGHT_SHADOWS > 1\n		uniform highp sampler2DShadow directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];\n		#else\n		uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];\n		#endif");
+        if (!C2.shadowmap_pars_fragment.includes("sampler2DShadow")) console.warn("\u0441\u043E\u043B\u043D\u0446\u0435: \u043A\u0430\u0440\u0442\u0430 \u0442\u0435\u043D\u0435\u0439 \u043D\u0435 \u043F\u043E\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0430");
+      }
+      SUNFN = `( receiveShadow ? arkSun() : 1. )`;
+      {
+        const s = C2.lights_fragment_begin, a = s.indexOf("#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )"), b = s.indexOf("#if ( NUM_RECT_AREA_LIGHTS > 0 )");
+        if (a < 0 || b < 0) console.warn("\u0441\u043E\u043B\u043D\u0446\u0435: \u0448\u0435\u0439\u0434\u0435\u0440 \u043D\u0435 \u043F\u043E\u043F\u0440\u0430\u0432\u043B\u0435\u043D");
+        else C2.lights_fragment_begin = s.slice(0, a) + `#if NUM_DIR_LIGHT_SHADOWS > 1 && defined( RE_Direct ) && defined( USE_SHADOWMAP )
+	getDirectionalLightInfo( directionalLights[ 0 ], directLight ); directLight.color *= ${SUNFN};
+	RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+#else
+` + s.slice(a, b) + "\n#endif\n" + s.slice(b);
+      }
+      SHD = `float getShading( const in float dotNL, const in float shadow, const in float shadingShift ) { float q = dotNL + shadingShift * .35;
+  #if ARKK == 2
+    q = smoothstep( -.34, -.02, q );
+  #elif ARKK == 3
+    q = smoothstep( -.22, .16, q );
+  #elif ARKK == 1
+    q = smoothstep( -.12, .07, q );
+  #else
+    q = smoothstep( -.09, .10, q );
+  #endif
+  return q * shadow; }
+`;
+      mt0 = (f) => {
+        if (!f || f.includes("ARKK")) return f;
+        if (!f.includes("float getShading(")) return f;
+        f = f.replace("BRDF_Lambert( mix( material.shadeColor, material.diffuseColor, shading ) )", "BRDF_Lambert( mix( material.shadeColor * ARKS, material.diffuseColor * .90, shading ) )");
+        const a = f.indexOf("float getShading("), b = f.indexOf("return shading;", a), c = f.indexOf("}", b);
+        return "#ifndef ARKK\n#define ARKK 0\n#endif\n#if ARKK == 2\n#define ARKS .80\n#elif ARKK == 1\n#define ARKS .74\n#elif ARKK == 3\n#define ARKS .60\n#else\n#define ARKS .62\n#endif\n" + f.slice(0, a) + SHD + f.slice(c + 1);
+      };
+      mt = (f) => {
+        f = mt0(f);
+        if (!f || f.includes("arkSun()") || !f.includes("NUM_DIR_LIGHTS")) return f;
+        const a = f.indexOf("#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )"), b = f.indexOf("#pragma unroll_loop_end", a), e = f.indexOf("#endif", b);
+        if (a < 0 || b < 0 || e < 0) return f;
+        const old2 = f.slice(a, e + 6);
+        return f.slice(0, a) + `#if NUM_DIR_LIGHT_SHADOWS > 1 && defined( RE_Direct ) && defined( USE_SHADOWMAP )
+    getDirectionalLightInfo( directionalLights[ 0 ], directLight ); shadow = receiveShadow ? arkFar() : 1.; directLight.color *= .46 + .54 * shadow; RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, shadow, reflectedLight );
+  #else
+  ${old2}
+  #endif` + f.slice(e + 6);
+      };
+      Object.defineProperty(MToonMaterial.prototype, "fragmentShader", { configurable: true, enumerable: true, get() {
+        return this._fsArk;
+      }, set(v3) {
+        this._fsArk = mt(v3);
+      } });
+      FAR = { light: null, ext: 72, size: 2048, c: new Vector3(1e9, 0, 0), dirty: 1, tile: -1, t: 0, n: 0, on: 1 };
+      A = null;
+      B = null;
+      sc = null;
+      cam = null;
+      dm = /* @__PURE__ */ new Map();
+      P = [];
+      v = new Vector3();
+      d0 = new Vector3();
+      dN = new Vector3();
+      cN = new Vector3();
+      cc = new Color();
+      box = new Vector4();
+      M2 = new Matrix4();
+      BIAS = new Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+      stat = (m2, cast2) => {
+        m2.userData.sc = !!cast2;
+        m2.castShadow = false;
+        return m2;
+      };
+      mk = (S10) => {
+        const r = depthMap(S10);
+        r.scissorTest = true;
+        FAR.r.initRenderTarget(r);
+        return r;
+      };
+      asMap = (r) => ({ texture: r.depthTexture, dispose() {
+      } });
+      isFar = (o) => o.userData.sc && o.geometry;
+      PX = /* @__PURE__ */ new WeakMap();
+      clearP = () => {
+        P.length = 0;
+        sc.children.length = 0;
+      };
+      swap = () => {
+        const t = A;
+        A = B;
+        B = t;
+        const s = FAR.light.shadow;
+        s.map = asMap(A);
+        s.matrix.copy(FAR.m);
+        FAR.n++;
+      };
+    }
+  });
+
   // src/form.js
   function formPatch(sh, k = 1) {
     if (sh.fragmentShader.includes("uniform float uForm")) return;
@@ -44544,6 +44730,65 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
   function superDetail(d) {
     uND.value = d;
   }
+  function joinSubs(L9, I3) {
+    const M12 = /* @__PURE__ */ new Map(), N9 = L9.some((q) => q.geo.userData.R.some((r) => r[0] > 0)) ? 3 : 1;
+    let v3 = 0, w = 0;
+    const at2 = [];
+    for (const q of L9) {
+      at2.push(w);
+      w += q.geo.index.count;
+    }
+    L9.forEach((q, i) => {
+      const lv = N9 === 1 ? 1 : 3;
+      for (const r of q.geo.userData.R) {
+        const k = r[9] + "," + r[10] + (q.cast === false ? "n" : "");
+        let s = M12.get(k);
+        if (!s) M12.set(k, s = { P: [[], [], []], cast: q.cast !== false, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] });
+        if (r[0] < lv && r[2]) {
+          s.P[r[0]].push([at2[i] + r[1], r[2]]);
+          if (r[0] === 0) for (let j = 0; j < 3; j++) {
+            s.b[j] = Math.min(s.b[j], r[3 + j]);
+            s.b[3 + j] = Math.max(s.b[3 + j], r[6 + j]);
+          }
+        }
+      }
+    });
+    let tot = 0;
+    for (const s of M12.values()) {
+      let last2 = "";
+      for (let l = 0; l < N9; l++) {
+        const id = JSON.stringify(s.P[l]);
+        if (id !== last2 || !l) for (const q of s.P[l]) tot += q[1];
+        last2 = id;
+      }
+    }
+    const O = new I3.constructor(tot);
+    const S10 = [];
+    for (const s of M12.values()) {
+      const Q13 = [];
+      let last2 = "";
+      for (let l = 0; l < N9; l++) {
+        const id = JSON.stringify(s.P[l]);
+        if (l && id === last2) {
+          Q13.push(Q13[l - 1]);
+          continue;
+        }
+        last2 = id;
+        const st4 = v3;
+        for (const [a, n] of s.P[l]) {
+          O.set(I3.subarray(a, a + n), v3);
+          v3 += n;
+        }
+        Q13.push([st4, v3 - st4]);
+      }
+      const b = s.b;
+      if (b[0] > b[3]) continue;
+      const hx3 = (b[3] - b[0]) / 2, hy = (b[4] - b[1]) / 2, hz = (b[5] - b[2]) / 2;
+      S10.push({ L: Q13, x: b[0] + hx3, y: b[1] + hy, z: b[2] + hz, r: Math.hypot(hx3, hy, hz), hx: hx3, hy, hz, cast: s.cast });
+    }
+    S10.ix = O;
+    return S10;
+  }
   function mergeSuper(L9) {
     let nv = 0, ni = 0, ax = 1e9, ay2 = 1e9, az = 1e9, bx = -1e9, by = -1e9, bz = -1e9;
     for (const { geo: g2 } of L9) {
@@ -44578,20 +44823,22 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       v3 += n;
       w += ix.length;
     }
+    const subs = L9.every((q) => q.geo.userData.R) ? joinSubs(L9, I3) : null;
     const g = new BufferGeometry();
     g.setAttribute("position", new BufferAttribute(P14, 4, true));
     g.setAttribute("normal", new BufferAttribute(N9, 4, true));
     g.setAttribute("aUv", new BufferAttribute(U7, 2));
     g.setAttribute("color", new BufferAttribute(C9, 4, true));
     g.setAttribute("aL", new BufferAttribute(A10, 4));
-    g.setIndex(new BufferAttribute(I3, 1));
+    g.setIndex(new BufferAttribute(subs ? subs.ix : I3, 1));
+    g.userData.subs = subs;
     g.userData.dq = new Matrix4().set(E8, 0, 0, ax, 0, E8, 0, ay2, 0, 0, E8, az, 0, 0, 0, 1);
     const hx3 = (bx - ax) / E8 / 2, hy = (by - ay2) / E8 / 2, hz = (bz - az) / E8 / 2;
     g.boundingSphere = new Sphere(new Vector3(hx3, hy, hz), Math.hypot(hx3, hy, hz));
     g.boundingBox = new Box3(new Vector3(), new Vector3(hx3 * 2, hy * 2, hz * 2));
     return g;
   }
-  var LAYERS, TEXOF, FLAT, GAIN, SPEC, IX, inSuper, INFO, infoOf, TA, TN, M3, white, flatN, put, uVis, uND, MC;
+  var LAYERS, TEXOF, FLAT, GAIN, SPEC, IX, inSuper, INFO, infoOf, TA, TN, M3, white, flatN, put, uVis, uND, MC, layerOf, superFresh;
   var init_super = __esm({
     "src/super.js"() {
       init_three_module();
@@ -44630,19 +44877,21 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
         return c;
       };
       put = (t, i, img2) => {
-        const gl2 = renderer.getContext(), st4 = renderer.state, h = renderer.properties.get(t).__webglTexture;
-        st4.activeTexture(gl2.TEXTURE0);
-        st4.bindTexture(gl2.TEXTURE_2D_ARRAY, h);
-        gl2.pixelStorei(gl2.UNPACK_FLIP_Y_WEBGL, false);
-        gl2.pixelStorei(gl2.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl2.pixelStorei(gl2.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl2.NONE);
-        if (i < 0) gl2.generateMipmap(gl2.TEXTURE_2D_ARRAY);
-        else gl2.texSubImage3D(gl2.TEXTURE_2D_ARRAY, 0, 0, 0, i, t.image.width, t.image.height, 1, gl2.RGBA, gl2.UNSIGNED_BYTE, img2);
+        const gl4 = renderer.getContext(), st4 = renderer.state, h = renderer.properties.get(t).__webglTexture;
+        st4.activeTexture(gl4.TEXTURE0);
+        st4.bindTexture(gl4.TEXTURE_2D_ARRAY, h);
+        gl4.pixelStorei(gl4.UNPACK_FLIP_Y_WEBGL, false);
+        gl4.pixelStorei(gl4.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl4.pixelStorei(gl4.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl4.NONE);
+        if (i < 0) gl4.generateMipmap(gl4.TEXTURE_2D_ARRAY);
+        else gl4.texSubImage3D(gl4.TEXTURE_2D_ARRAY, 0, 0, 0, i, t.image.width, t.image.height, 1, gl4.RGBA, gl4.UNSIGNED_BYTE, img2);
       };
       uVis = { value: new Float32Array(LAYERS.length).fill(1) };
       G2.visReset = () => uVis.value.fill(1);
       uND = { value: 24 };
       MC = null;
+      layerOf = (k) => IX.get(k);
+      superFresh = (w, core) => superMat0(w, core ? 1 : 0);
     }
   });
 
@@ -44794,7 +45043,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       if (d < 7 && G2.cut) C22.dofW = 0.55;
       return base2;
     }
-    const W9 = G2.world, T7 = Math.max(0, G2.t - s.t0), kd = 1 - Math.min(0.09, T7 * 0.011), want3 = d < 2.4 ? 0.7 : d < 4.4 ? 0.76 : 0.86, f = 2 * Math.atan(Math.tan(base2 * Math.PI / 360) * want3) * 180 / Math.PI, r = kd / want3;
+    const W9 = G2.world, T7 = Math.max(0, G2.t - s.t0), kd = 1 - Math.min(0.09, T7 * 0.011), want4 = d < 2.4 ? 0.7 : d < 4.4 ? 0.76 : 0.86, f = 2 * Math.atan(Math.tan(base2 * Math.PI / 360) * want4) * 180 / Math.PI, r = kd / want4;
     A2.copy(camera.position).sub(tgt);
     B2.copy(tgt).addScaledVector(A2, r);
     C22.dofW = d < 3 ? 1 : d < 4.6 ? 0.8 : 0.5;
@@ -44833,6 +45082,139 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       B2 = V();
       D = V();
       lively = () => SET.cine !== 0;
+    }
+  });
+
+  // src/warm.js
+  var warm_exports = {};
+  __export(warm_exports, {
+    add: () => add2,
+    begin: () => begin,
+    end: () => end,
+    flush: () => flush,
+    left: () => left,
+    setPrep: () => setPrep,
+    setRender: () => setRender
+  });
+  function add2(root, first) {
+    const T7 = { n: 0 };
+    if (!root) return T7;
+    root.traverse((o) => {
+      if (!o.isMesh || o.isMulti || o.userData.hidden || o.isInstancedMesh || !o.geometry || !o.geometry.attributes.position) return;
+      const g = o.geometry;
+      for (const m2 of [].concat(o.material)) {
+        if (!m2) continue;
+        let s = SEEN2.get(m2);
+        if (!s) SEEN2.set(m2, s = /* @__PURE__ */ new WeakSet());
+        if (s.has(g)) continue;
+        s.add(g);
+        T7.n++;
+        first ? Q.unshift([o, g, m2, T7]) : Q.push([o, g, m2, T7]);
+      }
+    });
+    return T7;
+  }
+  function begin(n = loadOn() ? 48 : 2) {
+    if (!Q.length) return;
+    if (!WG) {
+      WG = new Group();
+      WG.name = "\u043F\u0440\u043E\u0433\u0440\u0435\u0432";
+      WG.matrixAutoUpdate = false;
+      WG.__noMW = 1;
+    }
+    if (WG.parent !== scene) scene.add(WG);
+    while (n-- > 0 && Q.length) {
+      const [o, g, m2, T7] = Q.shift();
+      T7.n--;
+      if (!g.attributes.position || !g.attributes.position.array.length && !g.attributes.position.count) continue;
+      let q;
+      if (o.isSkinnedMesh && o.skeleton) {
+        q = new SkinnedMesh(g, m2);
+        q.bindMode = "detached";
+        q.skeleton = o.skeleton;
+        q.bindMatrix.copy(o.bindMatrix);
+        q.bindMatrixInverse.copy(o.bindMatrixInverse);
+      } else q = new Mesh(g, m2);
+      if (o.morphTargetInfluences) {
+        q.morphTargetInfluences = o.morphTargetInfluences;
+        q.morphTargetDictionary = o.morphTargetDictionary;
+      }
+      q.frustumCulled = false;
+      q.receiveShadow = o.receiveShadow;
+      q.castShadow = false;
+      q.matrixAutoUpdate = false;
+      q.matrixWorld.copy(ZERO);
+      q.parent = WG;
+      WG.children.push(q);
+      ON.push(q);
+    }
+  }
+  function end() {
+    if (!ON.length) return;
+    ON.length = 0;
+    WG.children.length = 0;
+  }
+  async function flush(ms = 2500) {
+    const t = performance.now();
+    while (performance.now() - t < ms) {
+      let w = 0;
+      try {
+        w = PF && (!G2.noRender || window.__warm) ? PF() : 0;
+      } catch (e) {
+        console.warn("\u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430", e.message);
+      }
+      if (!Q.length) {
+        if (!w) break;
+        await new Promise((r) => setTimeout(r, 0));
+        continue;
+      }
+      if (RF && (!G2.noRender || window.__warm)) {
+        const H5 = [];
+        for (const c of scene.children) if (c !== WG && c.visible && !c.isLight && !c.isCamera) {
+          let l = 0;
+          if (c.type === "Group") c.traverse((o) => {
+            if (o.isLight) l = 1;
+          });
+          if (!l) {
+            c.visible = false;
+            H5.push(c);
+          }
+        }
+        try {
+          RF();
+        } catch (e) {
+          console.warn("\u043F\u0440\u043E\u0433\u0440\u0435\u0432", e.message);
+          Q.length = 0;
+        } finally {
+          for (const c of H5) c.visible = true;
+        }
+      } else Q.length = 0;
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+  var Q, SEEN2, ON, ZERO, WG, loadOn, left, RF, setRender, PF, setPrep;
+  var init_warm = __esm({
+    "src/warm.js"() {
+      init_three_module();
+      init_core();
+      Q = [];
+      SEEN2 = /* @__PURE__ */ new WeakMap();
+      ON = [];
+      ZERO = new Matrix4().makeScale(0, 0, 0);
+      WG = null;
+      loadOn = () => {
+        const l = document.getElementById("load");
+        return !!l && !l.classList.contains("hide");
+      };
+      left = () => Q.length;
+      RF = null;
+      setRender = (f) => {
+        RF = f;
+      };
+      PF = null;
+      setPrep = (f) => {
+        PF = f;
+      };
     }
   });
 
@@ -44919,6 +45301,14 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     rt.scissor.set(0, 0, kw3, kh);
     rt.scissorTest = DYN.k < 1;
     renderer.setRenderTarget(rt);
+    if (G2.world) {
+      planes(camera);
+      if (G2.world.CH) cullAll(G2.world.CH.multi);
+      cullAll(G2.world.ml);
+      cullFlocks(G2.world.flk);
+    }
+    begin();
+    rt.resolveDepthBuffer = C22.dof > 0;
     const HB3 = [];
     for (const a of G2.actors) if (a.fig && a.fig.rb) {
       for (const o of a.fig.rb) if (o.visible) {
@@ -44929,11 +45319,12 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     try {
       renderer.render(scene, camera);
     } finally {
+      end();
       for (const o of HB3) o.visible = true;
     }
     if (!SMP && !C22.dof) {
-      const gl2 = renderer.getContext();
-      gl2.invalidateFramebuffer(gl2.FRAMEBUFFER, [gl2.DEPTH_ATTACHMENT]);
+      const gl4 = renderer.getContext();
+      gl4.invalidateFramebuffer(gl4.FRAMEBUFFER, [gl4.DEPTH_ATTACHMENT]);
     }
     if (bl2) {
       mBright.uniforms.t.value = rt.texture;
@@ -45075,27 +45466,25 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       }
     }
     if (SET.fps) HEAT.lv = SET.fps >= 60 ? 0 : SET.fps >= 40 ? 1 : 2;
-    else if (HEAT.hr >= 0 || HEAT.st > 0) {
-      const up = HEAT.st >= 3 || HEAT.hr > 0.94 ? 2 : HEAT.st >= 2 || HEAT.hr > 0.84 ? 1 : 0;
+    else if (TOUCH2) {
+      const know = HEAT.hr >= 0, s60 = HEAT.vs > 14;
+      let up = HEAT.st >= 3 || HEAT.hr > 0.93 ? 2 : HEAT.st >= 1 || HEAT.hr > 0.72 ? 1 : 0;
+      if (s60 && up === 1 && (HEAT.st >= 1 || HEAT.hr > 0.8)) up = 2;
+      if (HEAT.rest > 0) HEAT.rest--;
       if (up > HEAT.lv) {
-        HEAT.lv++;
-        HEAT.cool = 0;
-        try {
-          localStorage.setItem("ark_heat", HEAT.lv);
-        } catch (e) {
-        }
-      } else if (HEAT.lv && HEAT.st < 2 && HEAT.hr < 0.68) {
-        if (++HEAT.cool > 12) {
-          HEAT.cool = 0;
-          HEAT.lv--;
-          try {
-            localStorage.setItem("ark_heat", HEAT.lv);
-          } catch (e) {
-          }
-        }
-      } else HEAT.cool = 0;
+        if (HEAT.lv === 0) HEAT.rest = 50;
+        setLv(HEAT.lv + 1);
+      } else if (HEAT.lv === 2) {
+        if (HEAT.st < 2 && (!know || HEAT.hr < (s60 ? 0.62 : 0.8)) && GOV.cpu < 15) {
+          if (++HEAT.cool > 10) setLv(1);
+        } else HEAT.cool = 0;
+      } else if (HEAT.lv === 1 && !HEAT.rest) {
+        if (know && HEAT.st < 1 && HEAT.hr < 0.56 && GOV.cpu > 0 && GOV.cpu < 6.5 && GOV.pl === 0 && DYN.k > 0.97 && DYN.fps > 38.5) {
+          if (++HEAT.cool > 5) setLv(0);
+        } else HEAT.cool = 0;
+      }
     }
-    hz = govFps() === 40 ? 120 : 60;
+    hz = baseFps() === 40 ? 120 : 60;
     if (A10 && A10.hz && HEAT.hz !== hz) {
       HEAT.hz = hz;
       try {
@@ -45123,17 +45512,13 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       return;
     }
     const goal = govFps(), T7 = 1e3 / goal, hard = c > T7 * 0.78;
-    if (!SET.fps && TOUCH2 && HEAT.lv < 2 && fps < goal * 0.87 && (hard || DYN.k <= 0.86) && ++HEAT.slow > 2) {
-      HEAT.slow = 0;
-      HEAT.lv++;
-      HEAT.cool = -20;
+    if (!SET.fps && TOUCH2 && fps < goal * 0.87 && (HEAT.lv === 0 || HEAT.lv === 1 && (hard || DYN.k <= 0.8)) && ++HEAT.slow > (HEAT.lv ? 3 : 1)) {
+      if (HEAT.lv === 0) HEAT.rest = 50;
+      setLv(HEAT.lv + 1);
       GOV.hold = 2;
-      try {
-        localStorage.setItem("ark_heat", HEAT.lv);
-      } catch (e) {
-      }
       return;
     }
+    if (fps > goal * 0.95) HEAT.slow = 0;
     if (fps < goal * 0.87) {
       GOV.good = 0;
       GOV.bad++;
@@ -45183,7 +45568,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     if (q) await Promise.race([q.catch(() => {
     }), new Promise((r) => setTimeout(r, ms))]);
   }
-  var rR, rE, rF, rt, rA, rB, rC, rD, W, H, cam2, sc2, tri, VS, mat, mBright, mCopy, mBlur, mRay, mComp, quad, pass, SMP, samples, POST, sv, sd, nf, skF, inF, DYN, GOV, govSave, acc, cnt, cpu, HEAT, FPSL, govFps, D8, lastR;
+  var rR, rE, rF, rt, rA, rB, rC, rD, W, H, cam2, sc2, tri, VS, mat, mBright, mCopy, mBlur, mRay, mComp, quad, pass, SMP, samples, POST, sv, sd, nf, skF, inF, DYN, GOV, govSave, acc, cnt, cpu, HEAT, FPSL, baseFps, govFps, D8, lastR, setLv;
   var init_post = __esm({
     "src/post.js"() {
       init_three_module();
@@ -45191,7 +45576,9 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       init_super();
       init_sunlight();
       init_cam2();
+      init_multi();
       init_form();
+      init_warm();
       rR = null;
       rE = null;
       rF = null;
@@ -45270,6 +45657,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
           up.call(this);
         };
       }
+      setRender(() => renderFrame());
       DYN = { k: 1, fps: 60 };
       GOV = { pl: 0, cpu: 0, bad: 0, good: 0, top: 0, hold: 0 };
       govSave = () => {
@@ -45283,20 +45671,33 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       cpu = 0;
       HEAT = { lv: 0, st: 0, hr: -1, t: 0, cool: 0, vs: 16.7, slow: 0, hz: 0 };
       FPSL = [60, 40, 30];
+      HEAT.rest = 0;
       try {
-        HEAT.lv = clamp2(+localStorage.getItem("ark_heat") || 0, 0, 2);
+        const v3 = localStorage.getItem("ark_heat");
+        HEAT.lv = clamp2(v3 === null ? TOUCH2 ? 1 : 0 : +v3 || 0, 0, 2);
+        if (TOUCH2 && HEAT.lv === 0) HEAT.lv = 1;
       } catch (e) {
       }
       G2.resNow = () => {
         const s = renderer.getDrawingBufferSize(new Vector2());
         return `${Math.round(s.x * DYN.k)}\xD7${Math.round(s.y * DYN.k)} \xB7 ${Math.round(DYN.fps)} \u043A/\u0441 \u0438\u0437 ${govFps()} \xB7 \u0440\u0430\u0437\u0433\u0440\u0443\u0437\u043A\u0430 ${GOV.pl} \u0438\u0437 4`;
       };
+      baseFps = () => SET.fps ? SET.fps : FPSL[HEAT.lv];
       govFps = () => {
-        const f = SET.fps ? SET.fps : FPSL[HEAT.lv];
+        const f = Math.min(baseFps(), TOUCH2 && G2.paused ? 30 : 99);
         return SET.dyn && GOV.pl > 3 ? Math.min(f, 30) : f;
       };
       D8 = [];
       lastR = 0;
+      setLv = (v3) => {
+        HEAT.lv = v3;
+        HEAT.cool = 0;
+        HEAT.slow = 0;
+        try {
+          localStorage.setItem("ark_heat", v3);
+        } catch (e) {
+        }
+      };
     }
   });
 
@@ -45374,7 +45775,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
           };
         }
         var instance;
-        var ready = WebAssembly.instantiate(unpack(wasm), {}).then(function(result) {
+        var ready2 = WebAssembly.instantiate(unpack(wasm), {}).then(function(result) {
           instance = result.instance;
           instance.exports.__wasm_call_ctors();
         });
@@ -45638,7 +46039,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
           // internal, don't use!
         };
         return {
-          ready,
+          ready: ready2,
           supported: true,
           compactMesh: function(indices) {
             assert(
@@ -46001,7 +46402,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     if (!L9) {
       if (!g.userData.lq) {
         g.userData.lq = 1;
-        Q.push(g);
+        Q2.push(g);
       }
       if (!l) o.geometry = g;
       return;
@@ -46029,13 +46430,13 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
   function lodTick(ms = 4) {
     if (WK) {
       let k = 0;
-      while (Q.length && busy < 14 && k++ < 8) send(Q.shift());
+      while (Q2.length && busy < 14 && k++ < 8) send(Q2.shift());
       return k;
     }
-    if (!ok || !Q.length) return 0;
+    if (!ok || !Q2.length) return 0;
     const t = performance.now();
-    while (Q.length && performance.now() - t < ms) make(Q.shift());
-    if (!Q.length) PA = PV = null;
+    while (Q2.length && performance.now() - t < ms) make(Q2.shift());
+    if (!Q2.length) PA = PV = null;
     return 1;
   }
   function shadowFrom(f, c, s) {
@@ -46047,7 +46448,15 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     const sm4 = renderer.shadowMap;
     if (sm4.__h) return;
     sm4.__h = 1;
-    const orig = sm4.render;
+    const orig0 = sm4.render, orig = { call(q, l, s, c) {
+      const M12 = l.map((x) => x.shadow.map).filter((m2) => m2 && "inside" in m2);
+      for (const m2 of M12) m2.inside = 1;
+      try {
+        return orig0.call(q, l, s, c);
+      } finally {
+        for (const m2 of M12) m2.inside = 0;
+      }
+    } };
     sm4.render = function(l, s, c) {
       if (!l.length || !sm4.enabled || !sm4.autoUpdate && !sm4.needsUpdate) return orig.call(sm4, l, s, c);
       const R3 = [], V33 = [], S10 = [];
@@ -46073,7 +46482,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
           o.geometry = L9[2];
         } else if (!L9 && !base(o).userData.lq) {
           base(o).userData.lq = 1;
-          Q.push(base(o));
+          Q2.push(base(o));
         }
       }
       for (const q of cells()) if (q.lod === 0 && q.g[0] && q.g[1]) {
@@ -46099,7 +46508,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       }
     };
   }
-  var WK, wn, busy, WJ, ok, PA, PV, Q, plain, base, queue, dbg, lodReady, lodLeft, DROP, list, cells, sub;
+  var WK, wn, busy, WJ, ok, PA, PV, Q2, plain, base, queue, dbg, lodReady, lodLeft, DROP, list, cells, sub;
   var init_lod = __esm({
     "src/lod.js"() {
       init_three_module();
@@ -46114,7 +46523,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
         WK = new Worker(URL.createObjectURL(new Blob([lod_worker_gen_default], { type: "text/javascript" })));
         WK.onerror = () => {
           WK = null;
-          for (const g of WJ.values()) Q.push(g);
+          for (const g of WJ.values()) Q2.push(g);
           WJ.clear();
           busy = 0;
         };
@@ -46138,7 +46547,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       });
       PA = null;
       PV = null;
-      Q = [];
+      Q2 = [];
       plain = (g) => {
         const I3 = g.index;
         return !I3 || I3.count < 900 || g.drawRange.count !== Infinity || g.groups.some((q) => q.start || q.count < I3.count);
@@ -46148,18 +46557,18 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
         if (g.userData.LV) return;
         if (!g.userData.lq) {
           g.userData.lq = 1;
-          Q.unshift(g);
+          Q2.unshift(g);
         } else {
-          const i = Q.indexOf(g);
+          const i = Q2.indexOf(g);
           if (i > 8) {
-            Q.splice(i, 1);
-            Q.unshift(g);
+            Q2.splice(i, 1);
+            Q2.unshift(g);
           }
         }
       };
-      dbg = () => ({ wk: !!WK, busy, q: Q.length, wj: WJ.size, wn });
+      dbg = () => ({ wk: !!WK, busy, q: Q2.length, wj: WJ.size, wn });
       lodReady = () => !!WK || ok;
-      lodLeft = () => Q.length + busy;
+      lodLeft = () => Q2.length + busy;
       DROP = 0.24;
       list = () => [];
       cells = () => [];
@@ -46594,7 +47003,111 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     }
     return root;
   }
-  var C3, f3, Buf, near;
+  function fuse2(root, keep = []) {
+    if (WREC.on || !root) return root;
+    const B13 = /* @__PURE__ */ new Map(), K7 = new Set(keep);
+    root.updateMatrixWorld(true);
+    _r2.copy(root.matrixWorld).invert();
+    const go2 = (o) => {
+      for (const c of [...o.children]) {
+        if (K7.has(c) || !c.visible || c.isLight) continue;
+        go2(c);
+        if (!c.isMesh || c.isSkinnedMesh || c.isInstancedMesh || c.isMulti || c.children.length || c.userData.live || c.morphTargetInfluences) continue;
+        const k = matId(c.material);
+        if (!k || !c.geometry.attributes.normal || c.geometry.groups.length > 1 && 0) continue;
+        const id = k + (c.castShadow ? 1 : 0) + (c.receiveShadow ? 1 : 0) + "/" + c.renderOrder + c.layers.mask + (c.userData.sc ? "s" : "");
+        let b = B13.get(id);
+        if (!b) B13.set(id, b = []);
+        b.push(c);
+      }
+    };
+    go2(root);
+    for (const L9 of B13.values()) {
+      if (L9.length < 2) continue;
+      const m0 = L9[0].material, vc = m0.vertexColors, tint = !m0.map && !vc;
+      let nv = 0, ni = 0;
+      for (const o of L9) {
+        const g2 = o.geometry;
+        nv += g2.attributes.position.count;
+        ni += g2.index ? g2.index.count : g2.attributes.position.count;
+      }
+      const P14 = new Float32Array(nv * 3), N9 = new Float32Array(nv * 3), U7 = new Float32Array(nv * 2), C9 = tint || vc ? new Float32Array(nv * 3) : null, I3 = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      let v3 = 0, w = 0;
+      for (const o of L9) {
+        const g2 = o.geometry, A10 = g2.attributes, n = A10.position.count;
+        _w.multiplyMatrices(_r2, o.matrixWorld);
+        _n3.getNormalMatrix(_w);
+        const fl2 = _w.determinant() < 0;
+        if (tint) _k3.copy(o.material.color);
+        for (let i = 0; i < n; i++) {
+          const q = (v3 + i) * 3;
+          _p3.fromBufferAttribute(A10.position, i).applyMatrix4(_w);
+          P14[q] = _p3.x;
+          P14[q + 1] = _p3.y;
+          P14[q + 2] = _p3.z;
+          _p3.fromBufferAttribute(A10.normal, i).applyMatrix3(_n3).normalize();
+          N9[q] = _p3.x;
+          N9[q + 1] = _p3.y;
+          N9[q + 2] = _p3.z;
+          if (A10.uv) {
+            U7[(v3 + i) * 2] = A10.uv.getX(i);
+            U7[(v3 + i) * 2 + 1] = A10.uv.getY(i);
+          }
+          if (C9) {
+            if (tint) {
+              C9[q] = _k3.r;
+              C9[q + 1] = _k3.g;
+              C9[q + 2] = _k3.b;
+            } else {
+              const c = A10.color;
+              C9[q] = c ? c.getX(i) : 1;
+              C9[q + 1] = c ? c.getY(i) : 1;
+              C9[q + 2] = c ? c.getZ(i) : 1;
+            }
+          }
+        }
+        const ix = g2.index, m2 = ix ? ix.count : n;
+        for (let i = 0; i < m2; i += 3) {
+          const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2;
+          I3[w++] = a + v3;
+          I3[w++] = (fl2 ? c : b) + v3;
+          I3[w++] = (fl2 ? b : c) + v3;
+        }
+        v3 += n;
+      }
+      const g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(P14, 3));
+      g.setAttribute("normal", new BufferAttribute(N9, 3));
+      g.setAttribute("uv", new BufferAttribute(U7, 2));
+      if (C9) g.setAttribute("color", new BufferAttribute(C9, 3));
+      g.setIndex(new BufferAttribute(I3, 1));
+      let mt2 = m0;
+      if (tint) {
+        mt2 = m0.clone();
+        mt2.color.setRGB(1, 1, 1);
+        mt2.vertexColors = true;
+      }
+      const o0 = L9[0], M12 = new Mesh(g, mt2);
+      M12.castShadow = o0.castShadow;
+      M12.receiveShadow = o0.receiveShadow;
+      M12.renderOrder = o0.renderOrder;
+      M12.userData = Object.assign({}, o0.userData, { pol: 1 });
+      M12.layers.mask = o0.layers.mask;
+      M12.matrixAutoUpdate = false;
+      root.add(M12);
+      for (const o of L9) o.parent.remove(o);
+    }
+    const clean3 = (o) => {
+      for (const c of [...o.children]) {
+        if (K7.has(c)) continue;
+        clean3(c);
+        if (c.type === "Group" && !c.children.length && !c.name && !Object.keys(c.userData).length) o.remove(c);
+      }
+    };
+    clean3(root);
+    return root;
+  }
+  var C3, f3, Buf, near, _w, _r2, _n3, _p3, _k3, matId;
   var init_polish = __esm({
     "src/polish.js"() {
       init_three_module();
@@ -46631,6 +47144,17 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
         }
       };
       near = (a, b) => Math.abs(a - b) < 2e-3 + 0.01 * Math.abs(b);
+      _w = new Matrix4();
+      _r2 = new Matrix4();
+      _n3 = new Matrix3();
+      _p3 = new Vector3();
+      _k3 = new Color();
+      matId = (m2) => {
+        if (!m2 || Array.isArray(m2) || m2.isShaderMaterial || Object.prototype.hasOwnProperty.call(m2, "onBeforeCompile") || m2.transparent || m2.alphaTest > 0 || m2.userData.live) return "";
+        if (!(m2.isMeshLambertMaterial || m2.isMeshPhongMaterial || m2.isMeshBasicMaterial || m2.isMeshToonMaterial)) return "";
+        const e = m2.emissive;
+        return [m2.type, m2.map ? m2.map.uuid : "", m2.normalMap ? m2.normalMap.uuid : "", m2.gradientMap ? m2.gradientMap.uuid : "", m2.side, m2.vertexColors, m2.shininess || 0, m2.specular ? m2.specular.getHex() : 0, e ? e.getHex() + "*" + m2.emissiveIntensity : 0, m2.map || m2.vertexColors ? m2.color.getHexString() + ":" + m2.color.r.toFixed(3) : "", m2.fog, m2.toneMapped].join("|");
+      };
     }
   });
 
@@ -46706,8 +47230,8 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     });
     return c;
   }
-  function getMatQ(key) {
-    if (MQ.has(key)) return MQ.get(key);
+  function getMatQ(key, fresh2) {
+    if (!fresh2 && MQ.has(key)) return MQ.get(key);
     let m2;
     const d = MATDEF[key] || {}, me2 = METAL[key], tx = me2 && me2[3] || d.t;
     if (d.glass) m2 = new MeshPhongMaterial({ color: "#4a5c70", specular: "#ffffff", shininess: 110, vertexColors: true, transparent: true, opacity: 0.74 });
@@ -46772,7 +47296,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
     };
     m2.userData.key = key;
     m2.userData.q = 1;
-    MQ.set(key, m2);
+    if (!fresh2) MQ.set(key, m2);
     return m2;
   }
   function recAdd(B13, geo2, key, o) {
@@ -46888,10 +47412,22 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       uv[k * 2 + 1] = z;
       spl.set(splat2(x, z), k * 4);
     }
-    const idx = [];
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-      const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
-      idx.push(a, c, b, b, c, d);
+    const idx = [], subs = [], TS = 16;
+    for (let J2 = 0; J2 < nz; J2 += TS) for (let I3 = 0; I3 < nx; I3 += TS) {
+      const st4 = idx.length;
+      let y0 = 1e9, y1 = -1e9;
+      const j1 = Math.min(nz, J2 + TS), i1 = Math.min(nx, I3 + TS);
+      for (let j = J2; j < j1; j++) for (let i = I3; i < i1; i++) {
+        const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+      for (let j = J2; j <= j1; j++) for (let i = I3; i <= i1; i++) {
+        const y = pos[(j * (nx + 1) + i) * 3 + 1];
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      const hx3 = (i1 - I3) * step4 / 2, hz = (j1 - J2) * step4 / 2;
+      subs.push({ L: [[st4, idx.length - st4]], x: x0 + I3 * step4 + hx3, y: (y0 + y1) / 2, z: z0 + J2 * step4 + hz, hx: hx3, hy: (y1 - y0) / 2 + 0.1, hz, cast: true });
     }
     const g = new BufferGeometry();
     g.setAttribute("position", new BufferAttribute(pos, 3));
@@ -46948,7 +47484,8 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
         diffuseColor.rgb *= c;`).replace("#include <normal_fragment_begin>", "float faceDirection = 1.; vec3 normal = normalize((viewMatrix*vec4(normalize(normalize(vWn)+gN), 0.)).xyz); vec3 nonPerturbedNormal = normal;");
     };
     m2.customProgramCacheKey = () => "terr" + (ao ? 1 : 0) + (low2 ? 1 : 0) + (bi ? bi.gray ? "g" : "b" : "");
-    const mesh4 = new Mesh(g, m2);
+    const mesh4 = REC.on ? new Mesh(g, m2) : new Multi(g, m2, subs);
+    if (!REC.on) (W9.ml || (W9.ml = [])).push(mesh4);
     mesh4.receiveShadow = true;
     mesh4.name = "terrain";
     mesh4.renderOrder = 3;
@@ -47079,6 +47616,7 @@ precision mediump sampler2DArray; uniform sampler2DArray uMap; uniform sampler2D
       init_baked();
       init_polish();
       init_sunlight();
+      init_multi();
       MATDEF = {
         slime: { slime: 1 },
         cobble: { t: "cobble", s: 3 },
@@ -47458,13 +47996,13 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
         ray(a, b, pad = 0.2) {
           let tmin = 1;
           const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
-          const seen2 = /* @__PURE__ */ new Set();
+          const seen3 = /* @__PURE__ */ new Set();
           const steps = Math.ceil(Math.hypot(dx, dz) / this.cell) + 1;
           for (let s = 0; s <= steps; s++) {
             const k = s / steps;
             for (const c of this.near(a.x + dx * k, a.z + dz * k)) {
-              if (seen2.has(c) || !c.on || c.noCam || c.walk || c.y1 < a.y - 0.12 || c.circle && c.hx < 0.55 && !c.camOnly) continue;
-              seen2.add(c);
+              if (seen3.has(c) || !c.on || c.noCam || c.walk || c.y1 < a.y - 0.12 || c.circle && c.hx < 0.55 && !c.camOnly) continue;
+              seen3.add(c);
               const ox = a.x - c.x, oz = a.z - c.z;
               const lx = ox * c.cos - oz * c.sin, lz = ox * c.sin + oz * c.cos;
               const ldx = dx * c.cos - dz * c.sin, ldz = dx * c.sin + dz * c.cos;
@@ -47577,6 +48115,8 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
           if (this.jobs) await Promise.all(this.jobs);
           this.jobs = [];
           polish(this.group);
+          if (!REC.on) for (const g of this.fz || []) fuse2(g);
+          this.fz = null;
           this.meshes = this.B.flush(this.group);
           if (this.baked && !REC.on) await this.chunks();
           await this.scatter();
@@ -47585,6 +48125,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
         }
         dispose() {
           scene.remove(this.group);
+          for (const S10 of this.flk || []) S10.dispose();
           this.group.traverse((o) => {
             if (o.geometry) {
               farDrop(o.geometry);
@@ -47799,11 +48340,11 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
           this.uPlayer.value.copy(p);
           const S10 = this.size, cx = Math.floor(p.x / S10), cz = Math.floor(p.z / S10), R3 = SET.quality === "high" ? 3 : 2;
           this.uR.value = R3 * S10;
-          const want3 = /* @__PURE__ */ new Set();
+          const want4 = /* @__PURE__ */ new Set();
           let made = 0;
           for (let x = cx - R3; x <= cx + R3; x++) for (let z = cz - R3; z <= cz + R3; z++) {
             const k = x + "," + z;
-            want3.add(k);
+            want4.add(k);
             if (!this.chunks.has(k) && (made < 2 || this.chunks.size < 4)) {
               this.chunks.set(k, this.build(x, z));
               made++;
@@ -47816,7 +48357,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
               if (m2.geometry !== g) m2.geometry = g;
             }
           }
-          for (const [k, m2] of this.chunks) if (!want3.has(k)) {
+          for (const [k, m2] of this.chunks) if (!want4.has(k)) {
             if (m2) {
               this.group.remove(m2);
               m2.dispose();
@@ -47839,6 +48380,355 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
       rockAt = tagged("rockAt", rockAt_);
       door = tagged("door", door_);
       prop = tagged("prop", prop_);
+    }
+  });
+
+  // src/flock.js
+  function patch(m2, F12, row, key, tint) {
+    const old2 = Object.prototype.hasOwnProperty.call(m2, "onBeforeCompile") ? m2.onBeforeCompile : null, one = !canMulti();
+    if (!one) m2.extensions = { multiDraw: true };
+    m2.onBeforeCompile = (sh, r) => {
+      if (old2) old2.call(m2, sh, r);
+      sh.uniforms.tFI = { value: F12.tex };
+      sh.uniforms.tFD = { value: F12.S.tD };
+      sh.uniforms.uDI = { value: 0 };
+      sh.vertexShader = (one ? "#define FLK_ONE\n" : "") + `#define FLK_ROW ${row}
+#define FLK_TINT ${tint}
+` + sh.vertexShader.replace("void main() {", HEAD + "void main() { flk();").replace("#include <beginnormal_vertex>", "vec3 objectNormal = fR * normal;").replace("#include <begin_vertex>", "vec3 transformed = fR * position * fA.w + fA.xyz;").replaceAll("color.rgb", "fCol(color.rgb)").replace("#include <color_vertex>", "vColor = vec4(fCol(color.rgb), 1.);");
+    };
+    m2.customProgramCacheKey = () => "flk" + key + row + (one ? "o" : "");
+    return m2;
+  }
+  function free() {
+    this.array = NO;
+  }
+  var TW, _m2, _c2, ext2, gl2, hasExt, canMulti, HEAD, FlockMesh, View, Scatter, NO;
+  var init_flock = __esm({
+    "src/flock.js"() {
+      init_three_module();
+      init_core();
+      init_kit();
+      init_world();
+      init_super();
+      init_multi();
+      init_sunlight();
+      TW = 256;
+      _m2 = new Matrix4();
+      _c2 = new Color();
+      gl2 = null;
+      hasExt = null;
+      canMulti = () => {
+        if (hasExt === null) {
+          gl2 = renderer.getContext();
+          ext2 = window.__noMulti ? null : gl2.getExtension("WEBGL_multi_draw");
+          hasExt = !!ext2;
+        }
+        return hasExt;
+      };
+      HEAD = `uniform highp sampler2D tFI, tFD; vec4 fA, fB; mat3 fR; vec3 fT;
+#ifdef FLK_ONE
+uniform highp int uDI;
+#define FDID uDI
+#else
+#define FDID gl_DrawID
+#endif
+void flk() { int b = int(texelFetch(tFI, ivec2(FDID, FLK_ROW), 0).r + .5) + gl_InstanceID, id = int(texelFetch(tFI, ivec2(b & 255, b >> 8), 0).r + .5) * 2; ivec2 p = ivec2(id & 255, id >> 8); fA = texelFetch(tFD, p, 0); fB = texelFetch(tFD, p + ivec2(1, 0), 0);
+  float c = cos(fB.x), s = sin(fB.x), e = cos(fB.y), f = sin(fB.y); fR = mat3(c, f * s, -e * s, 0., e, f, s, -f * c, e * c); fT = vec3(mod(fB.z, 256.), mod(floor(fB.z / 256.), 256.), floor(fB.z / 65536.)) / 255.; }
+vec3 fCol(vec3 c) { return FLK_TINT ? min(c * fT, 1.) : c; }
+`;
+      FlockMesh = class extends Mesh {
+        constructor(g, m2, V33, tab, row) {
+          super(g, m2);
+          this.isMulti = true;
+          this.frustumCulled = false;
+          this.matrixAutoUpdate = false;
+          this.V = V33;
+          this.tab = tab;
+          this.row = row;
+          this.n = 0;
+          const n = tab.length;
+          this.st = new Int32Array(n);
+          this.ct = new Int32Array(n);
+          this.ic = new Int32Array(n);
+          g.setDrawRange(0, 0);
+        }
+        cull() {
+          return this.V.S.view(this.V) && this.n;
+        }
+        onAfterRender(r, s, c, g, m2) {
+          const n = this.n;
+          if (!n) return;
+          const T7 = g.userData.bpe === 4 ? gl2.UNSIGNED_INT : gl2.UNSIGNED_SHORT;
+          let t = 0;
+          for (let i = 0; i < n; i++) t += this.ct[i] * this.ic[i];
+          renderer.info.render.triangles += t / 3;
+          if (hasExt) ext2.multiDrawElementsInstancedWEBGL(gl2.TRIANGLES, this.ct, 0, T7, this.st, 0, this.ic, 0, n);
+          else {
+            const P14 = renderer.properties.get(m2).currentProgram, L9 = P14.__uDI || (P14.__uDI = gl2.getUniformLocation(P14.program, "uDI"));
+            for (let i = 0; i < n; i++) {
+              gl2.uniform1i(L9, i);
+              gl2.drawElementsInstanced(gl2.TRIANGLES, this.ct[i], T7, this.st[i], this.ic[i]);
+            }
+          }
+        }
+      };
+      View = class {
+        constructor(S10, far) {
+          this.S = S10;
+          this.far = far;
+          this.stamp = -1;
+          this.M = [];
+          this.h = 0;
+        }
+        init(rows, N9) {
+          this.rows = rows;
+          this.h = rows + Math.ceil(N9 / TW) + 1;
+          this.D = new Float32Array(TW * this.h);
+          const t = this.tex = new DataTexture(this.D, TW, this.h, RedFormat, FloatType);
+          t.minFilter = t.magFilter = NearestFilter;
+          t.generateMipmaps = false;
+          t.unpackAlignment = 4;
+          t.needsUpdate = true;
+        }
+      };
+      Scatter = class {
+        constructor(W9, o = {}) {
+          this.W = W9;
+          this.path = o.path || "models/nature.ark";
+          this.cell = o.cell || 32;
+          this.d = o.d || [30, 72];
+          this.max = o.max || 1e9;
+          this.cast = o.cast ?? 1;
+          this.L = [];
+          this.group = new Group();
+          this.group.matrixAutoUpdate = false;
+          W9.group.add(this.group);
+        }
+        add(k, x, y, z, ry = 0, s = 1, tint = null, tilt = 0) {
+          this.L.push({ k, x, y, z, ry, s, t: tint, tilt });
+        }
+        update() {
+        }
+        all() {
+        }
+        async ready() {
+          [this.K] = await Promise.all([loadArk(this.path), initSuper()]);
+          this.build();
+          return this;
+        }
+        build() {
+          const K7 = this.K, KI = /* @__PURE__ */ new Map(), L9 = this.L = this.L.filter((it) => {
+            if (KI.has(it.k)) return true;
+            const p = K7.get(it.k + ".0") || K7.get(it.k);
+            if (!p) {
+              console.warn("\u043D\u0435\u0442 \u043C\u043E\u0434\u0435\u043B\u0438", it.k);
+              return false;
+            }
+            KI.set(it.k, KI.size);
+            return true;
+          }), nk = KI.size, N9 = L9.length;
+          if (!N9) return;
+          const B13 = /* @__PURE__ */ new Map(), bnd = new Float32Array(nk * 2);
+          for (const [k, i] of KI) {
+            let last2 = null;
+            for (let l = 0; l < 4; l++) {
+              const it = l === 0 ? K7.get(k + ".0") || K7.get(k) : K7.get(k + "." + l);
+              if (!it) {
+                for (const b of B13.values()) if (b.tab[i * 4 + l - 1]) b.tab[i * 4 + l] = b.tab[i * 4 + l - 1];
+                continue;
+              }
+              last2 = it;
+              for (const p of it.geo()) {
+                const k0 = p.mat === "leaf" ? "plain" : p.mat === "plain" && /^(oak|sap|pine|bush)/.test(k) ? "core" : p.mat, mk6 = inSuper(k0) ? k0 === "core" && l === 0 ? "superc" : "super" : k0;
+                let b = B13.get(mk6);
+                if (!b) B13.set(mk6, b = { nv: 0, ni: 0, L: [], tab: new Array(nk * 4).fill(null) });
+                const sl = i * 4 + l;
+                b.L.push([p.geo, k0, sl]);
+                b.nv += p.geo.attributes.position.count;
+                b.ni += p.geo.index.count;
+                if (l === 0) {
+                  const q = p.geo.userData.dq.elements, x = p.geo.boundingBox.max;
+                  bnd[i * 2] = Math.max(bnd[i * 2], q[13] + x.y * q[0]);
+                  bnd[i * 2 + 1] = Math.max(bnd[i * 2 + 1], Math.hypot(Math.max(Math.abs(q[12]), Math.abs(q[12] + x.x * q[0])), Math.max(Math.abs(q[14]), Math.abs(q[14] + x.z * q[0]))));
+                }
+              }
+            }
+          }
+          const hD = Math.ceil(N9 * 2 / TW), D10 = new Float32Array(TW * hD * 4);
+          this.X = new Float32Array(N9 * 5);
+          this.kx = new Uint16Array(N9);
+          this.lod = new Uint8Array(N9);
+          this.sel = new Uint16Array(N9);
+          this.sb = new Uint16Array(N9);
+          this.cnt = new Int32Array(nk * 4);
+          this.at = new Int32Array(nk * 4);
+          this.nk = nk;
+          L9.sort((a, b) => KI.get(a.k) - KI.get(b.k));
+          L9.forEach((it, i) => {
+            const k = KI.get(it.k), o = i * 8;
+            let t = 16777215;
+            if (it.t && !this.rec) {
+              _c2.set(it.t);
+              t = Math.round(Math.sqrt(_c2.r) * 255) + Math.round(Math.sqrt(_c2.g) * 255) * 256 + Math.round(Math.sqrt(_c2.b) * 255) * 65536;
+            }
+            D10.set([it.x, it.y, it.z, it.s, it.ry, it.tilt || 0, t, 0], o);
+            const h = bnd[k * 2] * it.s, w = bnd[k * 2 + 1] * it.s, r = Math.hypot(h / 2, w) + 0.3;
+            this.X.set([it.x, it.y + h / 2, it.z, r, 1 / Math.max(0.4, it.s)], i * 5);
+            this.kx[i] = k;
+          });
+          this.L = null;
+          this.N = N9;
+          const tD = this.tD = new DataTexture(D10, TW, hD, RGBAFormat, FloatType);
+          tD.minFilter = tD.magFilter = NearestFilter;
+          tD.generateMipmaps = false;
+          tD.needsUpdate = true;
+          this.V = new View(this, 0);
+          this.V.init(B13.size, N9);
+          if (this.cast) {
+            this.F = new View(this, 1);
+            this.F.init(B13.size, N9);
+          }
+          let row = 0;
+          for (const [mk6, b] of B13) {
+            const sup = /^superc?$/.test(mk6), P14 = new Float32Array(b.nv * 3), Nn = new Int8Array(b.nv * 4), U7 = new Int16Array(b.nv * 2), C9 = new Uint8Array(b.nv * 4), A82 = sup ? new Uint8Array(b.nv * 4) : null, I3 = b.nv > 65535 ? new Uint32Array(b.ni) : new Uint16Array(b.ni), bpe = I3.BYTES_PER_ELEMENT, rc = this.rec;
+            let v3 = 0, w = 0;
+            for (const [g2, k0, sl] of b.L) {
+              const dq = g2.userData.dq.elements, e = dq[0] / 65535, A10 = g2.attributes, a = A10.position.array, k = A10.color.array, ct = A10.position.count;
+              Nn.set(A10.normal.array, v3 * 4);
+              U7.set(A10.uv.array, v3 * 2);
+              C9.set(k, v3 * 4);
+              for (let i = 0; i < ct; i++) {
+                const i4 = i * 4, o = v3 + i;
+                P14[o * 3] = a[i4] * e + dq[12];
+                P14[o * 3 + 1] = a[i4 + 1] * e + dq[13];
+                P14[o * 3 + 2] = a[i4 + 2] * e + dq[14];
+                if (rc) {
+                  const r = k[i4], gg = k[i4 + 1], bb = k[i4 + 2], ms = rc[3] ? Math.min(1, Math.max(0, (gg - r * 1.02) / 26, (gg - bb * 1.15) / 40)) : 0;
+                  for (let j = 0; j < 3; j++) {
+                    const q = Math.min(255, k[i4 + j] * rc[j]);
+                    C9[o * 4 + j] = rc[3] ? q + (rc[3][j] - q) * ms : q;
+                  }
+                }
+              }
+              if (A82) {
+                const F12 = infoOf(k0);
+                for (let i = 0; i < ct; i++) A82.set(F12, (v3 + i) * 4);
+              }
+              const ix = g2.index.array;
+              for (let i = 0; i < ix.length; i++) I3[w + i] = ix[i] + v3;
+              const T7 = b.tab[sl];
+              if (T7 && T7[2] === sl && T7[0] / bpe + T7[1] === w) T7[1] += ix.length;
+              else b.tab[sl] = [w * bpe, ix.length, sl];
+              v3 += ct;
+              w += ix.length;
+            }
+            for (const [k, i] of KI) for (let l = 1; l < 4; l++) if (!K7.get(k + "." + l)) b.tab[i * 4 + l] = b.tab[i * 4 + l - 1];
+            const g = new BufferGeometry();
+            g.setAttribute("position", new BufferAttribute(P14, 3));
+            g.setAttribute("normal", new BufferAttribute(Nn, 4, true));
+            g.setAttribute(A82 ? "aUv" : "uv", new BufferAttribute(U7, 2));
+            g.setAttribute("color", new BufferAttribute(C9, 4, true));
+            if (A82) g.setAttribute("aL", new BufferAttribute(A82, 4));
+            g.setIndex(new BufferAttribute(I3, 1));
+            g.userData.bpe = bpe;
+            g.boundingSphere = new Sphere(new Vector3(), 1e5);
+            for (const k in g.attributes) g.attributes[k].onUpload(free);
+            g.index.onUpload(free);
+            const base2 = sup ? superFresh(windU, mk6 === "superc") : getMatQ(mk6, 1), m2 = new FlockMesh(g, patch(base2, this.V, row, mk6, sup ? `(abs(aL.x - ${layerOf("rock")}.) < .5)` : mk6 === "foliage" ? "true" : "false"), this.V, b.tab, row);
+            stat(m2, !!this.cast);
+            m2.receiveShadow = true;
+            m2.name = "scatter";
+            m2.renderOrder = mk6 === "foliage" ? 2 : 1;
+            this.group.add(m2);
+            this.V.M.push(m2);
+            if (this.cast) {
+              const F12 = this.F, R3 = row;
+              m2.twin = () => {
+                if (!m2.tw) {
+                  const d = depthMat(base2).clone();
+                  const q = m2.tw = new FlockMesh(g, patch(d, F12, R3, "d" + mk6, "false"), F12, b.tab, R3);
+                  F12.M.push(q);
+                }
+                return m2.tw;
+              };
+            }
+            row++;
+          }
+          (this.W.flk || (this.W.flk = [])).push(this);
+          FAR.dirty = FAR.dirty || 1;
+        }
+        // кто в кадре (плоскости уже посчитаны) и в каком виде; список обновляется, только если изменился
+        view(V33) {
+          if (V33.stamp === PLN.n) return 1;
+          V33.stamp = PLN.n;
+          const { X: X7, kx, lod, sel, sb, cnt: cnt3, at: at2, N: N9, nk } = this, P14 = PLN.p, p = camera.position, px2 = p.x, pz2 = p.z, far = V33.far, q = SET.quality === "low" ? 0.5 : SET.quality === "medium" ? TOUCH2 ? G2.gpl > 2 ? 0.5 : 0.62 : 0.8 : 1.1, d02 = (this.d[0] ?? 14) * q + 2, d1 = (this.d[1] ?? (this.d[0] ?? 14) * 2.2) * q + this.cell * 0.16, mx = this.max * q + this.cell * 0.5, d2 = (this.d[2] ?? 170) * q, nb = nk * 4;
+          let n = 0;
+          cnt3.fill(0);
+          for (let i = 0; i < N9; i++) {
+            const o = i * 5, x = X7[o], z = X7[o + 2], r = X7[o + 3], d = Math.sqrt((x - px2) * (x - px2) + (z - pz2) * (z - pz2));
+            let l = lod[i];
+            if (!far) {
+              const e = d * X7[o + 4];
+              l = lod[i] = e < d02 * (l === 0 ? 1.1 : 1) ? 0 : e < d1 * (l === 1 ? 1.08 : 1) ? 1 : e < d2 * (l === 2 ? 1.06 : 1) ? 2 : 3;
+              if (d > mx) continue;
+            } else if (l > 2) l = 2;
+            const y = X7[o + 1];
+            let ok3 = true;
+            for (let j = 0; j < 24; j += 4) if (P14[j] * x + P14[j + 1] * y + P14[j + 2] * z + P14[j + 3] < -r) {
+              ok3 = false;
+              break;
+            }
+            if (!ok3) continue;
+            const b = kx[i] + l * nk;
+            sel[n] = i;
+            sb[n++] = b;
+            cnt3[b]++;
+          }
+          let a = V33.rows * TW;
+          for (let b = 0; b < nb; b++) {
+            at2[b] = a;
+            a += cnt3[b];
+          }
+          const D10 = V33.D;
+          let ch = false;
+          for (let i = 0; i < n; i++) {
+            const o = at2[sb[i]]++;
+            if (D10[o] !== sel[i]) {
+              D10[o] = sel[i];
+              ch = true;
+            }
+          }
+          for (const m2 of V33.M) {
+            let c = 0;
+            const R3 = m2.row * TW, T7 = m2.tab;
+            for (let b = 0; b < nb; b++) {
+              const e = cnt3[b];
+              if (!e) continue;
+              const t = T7[b % nk * 4 + (b / nk | 0)];
+              if (!t) continue;
+              m2.st[c] = t[0];
+              m2.ct[c] = t[1];
+              m2.ic[c] = e;
+              const s = at2[b] - e;
+              if (D10[R3 + c] !== s) {
+                D10[R3 + c] = s;
+                ch = true;
+              }
+              c++;
+            }
+            m2.n = c;
+            m2.visible = c > 0;
+          }
+          if (ch) V33.tex.needsUpdate = true;
+          return 1;
+        }
+        dispose() {
+          for (const V33 of [this.V, this.F]) if (V33) V33.tex.dispose();
+          if (this.tD) this.tD.dispose();
+          for (const m2 of [...this.V ? this.V.M : [], ...this.F ? this.F.M : []]) m2.material.dispose();
+        }
+      };
+      NO = new Uint8Array(0);
     }
   });
 
@@ -47932,6 +48822,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
       g.setAttribute("skinWeight", new BufferAttribute(pick(JW, n, 8, 4, 4, Uint8Array), 4, true));
     }
     const e = q.p[3];
+    if (q.r) g.userData.R = q.r;
     g.userData.dq = new Matrix4().set(e, 0, 0, q.p[0], 0, e, 0, q.p[1], 0, 0, e, q.p[2], 0, 0, 0, 1);
     let x = 0, y = 0, z = 0;
     for (let i = 0; i < n; i++) {
@@ -47984,7 +48875,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
   function kitGeo(it) {
     return it.geo().map((p) => ({ mat: p.mat, geo: p.geo, col: "#ffffff" }));
   }
-  var files2, NOA, slim, dropArk, _q3, _e2, _m2, _p, _s2, _c2, Scatter, Chunks, DOORS, loadDoors;
+  var files2, NOA, slim, dropArk, Chunks, DOORS, loadDoors;
   var init_kit = __esm({
     "src/kit.js"() {
       init_three_module();
@@ -47992,8 +48883,10 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
       init_world();
       init_core();
       init_super();
+      init_multi();
       init_world();
       init_sunlight();
+      init_flock();
       files2 = /* @__PURE__ */ new Map();
       NOA = new Uint8Array(0);
       slim = (g) => {
@@ -48011,175 +48904,11 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
           }
         });
       };
-      _q3 = new Quaternion();
-      _e2 = new Euler();
-      _m2 = new Matrix4();
-      _p = new Vector3();
-      _s2 = new Vector3();
-      _c2 = new Color();
-      Scatter = class {
-        constructor(W9, o = {}) {
-          this.W = W9;
-          this.path = o.path || "models/nature.ark";
-          this.cell = o.cell || 32;
-          this.d = o.d || [30, 72];
-          this.max = o.max || 1e9;
-          this.cast = o.cast ?? 1;
-          this.C = /* @__PURE__ */ new Map();
-          this.Q = [];
-          this.group = new Group();
-          W9.group.add(this.group);
-          this.t = 0;
-        }
-        add(k, x, y, z, ry = 0, s = 1, tint = null, tilt = 0) {
-          const cx = Math.floor(x / this.cell), cz = Math.floor(z / this.cell), key = cx + "," + cz;
-          let c = this.C.get(key);
-          if (!c) this.C.set(key, c = { L: [], cx: (cx + 0.5) * this.cell, cz: (cz + 0.5) * this.cell, lod: -1, M: [] });
-          c.L.push({ k, x, y, z, ry, s, t: tint, tilt });
-        }
-        async ready() {
-          [this.K] = await Promise.all([loadArk(this.path), initSuper()]);
-          return this;
-        }
-        want(c, p) {
-          const q = SET.quality === "low" ? 0.5 : SET.quality === "medium" ? TOUCH2 ? 0.62 : 0.8 : 1.1, d = Math.max(0, Math.hypot(c.cx - p.x, c.cz - p.z) - this.cell * 0.5);
-          if (d > this.max * q) return 9;
-          const h = c.lod;
-          for (let i = 0; i < this.d.length; i++) if (d < this.d[i] * q * (h <= i && h >= 0 ? 1.12 : 1)) return i;
-          return this.d.length;
-        }
-        update(p) {
-          if (!this.K) return;
-          if ((this.t = (this.t + 1) % 9) === 0) for (const c of this.C.values()) {
-            {
-              const d = Math.hypot(c.cx - p.x, c.cz - p.z), o = d < 26 ? 0 : d < 60 ? 1 : 2;
-              if (c.ro !== o || c.rl !== c.lod) {
-                c.ro = o;
-                c.rl = c.lod;
-                for (const m2 of c.M) m2.renderOrder = o;
-              }
-            }
-            const w = this.want(c, p);
-            if (w !== c.lod && !c.q) {
-              c.q = 1;
-              this.Q.push(c);
-            }
-          }
-          if (this.Q.length) {
-            this.Q.sort((a, b) => Math.hypot(a.cx - p.x, a.cz - p.z) - Math.hypot(b.cx - p.x, b.cz - p.z));
-            const c = this.Q.shift();
-            c.q = 0;
-            this.build(c, this.want(c, p));
-          }
-        }
-        all(p) {
-          for (const c of this.C.values()) this.build(c, this.want(c, p));
-        }
-        build(c, lod) {
-          if (c.lod === lod) return;
-          for (const m2 of c.M) {
-            this.group.remove(m2);
-            farDrop(m2.geometry);
-            m2.geometry.dispose();
-          }
-          c.M = [];
-          c.lod = lod;
-          if (lod === 9) return;
-          const B13 = /* @__PURE__ */ new Map();
-          for (const it of c.L) {
-            let l = lod, K7 = this.K.get(it.k + "." + l);
-            while (!K7 && l > 0) K7 = this.K.get(it.k + "." + --l);
-            if (!K7) K7 = this.K.get(it.k);
-            if (!K7) {
-              console.warn("\u043D\u0435\u0442 \u043C\u043E\u0434\u0435\u043B\u0438", it.k);
-              continue;
-            }
-            for (const p of K7.geo()) {
-              const k0 = p.mat === "leaf" ? "plain" : p.mat === "plain" && /^(oak|sap|pine|bush)/.test(it.k) ? "core" : p.mat, mk6 = inSuper(k0) ? k0 === "core" && lod === 0 ? "superc" : "super" : k0;
-              let b = B13.get(mk6);
-              if (!b) B13.set(mk6, b = { nv: 0, ni: 0, L: [] });
-              b.L.push([p.geo, it, k0]);
-              b.nv += p.geo.attributes.position.count;
-              b.ni += p.geo.index.count;
-            }
-          }
-          for (const [mk6, b] of B13) {
-            const P14 = new Float32Array(b.nv * 3), N9 = new Int8Array(b.nv * 4), U7 = new Int16Array(b.nv * 2), C9 = new Uint8Array(b.nv * 4), A82 = mk6[0] === "s" && /^superc?$/.test(mk6) ? new Uint8Array(b.nv * 4) : null, I3 = b.nv > 65535 ? new Uint32Array(b.ni) : new Uint16Array(b.ni);
-            let v3 = 0, w = 0;
-            for (const [g2, it, k0] of b.L) {
-              _e2.set(it.tilt || 0, it.ry, 0);
-              _m2.compose(_p.set(it.x, it.y, it.z), _q3.setFromEuler(_e2), _s2.setScalar(it.s));
-              const R3 = _m2.elements, dq = g2.userData.dq.elements, e = dq[0] / 65535, A10 = g2.attributes, a = A10.position.array, n = A10.normal.array, u = A10.uv.array, k = A10.color.array, ct = A10.position.count, i0 = 1 / it.s;
-              let tr = 1, tg = 1, tb = 1;
-              if (it.t && (k0 === "foliage" || k0 === "rock" || it.tAll)) {
-                _c2.set(it.t);
-                tr = Math.sqrt(_c2.r);
-                tg = Math.sqrt(_c2.g);
-                tb = Math.sqrt(_c2.b);
-              }
-              const rc = this.rec;
-              for (let i = 0; i < ct; i++) {
-                const i4 = i * 4, o = v3 + i, x = a[i4] * e + dq[12], y = a[i4 + 1] * e + dq[13], z = a[i4 + 2] * e + dq[14];
-                P14[o * 3] = R3[0] * x + R3[4] * y + R3[8] * z + R3[12];
-                P14[o * 3 + 1] = R3[1] * x + R3[5] * y + R3[9] * z + R3[13];
-                P14[o * 3 + 2] = R3[2] * x + R3[6] * y + R3[10] * z + R3[14];
-                const nx = n[i4], ny = n[i4 + 1], nz = n[i4 + 2];
-                N9[o * 4] = (R3[0] * nx + R3[4] * ny + R3[8] * nz) * i0;
-                N9[o * 4 + 1] = (R3[1] * nx + R3[5] * ny + R3[9] * nz) * i0;
-                N9[o * 4 + 2] = (R3[2] * nx + R3[6] * ny + R3[10] * nz) * i0;
-                U7[o * 2] = u[i * 2];
-                U7[o * 2 + 1] = u[i * 2 + 1];
-                C9[o * 4] = Math.min(255, k[i4] * tr);
-                C9[o * 4 + 1] = Math.min(255, k[i4 + 1] * tg);
-                C9[o * 4 + 2] = Math.min(255, k[i4 + 2] * tb);
-                C9[o * 4 + 3] = k[i4 + 3];
-                if (rc) {
-                  const r = k[i4], gg = k[i4 + 1], bb = k[i4 + 2], ms = rc[3] ? Math.min(1, Math.max(0, (gg - r * 1.02) / 26, (gg - bb * 1.15) / 40)) : 0;
-                  for (let j = 0; j < 3; j++) {
-                    const q = Math.min(255, k[i4 + j] * rc[j]);
-                    C9[o * 4 + j] = rc[3] ? q + (rc[3][j] - q) * ms : q;
-                  }
-                }
-              }
-              if (A82) {
-                const F12 = infoOf(k0);
-                for (let i = 0; i < ct; i++) {
-                  const o = (v3 + i) * 4;
-                  A82[o] = F12[0];
-                  A82[o + 1] = F12[1];
-                  A82[o + 2] = F12[2];
-                  A82[o + 3] = F12[3];
-                }
-              }
-              const ix = g2.index.array;
-              for (let i = 0; i < ix.length; i++) I3[w + i] = ix[i] + v3;
-              v3 += ct;
-              w += ix.length;
-            }
-            const g = new BufferGeometry();
-            g.setAttribute("position", new BufferAttribute(P14, 3));
-            g.setAttribute("normal", new BufferAttribute(N9, 4, true));
-            g.setAttribute(A82 ? "aUv" : "uv", new BufferAttribute(U7, 2));
-            g.setAttribute("color", new BufferAttribute(C9, 4, true));
-            if (A82) g.setAttribute("aL", new BufferAttribute(A82, 4));
-            g.setIndex(new BufferAttribute(I3, 1));
-            g.computeBoundingSphere();
-            slim(g);
-            const m2 = new Mesh(g, A82 ? superMat(windU, mk6 === "superc") : getMatQ(mk6));
-            stat(m2, !!this.cast);
-            FAR.dirty = FAR.dirty || 1;
-            m2.receiveShadow = true;
-            m2.matrixAutoUpdate = false;
-            m2.name = "scatter";
-            this.group.add(m2);
-            c.M.push(m2);
-          }
-        }
-      };
       Chunks = class {
         constructor(W9) {
           this.W = W9;
           this.near = [];
+          this.multi = [];
           this.C = [];
           this.t = 0;
         }
@@ -48212,17 +48941,22 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
             const S13 = [], S03 = [];
             for (const p of it.geo()) (inSuper(p.mat) ? p.f & 1 ? S03 : S13 : null)?.push({ geo: p.geo, key: p.mat });
             const put11 = (geo2, mat4, cast2, recv) => {
-              const m2 = new Mesh(slim(geo2), mat4);
+              let S10 = geo2.userData.subs;
+              if (!S10 && geo2.userData.R) {
+                S10 = joinSubs([{ geo: geo2, cast: cast2 }], geo2.index.array);
+                geo2.setIndex(new BufferAttribute(S10.ix, 1));
+              }
+              const m2 = S10 ? new Multi(slim(geo2), mat4, S10) : new Mesh(slim(geo2), mat4);
               m2.matrixAutoUpdate = false;
               m2.matrix.copy(geo2.userData.dq);
               stat(m2, cast2);
               m2.receiveShadow = recv;
               m2.name = "world";
               g.add(m2);
+              if (S10) this.multi.push(m2);
               if (l === "0") this.near.push(m2);
             };
-            if (S13.length) put11(mergeSuper(S13), superMat(windU), true, true);
-            if (S03.length) put11(mergeSuper(S03), superMat(windU), false, true);
+            if (S13.length + S03.length) put11(mergeSuper([...S13.map((q) => Object.assign(q, { cast: true })), ...S03.map((q) => Object.assign(q, { cast: false }))]), superMat(windU), S13.length > 0, true);
             for (const p of it.geo()) if (!inSuper(p.mat)) put11(p.geo, getMatQ(p.mat), !(p.f & 1) && !/^(glow|glass|win)$/.test(p.mat), p.mat !== "glow");
             it.G = null;
             it.B = null;
@@ -48236,7 +48970,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
           return this;
         }
         pick(p) {
-          const D10 = SET.quality === "low" ? 18 : SET.quality === "medium" ? TOUCH2 ? G2.gpl > 1 ? 22 : 34 : 40 : 56;
+          const D10 = SET.quality === "low" ? 18 : SET.quality === "medium" ? TOUCH2 ? G2.gpl > 1 ? 30 : 46 : 52 : 70;
           for (const c of this.C) {
             const d = Math.max(0, Math.hypot(c.cx - p.x, c.cz - p.z) - c.r * 1.2), ro = d < 6 ? 0 : d < 40 ? 1 : 2;
             if (c.ro !== ro) {
@@ -48252,6 +48986,8 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
               for (let i = 0; i < 2; i++) if (c.g[i]) c.g[i].visible = i === l;
             }
           }
+          const kq2 = SET.quality === "high" ? 1.5 : SET.quality === "low" ? 0.7 : G2.gpl > 2 ? 0.8 : 1;
+          for (const m2 of this.multi) if (m2.parent.visible) m2.level(p, kq2);
         }
         update(p) {
           if ((this.t = (this.t + 1) % 12) === 0) this.pick(p);
@@ -48272,14 +49008,14 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
     s.add(q);
     return QS = { s, c, m: m2 };
   }
-  function layers(L9, S10) {
-    const rt2 = new WebGLArrayRenderTarget(S10, S10, L9.length, { depthBuffer: false }), t = rt2.texture;
+  function layers(L9, S10, S22 = S10, an = 1) {
+    const rt2 = new WebGLArrayRenderTarget(S10, S22, L9.length, { depthBuffer: false }), t = rt2.texture;
     t.colorSpace = SRGBColorSpace;
     t.wrapS = t.wrapT = RepeatWrapping;
     t.minFilter = LinearMipmapLinearFilter;
     t.magFilter = LinearFilter;
     t.generateMipmaps = false;
-    t.anisotropy = 1;
+    t.anisotropy = an;
     const Q13 = quad2(), old2 = renderer.getRenderTarget(), sm4 = renderer.shadowMap.autoUpdate, nu = renderer.shadowMap.needsUpdate;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = false;
@@ -48292,10 +49028,10 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
     renderer.setRenderTarget(old2);
     renderer.shadowMap.autoUpdate = sm4;
     renderer.shadowMap.needsUpdate = nu;
-    const gl2 = renderer.getContext(), h = renderer.properties.get(t).__webglTexture;
-    renderer.state.activeTexture(gl2.TEXTURE0);
-    renderer.state.bindTexture(gl2.TEXTURE_2D_ARRAY, h);
-    gl2.generateMipmap(gl2.TEXTURE_2D_ARRAY);
+    const gl4 = renderer.getContext(), h = renderer.properties.get(t).__webglTexture;
+    renderer.state.activeTexture(gl4.TEXTURE0);
+    renderer.state.bindTexture(gl4.TEXTURE_2D_ARRAY, h);
+    gl4.generateMipmap(gl4.TEXTURE_2D_ARRAY);
     return rt2;
   }
   function figMat(tex2) {
@@ -48533,6 +49269,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     m2.visible = false;
     vrm.scene.add(m2);
     queue(g);
+    add2(m2, 1);
     return { m: m2, src, rt: rt2, par: src.map(boneOf), n: TX.length, tri: ni / 3 };
   }
   function drop2(F12) {
@@ -48645,13 +49382,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     }
     j.v.userData.FIG = F12;
   }
-  var _v4, _n2, _a2, _m4, _m22, _i2, _c3, CK, QS, WT, white2, HB, usable, mapOf, srcOf, TL, boneOf, stale, live, JOBS;
+  var _v4, _n2, _a2, _m4, _m22, _i2, _c3, CK, QS, WT, white2, HB, usable, mapOf, srcOf, TL, boneOf, stale, live, JOBS, jobs;
   var init_fig = __esm({
     "src/fig.js"() {
       init_three_module();
       init_form();
       init_core();
       init_lod();
+      init_warm();
       _v4 = new Vector3();
       _n2 = new Vector3();
       _a2 = new Vector3();
@@ -48694,6 +49432,273 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         return false;
       };
       JOBS = [];
+      jobs = () => JOBS.length;
+    }
+  });
+
+  // src/wrap.js
+  function garmMat(src, tex2) {
+    const m2 = src.clone();
+    m2.name = src.isOutline ? "WRAP_L" : "WRAP";
+    formToon(m2);
+    const old2 = Object.prototype.hasOwnProperty.call(m2, "onBeforeCompile") ? m2.onBeforeCompile : null, ok3 = Object.prototype.hasOwnProperty.call(m2, "customProgramCacheKey") ? m2.customProgramCacheKey : null;
+    m2.onBeforeCompile = (sh, r) => {
+      if (old2) old2.call(m2, sh, r);
+      sh.uniforms.tGA = { value: tex2 };
+      sh.vertexShader = "attribute float aG; flat varying float vGL;\n" + sh.vertexShader.replace("void main() {", "void main() { vGL = aG;");
+      sh.fragmentShader = "uniform mediump sampler2DArray tGA; flat varying float vGL;\n" + sh.fragmentShader.replace(/texture2D\(\s*map,\s*mapUv\s*\)/g, "texture(tGA, vec3(mapUv, vGL))").replace(/texture2D\(\s*shadeMultiplyTexture,\s*(\w+)\s*\)/g, "texture(tGA, vec3($1, vGL))");
+    };
+    m2.customProgramCacheKey = () => (ok3 ? ok3.call(m2) : "") + "garr";
+    return m2;
+  }
+  function* build2(a) {
+    const root = a.vrm.scene, B13 = /* @__PURE__ */ new Map();
+    root.updateMatrixWorld(true);
+    const no = /* @__PURE__ */ new Set();
+    if (a.nw) for (const g of a.nw.all || []) g.traverse((o) => no.add(o));
+    const alone = (o) => {
+      let r = 1;
+      for (const c of o.children) c.traverse((q) => {
+        if (q.isMesh && q.visible && !kindOf(q) && !garmOf(q)) r = 0;
+      });
+      return r;
+    };
+    for (const o of a.meshes) {
+      if (no.has(o)) continue;
+      const gk = garmOf(o), k = gk ? "G" : kindOf(o);
+      if (!k || !alone(o)) continue;
+      if (!B13.has(k)) B13.set(k, []);
+      B13.get(k).push(o);
+    }
+    const src = [], M12 = [], W9 = [];
+    let rt2 = null;
+    for (const [k, L9] of B13) {
+      if (L9.length < 2) continue;
+      const G5 = k === "G", geo2 = (o) => o.userData.G0 || o.geometry;
+      if (G5) L9.sort((x, y) => garmOf(x) - garmOf(y));
+      let nv = 0, ni = 0;
+      for (const o of L9) {
+        const g2 = geo2(o);
+        nv += g2.attributes.position.count;
+        ni += g2.index ? g2.index.count : g2.attributes.position.count;
+      }
+      const P14 = new Float32Array(nv * 3), N9 = new Int8Array(nv * 4), U7 = new Float32Array(nv * 2), C9 = new Uint8Array(nv * 4), SI = new Uint16Array(nv * 4), SW2 = new Uint8Array(nv * 4), LA = G5 ? new Uint8Array(nv) : null, I3 = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), bones = [], inv = [], SL2 = /* @__PURE__ */ new Map(), TX = [], R3 = [0, 0, 0, 0];
+      let v3 = 0, w = 0;
+      const slot = (b, iv) => {
+        const l = SL2.get(b) || SL2.set(b, []).get(b);
+        for (const q4 of l) {
+          const e = inv[q4].elements, f = iv.elements;
+          let d = 0;
+          for (let i = 0; i < 16; i++) d = Math.max(d, Math.abs(e[i] - f[i]));
+          if (d < 1e-4) return q4;
+        }
+        const q = bones.length;
+        bones.push(b);
+        inv.push(iv.clone());
+        l.push(q);
+        return q;
+      };
+      for (const o of L9) {
+        const g2 = geo2(o), A10 = g2.attributes, n = A10.position.count, ix = g2.index, m3 = [].concat(o.material)[0], sk = o.isSkinnedMesh, vc = m3.vertexColors && A10.color, bm = new Matrix4();
+        let mp = null, one = 0, lay = 0;
+        if (G5) {
+          lay = TX.indexOf(m3.map);
+          if (lay < 0) {
+            lay = TX.length;
+            TX.push(m3.map);
+          }
+        }
+        if (sk) {
+          mp = o.skeleton.bones.map((b, i) => slot(b, o.skeleton.boneInverses[i]));
+          bm.copy(o.bindMatrix);
+        } else {
+          let b = o.parent;
+          while (b && !b.isBone && b !== root) b = b.parent;
+          b = b || root;
+          o.updateWorldMatrix(true, false);
+          one = slot(b, _m5.copy(b.matrixWorld).invert().multiply(o.matrixWorld));
+        }
+        const nm = new Matrix3().getNormalMatrix(bm), kr = G5 ? 1 : m3.color.r / 2, kg = G5 ? 1 : m3.color.g / 2, kb = G5 ? 1 : m3.color.b / 2;
+        for (let i = 0; i < n; i++) {
+          if ((i & 127) === 127 && performance.now() > TL2) yield;
+          const q = v3 + i, q4 = q * 4;
+          _v5.fromBufferAttribute(A10.position, i).applyMatrix4(bm);
+          P14[q * 3] = _v5.x;
+          P14[q * 3 + 1] = _v5.y;
+          P14[q * 3 + 2] = _v5.z;
+          _v5.fromBufferAttribute(A10.normal, i).applyMatrix3(nm).normalize();
+          N9[q4] = _v5.x * 127;
+          N9[q4 + 1] = _v5.y * 127;
+          N9[q4 + 2] = _v5.z * 127;
+          if (A10.uv) {
+            U7[q * 2] = A10.uv.getX(i);
+            U7[q * 2 + 1] = A10.uv.getY(i);
+          }
+          _c4.setRGB(kr, kg, kb);
+          if (vc) {
+            _c4.r *= vc.getX(i);
+            _c4.g *= vc.getY(i);
+            _c4.b *= vc.getZ(i);
+          }
+          C9[q4] = Math.min(255, _c4.r * 255 + 0.5);
+          C9[q4 + 1] = Math.min(255, _c4.g * 255 + 0.5);
+          C9[q4 + 2] = Math.min(255, _c4.b * 255 + 0.5);
+          C9[q4 + 3] = 255;
+          if (G5) LA[q] = lay;
+          if (sk) {
+            const s = A10.skinIndex, t = A10.skinWeight;
+            let r = 255;
+            for (let j = 1; j < 4; j++) {
+              const e = Math.round(t.getComponent(i, j) * 255);
+              SW2[q4 + j] = e;
+              r -= e;
+              SI[q4 + j] = mp[s.getComponent(i, j)] || 0;
+            }
+            SW2[q4] = Math.max(0, r);
+            SI[q4] = mp[s.getComponent(i, 0)] || 0;
+          } else {
+            SI[q4] = one;
+            SW2[q4] = 255;
+          }
+        }
+        const w0 = w;
+        if (ix) for (let i = 0; i < ix.count; i++) I3[w++] = ix.getX(i) + v3;
+        else for (let i = 0; i < n; i++) I3[w++] = i + v3;
+        if (G5) R3[garmOf(o)] += w - w0;
+        v3 += n;
+        src.push(o);
+      }
+      const g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(P14, 3));
+      g.setAttribute("normal", new BufferAttribute(N9, 4, true));
+      g.setAttribute("uv", new BufferAttribute(U7, 2));
+      g.setAttribute("color", new BufferAttribute(C9, 4, true));
+      g.setAttribute("skinIndex", new BufferAttribute(SI, 4));
+      g.setAttribute("skinWeight", new BufferAttribute(SW2, 4, true));
+      if (G5) g.setAttribute("aG", new BufferAttribute(LA, 1));
+      g.setIndex(new BufferAttribute(I3, 1));
+      let mat4;
+      if (G5) {
+        yield;
+        const big = TX.reduce((r, t) => Math.max(r, t.userData.w || 512), 64);
+        rt2 = layers(TX, big, big / 2, 4);
+        mat4 = [];
+        const E8 = L9.map((o) => [garmOf(o), [].concat(o.material)]), add5 = (s, st4, ct) => {
+          if (!ct) return;
+          g.addGroup(st4, ct, mat4.length);
+          mat4.push(garmMat(s, rt2.texture));
+        }, f1 = E8.find((q) => q[0] === 1), f2 = E8.find((q) => q[0] === 2), f32 = E8.find((q) => q[0] === 3), ol = (f1 || f2 || [])[1];
+        if (f1) add5(f1[1][0], 0, R3[1]);
+        if (f2) add5(f2[1][0], R3[1], R3[2]);
+        if (f32) add5(f32[1][0], R3[1] + R3[2], R3[3]);
+        if (ol) add5(ol[1], 0, R3[1] + R3[2]);
+      } else mat4 = bake(L9[0].material);
+      const m2 = new SkinnedMesh(g, mat4);
+      m2.name = "WRAP";
+      m2.userData.fig = 1;
+      if (G5) m2.userData.gar = 1;
+      m2.frustumCulled = false;
+      m2.castShadow = false;
+      m2.receiveShadow = G5 ? L9[0].receiveShadow : false;
+      m2.visible = false;
+      m2.bind(new Skeleton(bones, inv), new Matrix4());
+      root.add(m2);
+      M12.push(m2);
+      W9.push(add2(m2, 1));
+      yield;
+    }
+    const par = src.map((o) => {
+      let p = o.parent;
+      while (p && !p.isBone && p.parent) p = p.parent;
+      return p;
+    });
+    return { M: M12, src, par, on: 0, rt: rt2, W: W9 };
+  }
+  function want2(a) {
+    const j = { a, it: build2(a), F: null };
+    JOBS2.push(j);
+    return j;
+  }
+  function tick3(ms) {
+    if (!JOBS2.length) return 0;
+    TL2 = performance.now() + ms;
+    const j = JOBS2[0];
+    if (j.dead || j.a.disposed) {
+      JOBS2.shift();
+      return 1;
+    }
+    let r;
+    try {
+      r = j.it.next();
+    } catch (e) {
+      console.warn("\u0441\u0431\u043E\u0440\u043A\u0430 \u043E\u0434\u0435\u0436\u0434\u044B", j.a.id, e.message);
+      r = { done: 1, value: { M: [], src: [], par: [], on: 0 } };
+    }
+    if (r.done) {
+      JOBS2.shift();
+      j.F = r.value;
+      if (j.dead || j.a.disposed) free2(j.F);
+    }
+    return 1;
+  }
+  function on(F12, k) {
+    if (F12.on === k) return;
+    F12.on = k;
+    for (const m2 of F12.M) m2.visible = !!k;
+    for (const o of F12.src) o.layers.mask = k ? 0 : 1;
+  }
+  function free2(F12) {
+    if (!F12 || F12.dead) return;
+    F12.dead = 1;
+    for (const m2 of F12.M) {
+      m2.parent && m2.parent.remove(m2);
+      m2.geometry.dispose();
+      for (const q of [].concat(m2.material)) q.dispose();
+      m2.skeleton.dispose();
+    }
+    if (F12.rt) F12.rt.dispose();
+    for (const o of F12.src) o.layers.mask = 1;
+  }
+  var _v5, _m5, _n4, _c4, TL2, kindOf, white3, garmOf, bake, JOBS2, jobs2, old, ready;
+  var init_wrap = __esm({
+    "src/wrap.js"() {
+      init_three_module();
+      init_fig();
+      init_form();
+      init_warm();
+      _v5 = new Vector3();
+      _m5 = new Matrix4();
+      _n4 = new Matrix3();
+      _c4 = new Color();
+      TL2 = 0;
+      kindOf = (o) => {
+        const m2 = o.material, g = o.geometry;
+        if (!o.isMesh || Array.isArray(m2) || !o.visible || o.userData.nofig || o.userData.fig || o.isInstancedMesh || !m2 || m2.transparent || m2.alphaTest > 0 || !(m2.isMeshToonMaterial || m2.isMeshMatcapMaterial) || o.morphTargetInfluences && o.morphTargetInfluences.length || m2.emissive && m2.emissive.r + m2.emissive.g + m2.emissive.b > 0.02 || m2.onBeforeCompile.toString().length > 60 || !g.attributes.normal || g.drawRange.count !== Infinity || g.groups.length > 1 || o.renderOrder) return "";
+        const t = m2.map || m2.matcap;
+        return m2.type + (t ? t.uuid : "-") + (m2.normalMap ? m2.normalMap.uuid : "-") + m2.side + (m2.gradientMap ? m2.gradientMap.uuid : "");
+      };
+      white3 = (c) => c && c.r > 0.995 && c.g > 0.995 && c.b > 0.995;
+      garmOf = (o) => {
+        if (!o.isSkinnedMesh || !o.visible || o.userData.nofig || o.userData.fig || o.renderOrder || o.morphTargetInfluences && o.morphTargetInfluences.length) return 0;
+        const M12 = [].concat(o.material), g = o.userData.G0 || o.geometry;
+        if (!M12.every((m2) => m2 && m2.isMToonMaterial && m2.name === "GARMENT" && m2.visible !== false && !m2.transparent && m2.map && m2.map === m2.shadeMultiplyTexture && white3(m2.color) && m2.vertexColors && m2.opacity === 1)) return 0;
+        const A10 = g.attributes;
+        if (!A10.normal || !A10.color || !A10.uv || !g.index || g.drawRange.count !== Infinity || g.groups.some((q) => q.start || q.count < g.index.count)) return 0;
+        if (M12.length === 1) return M12[0].side === BackSide ? 3 : 0;
+        return M12.length === 2 && !M12[0].isOutline && M12[1].isOutline ? M12[0].side === FrontSide ? 1 : M12[0].side === DoubleSide ? 2 : 0 : 0;
+      };
+      bake = (m2) => {
+        const q = m2.clone();
+        q.userData = {};
+        q.name = "WRAP";
+        q.color.setScalar(2);
+        q.vertexColors = true;
+        return q;
+      };
+      JOBS2 = [];
+      jobs2 = () => JOBS2.length;
+      old = (F12) => stale(F12);
+      ready = (F12) => !F12.W || F12.W.every((t) => t.n <= 0);
     }
   });
 
@@ -49864,7 +50869,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     body3.position.y = 0.16;
     g.add(body3);
     J2.body = body3;
-    const add4 = (p, geo2, m2, pos, o = 1) => {
+    const add5 = (p, geo2, m2, pos, o = 1) => {
       const q = new Mesh(geo2, m2);
       if (pos) q.position.set(...pos);
       q.castShadow = true;
@@ -49872,12 +50877,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (o) hull(q, 6e-3, "#1a2010");
       return q;
     };
-    add4(body3, Gm.st, stalk);
+    add5(body3, Gm.st, stalk);
     const cr = new Group();
     body3.add(cr);
     J2.crown = cr;
-    add4(cr, Gm.crown, manM[seed % 4]);
-    const s = add4(cr, Gm.sl, slime, null, 0);
+    add5(cr, Gm.crown, manM[seed % 4]);
+    const s = add5(cr, Gm.sl, slime, null, 0);
     s.castShadow = false;
     const f = new Mesh(new CylinderGeometry(0.151, 0.148, 0.26, 18, 1, true, -0.85, 1.7), new MeshBasicMaterial({ map: manFace(), transparent: true, depthWrite: false, toneMapped: false }));
     f.position.y = 0.25;
@@ -49888,13 +50893,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const a = new Group();
       a.position.set(q * 0.13, 0.33, 0);
       body3.add(a);
-      add4(a, Gm.arm, stalk);
+      add5(a, Gm.arm, stalk);
       a.rotation.z = q * 0.5;
       J2["arm" + q] = a;
       const l = new Group();
       l.position.set(q * 0.07, 0.17, 0);
       g.add(l);
-      add4(l, Gm.leg, stalk);
+      add5(l, Gm.leg, stalk);
       J2["leg" + q] = l;
     }
     g.userData.J = J2;
@@ -49915,12 +50920,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       c.rotation.set(i * 1.6, 0, 2.2 + i * 0.3);
       g.add(c);
     }
-    const gl2 = new Sprite(new SpriteMaterial({ color: "#d8ff8a", transparent: true, opacity: 0.5, blending: AdditiveBlending, depthWrite: false, map: glowTex() }));
-    gl2.scale.setScalar(0.9);
-    gl2.position.y = 0.06;
+    const gl4 = new Sprite(new SpriteMaterial({ color: "#d8ff8a", transparent: true, opacity: 0.5, blending: AdditiveBlending, depthWrite: false, map: glowTex() }));
+    gl4.scale.setScalar(0.9);
+    gl4.position.y = 0.06;
     fuse(g, "root", { kind: "root" });
-    g.add(gl2);
-    g.userData.gl = gl2;
+    g.add(gl4);
+    g.userData.gl = gl4;
     return g;
   }
   function glowTex() {
@@ -50074,10 +51079,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
               t.addScaledVector(rt2, w * 0.42);
             }
             t.normalize();
-            const want3 = P14[i - 1].clone().addScaledVector(t, sg);
-            if (!st4.free) want3.y = Math.max(want3.y, gy6 + this.R(u) * 0.82);
-            if (this.first) P14[i].copy(want3);
-            else P14[i].lerp(want3, 1 - Math.exp(-dt * (st4.k ?? 13) * (1 - u * 0.45)));
+            const want4 = P14[i - 1].clone().addScaledVector(t, sg);
+            if (!st4.free) want4.y = Math.max(want4.y, gy6 + this.R(u) * 0.82);
+            if (this.first) P14[i].copy(want4);
+            else P14[i].lerp(want4, 1 - Math.exp(-dt * (st4.k ?? 13) * (1 - u * 0.45)));
             const v3 = P14[i].clone().sub(P14[i - 1]);
             const L9 = v3.length() || 1;
             P14[i].copy(P14[i - 1]).addScaledVector(v3, sg / L9);
@@ -50386,13 +51391,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     t.wrapS = RepeatWrapping;
     t.anisotropy = 4;
     t.userData.spec = o;
+    t.userData.w = cc2.width;
     texCache2.set(key, t);
     return t;
   }
   function matcapLight(k) {
     mcK = k;
     for (const m2 of mcCache.values()) m2.color.copy(m2.userData.c0).multiplyScalar(k);
-    for (const m2 of PM.values()) if (m2.userData.c0) m2.color.copy(m2.userData.c0).multiplyScalar(k);
+    for (const m2 of PM2.values()) if (m2.userData.c0) m2.color.copy(m2.userData.c0).multiplyScalar(k);
   }
   function matcap(col2) {
     if (mcCache.has(col2)) return mcCache.get(col2);
@@ -50404,7 +51410,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     return m2;
   }
   function paint2(key) {
-    if (PM.has(key)) return PM.get(key);
+    if (PM2.has(key)) return PM2.get(key);
     const [k, col2] = key.split(":"), c = new Color(col2), low2 = SET.quality === "low";
     let m2;
     if (k === "mc") {
@@ -50439,7 +51445,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     m2.vertexColors = k !== "ol";
     m2.name = key;
     m2.userData.pk = key;
-    PM.set(key, m2);
+    PM2.set(key, m2);
     return m2;
   }
   function leather(col2) {
@@ -50462,13 +51468,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     if (profCache.has(base2 + (vrm.tucked ? "t" : ""))) return profCache.get(base2 + (vrm.tucked ? "t" : ""));
     const NY = 72, NA2 = 32, R3 = new Float32Array(NY * NA2), y0 = 0, y1 = 1.75;
     const ax = (vrm.humanoid.rawRestPose, 0);
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     const arm3 = [];
     const shX = Math.abs(bp(vrm, "leftUpperArm").x), shY = bp(vrm, "leftUpperArm").y, elX = Math.abs(bp(vrm, "leftLowerArm").x), hdX = Math.abs(bp(vrm, "leftHand").x), elY = bp(vrm, "leftLowerArm").y, elZ = bp(vrm, "leftLowerArm").z;
     let armR = 0, wrR = 0;
     vrm.scene.traverse((o) => {
-      if (!o.isSkinnedMesh || !/Body/.test(o.name) || o.userData.hidden || seen2.has(o.geometry.index)) return;
-      seen2.add(o.geometry.index);
+      if (!o.isSkinnedMesh || !/Body/.test(o.name) || o.userData.hidden || seen3.has(o.geometry.index)) return;
+      seen3.add(o.geometry.index);
       const p = o.geometry.attributes.position, idx = o.geometry.index;
       const BC = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.34, 0.33, 0.33], [0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7]];
       for (let q = 0; q < idx.count; q += 3) for (const [ka, kb, kc2] of BC) {
@@ -50867,7 +51873,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           return r;
         };
         const map = /* @__PURE__ */ new Map(), P23 = [], N22 = [], U23 = [], SI = [], SW2 = [], I22 = [];
-        const add4 = (i) => {
+        const add5 = (i) => {
           if (map.has(i)) return map.get(i);
           const k = P23.length / 3;
           map.set(i, k);
@@ -50884,7 +51890,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         const gr2 = Array.isArray(body3.material) && g0.groups.length ? [g0.groups[0]] : [{ start: 0, count: ix.count }];
         for (let t = gr2[0].start; t < gr2[0].start + gr2[0].count; t += 3) {
           const a = ix.getX(t), b = ix.getX(t + 1), c = ix.getX(t + 2);
-          if (okV(a) && okV(b) && okV(c)) I22.push(add4(a), add4(b), add4(c));
+          if (okV(a) && okV(b) && okV(c)) I22.push(add5(a), add5(b), add5(c));
         }
         const ng = new BufferGeometry();
         ng.setAttribute("position", new Float32BufferAttribute(P23, 3));
@@ -51295,8 +52301,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
         if (o.vial) {
           const th3 = o.vial, r = P14.at(y, th3) + off3 + 0.02, g = new Group();
-          const gl2 = Mh(new CylinderGeometry(0.011, 0.011, 0.045, 10), new MeshPhongMaterial({ color: "#ff5a7a", emissive: "#7a1a30", shininess: 100 }));
-          g.add(gl2);
+          const gl4 = Mh(new CylinderGeometry(0.011, 0.011, 0.045, 10), new MeshPhongMaterial({ color: "#ff5a7a", emissive: "#7a1a30", shininess: 100 }));
+          g.add(gl4);
           const ck = Mh(new CylinderGeometry(7e-3, 7e-3, 0.014, 8), leather("#8a6a48"));
           ck.position.y = 0.029;
           g.add(ck);
@@ -51526,15 +52532,15 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const hb = vrm.humanoid.getRawBoneNode("hips");
     if (!hb) return;
     vrm.scene.updateMatrixWorld(true);
-    const h = vrm.scene.worldToLocal(hb.getWorldPosition(new Vector3())), y1 = h.y + 0.05, seen2 = /* @__PURE__ */ new Set();
+    const h = vrm.scene.worldToLocal(hb.getWorldPosition(new Vector3())), y1 = h.y + 0.05, seen3 = /* @__PURE__ */ new Set();
     vrm.scene.traverse((o) => {
       if (!o.isSkinnedMesh || o.userData.garment || !/^Body/.test(o.name) || !/Onepiece|Bottoms|Tops/.test([].concat(o.material)[0].name) || o.userData.tuck) return;
       o.userData.tuck = 1;
       const P14 = o.geometry.attributes.position, ix = o.geometry.index;
       for (let i = 0; i < ix.count; i++) {
         const a = ix.getX(i);
-        if (seen2.has(a)) continue;
-        seen2.add(a);
+        if (seen3.has(a)) continue;
+        seen3.add(a);
         const y = P14.getY(a), x = P14.getX(a) - h.x, z = P14.getZ(a) - h.z;
         if (y > y1 || Math.hypot(x, z) > 0.5 || Math.abs(x) > 0.42) continue;
         const t = Math.min(1, (y1 - y) / 0.12), k = 1 - (1 - f) * t * t * (3 - 2 * t);
@@ -51579,14 +52585,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const yw = y0 + (best + 0.5) * dy, up = clamp2(yw - 0.012 - (sp2 - 0.015), 0, 0.11);
     if (up < 0.02) return;
     vrm.hiw = +up.toFixed(3);
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     each(/Tops|Onepiece/, (o) => {
       const P14 = o.geometry.attributes.position, ix = o.geometry.index.array;
       let n = 0;
       for (let i = 0; i < ix.length; i++) {
         const a = ix[i], key = o.geometry.uuid + a;
-        if (seen2.has(key)) continue;
-        seen2.add(key);
+        if (seen3.has(key)) continue;
+        seen3.add(key);
         const y = P14.getY(a), x = P14.getX(a), z = P14.getZ(a), q = (y - y0) / dy;
         if (q < 0 || q >= NY - 1 || Math.abs(x) > 0.22) continue;
         const A10 = at2(x, z), a0 = A10 | 0, f = A10 - a0, l = q | 0, g = q - l, r0 = (R3[l * NA2 + a0] * (1 - f) + R3[l * NA2 + (a0 + 1) % NA2] * f) * (1 - g) + (R3[(l + 1) * NA2 + a0] * (1 - f) + R3[(l + 1) * NA2 + (a0 + 1) % NA2] * f) * g, r = Math.hypot(x, z), d = y - yw, w = d < 0 ? 1 : 1 - smooth(clamp2(d / 0.085, 0, 1)), m2 = r0 + 7e-3;
@@ -51606,7 +52612,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const h = bp(vrm, "head"), M12 = { h, top: 0.16, R: 0.125, eyeY: 0.05, faceZ: 0.09, chinY: -0.02, chinZ: 0.08 };
     const e = vrm.humanoid.getRawBoneNode("leftEye");
     if (e) M12.eyeY = bp(vrm, "leftEye").y - h.y;
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     let hy = -1;
     const face2 = [];
     {
@@ -51623,17 +52629,17 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (n) M12.eyeX = +(sx / n).toFixed(4);
     }
     vrm.scene.traverse((o) => {
-      if (!o.isMesh || seen2.has(o.geometry.attributes.position)) return;
+      if (!o.isMesh || seen3.has(o.geometry.attributes.position)) return;
       const n = o.name;
       const p = o.geometry.attributes.position;
       if (/^Hair/.test(n)) {
-        seen2.add(p);
+        seen3.add(p);
         for (let i = 0; i < p.count; i++) {
           const x = p.getX(i) - h.x, y = p.getY(i) - h.y, z = p.getZ(i) - h.z;
           if (Math.abs(x) < 0.04 && Math.abs(z) < 0.05) hy = Math.max(hy, y);
         }
       } else if (/^Face/.test(n)) {
-        seen2.add(p);
+        seen3.add(p);
         const idx = o.geometry.index;
         for (let i = 0; i < p.count; i++) face2.push([p.getX(i) - h.x, p.getY(i) - h.y, -(p.getZ(i) - h.z)]);
       }
@@ -51653,10 +52659,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     return M12;
   }
   function tuckLegs(vrm, sg, y0, y1, at2, rad) {
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     vrm.scene.traverse((o) => {
-      if (!o.isSkinnedMesh || !/^Body/.test(o.name) || !/Bottoms|Onepiece|SKIN/.test([].concat(o.material)[0].name) || seen2.has(o.geometry)) return;
-      seen2.add(o.geometry);
+      if (!o.isSkinnedMesh || !/^Body/.test(o.name) || !/Bottoms|Onepiece|SKIN/.test([].concat(o.material)[0].name) || seen3.has(o.geometry)) return;
+      seen3.add(o.geometry);
       const skn = /SKIN/.test([].concat(o.material)[0].name);
       const p = o.geometry.attributes.position, ix = o.geometry.index.array, S10 = new Set(ix);
       let n = 0;
@@ -51682,12 +52688,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     });
   }
   function tuckHair(vrm, M12, y0, R3, H5, back2) {
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     vrm.scene.traverse((o) => {
       if (!o.isMesh || !/^Hair/.test(o.name)) return;
       const p = o.geometry.attributes.position;
-      if (seen2.has(p)) return;
-      seen2.add(p);
+      if (seen3.has(p)) return;
+      seen3.add(p);
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i) - M12.h.x, y = p.getY(i) - M12.h.y, z = p.getZ(i) - M12.h.z - 0.012;
         if (back2 && y < y0 && z > -0.035) {
@@ -51924,7 +52930,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     hb.add(g);
     return g;
   }
-  var TAU, _v5, _m5, _c4, texCache2, mix, mcCache, PM, mcK, RAMP, MCT, GMT, ramp2, mcTex, tile2, GOLD, SILVER, STEEL, matC, profCache, cur, hs2;
+  var TAU, _v6, _m6, _c5, texCache2, mix, mcCache, PM2, mcK, RAMP, MCT, GMT, ramp2, mcTex, tile2, GOLD, SILVER, STEEL, matC, profCache, cur, hs2;
   var init_garments = __esm({
     "src/garments.js"() {
       init_form();
@@ -51934,16 +52940,16 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       init_assets();
       init_wear();
       TAU = Math.PI * 2;
-      _v5 = new Vector3();
-      _m5 = new Matrix4();
-      _c4 = new Color();
+      _v6 = new Vector3();
+      _m6 = new Matrix4();
+      _c5 = new Color();
       texCache2 = /* @__PURE__ */ new Map();
       mix = (a, b, k) => {
         const x = new Color(a), y = new Color(b);
         return "#" + x.lerp(y, k).getHexString();
       };
       mcCache = /* @__PURE__ */ new Map();
-      PM = /* @__PURE__ */ new Map();
+      PM2 = /* @__PURE__ */ new Map();
       mcK = 1;
       RAMP = null;
       MCT = null;
@@ -52074,7 +53080,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     inr.rotation.x = Q13.pitch * 0.55 + (o.tilt ?? 0.2);
     g.add(inr);
     const A10 = toonM(o.a || "#5c5454"), B13 = toonM(o.b || "#8a7e76"), E8 = new MeshBasicMaterial({ color: o.eye || "#ffc020" }), N9 = toonM("#141218");
-    const add4 = (geo2, m2) => {
+    const add5 = (geo2, m2) => {
       const q = new Mesh(geo2, m2);
       q.castShadow = true;
       q.frustumCulled = false;
@@ -52082,16 +53088,16 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       return q;
     };
     const vcm = (c) => new MeshToonMaterial({ color: new Color(c).multiplyScalar(1.4), gradientMap: ramp2(), vertexColors: true });
-    add4(Q13.main, vcm(o.a || "#5c5454"));
-    add4(Q13.light, vcm(o.b || "#8a7e76"));
-    add4(Q13.eye, E8);
-    add4(Q13.nose, N9);
+    add5(Q13.main, vcm(o.a || "#5c5454"));
+    add5(Q13.light, vcm(o.b || "#8a7e76"));
+    add5(Q13.eye, E8);
+    add5(Q13.nose, N9);
     const ln = new MeshBasicMaterial({ color: o.line || "#14121a", side: BackSide });
     ln.onBeforeCompile = (q) => {
       q.vertexShader = q.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n transformed += normalize(normal) * .022;");
     };
     for (const k of ["main", "light"]) {
-      const q = add4(Q13[k], ln);
+      const q = add5(Q13[k], ln);
       q.castShadow = false;
     }
     {
@@ -52202,183 +53208,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     }
   });
 
-  // src/wrap.js
-  function wrap(a) {
-    const B13 = /* @__PURE__ */ new Map(), root = a.vrm.scene;
-    root.updateMatrixWorld(true);
-    const no = /* @__PURE__ */ new Set();
-    if (a.nw) for (const g of a.nw.all || []) g.traverse((o) => no.add(o));
-    const alone = (o) => {
-      let r = 1;
-      for (const c of o.children) c.traverse((q) => {
-        if (q.isMesh && q.visible && !kindOf(q)) r = 0;
-      });
-      return r;
-    };
-    for (const o of a.meshes) {
-      const k = no.has(o) ? "" : kindOf(o);
-      if (!k || !alone(o)) continue;
-      if (!B13.has(k)) B13.set(k, []);
-      B13.get(k).push(o);
-    }
-    const src = [], M12 = [];
-    for (const [k, L9] of B13) {
-      if (L9.length < 2) continue;
-      let nv = 0, ni = 0;
-      for (const o of L9) {
-        const g2 = o.userData.G0 || o.geometry;
-        nv += g2.attributes.position.count;
-        ni += g2.index ? g2.index.count : g2.attributes.position.count;
-      }
-      const P14 = new Float32Array(nv * 3), N9 = new Int8Array(nv * 4), U7 = new Float32Array(nv * 2), C9 = new Uint8Array(nv * 4), SI = new Uint16Array(nv * 4), SW2 = new Uint8Array(nv * 4), I3 = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), bones = [], inv = [], SL2 = /* @__PURE__ */ new Map();
-      let v3 = 0, w = 0;
-      const slot = (b, iv) => {
-        const l = SL2.get(b) || SL2.set(b, []).get(b);
-        for (const q4 of l) {
-          const e = inv[q4].elements, f = iv.elements;
-          let d = 0;
-          for (let i = 0; i < 16; i++) d = Math.max(d, Math.abs(e[i] - f[i]));
-          if (d < 1e-4) return q4;
-        }
-        const q = bones.length;
-        bones.push(b);
-        inv.push(iv.clone());
-        l.push(q);
-        return q;
-      };
-      for (const o of L9) {
-        const g2 = o.userData.G0 || o.geometry, A10 = g2.attributes, n = A10.position.count, ix = g2.index, m3 = o.material, sk = o.isSkinnedMesh, vc = m3.vertexColors && A10.color;
-        let mp = null, one = 0;
-        if (sk) {
-          mp = o.skeleton.bones.map((b, i) => slot(b, o.skeleton.boneInverses[i]));
-          _m6.copy(o.bindMatrix);
-        } else {
-          let b = o.parent;
-          while (b && !b.isBone && b !== root) b = b.parent;
-          b = b || root;
-          one = slot(b, _m6.copy(b.matrixWorld).invert().multiply(o.matrixWorld));
-          _m6.identity();
-        }
-        _n3.getNormalMatrix(_m6);
-        for (let i = 0; i < n; i++) {
-          const q = v3 + i, q4 = q * 4;
-          _v6.fromBufferAttribute(A10.position, i).applyMatrix4(_m6);
-          P14[q * 3] = _v6.x;
-          P14[q * 3 + 1] = _v6.y;
-          P14[q * 3 + 2] = _v6.z;
-          _v6.fromBufferAttribute(A10.normal, i).applyMatrix3(_n3).normalize();
-          N9[q4] = _v6.x * 127;
-          N9[q4 + 1] = _v6.y * 127;
-          N9[q4 + 2] = _v6.z * 127;
-          if (A10.uv) {
-            U7[q * 2] = A10.uv.getX(i);
-            U7[q * 2 + 1] = A10.uv.getY(i);
-          }
-          _c5.copy(m3.color);
-          if (vc) {
-            _c5.r *= vc.getX(i);
-            _c5.g *= vc.getY(i);
-            _c5.b *= vc.getZ(i);
-          }
-          C9[q4] = Math.min(255, _c5.r * 127.5 + 0.5);
-          C9[q4 + 1] = Math.min(255, _c5.g * 127.5 + 0.5);
-          C9[q4 + 2] = Math.min(255, _c5.b * 127.5 + 0.5);
-          C9[q4 + 3] = 255;
-          if (sk) {
-            const s = A10.skinIndex, t = A10.skinWeight;
-            let r = 255;
-            for (let j = 1; j < 4; j++) {
-              const e = Math.round(t.getComponent(i, j) * 255);
-              SW2[q4 + j] = e;
-              r -= e;
-              SI[q4 + j] = mp[s.getComponent(i, j)] || 0;
-            }
-            SW2[q4] = Math.max(0, r);
-            SI[q4] = mp[s.getComponent(i, 0)] || 0;
-          } else {
-            SI[q4] = one;
-            SW2[q4] = 255;
-          }
-        }
-        if (ix) for (let i = 0; i < ix.count; i++) I3[w++] = ix.getX(i) + v3;
-        else for (let i = 0; i < n; i++) I3[w++] = i + v3;
-        v3 += n;
-        src.push(o);
-      }
-      const g = new BufferGeometry();
-      g.setAttribute("position", new BufferAttribute(P14, 3));
-      g.setAttribute("normal", new BufferAttribute(N9, 4, true));
-      g.setAttribute("uv", new BufferAttribute(U7, 2));
-      g.setAttribute("color", new BufferAttribute(C9, 4, true));
-      g.setAttribute("skinIndex", new BufferAttribute(SI, 4));
-      g.setAttribute("skinWeight", new BufferAttribute(SW2, 4, true));
-      g.setIndex(new BufferAttribute(I3, 1));
-      const m2 = new SkinnedMesh(g, bake(L9[0].material));
-      m2.name = "WRAP";
-      m2.userData.fig = 1;
-      m2.frustumCulled = false;
-      m2.castShadow = false;
-      m2.receiveShadow = false;
-      m2.bind(new Skeleton(bones, inv), new Matrix4());
-      root.add(m2);
-      M12.push(m2);
-    }
-    const par = src.map((o) => {
-      let p = o.parent;
-      while (p && !p.isBone && p.parent) p = p.parent;
-      return p;
-    });
-    const F12 = { M: M12, src, par, on: 0 };
-    on(F12, 1);
-    return F12;
-  }
-  function on(F12, k) {
-    if (F12.on === k) return;
-    F12.on = k;
-    for (const m2 of F12.M) m2.visible = !!k;
-    for (const o of F12.src) o.layers.mask = k ? 0 : 1;
-  }
-  function free(F12) {
-    if (!F12 || F12.dead) return;
-    F12.dead = 1;
-    for (const m2 of F12.M) {
-      m2.parent && m2.parent.remove(m2);
-      m2.geometry.dispose();
-      m2.material.dispose();
-      m2.skeleton.dispose();
-    }
-    for (const o of F12.src) o.layers.mask = 1;
-  }
-  var _v6, _m6, _n3, _c5, kindOf, bake, old;
-  var init_wrap = __esm({
-    "src/wrap.js"() {
-      init_three_module();
-      init_fig();
-      _v6 = new Vector3();
-      _m6 = new Matrix4();
-      _n3 = new Matrix3();
-      _c5 = new Color();
-      kindOf = (o) => {
-        const m2 = o.material, g = o.geometry;
-        if (!o.isMesh || Array.isArray(m2) || !o.visible || o.userData.nofig || o.userData.fig || o.isInstancedMesh || !m2 || m2.transparent || m2.alphaTest > 0 || !(m2.isMeshToonMaterial || m2.isMeshMatcapMaterial) || o.morphTargetInfluences && o.morphTargetInfluences.length || m2.emissive && m2.emissive.r + m2.emissive.g + m2.emissive.b > 0.02 || m2.onBeforeCompile.toString().length > 60 || !g.attributes.normal || g.drawRange.count !== Infinity || g.groups.length > 1 || o.renderOrder) return "";
-        const t = m2.map || m2.matcap;
-        return m2.type + (t ? t.uuid : "-") + (m2.normalMap ? m2.normalMap.uuid : "-") + m2.side + (m2.gradientMap ? m2.gradientMap.uuid : "");
-      };
-      bake = (m2) => {
-        const q = m2.clone();
-        q.userData = {};
-        q.name = "WRAP";
-        q.color.setScalar(2);
-        q.vertexColors = true;
-        return q;
-      };
-      old = (F12) => stale(F12);
-    }
-  });
-
   // src/rig.js
   function armFK(a, L1, L22) {
-    const [sw4, ab, fl2, hu = 0] = a, q = Q2().setFromAxisAngle(Z, ab * D2).multiply(Q2().setFromAxisAngle(X, -sw4 * D2)).multiply(Q2().setFromAxisAngle(Y, -hu * D2));
+    const [sw4, ab, fl2, hu = 0] = a, q = Q3().setFromAxisAngle(Z, ab * D2).multiply(Q3().setFromAxisAngle(X, -sw4 * D2)).multiply(Q3().setFromAxisAngle(Y, -hu * D2));
     const u = V3(0, -1, 0).applyQuaternion(q), l = V3(0, -Math.cos(fl2 * D2), Math.sin(fl2 * D2)).applyQuaternion(q), S10 = L1 + L22;
     return { p: [(u.x * L1 + l.x * L22) / S10, (u.y * L1 + l.y * L22) / S10, (u.z * L1 + l.z * L22) / S10], e: V3(0, 0, -1).applyQuaternion(q).toArray() };
   }
@@ -52410,7 +53242,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       v3.set(typeof F12 === "string" ? FING[F12] : F12, o + 11);
       fr[k] = f;
     }
-    for (const [k, o] of [["FL", FL], ["FR", FR]]) {
+    for (const [k, o] of [["FL", FL], ["FR", FR2]]) {
       let f = p[k];
       const pt = f[4] || 0;
       if (pt && !P14.raw) {
@@ -52457,7 +53289,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     if (y.lengthSq() < 1e-6) y.set(0, 1, 0.01).addScaledVector(x, -(x.y + x.z * 0.01));
     y.normalize();
     const z = x.clone().cross(y);
-    return Q2().setFromRotationMatrix(_m7.makeBasis(x, y, z));
+    return Q3().setFromRotationMatrix(_m7.makeBasis(x, y, z));
   }
   function twoBone(a, tgt, pole, L1, L22) {
     const d = tgt.clone().sub(a);
@@ -52472,8 +53304,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     if (p.lengthSq() < 1e-6) p.set(0, 0.1, -1).addScaledVector(d, -(d.y * 0.1 - d.z));
     p.normalize();
     const c = clamp3((L1 * L1 + L9 * L9 - L22 * L22) / (2 * L1 * L9), -1, 1), sn2 = Math.sqrt(1 - c * c);
-    const d1 = d.clone().multiplyScalar(c).addScaledVector(p, sn2), mid = a.clone().addScaledVector(d1, L1), end2 = a.clone().addScaledVector(d, L9), d2 = end2.clone().sub(mid).normalize();
-    return { d, p, d1, d2, mid, end: end2 };
+    const d1 = d.clone().multiplyScalar(c).addScaledVector(p, sn2), mid = a.clone().addScaledVector(d1, L1), end3 = a.clone().addScaledVector(d, L9), d2 = end3.clone().sub(mid).normalize();
+    return { d, p, d1, d2, mid, end: end3 };
   }
   function gripHand(R3, s, sj, T7, B13, rx, roll, pole) {
     const k = R3.a2 / 0.23, off3 = V3(0.072 * s * k, -0.026 * k, 8e-3 * k), b0 = V3(s * Math.sin(rx), 0, Math.cos(rx)), e0 = V3(s * Math.cos(rx), 0, -Math.sin(rx)), ml = _m7.makeBasis(b0, e0, b0.clone().cross(e0)).clone().invert();
@@ -52484,7 +53316,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (f.lengthSq() < 0.02) f.copy(A10.p).negate().addScaledVector(B13, A10.p.dot(B13));
       f.normalize();
       if (roll) f.applyAxisAngle(B13, roll * D2);
-      q = Q2().setFromRotationMatrix(new Matrix4().makeBasis(B13, f, B13.clone().cross(f)).multiply(ml));
+      q = Q3().setFromRotationMatrix(new Matrix4().makeBasis(B13, f, B13.clone().cross(f)).multiply(ml));
       tg = T7.clone().sub(off3.clone().applyQuaternion(q));
     }
     return { A: twoBone(sj, tg, pole, R3.a1, R3.a2), q };
@@ -52504,14 +53336,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       w = w.clone().multiply(q);
     }
     const cw2 = w, cp2 = pos;
-    const hd = rot(v3[9], v3[10], v3[11]), rel = cw2.clone().invert().multiply(hd), nq = Q2().slerp(rel, 0.45);
+    const hd = rot(v3[9], v3[10], v3[11]), rel = cw2.clone().invert().multiply(hd), nq = Q3().slerp(rel, 0.45);
     o.neck = nq;
     o.head = nq.clone().invert().multiply(rel);
     let G13 = null;
     const SJ = {};
     if (wp2) {
       for (const [k, s, si] of [["left", 1, 12], ["right", -1, 14]]) {
-        const sq = Q2().setFromEuler(_e3.set(0, -s * v3[si + 1] * D2, s * v3[si] * D2, "YXZ")), sw4 = cw2.clone().multiply(sq);
+        const sq = Q3().setFromEuler(_e2.set(0, -s * v3[si + 1] * D2, s * v3[si] * D2, "YXZ")), sw4 = cw2.clone().multiply(sq);
         SJ[k] = cp2.clone().add(R3.g[k + "Shoulder"].clone().applyQuaternion(cw2)).add(R3.g[k + "UpperArm"].clone().applyQuaternion(sw4));
       }
       const B13 = bladeDir(v3, 68), P14 = V3(-v3[68] * H5, v3[69] * H5, v3[70] * H5), mx = (R3.a1 + R3.a2) * 0.97;
@@ -52522,11 +53354,11 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       G13 = { B: B13, P: P14 };
     }
     for (const [k, s, i, fr, si] of [["left", 1, HL2, frL, 12], ["right", -1, HR, frR, 14]]) {
-      const sq = Q2().setFromEuler(_e3.set(0, -s * v3[si + 1] * D2, s * v3[si] * D2, "YXZ")), sw4 = cw2.clone().multiply(sq);
+      const sq = Q3().setFromEuler(_e2.set(0, -s * v3[si + 1] * D2, s * v3[si] * D2, "YXZ")), sw4 = cw2.clone().multiply(sq);
       o[k + "Shoulder"] = sq;
       const sj = cp2.clone().add(R3.g[k + "Shoulder"].clone().applyQuaternion(cw2)).add(R3.g[k + "UpperArm"].clone().applyQuaternion(sw4));
       const AL2 = R3.a1 + R3.a2, m3 = (j) => V3(v3[i + j] * s, v3[i + j + 1], v3[i + j + 2]);
-      let tg, fq = fr === "c" ? cw2 : Q2();
+      let tg, fq = fr === "c" ? cw2 : Q3();
       if (fr === "m") tg = V3(v3[i] * s * H5, v3[i + 1] * H5, v3[i + 2] * H5);
       else tg = sj.clone().add(m3(0).multiplyScalar(AL2).applyQuaternion(fq));
       const pole = m3(3).applyQuaternion(fq), palm = m3(6).applyQuaternion(fq);
@@ -52540,32 +53372,32 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const up = n.clone().multiplyScalar(-s);
       const uq = basis(A10.d1, up, s), lq0 = basis(A10.d2, up, s);
       let hq2 = gh ? gh.q : basis(A10.d2, palm.clone().negate(), s);
-      if (!gh) hq2.multiply(Q2().setFromEuler(_e3.set(0, -s * v3[i + 10] * D2, s * v3[i + 9] * D2, "YXZ")));
+      if (!gh) hq2.multiply(Q3().setFromEuler(_e2.set(0, -s * v3[i + 10] * D2, s * v3[i + 9] * D2, "YXZ")));
       const hz = gh ? gh.q : basis(A10.d2, palm.clone().negate(), s), dl = lq0.clone().invert().multiply(hz);
       let tw3 = 2 * Math.atan2(dl.x, dl.w);
       if (tw3 > Math.PI) tw3 -= 2 * Math.PI;
       if (tw3 < -Math.PI) tw3 += 2 * Math.PI;
-      const lq = lq0.clone().multiply(Q2().setFromAxisAngle(X, tw3 * 0.62)), uq2 = uq.multiply(Q2().setFromAxisAngle(X, clamp3(tw3, -1.2, 1.2) * 0.14));
+      const lq = lq0.clone().multiply(Q3().setFromAxisAngle(X, tw3 * 0.62)), uq2 = uq.multiply(Q3().setFromAxisAngle(X, clamp3(tw3, -1.2, 1.2) * 0.14));
       o[k + "UpperArm"] = sw4.clone().invert().multiply(uq2);
       o[k + "LowerArm"] = uq2.clone().invert().multiply(lq);
       o[k + "Hand"] = lq.clone().invert().multiply(hq2);
       fingers(o, k, s, v3, i + 11);
     }
-    for (const [k, s, i] of [["left", 1, FL], ["right", -1, FR]]) {
+    for (const [k, s, i] of [["left", 1, FL], ["right", -1, FR2]]) {
       const p = R3[k], jo = p.u.clone().applyQuaternion(hq).add(hp), yaw = v3[i + 3] * s, fq = rot(v3[i + 4], yaw, v3[i + 8] * s);
       const tg = V3(v3[i] * s * H5, p.ankle + v3[i + 1] * H5, v3[i + 2] * H5);
       const kp = k === "left" ? 80 : 83, pole = v3[kp] || v3[kp + 1] || v3[kp + 2] ? V3(v3[kp] * s, v3[kp + 1], v3[kp + 2]) : V3(Math.sin(yaw * D2) + v3[i + 6] * s, 0.02 + v3[i + 7], Math.cos(yaw * D2));
       const A10 = twoBone(jo, tg, pole, p.L1, p.L2);
       const side = A10.p.clone(), mk6 = (rest, d) => {
-        const r0 = rest.clone().normalize(), a = Q2().setFromUnitVectors(r0, d), f02 = V3(0, 0, 1).applyQuaternion(a), f = f02.addScaledVector(d, -f02.dot(d)).normalize(), g = side.clone().addScaledVector(d, -side.dot(d)).normalize();
+        const r0 = rest.clone().normalize(), a = Q3().setFromUnitVectors(r0, d), f02 = V3(0, 0, 1).applyQuaternion(a), f = f02.addScaledVector(d, -f02.dot(d)).normalize(), g = side.clone().addScaledVector(d, -side.dot(d)).normalize();
         let an = Math.atan2(V3(0, 0, 0).crossVectors(f, g).dot(d), clamp3(f.dot(g), -1, 1));
-        return Q2().setFromAxisAngle(d, an).multiply(a);
+        return Q3().setFromAxisAngle(d, an).multiply(a);
       };
       const uq = mk6(p.l, A10.d1), lq = mk6(p.f, A10.d2);
       o[k + "UpperLeg"] = hq.clone().invert().multiply(uq);
       o[k + "LowerLeg"] = uq.clone().invert().multiply(lq);
       o[k + "Foot"] = lq.clone().invert().multiply(fq);
-      if (R3.has[k + "Toes"]) o[k + "Toes"] = Q2().setFromAxisAngle(X, -v3[i + 5] * D2);
+      if (R3.has[k + "Toes"]) o[k + "Toes"] = Q3().setFromAxisAngle(X, -v3[i + 5] * D2);
     }
     return o;
   }
@@ -52575,13 +53407,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const c = v3[i + 1 + j];
       SEG.forEach((g, n) => {
         const a = c * [74, 98, 62][n] * D2;
-        o[k + f + g] = Q2().setFromEuler(_e3.set(0, n ? 0 : s * (1.5 - j) * -0.11 * spr * (1 - clamp3(c, 0, 1)), -s * a, "YXZ"));
+        o[k + f + g] = Q3().setFromEuler(_e2.set(0, n ? 0 : s * (1.5 - j) * -0.11 * spr * (1 - clamp3(c, 0, 1)), -s * a, "YXZ"));
       });
     });
     const t = v3[i];
-    o[k + "ThumbMetacarpal"] = Q2().setFromEuler(_e3.set(0.18 + t * 0.62, s * (0.2 + t * 0.22), 0, "YXZ"));
-    o[k + "ThumbProximal"] = Q2().setFromEuler(_e3.set(0, s * (0.08 + t * 0.62), 0, "YXZ"));
-    o[k + "ThumbDistal"] = Q2().setFromEuler(_e3.set(0, s * (0.1 + t * 0.85), 0, "YXZ"));
+    o[k + "ThumbMetacarpal"] = Q3().setFromEuler(_e2.set(0.18 + t * 0.62, s * (0.2 + t * 0.22), 0, "YXZ"));
+    o[k + "ThumbProximal"] = Q3().setFromEuler(_e2.set(0, s * (0.08 + t * 0.62), 0, "YXZ"));
+    o[k + "ThumbDistal"] = Q3().setFromEuler(_e2.set(0, s * (0.1 + t * 0.85), 0, "YXZ"));
   }
   function pchip(T7, Yv, loop) {
     const n = T7.length, m2 = Yv[0].length, d = Yv.map(() => new Float32Array(m2));
@@ -52832,7 +53664,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       hp.x *= -1;
       hp.z *= -1;
     }
-    const hq = get(N9[0], v0, Q2());
+    const hq = get(N9[0], v0, Q3());
     const L9 = [];
     for (const [k, i] of [["left", 1], ["right", 4]]) {
       const p = R3[k], uq = hq.clone().multiply(get(N9[i], v0, q1)), jo = p.u.clone().applyQuaternion(hq).add(hp), kn2 = p.l.clone().applyQuaternion(uq).add(jo), lq = uq.clone().multiply(get(N9[i + 1], v0, q2)), an = p.f.clone().applyQuaternion(lq).add(kn2), fq = lq.clone().multiply(get(N9[i + 2], v0, q3));
@@ -52855,7 +53687,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (pole.lengthSq() < 1e-4) pole.set(0, 0, 1);
       const A10 = twoBone(jo, tg, pole, l.p.L1, l.p.L2);
       const d02 = l.kn.clone().sub(l.jo).normalize(), d1 = l.an.clone().sub(l.kn).normalize();
-      const uq = Q2().setFromUnitVectors(d02, A10.d1).multiply(l.uq), lq = Q2().setFromUnitVectors(d1, A10.d2).multiply(l.lq);
+      const uq = Q3().setFromUnitVectors(d02, A10.d1).multiply(l.uq), lq = Q3().setFromUnitVectors(d1, A10.d2).multiply(l.lq);
       put2(N9[l.i], v0, hq.clone().invert().multiply(uq));
       put2(N9[l.i + 1], v0, uq.clone().invert().multiply(lq));
       put2(N9[l.i + 2], v0, lq.clone().invert().multiply(l.fq));
@@ -52866,7 +53698,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   }
   function aimHead(a, yaw, pitch, k) {
     const N9 = a._headN || (a._headN = HB2.map((b) => a.vrm.humanoid.getNormalizedBoneNode(b))), v0 = a.v0;
-    const c = Q2();
+    const c = Q3();
     for (let i = 0; i < 4; i++) if (N9[i]) c.multiply(get(N9[i], v0, q1));
     const nk = c.clone().multiply(get(N9[4], v0, q1)), hd = nk.clone().multiply(get(N9[5], v0, q2));
     v1.set(0, 0, 1).applyQuaternion(hd);
@@ -52876,8 +53708,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const ty = cy + clamp3(wr(yaw - cy), -1.1, 1.1), y = hy + wr(ty - hy) * k, p = hp + (clamp3(pitch, -0.5, 0.5) - hp) * k * 0.8;
     if (Math.abs(wr(y - hy)) + Math.abs(p - hp) < 2e-3) return;
     const side = v2.set(Math.cos(y), 0, -Math.sin(y));
-    const dl = Q2().setFromAxisAngle(side, p - hp).multiply(q1.setFromAxisAngle(Y, wr(y - hy)));
-    const half = Q2().slerp(dl, 0.45), nn = half.multiply(nk), hn = dl.multiply(hd);
+    const dl = Q3().setFromAxisAngle(side, p - hp).multiply(q1.setFromAxisAngle(Y, wr(y - hy)));
+    const half = Q3().slerp(dl, 0.45), nn = half.multiply(nk), hn = dl.multiply(hd);
     put2(N9[4], v0, c.clone().invert().multiply(nn));
     put2(N9[5], v0, nn.clone().invert().multiply(hn));
   }
@@ -52886,27 +53718,27 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const g = vrm.scene.userData.grip = {};
     for (const k of ["left", "right"]) {
       const b = vrm.humanoid.getRawBoneNode(k + "Hand");
-      g[k] = b.getWorldQuaternion(Q2()).invert();
+      g[k] = b.getWorldQuaternion(Q3()).invert();
     }
   }
   function gripNode(vrm, hand4, o = {}) {
     const R3 = rigOf(vrm), g = new Group(), s = hand4 === "left" ? 1 : -1, iq = vrm.scene.userData.grip[hand4], k = R3.a2 / 0.23;
-    const m2 = new Matrix4().makeBasis(V3(0, s, 0), V3(0, 0, 1), V3(s, 0, 0)), q = Q2().setFromRotationMatrix(m2);
-    if (o.tilt) q.multiply(Q2().setFromAxisAngle(X, o.tilt));
-    if (o.spin) q.multiply(Q2().setFromAxisAngle(Y, o.spin));
+    const m2 = new Matrix4().makeBasis(V3(0, s, 0), V3(0, 0, 1), V3(s, 0, 0)), q = Q3().setFromRotationMatrix(m2);
+    if (o.tilt) q.multiply(Q3().setFromAxisAngle(X, o.tilt));
+    if (o.spin) q.multiply(Q3().setFromAxisAngle(Y, o.spin));
     g.quaternion.copy(iq).multiply(q);
     g.position.set((o.out ?? 0.072) * s * k, -(o.under ?? 0.026) * k, (o.fwd ?? 8e-3) * k).applyQuaternion(iq);
     vrm.humanoid.getRawBoneNode(hand4 + "Hand").add(g);
     return g;
   }
-  var V3, Q2, D2, _e3, _m7, X, Y, Z, clamp3, NP, HL2, HR, FL, FR, FING, ST0, dims, rot, bladeDir, FN, SEG, TAU2, sn, cs, SPR, conv, q1, q2, q3, v1, v2, LB, get, put2, HB2;
+  var V3, Q3, D2, _e2, _m7, X, Y, Z, clamp3, NP, HL2, HR, FL, FR2, FING, ST0, dims, rot, bladeDir, FN, SEG, TAU2, sn, cs, SPR, conv, q1, q2, q3, v1, v2, LB, get, put2, HB2;
   var init_rig = __esm({
     "src/rig.js"() {
       init_three_module();
       V3 = (x, y, z) => new Vector3(x, y, z);
-      Q2 = () => new Quaternion();
+      Q3 = () => new Quaternion();
       D2 = Math.PI / 180;
-      _e3 = new Euler();
+      _e2 = new Euler();
       _m7 = new Matrix4();
       X = V3(1, 0, 0);
       Y = V3(0, 1, 0);
@@ -52916,7 +53748,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       HL2 = 16;
       HR = 33;
       FL = 50;
-      FR = 59;
+      FR2 = 59;
       FING = {
         relax: [0.35, 0.28, 0.36, 0.44, 0.52, 0.25],
         soft: [0.2, 0.16, 0.2, 0.26, 0.32, 0.35],
@@ -52935,7 +53767,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
       ST0 = { h: [0, 0, 0], hr: [0, 0, 0], s: [2, 0, 0], hd: [0, 0, 0], sh: [0, 0, 0, 0], La: [2, 9, 12], Ra: [2, 9, 12], Lp: [-1, -0.1, -0.6], Rp: [-1, -0.1, -0.6], Lw: [0, 0], Rw: [0, 0], Lf: "relax", Rf: "relax", FL: [0.105, 0, 0.03, 14, 0, 0, 0.1], FR: [0.105, 0, -0.03, 14, 0, 0, 0.1] };
       dims = /* @__PURE__ */ new WeakMap();
-      rot = (p, y, r) => Q2().setFromEuler(_e3.set(p * D2, y * D2, r * D2, "YXZ"));
+      rot = (p, y, r) => Q3().setFromEuler(_e2.set(p * D2, y * D2, r * D2, "YXZ"));
       bladeDir = (v3, i) => {
         const a = v3[i + 3] * D2, e = v3[i + 4] * D2;
         return V3(-Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
@@ -52947,9 +53779,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       cs = Math.cos;
       SPR = [[0, 3, 52, 0.6], [3, 3, 46, 0.55], [6, 3, 40, 0.5], [9, 3, 30, 0.5], [12, 4, 38, 0.5], [16, 3, 56, 0.6], [33, 3, 56, 0.6], [68, 3, 60, 0.62], [71, 3, 50, 0.55], [74, 3, 60, 0.62], [77, 3, 50, 0.55]];
       conv = (q, v0) => v0 ? [-q.x, q.y, -q.z, q.w] : [q.x, q.y, q.z, q.w];
-      q1 = Q2();
-      q2 = Q2();
-      q3 = Q2();
+      q1 = Q3();
+      q2 = Q3();
+      q3 = Q3();
       v1 = V3();
       v2 = V3();
       LB = ["hips", "leftUpperLeg", "leftLowerLeg", "leftFoot", "rightUpperLeg", "rightLowerLeg", "rightFoot"];
@@ -53498,10 +54330,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         _v7.set(...rest);
         _v24.set(...s.a).normalize();
         w = new Quaternion().setFromUnitVectors(_v7, _v24);
-        if (s.ra) w.multiply(_q4.setFromAxisAngle(_v7.set(...rest), s.ra));
+        if (s.ra) w.multiply(_q3.setFromAxisAngle(_v7.set(...rest), s.ra));
         out[b] = pw3.clone().invert().multiply(w);
       } else {
-        const l = s && s.r ? new Quaternion().setFromEuler(_e4.set(s.r[0], s.r[1], s.r[2], "YXZ")) : new Quaternion();
+        const l = s && s.r ? new Quaternion().setFromEuler(_e3.set(s.r[0], s.r[1], s.r[2], "YXZ")) : new Quaternion();
         out[b] = l;
         w = pw3.clone().multiply(l);
       }
@@ -53613,19 +54445,19 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const [t0, p0] = keys2[k], [t1, p12] = keys2[k + 1], f = EASE(Math.min(1, Math.max(0, (t - t0) / Math.max(1e-4, t1 - t0))));
       const tl = def.loop ? t / dur * 8 * Math.max(1, Math.round(dur / 8)) : t, br = Math.sin(tl * Math.PI * 2 / 4), w = tl * Math.PI * 2 / 8, L9 = solver && solver(tl);
       for (const b in B13) {
-        _q4.copy(p0[b] || ID).slerp(p12[b] || ID, f);
+        _q3.copy(p0[b] || ID).slerp(p12[b] || ID, f);
         if (L9) {
-          if (L9.q[b]) _q4.copy(L9.q[b]);
-          else if (b === "spine") _q4.premultiply(_q22.copy(L9.q.hips).invert()).multiply(_q22.setFromEuler(_e4.set(-0.015 + br * 6e-3, F12.yaw * 0.35, -F12.roll * 0.35)));
-          else if (b === "chest") _q4.multiply(_q22.setFromEuler(_e4.set(-0.025 - br * 0.012, 0, -F12.roll * 0.3)));
-          else if (b === "upperChest") _q4.multiply(_q22.setFromEuler(_e4.set(-0.02 - br * 0.012, 0, 0)));
-          else if (b === "neck") _q4.multiply(_q22.setFromEuler(_e4.set(0.03 + br * 8e-3, Math.sin(w + 1.4) * 0.02, F12.roll * 0.25)));
-          else if (b === "head") _q4.multiply(_q22.setFromEuler(_e4.set(0.02 + br * 0.01, Math.sin(w * 1 + 0.4) * 0.035, F12.roll * 0.4 + Math.sin(w) * 0.01)));
-          else if (b === "leftShoulder") _q4.multiply(_q22.setFromEuler(_e4.set(0, 0, -0.03 + br * 0.018)));
-          else if (b === "rightShoulder") _q4.multiply(_q22.setFromEuler(_e4.set(0, 0, 0.03 - br * 0.018)));
-          else if (b === "leftLowerArm" || b === "rightLowerArm") _q4.multiply(_q22.setFromEuler(_e4.set(0, (b[0] === "l" ? -1 : 1) * (0.05 + br * 0.012), 0)));
+          if (L9.q[b]) _q3.copy(L9.q[b]);
+          else if (b === "spine") _q3.premultiply(_q22.copy(L9.q.hips).invert()).multiply(_q22.setFromEuler(_e3.set(-0.015 + br * 6e-3, F12.yaw * 0.35, -F12.roll * 0.35)));
+          else if (b === "chest") _q3.multiply(_q22.setFromEuler(_e3.set(-0.025 - br * 0.012, 0, -F12.roll * 0.3)));
+          else if (b === "upperChest") _q3.multiply(_q22.setFromEuler(_e3.set(-0.02 - br * 0.012, 0, 0)));
+          else if (b === "neck") _q3.multiply(_q22.setFromEuler(_e3.set(0.03 + br * 8e-3, Math.sin(w + 1.4) * 0.02, F12.roll * 0.25)));
+          else if (b === "head") _q3.multiply(_q22.setFromEuler(_e3.set(0.02 + br * 0.01, Math.sin(w * 1 + 0.4) * 0.035, F12.roll * 0.4 + Math.sin(w) * 0.01)));
+          else if (b === "leftShoulder") _q3.multiply(_q22.setFromEuler(_e3.set(0, 0, -0.03 + br * 0.018)));
+          else if (b === "rightShoulder") _q3.multiply(_q22.setFromEuler(_e3.set(0, 0, 0.03 - br * 0.018)));
+          else if (b === "leftLowerArm" || b === "rightLowerArm") _q3.multiply(_q22.setFromEuler(_e3.set(0, (b[0] === "l" ? -1 : 1) * (0.05 + br * 0.012), 0)));
         }
-        const q = conv2(_q4, v0);
+        const q = conv2(_q3, v0);
         B13[b].set([q.x, q.y, q.z, q.w], i * 4);
       }
       if (L9) {
@@ -53644,6 +54476,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   async function getClip(base2, vrm, name) {
     const key = base2 + "/" + name;
     if (clipCache.has(key)) return clipCache.get(key);
+    if (window.__cl) window.__cl.push(key);
     const p = (async () => {
       const [mn, st4] = name.split("@");
       if (MOT[mn]) return bake2(name, MOT[mn], vrm, +st4 || 0.45);
@@ -53668,14 +54501,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           let sx = 0, sz = 0;
           const v3 = tr.values, m2 = v3.length / 4;
           for (let i = 0; i < m2; i++) {
-            _q4.fromArray(v3, i * 4);
-            _v7.set(0, 0, 1).applyQuaternion(_q4);
+            _q3.fromArray(v3, i * 4);
+            _v7.set(0, 0, 1).applyQuaternion(_q3);
             sx += _v7.x;
             sz += _v7.z;
           }
           _q22.setFromAxisAngle(_v7.set(0, 1, 0), -Math.atan2(sx, sz));
           for (let i = 0; i < m2; i++) {
-            _q4.fromArray(v3, i * 4).premultiply(_q22).toArray(v3, i * 4);
+            _q3.fromArray(v3, i * 4).premultiply(_q22).toArray(v3, i * 4);
           }
           const pt = clip.tracks.find((t) => t.name === hips.name + ".position");
           if (pt) for (let i = 0; i < pt.values.length / 3; i++) _v7.fromArray(pt.values, i * 3).applyQuaternion(_q22).toArray(pt.values, i * 3);
@@ -53687,9 +54520,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           const io = old2.createInterpolant(), inw = nw.createInterpolant();
           for (let i = 0; i < spt.times.length; i++) {
             const t = spt.times[i];
-            _q4.fromArray(spt.values, i * 4);
-            _q4.premultiply(_q22.fromArray(io.evaluate(t))).premultiply(_q22.fromArray(inw.evaluate(t)).invert());
-            _q4.toArray(spt.values, i * 4);
+            _q3.fromArray(spt.values, i * 4);
+            _q3.premultiply(_q22.fromArray(io.evaluate(t))).premultiply(_q22.fromArray(inw.evaluate(t)).invert());
+            _q3.toArray(spt.values, i * 4);
           }
         }
         const drop6 = new Set(LEGB.concat(["leftToes", "rightToes"]).map((b) => vrm.humanoid.getNormalizedBoneNode(b)).filter(Boolean).flatMap((o) => [o.name + ".quaternion", o.name + ".position"]));
@@ -53747,7 +54580,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     clipCache.set(key, p);
     return p;
   }
-  var CLIPS, PARENT, ORDER, REST, _q4, _e4, _v7, _v24, STAND, P2, POSES, PROC, OVERLAY, EASE, FT, FING2, SEG2, restOf, LEGB, conv2, ID, _q22, clipCache, STANCES, ALL_CLIPS;
+  var CLIPS, PARENT, ORDER, REST, _q3, _e3, _v7, _v24, STAND, P2, POSES, PROC, OVERLAY, EASE, FT, FING2, SEG2, restOf, LEGB, conv2, ID, _q22, clipCache, STANCES, ALL_CLIPS;
   var init_anims = __esm({
     "src/anims.js"() {
       init_three_module();
@@ -53844,8 +54677,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
       ORDER = ["hips", "spine", "chest", "upperChest", "neck", "head", "leftShoulder", "leftUpperArm", "leftLowerArm", "leftHand", "rightShoulder", "rightUpperArm", "rightLowerArm", "rightHand", "leftUpperLeg", "leftLowerLeg", "leftFoot", "rightUpperLeg", "rightLowerLeg", "rightFoot"];
       REST = { leftUpperArm: [1, 0, 0], leftLowerArm: [1, 0, 0], leftHand: [1, 0, 0], rightUpperArm: [-1, 0, 0], rightLowerArm: [-1, 0, 0], rightHand: [-1, 0, 0], leftUpperLeg: [0, -1, 0], leftLowerLeg: [0, -1, 0], rightUpperLeg: [0, -1, 0], rightLowerLeg: [0, -1, 0], leftFoot: [0, 0, 1], rightFoot: [0, 0, 1] };
-      _q4 = new Quaternion();
-      _e4 = new Euler();
+      _q3 = new Quaternion();
+      _e3 = new Euler();
       _v7 = new Vector3();
       _v24 = new Vector3();
       STAND = {
@@ -54592,7 +55425,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const v0 = vrm.meta?.metaVersion === "0" ? -1 : 1, hb = vrm.humanoid.getRawBoneNode("head");
     vrm.scene.updateMatrixWorld(true);
     const h = vrm.scene.worldToLocal(hb.getWorldPosition(V4())), le = vrm.humanoid.getRawBoneNode("leftEye"), ey2 = le ? vrm.scene.worldToLocal(le.getWorldPosition(V4())).y - h.y : 0.06, c = V4(0, ey2 + 0.03, -8e-3), R3 = new Float32Array(NA * NE);
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     let chin = 1;
     vrm.scene.traverse((o) => {
       if (!o.isMesh || !/^(Face|Body)/.test(o.name)) return;
@@ -54600,8 +55433,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (!/Face_00_SKIN|Body_00_SKIN/.test(m2)) return;
       const p = o.geometry.attributes.position, idx = o.geometry.index;
       const key = o.uuid;
-      if (seen2.has(key)) return;
-      seen2.add(key);
+      if (seen3.has(key)) return;
+      seen3.add(key);
       for (let k = 0; k < idx.count; k++) {
         const i = idx.getX(k), x = (p.getX(i) - h.x) * v0, y = p.getY(i) - h.y, z = (p.getZ(i) - h.z) * v0;
         if (y < -0.06 || Math.abs(x) > 0.13) continue;
@@ -54801,7 +55634,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     }
     for (const j of vrm.springBoneManager.joints) if (/^h_/.test(j.bone.name)) j.setInitState();
     const RING = [[-1, 0], [-0.6, 0.72], [0, 1], [0.6, 0.72], [1, 0], [0, -0.35]], nR = RING.length;
-    const add4 = (s, sd3) => {
+    const add5 = (s, sd3) => {
       const n = s.path.length, b0 = P14.length / 3;
       const js = s.js || [0.25, 0.5, 0.75, 1];
       for (let i = 0; i < n; i++) {
@@ -54851,7 +55684,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
       }
     };
-    L9.forEach(add4);
+    L9.forEach(add5);
     {
       const b0 = P14.length / 3, na = 36, ne = 10, hl = o.hairline || ((az) => {
         const a = Math.abs(az);
@@ -55055,19 +55888,19 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const cs4 = [], H5 = vrm.humanoid, B13 = (n2) => {
       const b = H5.getRawBoneNode(n2);
       return b && [b, vrm.scene.worldToLocal(b.getWorldPosition(V4()))];
-    }, add4 = (b, sh) => {
+    }, add5 = (b, sh) => {
       const c = new VRMSpringBoneCollider(sh);
       b.add(c);
       cs4.push(c);
     };
     const v0 = S10.v0;
-    add4(S10.hb, new VRMSpringBoneColliderShapeSphere({ radius: S10.at(V4(0, 0, -1)) * 0.9, offset: V4(S10.c.x * v0, S10.c.y, S10.c.z * v0) }));
+    add5(S10.hb, new VRMSpringBoneColliderShapeSphere({ radius: S10.at(V4(0, 0, -1)) * 0.9, offset: V4(S10.c.x * v0, S10.c.y, S10.c.z * v0) }));
     const n = B13("neck"), h = B13("head"), u = B13("upperChest") || B13("chest");
-    if (n) add4(n[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.052, offset: V4(0, -0.03, 0), tail: h[1].clone().sub(n[1]) }));
-    if (u) add4(u[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.098, offset: V4(-0.03, 0.02, 0.012 * v0), tail: V4(0.03, 0.02, 0.012 * v0) }));
+    if (n) add5(n[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.052, offset: V4(0, -0.03, 0), tail: h[1].clone().sub(n[1]) }));
+    if (u) add5(u[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.098, offset: V4(-0.03, 0.02, 0.012 * v0), tail: V4(0.03, 0.02, 0.012 * v0) }));
     for (const s of ["left", "right"]) {
       const a = B13(s + "Shoulder"), b = B13(s + "UpperArm");
-      if (a && b) add4(a[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.048, offset: V4(0, -0.012, 0), tail: b[1].clone().sub(a[1]).add(V4(0, -0.012, 0)) }));
+      if (a && b) add5(a[0], new VRMSpringBoneColliderShapeCapsule({ radius: 0.048, offset: V4(0, -0.012, 0), tail: b[1].clone().sub(a[1]).add(V4(0, -0.012, 0)) }));
     }
     return [{ colliders: cs4, name: "hairx" }];
   }
@@ -55537,7 +56370,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       }
     }
   }
-  function build2(vrm, s) {
+  function build3(vrm, s) {
     const H5 = vrm.humanoid, b = (n) => H5.getRawBoneNode(n), S10 = (n, x, y, z) => {
       const q = b(n);
       if (q) q.scale.multiply(new Vector3(x, y, z));
@@ -55681,12 +56514,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (hand4) {
         W2.identity();
         for (const q of b.ar) W2.multiply(q.quaternion);
-        Q3.copy(W2).invert().multiply(b.aw);
-        log(Q3, V5).negate();
+        Q4.copy(W2).invert().multiply(b.aw);
+        log(Q4, V5).negate();
         b.aw.copy(W2);
       } else {
-        Q3.copy(b.p).invert().premultiply(b.o.quaternion);
-        log(Q3, V5);
+        Q4.copy(b.p).invert().premultiply(b.o.quaternion);
+        log(Q4, V5);
       }
       b.p.copy(b.o.quaternion);
       if (F12.off) V5.set(0, 0, 0);
@@ -55714,18 +56547,18 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (l > 4e-4) {
         b.b.copy(b.o.quaternion);
         b.w = 1;
-        Q3.setFromAxisAngle(V5.copy(b.e).multiplyScalar(1 / l), Math.min(l, b.m * 1.15));
-        b.o.quaternion.premultiply(Q3);
+        Q4.setFromAxisAngle(V5.copy(b.e).multiplyScalar(1 / l), Math.min(l, b.m * 1.15));
+        b.o.quaternion.premultiply(Q4);
       }
     }
     F12.off = 0;
   }
-  var Q3, W2, V5, B3, ONE, log;
+  var Q4, W2, V5, B3, ONE, log;
   var init_flow = __esm({
     "src/flow.js"() {
       init_three_module();
       init_core();
-      Q3 = new Quaternion();
+      Q4 = new Quaternion();
       W2 = new Quaternion();
       V5 = new Vector3();
       B3 = [["spine", 0.22, 0.1, 150, 13, 0.25], ["chest", 0.3, 0.13, 170, 13, 0.25], ["neck", 0.26, 0.1, 210, 15, 0.2], ["head", 0.34, 0.14, 230, 15, 0.3], ["rightHand", 0.55, 0.34, 260, 15, 0], ["leftHand", 0.55, 0.34, 260, 15, 0]];
@@ -55927,23 +56760,24 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         sc3(s + "Shoulder", 1, 1 / (1 + f * 0.1), 1 / (1 + f * 0.12));
       }
     }
-    if (FS3 && FS3.sh && !sp2.fat) build2(vrm, FS3.sh);
+    if (FS3 && FS3.sh && !sp2.fat) build3(vrm, FS3.sh);
     const hs = sp2.decor === "croc" ? 0.92 : sp2.head || (/^(fumi|hsm|avc)$/.test(sp2.base) ? sp2.scale < 0.8 ? 1.24 : 1.1 : sp2.scale < 0.8 ? 1.16 : 1.03);
     vrm.humanoid.getRawBoneNode("head").scale.setScalar(hs * (vrm.userData && vrm.userData.hd || 1) * (FS3 && FS3.hd || 1));
+    add2(vrm.scene);
     return vrm;
   }
   async function prepare(ids2) {
     const need2 = {};
     for (const id of ids2) need2[id] = (need2[id] || 0) + 1;
-    const jobs = [];
+    const jobs3 = [];
     for (const id in need2) {
       const have2 = (pool.get(id) || []).length;
-      for (let i = have2; i < need2[id]; i++) jobs.push(makeVRM(id).then((v3) => {
+      for (let i = have2; i < need2[id]; i++) jobs3.push(makeVRM(id).then((v3) => {
         if (!pool.has(id)) pool.set(id, []);
         pool.get(id).push(v3);
       }));
     }
-    await Promise.all(jobs);
+    await Promise.all(jobs3);
   }
   function dropPool(id) {
     const L9 = pool.get(id);
@@ -56015,7 +56849,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     a.obj.rotation.y = yaw;
     return a;
   }
-  var wrF, _tv, _tw, C5, hx, H22, HXM, HXH, RAG, HX, NB, SPECS, HAIRS, PAL, MT, FT2, MF, pool, TXC, TXP, dropFig, idle2, avail, EMO, _v8, _v25, _q5, _q23, _e5, _q12, _zA, UP2, UPX, Actor;
+  var _tv, _tw, C5, hx, H22, HXM, HXH, RAG, HX, NB, SPECS, HAIRS, PAL, MT, FT2, MF, pool, TXC, TXP, dropFig, idle2, avail, peekVRM, EMO, _v8, _v25, _q4, _q23, _e4, _q12, _zA, UP2, UPX, Actor;
   var init_chars = __esm({
     "src/chars.js"() {
       init_lod();
@@ -56025,6 +56859,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       init_three_module();
       init_three_vrm_module();
       init_wrap();
+      init_warm();
       init_core();
       init_assets();
       init_garments();
@@ -56038,7 +56873,6 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       init_form();
       init_flow();
       init_rig();
-      wrF = 0;
       _tv = new Vector3();
       _tw = new Vector3();
       C5 = (r, g, b) => [r, g, b];
@@ -56374,6 +57208,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         return n;
       };
       avail = (id) => (pool.get(id) || []).length;
+      peekVRM = (id) => (pool.get(id) || [])[0] || null;
       EMO = {
         n: { MTH_Natural: 0.15 },
         calm: { BRW_Fun: 0.4, EYE_Close: 0.12, MTH_Fun: 0.35 },
@@ -56410,9 +57245,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
       _v8 = new Vector3();
       _v25 = new Vector3();
-      _q5 = new Quaternion();
+      _q4 = new Quaternion();
       _q23 = new Quaternion();
-      _e5 = new Euler();
+      _e4 = new Euler();
       _q12 = new Quaternion();
       _zA = new Vector3(0, 0, 1);
       UP2 = new Vector3(0, 1, 0);
@@ -56494,27 +57329,43 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
         // списки сеток для теней, контура и уровней детализации
         _wrap(lw) {
-          const w = LITE() && !this.fig && !this.culled && lw < 1 && !G2.noFigs, W9 = this.wr;
+          const w = (LITE() || TOUCH2) && !this.fig && !this.culled && lw < 1 && !G2.noFigs, W9 = this.wr;
           if (!w) {
             if (W9) on(W9, 0);
             return;
           }
           this.wt = (this.wt || 0) + 1;
           if (W9 && this.wt % 14 === 0 && old(W9)) {
-            free(W9);
+            free2(W9);
             this.wr = null;
           }
-          if (this.wr) return on(this.wr, 1);
-          if (this.wt > 4 && wrF !== G2.frame) {
-            wrF = G2.frame;
-            this.wr = wrap(this);
+          if (this.wr) {
+            if (this.wr.on !== 1) on(this.wr, 1);
+            for (const m2 of this.wr.M) if (m2.userData.gar) m2.castShadow = !this.figS;
+            return;
+          }
+          if (!this.wj) {
+            if (this.wt > 4) this.wj = want2(this);
+          } else if (this.wj.F && ready(this.wj.F)) {
+            const F12 = this.wj.F;
+            this.wj = null;
+            if (old(F12)) free2(F12);
+            else {
+              this.wr = F12;
+              on(F12, 1);
+            }
           }
         }
         refreshMeshes() {
           const vrm = this.vrm;
           if (this.wr) {
-            free(this.wr);
+            free2(this.wr);
             this.wr = null;
+          }
+          if (this.wj) {
+            if (this.wj.F) free2(this.wj.F);
+            this.wj.dead = 1;
+            this.wj = null;
           }
           this.cloth = [];
           this.meshes = [];
@@ -56595,7 +57446,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
               this.lod = -1;
             }
             if (!this.fig) this.setLOD(lw);
-            if (!this.fig && !this.culled && LITE() && !this.noFig && !G2.noFigs && lw < 2) {
+            if (!this.fig && !this.culled && (LITE() || TOUCH2) && !this.noFig && !G2.noFigs && lw < 2) {
               if ((this.fs = (this.fs || 0) + 1) % 20 === 1) {
                 const f = want(this);
                 this.figS = f && !f.bad ? f : null;
@@ -56801,31 +57652,31 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           if ((this.base === "idle" || this.base === "fight") && !this.one && !this.seat && !this.lie) {
             let s = this.speed;
             const gk = rigOf(this.vrm).H * this.scale;
-            let want3 = this.base, ts = 1;
+            let want4 = this.base, ts = 1;
             const cn = this.curName, sad = this.sadWalk;
             const dy = Math.abs(adiff(this.yaw0 ?? this.yaw, this.yaw)) / Math.max(dt, 1e-3);
             this.yaw0 = this.yaw;
             this.turnV = lerp2(this.turnV || 0, Math.min(dy, 8), 1 - Math.exp(-dt * 9));
             if (s < 0.25 && this.turnV > 1.1 && !this.isPlayer) s = Math.min(0.9, 0.3 + this.turnV * 0.16);
             if (this.forceLoco) {
-              want3 = this.forceLoco;
-              const g = MOT[want3] && MOT[want3].spd;
+              want4 = this.forceLoco;
+              const g = MOT[want4] && MOT[want4].spd;
               ts = this.forceTs || (g && s > 0.05 ? clamp2(s / (g * gk), 0.5, 1.6) : 1);
             } else if (s > 0.25) {
               const v3 = s / gk, up = cn === "walk" || cn === "walkF" ? 2.75 : 2.45, u2 = cn === "jog" || cn === "jogF" ? 5.4 : 5, u3 = cn === "run" || cn === "runF" ? 6.7 : 6.2, F12 = this.fem ? "F" : "";
-              want3 = v3 < up ? sad ? "walkSad" : this.fem ? "walkF" : "walk" : v3 < u2 ? "jog" + F12 : v3 < u3 ? "run" + F12 : "sprint" + F12;
-              ts = clamp2(v3 / MOT[want3].spd, want3.startsWith("walk") ? 0.5 : 0.72, want3.startsWith("walk") ? 1.7 : 1.3);
+              want4 = v3 < up ? sad ? "walkSad" : this.fem ? "walkF" : "walk" : v3 < u2 ? "jog" + F12 : v3 < u3 ? "run" + F12 : "sprint" + F12;
+              ts = clamp2(v3 / MOT[want4].spd, want4.startsWith("walk") ? 0.5 : 0.72, want4.startsWith("walk") ? 1.7 : 1.3);
             }
-            if (want3 !== cn) {
-              const a = this.actions[want3];
+            if (want4 !== cn) {
+              const a = this.actions[want4];
               if (a) {
-                const g0 = MOT[cn] && MOT[cn].gait && this.cur, g1 = MOT[want3] && MOT[want3].gait, ph = g0 ? this.cur.time / this.cur.getClip().duration % 1 : 0.56;
-                this._switch(want3, g0 && g1 ? 0.24 : g1 ? 0.16 : 0.28);
+                const g0 = MOT[cn] && MOT[cn].gait && this.cur, g1 = MOT[want4] && MOT[want4].gait, ph = g0 ? this.cur.time / this.cur.getClip().duration % 1 : 0.56;
+                this._switch(want4, g0 && g1 ? 0.24 : g1 ? 0.16 : 0.28);
                 if (g1) a.time = ph * a.getClip().duration;
-              } else this.action(want3);
+              } else this.action(want4);
             }
-            if (this.cur && this.curName === want3) this.cur.setEffectiveTimeScale(want3 === this.base ? 1 : ts);
-            if (want3 === "idle" && this.idleVar !== false) {
+            if (this.cur && this.curName === want4) this.cur.setEffectiveTimeScale(want4 === this.base ? 1 : ts);
+            if (want4 === "idle" && this.idleVar !== false) {
               this.idleT -= dt;
               if (G2.cut && this.idleT < 3) this.idleT = 3;
               if (this.idleT < 0) {
@@ -57053,7 +57904,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           }
         }
         _look(dt) {
-          let want3 = 0, yaw = 0, pitch = 0;
+          let want4 = 0, yaw = 0, pitch = 0;
           if (this.look && !this.lie) {
             const t = this.look.isActor ? this.look.headPos(_v25) : this.look.isVector3 ? _v25.copy(this.look) : _v25.set(this.look[0], this.look[1] ?? 1.5, this.look[2] ?? this.look[1]);
             if (this.look.isActor && this.look.length === void 0) {
@@ -57065,16 +57916,16 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
             yaw = Math.atan2(lx, lz);
             pitch = -Math.atan2(dy, Math.hypot(lx, lz));
             const dist2 = Math.hypot(dx, dz);
-            want3 = Math.abs(yaw) < 1.5 && dist2 > 0.25 && dist2 < 14 ? 1 : 0;
+            want4 = Math.abs(yaw) < 1.5 && dist2 > 0.25 && dist2 < 14 ? 1 : 0;
             pitch = clamp2(pitch, -0.5, 0.45);
             this.lookTarget.position.copy(t);
             this.lookTarget.updateMatrixWorld();
           }
-          if (want3 && Math.abs(yaw) > 1 && !this._lk) want3 = 0;
-          this._lk = want3;
+          if (want4 && Math.abs(yaw) > 1 && !this._lk) want4 = 0;
+          this._lk = want4;
           const r = 1 - Math.exp(-dt * 4.5);
-          this.lookK = lerp2(this.lookK, want3, r);
-          if (want3) {
+          this.lookK = lerp2(this.lookK, want4, r);
+          if (want4) {
             if (this.lookK < 0.06) {
               this.lookYaw = yaw;
               this.lookPitch = pitch;
@@ -57082,7 +57933,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
             this.lookYaw += adiff(this.lookYaw, yaw) * (1 - Math.exp(-dt * 7));
             this.lookPitch = lerp2(this.lookPitch, pitch, 1 - Math.exp(-dt * 7));
           }
-          if (this.vrm.lookAt) this.vrm.lookAt.target = this.lookK > 0.01 && want3 ? this.lookTarget : null;
+          if (this.vrm.lookAt) this.vrm.lookAt.target = this.lookK > 0.01 && want4 ? this.lookTarget : null;
           if (this.lookK > 0.01) aimHead(this, this.lookYaw, this.lookPitch, this.lookK * (this.lookMax ?? 0.85));
         }
         // лицо: брови, глаза и рот управляются по отдельности (морфы VRoid), поверх — моргание и речь
@@ -57111,8 +57962,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           }
           for (const n in W9) W9[n] = lerp2(W9[n], (T7[n] || 0) + (n === "BRW_Surprised" ? Math.max(0, this.brV || 0) : 0), k);
           if (this.brX && this.lod < 1) {
-            this.headRaw.getWorldQuaternion(_q5).normalize();
-            _v8.set(0, 0, this.v0 ? -1 : 1).applyQuaternion(_q5);
+            this.headRaw.getWorldQuaternion(_q4).normalize();
+            _v8.set(0, 0, this.v0 ? -1 : 1).applyQuaternion(_q4);
             this.headRaw.getWorldPosition(_v25);
             const f = _v25.sub(camera.position).normalize().dot(_v8) * -1;
             for (const o of this.brX) {
@@ -57155,8 +58006,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         dispose() {
           this.disposed = true;
           if (this.wr) {
-            free(this.wr);
+            free2(this.wr);
             this.wr = null;
+          }
+          if (this.wj) {
+            if (this.wj.F) free2(this.wj.F);
+            this.wj.dead = 1;
+            this.wj = null;
           }
           if (this.fig) {
             show(this.fig, 0);
@@ -57946,9 +58802,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     x.restore();
   }
   function project(v3) {
-    _p2.copy(v3).project(camera);
-    if (_p2.z > 1) return null;
-    return [(_p2.x * 0.5 + 0.5) * innerWidth, (-_p2.y * 0.5 + 0.5) * innerHeight, _p2.z];
+    _p.copy(v3).project(camera);
+    if (_p.z > 1) return null;
+    return [(_p.x * 0.5 + 0.5) * innerWidth, (-_p.y * 0.5 + 0.5) * innerHeight, _p.z];
   }
   function updateOverlays() {
     const F12 = $("floats");
@@ -57965,8 +58821,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const q = typeof o.p === "function" ? o.p() : o.p;
       const y = G2.world ? G2.world.groundAt(q[0], q[1], (p.pos.y || 0) + 3) + 2.4 : 2.4;
       const d = Math.hypot(p.pos.x - q[0], p.pos.z - q[1]);
-      _p2.set(q[0], y, q[1]);
-      const v3 = _p2.clone().project(camera);
+      _p.set(q[0], y, q[1]);
+      const v3 = _p.clone().project(camera);
       const behind = v3.z > 1;
       const sx = (v3.x * 0.5 + 0.5) * innerWidth, sy2 = (-v3.y * 0.5 + 0.5) * innerHeight;
       if (!behind && sx > 30 && sx < innerWidth - 30 && sy2 > 30 && sy2 < innerHeight - 30) {
@@ -57998,7 +58854,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     let bi = 0;
     if (!G2.cut) for (const m2 of G2.mobs) {
       if (m2.dead || m2.boss || !m2.hurtT || m2.pos.distanceTo(camera.position) > 26) continue;
-      const s = project(_p2.set(m2.pos.x, m2.pos.y + (m2.barH || 1.2), m2.pos.z));
+      const s = project(_p.set(m2.pos.x, m2.pos.y + (m2.barH || 1.2), m2.pos.z));
       if (!s) continue;
       let b = pool2.bar[bi];
       if (!b) {
@@ -58044,7 +58900,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (a === p || !a.npc || !a.showName || !a.visibleFlag) continue;
       const d = a.pos.distanceTo(p.pos);
       if (d > 9) continue;
-      const s = project(a.headPos(_p2).add(new Vector3(0, 0.38, 0)));
+      const s = project(a.headPos(_p).add(new Vector3(0, 0.38, 0)));
       if (!s) continue;
       let t = pool2.tag[ti];
       if (!t) {
@@ -58096,7 +58952,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     for (const f of floaters) {
       f.t += G2.dt;
       const k = f.t / f.life;
-      const s = project(_p2.set(f.pos[0], f.pos[1] + k * 0.8, f.pos[2]));
+      const s = project(_p.set(f.pos[0], f.pos[1] + k * 0.8, f.pos[2]));
       if (!s || k >= 1) {
         f.el.remove();
         f.dead = true;
@@ -58112,7 +58968,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     for (const e of emotes) {
       e.t += G2.dt;
       const k = e.t / e.dur;
-      const s = e.a && !e.a.disposed ? project(e.a.headPos(_p2).add(new Vector3(0, 0.45, 0))) : null;
+      const s = e.a && !e.a.disposed ? project(e.a.headPos(_p).add(new Vector3(0, 0.45, 0))) : null;
       if (!s || k >= 1) {
         e.el.remove();
         e.dead = true;
@@ -58193,7 +59049,15 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     updateOverlays();
     const hk2 = G2.dmgFlash || 0;
     if (hk2 > 0) G2.dmgFlash = Math.max(0, hk2 - dt * 1.5);
-    $("hit").style.boxShadow = `inset 0 0 ${120 + hk2 * 80}px rgba(255,0,30,${Math.min(0.75, hk2 * 0.8 + (G2.player && G2.player.isPlayer && G2.player.hp / G2.player.maxhp < 0.25 ? 0.25 + Math.sin(G2.t * 6) * 0.1 : 0))})`;
+    {
+      const a = Math.min(0.75, hk2 * 0.8 + (G2.player && G2.player.isPlayer && G2.player.hp / G2.player.maxhp < 0.25 ? 0.25 + Math.sin(G2.t * 6) * 0.1 : 0)), q = a < 0.01 ? "" : `inset 0 0 ${Math.round(120 + hk2 * 80)}px rgba(255,0,30,${a.toFixed(2)})`;
+      if (q !== hitS2) {
+        hitS2 = q;
+        const e = $("hit");
+        e.style.display = q ? "" : "none";
+        if (q) e.style.boxShadow = q;
+      }
+    }
   }
   function pend(fn) {
     return new Promise((res, rej) => {
@@ -58409,7 +59273,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const N9 = [...e.querySelectorAll(".nt")], tg = e.querySelector(".tg"), gr2 = e.querySelector(".gr"), done2 = seq.map(() => 0);
       let cur3 = 0, over3 = 0, last2 = performance.now(), T7 = 0;
       const sc3 = [0, 0, 0];
-      const now4 = () => T7, WG = 0.24 * (o.ease || 1), WP = 0.1 * (o.ease || 1);
+      const now4 = () => T7, WG2 = 0.24 * (o.ease || 1), WP = 0.1 * (o.ease || 1);
       const grade = (g) => {
         sc3[g]++;
         gr2.textContent = ["\u041C\u0438\u043C\u043E", "\u0425\u043E\u0440\u043E\u0448\u043E", "\u0418\u0434\u0435\u0430\u043B\u044C\u043D\u043E!"][g];
@@ -58446,7 +59310,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         if (cur3 >= seq.length || G2.paused) return;
         const d = Math.abs(now4() - lead - seq[cur3].t);
         if (d < WP) grade(2);
-        else if (d < WG) grade(1);
+        else if (d < WG2) grade(1);
         else if (now4() - lead - seq[cur3].t > -0.55) {
           sfx("deny", { vol: 0.3 });
           tg.className = "tg t0";
@@ -58475,7 +59339,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
           N9[i].style.transform = `translateX(${done2[i] ? 0 : Math.max(-0.12, k) * (o.span || 46)}vw) scale(${done2[i] ? 1 : 1})`;
           N9[i].style.opacity = done2[i] ? "" : k > 1.05 ? 0 : 1;
         }
-        if (cur3 < seq.length && T7 - lead - seq[cur3].t > WG) grade(0);
+        if (cur3 < seq.length && T7 - lead - seq[cur3].t > WG2) grade(0);
         if (cur3 >= seq.length && T7 - lead - seq[seq.length - 1].t > 0.3) fin2();
       }, 16);
     });
@@ -58492,7 +59356,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       e.className = "on";
       const cl3 = e.querySelector(".cl"), inp = e.querySelector(".ci span");
       let i = 0, tap = null, over3 = 0;
-      const add4 = (l) => {
+      const add5 = (l) => {
         const d = document.createElement("div");
         d.className = "cm " + (l.me ? "me" : "th");
         d.textContent = l.t;
@@ -58500,7 +59364,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         cl3.scrollTop = 9999;
         sfx(l.me ? "confirm" : "notify", { vol: 0.5 });
       };
-      const tick5 = (f) => new Promise((r) => {
+      const tick6 = (f) => new Promise((r) => {
         const iv = setInterval(() => {
           if (over3 || f()) {
             clearInterval(iv);
@@ -58527,21 +59391,21 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
             let k = 0;
             const t0 = now4();
             tap = 0;
-            await tick5(() => {
+            await tick6(() => {
               k = Math.min(l.t.length, Math.floor((now4() - t0) * 38));
               if (tap || G2.skipping) k = l.t.length;
               inp.textContent = l.t.slice(0, k);
               return k >= l.t.length;
             });
             const t1 = now4();
-            await tick5(() => now4() - t1 > 0.35);
+            await tick6(() => now4() - t1 > 0.35);
             if (l.erase) {
               const t2 = now4();
-              await tick5(() => now4() - t2 > 0.5);
+              await tick6(() => now4() - t2 > 0.5);
               inp.textContent = "";
             } else {
               inp.textContent = "";
-              add4(l);
+              add5(l);
             }
           } else {
             const t1 = now4();
@@ -58551,17 +59415,17 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
             cl3.appendChild(d);
             cl3.scrollTop = 9999;
             tap = 0;
-            await tick5(() => now4() - t1 > (l.wait ?? 1) || tap || G2.skipping);
+            await tick6(() => now4() - t1 > (l.wait ?? 1) || tap || G2.skipping);
             d.remove();
-            add4(l);
+            add5(l);
           }
           const t3 = now4();
           tap = 0;
-          await tick5(() => now4() - t3 > (l.hold ?? 0.8) || tap || G2.skipping);
+          await tick6(() => now4() - t3 > (l.hold ?? 0.8) || tap || G2.skipping);
         }
         const t4 = now4();
         tap = 0;
-        await tick5(() => now4() - t4 > 2.2 || tap || G2.skipping);
+        await tick6(() => now4() - t4 > 2.2 || tap || G2.skipping);
         over3 = 1;
         e.className = "";
         removeEventListener("keydown", kd);
@@ -58635,10 +59499,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     toastT = setTimeout(() => t.style.opacity = 0, sec * 1e3);
   }
   function toastCut(on3) {
-    const t = $("toast"), left = (toastEnd - performance.now()) / 1e3;
+    const t = $("toast"), left2 = (toastEnd - performance.now()) / 1e3;
     if (on3) {
-      if (left > 0.1) {
-        if (left > 1.6 && toastTx.length > 34) toastPend = { text: toastTx, sec: left + 0.5, tok: G2.tok };
+      if (left2 > 0.1) {
+        if (left2 > 1.6 && toastTx.length > 34) toastPend = { text: toastTx, sec: left2 + 0.5, tok: G2.tok };
         clearTimeout(toastT);
         t.style.opacity = 0;
         toastEnd = 0;
@@ -58930,29 +59794,29 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   }
   function mStats(el3, o = {}) {
     const s = st();
-    const add4 = Object.fromEntries(GM.STATS.map((k) => [k, 0]));
-    let left = s.pts;
+    const add5 = Object.fromEntries(GM.STATS.map((k) => [k, 0]));
+    let left2 = s.pts;
     const DESC = { str: "\u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0443\u0440\u043E\u043D, \u0441\u0438\u043B\u0430 \u0443\u0434\u0430\u0440\u0430", hp: "\u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F", def: "\u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u043C\u044B\u0439 \u0443\u0440\u043E\u043D", agi: "\u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C, \u043F\u0435\u0440\u0435\u043A\u0430\u0442, \u0448\u0430\u043D\u0441 \u043A\u0440\u0438\u0442\u0430", int: "\u0441\u0438\u043B\u0430 \u043C\u0430\u0433\u0438\u0438 \u0438 \u043D\u0430\u0432\u044B\u043A\u043E\u0432", cha: "\u0434\u043E\u0432\u0435\u0440\u0438\u0435 \u0438 \u0441\u043A\u0438\u0434\u043A\u0438 \u0443 \u0436\u0438\u0442\u0435\u043B\u0435\u0439", per: "\u0437\u0430\u043C\u0435\u0447\u0430\u0442\u044C \u0441\u043A\u0440\u044B\u0442\u043E\u0435, \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C", luck: "\u0440\u0435\u0434\u043A\u0430\u044F \u0434\u043E\u0431\u044B\u0447\u0430, \u0443\u0434\u0430\u0447\u043D\u044B\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u044F" };
     const draw5 = () => {
-      el3.innerHTML = `<h2>\u041F\u0440\u043E\u043A\u0430\u0447\u043A\u0430</h2><div style="margin-bottom:1em;font-size:calc(var(--u)*1.9)">\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432: <b style="color:#ffd166;font-family:Phil;font-size:1.4em">${left}</b></div>
-    <div class="stats">${GM.STATS.map((k) => `<div class="st"><button class="pm" data-k="${k}" data-d="-1" ${add4[k] ? "" : "disabled"}>\u2212</button><div class="n"><b>${GM.STATN[k]}</b><small>${DESC[k]}</small></div><div class="val">${s.stats[k] + add4[k]}${s.curse ? "<em>+5</em>" : ""}</div><button class="pm" data-k="${k}" data-d="1" ${left ? "" : "disabled"}>+</button></div>`).join("")}</div>
-    <div style="display:flex;gap:1em;margin-top:1.6em"><button class="btn" id="sapply" ${GM.STATS.some((k) => add4[k]) ? "" : "disabled"}>\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C</button><button class="btn g" id="sreset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>`;
+      el3.innerHTML = `<h2>\u041F\u0440\u043E\u043A\u0430\u0447\u043A\u0430</h2><div style="margin-bottom:1em;font-size:calc(var(--u)*1.9)">\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432: <b style="color:#ffd166;font-family:Phil;font-size:1.4em">${left2}</b></div>
+    <div class="stats">${GM.STATS.map((k) => `<div class="st"><button class="pm" data-k="${k}" data-d="-1" ${add5[k] ? "" : "disabled"}>\u2212</button><div class="n"><b>${GM.STATN[k]}</b><small>${DESC[k]}</small></div><div class="val">${s.stats[k] + add5[k]}${s.curse ? "<em>+5</em>" : ""}</div><button class="pm" data-k="${k}" data-d="1" ${left2 ? "" : "disabled"}>+</button></div>`).join("")}</div>
+    <div style="display:flex;gap:1em;margin-top:1.6em"><button class="btn" id="sapply" ${GM.STATS.some((k) => add5[k]) ? "" : "disabled"}>\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C</button><button class="btn g" id="sreset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>`;
       el3.querySelectorAll(".pm").forEach((b) => b.onclick = () => {
         const k = b.dataset.k, d = +b.dataset.d;
-        if (d > 0 && left > 0) {
-          add4[k]++;
-          left--;
-        } else if (d < 0 && add4[k] > 0) {
-          add4[k]--;
-          left++;
+        if (d > 0 && left2 > 0) {
+          add5[k]++;
+          left2--;
+        } else if (d < 0 && add5[k] > 0) {
+          add5[k]--;
+          left2++;
         }
         sfx("click", { vol: 0.4 });
         draw5();
       });
       $("sapply").onclick = () => {
-        for (const k of GM.STATS) s.stats[k] += add4[k];
-        s.pts = left;
-        for (const k of GM.STATS) add4[k] = 0;
+        for (const k of GM.STATS) s.stats[k] += add5[k];
+        s.pts = left2;
+        for (const k of GM.STATS) add5[k] = 0;
         GM.onStats();
         sfx("levelup", { vol: 0.5 });
         toast("\u0425\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u044B", 2);
@@ -58960,8 +59824,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
       $("sreset").onclick = () => {
         for (const k of GM.STATS) {
-          left += add4[k];
-          add4[k] = 0;
+          left2 += add5[k];
+          add5[k] = 0;
         }
         draw5();
       };
@@ -59037,7 +59901,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   ${row("\u0422\u0440\u0430\u0432\u0430", "", tog("grass"))}
   ${row("\u0421\u0432\u0435\u0447\u0435\u043D\u0438\u0435 \u0438 \u0446\u0432\u0435\u0442", "\u043C\u044F\u0433\u043A\u0438\u0439 \u0441\u0432\u0435\u0442, \u0446\u0432\u0435\u0442\u043E\u043A\u043E\u0440\u0440\u0435\u043A\u0446\u0438\u044F", tog("bloom"))}
   ${row("\u0410\u0432\u0442\u043E-\u043F\u043B\u0430\u0432\u043D\u043E\u0441\u0442\u044C", "\u0441\u0430\u043C\u0430 \u0443\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u0438 \u0434\u0435\u0442\u0430\u043B\u0438, \u0435\u0441\u043B\u0438 \u043A\u0430\u0434\u0440\u043E\u0432 \u043C\u0430\u043B\u043E", tog("dyn"))}
-  ${row("\u0427\u0430\u0441\u0442\u043E\u0442\u0430 \u043A\u0430\u0434\u0440\u043E\u0432", G2.isPC ? "" : "\u0430\u0432\u0442\u043E \u2014 \u0441\u0431\u0430\u0432\u043B\u044F\u0435\u0442, \u043A\u043E\u0433\u0434\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0433\u0440\u0435\u0435\u0442\u0441\u044F", seg2("fps", G2.isPC ? [[30, "30"], [60, "60"]] : [[0, "\u0410\u0432\u0442\u043E"], [30, "30"], [40, "40"], [60, "60"]]))}
+  ${row("\u0427\u0430\u0441\u0442\u043E\u0442\u0430 \u043A\u0430\u0434\u0440\u043E\u0432", G2.isPC ? "" : "\u0430\u0432\u0442\u043E \u2014 \u0440\u043E\u0432\u043D\u044B\u0435 40, \u043D\u0430 \u043F\u0440\u043E\u0445\u043B\u0430\u0434\u043D\u043E\u043C \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0435 60", seg2("fps", G2.isPC ? [[30, "30"], [60, "60"]] : [[0, "\u0410\u0432\u0442\u043E"], [30, "30"], [40, "40"], [60, "60"]]))}
   ${row("\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C FPS", "", tog("fpsShow"))}
   <div class="gnow">\u0421\u0435\u0439\u0447\u0430\u0441: \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 ${G2.resNow()}</div>
   <h3>\u0417\u0432\u0443\u043A</h3>
@@ -59153,8 +60017,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const cv2 = document.createElement("canvas");
     cv2.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none";
     box3.prepend(cv2);
-    const x2 = cv2.getContext("2d"), gl2 = renderer.domElement;
-    gl2.style.visibility = "hidden";
+    const x2 = cv2.getContext("2d"), gl4 = renderer.domElement;
+    gl4.style.visibility = "hidden";
     const back2 = new Mesh(new PlaneGeometry(9, 9), new ShaderMaterial({ depthWrite: false, vertexShader: "varying vec2 v; void main(){ v = uv - .5; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "varying vec2 v; void main(){ float d = length(v*vec2(1.,.9)); vec3 c = mix(vec3(.115,.12,.34), vec3(.012,.013,.035), smoothstep(0.,.27,d)); float r = smoothstep(.004,0.,abs(d-.115)) + .5*smoothstep(.0025,0.,abs(d-.127)); c += vec3(.62,.46,.2)*r*.45; gl_FragColor = vec4(c,1.); }" }));
     back2.position.set(0, 1, -1.6);
     back2.renderOrder = -5;
@@ -59173,7 +60037,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
         const r = box3.getBoundingClientRect();
         if (!r.width) return;
-        const pr2 = Math.min(2, devicePixelRatio), w = Math.min(gl2.width, Math.round(r.width * pr2)), h2 = Math.min(gl2.height, Math.round(r.height * pr2));
+        const pr2 = Math.min(2, devicePixelRatio), w = Math.min(gl4.width, Math.round(r.width * pr2)), h2 = Math.min(gl4.height, Math.round(r.height * pr2));
         if (cv2.width !== w || cv2.height !== h2) {
           cv2.width = w;
           cv2.height = h2;
@@ -59195,9 +60059,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         renderer.setViewport(0, 0, w / q, h2 / q);
         renderer.setScissor(0, 0, w / q, h2 / q);
         renderer.render(sc3, cam6);
-        x2.drawImage(gl2, 0, gl2.height - h2, w, h2, 0, 0, w, h2);
+        x2.drawImage(gl4, 0, gl4.height - h2, w, h2, 0, 0, w, h2);
         renderer.setScissorTest(false);
-        renderer.setViewport(0, 0, gl2.width / q, gl2.height / q);
+        renderer.setViewport(0, 0, gl4.width / q, gl4.height / q);
         renderer.shadowMap.autoUpdate = au;
       },
       stop() {
@@ -59208,7 +60072,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         p.obj.rotation.y = rot2;
         p.seat = seat;
         p.lie = lie;
-        gl2.style.visibility = "";
+        gl4.style.visibility = "";
         back2.geometry.dispose();
         back2.material.dispose();
         cv2.remove();
@@ -59269,7 +60133,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       });
     });
   }
-  var GM, st, ICON, CH_ICON, SKB, SKI, SKIN, skiImg, skillSvg, btnIcon, btnKey, lastHP, mmDirty, promptList, mmBg, pool2, _p2, floaters, emotes, flN, flT, EMO2, D4, typeTimer, live2, timers, QI, vibN, fadeTo, fadeHold, toastT, toastEnd, toastTx, toastPend, banT, ldT, menuOpen, preview, TABS, menuOnClose, settingsInto, regSkillIcon, IC, itemIcon;
+  var GM, st, ICON, CH_ICON, SKB, SKI, SKIN, skiImg, skillSvg, btnIcon, btnKey, lastHP, mmDirty, promptList, mmBg, hitS2, pool2, _p, floaters, emotes, flN, flT, EMO2, D4, typeTimer, live2, timers, QI, vibN, fadeTo, fadeHold, toastT, toastEnd, toastTx, toastPend, banT, ldT, menuOpen, preview, TABS, menuOnClose, settingsInto, regSkillIcon, IC, itemIcon;
   var init_ui = __esm({
     "src/ui.js"() {
       init_three_module();
@@ -59301,8 +60165,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       mmDirty = true;
       promptList = [];
       mmBg = null;
+      hitS2 = null;
       pool2 = { tag: [], bar: [], marker: null };
-      _p2 = new Vector3();
+      _p = new Vector3();
       floaters = [];
       emotes = [];
       flN = 0;
@@ -59625,20 +60490,20 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       return [ha.x, ha.y - 0.08, ha.z];
     }, t);
   }
-  function camCollide(target2, want3) {
+  function camCollide(target2, want4) {
     const W9 = G2.world;
-    if (!W9) return want3;
-    roomClamp(want3, target2);
-    let k = W9.cols.ray(target2, want3, 0.16);
+    if (!W9) return want4;
+    roomClamp(want4, target2);
+    let k = W9.cols.ray(target2, want4, 0.16);
     for (let i = 1; i <= 8; i++) {
       const t = i / 8;
-      const x = lerp2(target2.x, want3.x, t), y = lerp2(target2.y, want3.y, t), z = lerp2(target2.z, want3.z, t);
+      const x = lerp2(target2.x, want4.x, t), y = lerp2(target2.y, want4.y, t), z = lerp2(target2.z, want4.z, t);
       if (y < W9.groundAt(x, z, y + 1) + 0.3) {
         k = Math.min(k, (i - 1) / 8);
         break;
       }
     }
-    const out = _v26.copy(target2).lerp(want3, Math.max(0, k - 0.02));
+    const out = _v26.copy(target2).lerp(want4, Math.max(0, k - 0.02));
     if (W9.camClamp) W9.camClamp(out, target2);
     return out;
   }
@@ -59736,8 +60601,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         C22.roll = lerp2(C22.roll, G2.cut || SET.cine === 0 ? 0 : clamp2(-C22.tr * 0.011, -0.032, 0.032), 1 - Math.exp(-dt * 5));
       }
       if (cam3.lock) target2.lerp(_v32.copy(cam3.lock.pos).setY(th3), 0.18);
-      const want3 = _v32.set(target2.x + Math.sin(cam3.yaw) * Math.cos(cam3.pitch) * dist2, target2.y + Math.sin(cam3.pitch) * dist2, target2.z + Math.cos(cam3.yaw) * Math.cos(cam3.pitch) * dist2);
-      const got = camCollide(target2, want3);
+      const want4 = _v32.set(target2.x + Math.sin(cam3.yaw) * Math.cos(cam3.pitch) * dist2, target2.y + Math.sin(cam3.pitch) * dist2, target2.z + Math.cos(cam3.yaw) * Math.cos(cam3.pitch) * dist2);
+      const got = camCollide(target2, want4);
       const dg = got.distanceTo(target2);
       if (cam3.snap || cam3.dcur === void 0) {
         cam3.dcur = dg;
@@ -60036,15 +60901,15 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         p.play("tread", { fade: 0.3 });
       } else p.play("idle", { fade: 0.3 });
     }
-    const spd2 = p.swim ? 2.7 * (p.swimMul || 1) : (p.sprint ? PL.sprint : ax.mag < 0.55 ? PL.walk * (0.55 + ax.mag * 0.9) : PL.run * (0.72 + 0.28 * ax.mag)) * (p.speedMul || 1) * (p.godK ? 1.9 : 1) * (G2.zone ? 1.25 : 1) * (1 + (p.id === "minos" && G2.eqs ? G2.eqs.spd : 0) + (p.id === "minos" && S3.cls === "genius" ? 0.14 : 0)) * (G2.inCombat && !p.sprint ? 0.94 : 1) * (1 + Math.min(0.25, statT("agi") * 8e-3));
+    const spd2 = p.swim ? 2.7 * (p.swimMul || 1) : (p.sprint ? PL2.sprint : ax.mag < 0.55 ? PL2.walk * (0.55 + ax.mag * 0.9) : PL2.run * (0.72 + 0.28 * ax.mag)) * (p.speedMul || 1) * (p.godK ? 1.9 : 1) * (G2.zone ? 1.25 : 1) * (1 + (p.id === "minos" && G2.eqs ? G2.eqs.spd : 0) + (p.id === "minos" && S3.cls === "genius" ? 0.14 : 0)) * (G2.inCombat && !p.sprint ? 0.94 : 1) * (1 + Math.min(0.25, statT("agi") * 8e-3));
     let tvx = busy2 ? 0 : mvx * spd2 * Math.min(1, ax.mag * 1.6), tvz = busy2 ? 0 : mvz * spd2 * Math.min(1, ax.mag * 1.6);
     p.spK = lerp2(p.spK || 0, p.sprint ? 1 : 0, 1 - Math.exp(-dt * (p.sprint ? 4.2 : 9)));
     if (p.sprint && !busy2) {
-      const q = (PL.run + (PL.sprint - PL.run) * Math.min(1, p.spK * 1.12)) / PL.sprint;
+      const q = (PL2.run + (PL2.sprint - PL2.run) * Math.min(1, p.spK * 1.12)) / PL2.sprint;
       tvx *= q;
       tvz *= q;
     }
-    const slide = ax.mag <= 0.05 && !busy2 && p.onGround, k = 1 - Math.exp(-dt * (slide ? p.runV > 6.2 ? 5.2 : p.runV > 3 ? 9 : 16 : PL.accel * 0.85));
+    const slide = ax.mag <= 0.05 && !busy2 && p.onGround, k = 1 - Math.exp(-dt * (slide ? p.runV > 6.2 ? 5.2 : p.runV > 3 ? 9 : 16 : PL2.accel * 0.85));
     if (!slide) p.runV = p.speed;
     p.vel.x = lerp2(p.vel.x, tvx, k);
     p.vel.z = lerp2(p.vel.z, tvz, k);
@@ -60274,7 +61139,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     if (G2.npcUpdate) G2.npcUpdate(dt);
     for (const h of hooks) h(dt);
     sane();
-    tick2(document.getElementById("load").classList.contains("hide") ? 2.5 : 20);
+    {
+      const ms = document.getElementById("load").classList.contains("hide") ? 2 : 20;
+      if (!tick3(ms)) tick2(ms);
+    }
     if (G2.frame % 10 === 0) rankActors();
     for (const a of G2.actors) {
       if (!a.manual && a.npc && !a.walking && !a.seat && !a.lie && !a.air && G2.world) {
@@ -60439,10 +61307,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   function setExtraAdd(f) {
     extraAdd = f;
   }
-  var isLoop, STATS, STATN, S3, bonus, statT, maxHP, xpNeed, WORLDS, builders, spawnY, EV_SFX, cam3, zmT, _v9, _v26, _v32, arr, bestSide, lampPool, TC, PL, lastT, fpsT, fpsN, hooks, fin, nanT, btT, D_line, sys2, caption2, fade2, toast2, banner2, letterbox2, chapterCard2, choose2, extraAdd;
+  var isLoop, STATS, STATN, S3, bonus, statT, maxHP, xpNeed, WORLDS, builders, spawnY, EV_SFX, cam3, zmT, _v9, _v26, _v32, arr, bestSide, lampPool, TC, PL2, lastT, fpsT, fpsN, hooks, fin, nanT, btT, D_line, sys2, caption2, fade2, toast2, banner2, letterbox2, chapterCard2, choose2, extraAdd;
   var init_game = __esm({
     "src/game.js"() {
+      init_warm();
+      init_lod();
+      init_core();
       init_fig();
+      init_wrap();
       init_lod();
       init_emo();
       init_three_module();
@@ -60501,10 +61373,31 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
       lampPool = [];
       TC = ["#5ab8ff", "#8a6aff", "#5affd8", "#b4ff96"];
-      PL = { walk: 1.5, run: 4.9, sprint: 8.4, accel: 13 };
+      PL2 = { walk: 1.5, run: 4.9, sprint: 8.4, accel: 13 };
       lastT = 0;
       fpsT = 0;
       fpsN = 0;
+      setPrep(() => {
+        if (!(TOUCH2 || LITE()) || G2.noFigs) return 0;
+        let n = 0;
+        const p = G2.player && G2.player.pos;
+        lodTick(6);
+        for (const a of G2.actors) {
+          if (!a.vrm || a.disposed || !a.meshes) continue;
+          const d = a.isPlayer || !p ? 0 : a.pos.distanceTo(p);
+          if (d > 60) continue;
+          if (!a.noFig) {
+            const F12 = want(a);
+            if (!F12) n++;
+          }
+          if (d < 9 && !a.wr) {
+            if (!a.wj) a.wj = want2(a);
+            if (!a.wj.F) n++;
+          }
+        }
+        if (!tick3(16)) tick2(16);
+        return n || jobs2() || jobs();
+      });
       hooks = [];
       fin = Number.isFinite;
       nanT = 0;
@@ -60661,11 +61554,11 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   function updateStamina(p, dt) {
     const ax = moveAxis(), moving = ax.mag > 0.3 && p.onGround && !combat.busy(p) && !p.air;
     if (IN.sprintTap && ax.mag < 0.15) IN.sprintTap = false;
-    const want3 = !!((IN.held.sprint || IN.sprintTap) && moving && !P3.tired && !G2.noSprint);
-    if (want3 && !P3.sprint) sfx("dash", { vol: 0.35 });
-    P3.sprint = want3;
-    p.sprint = want3;
-    if (want3) {
+    const want4 = !!((IN.held.sprint || IN.sprintTap) && moving && !P3.tired && !G2.noSprint);
+    if (want4 && !P3.sprint) sfx("dash", { vol: 0.35 });
+    P3.sprint = want4;
+    p.sprint = want4;
+    if (want4) {
       P3.st -= dt * 15;
       P3.stT = 0.7;
       if (P3.st <= 0) {
@@ -60753,7 +61646,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     p.iframe = Math.max(0, (p.iframe || 0) - dt);
     if (took("adapt") && S3.skills.adapt && !G2.noSkills) G2.adaptPress && G2.adaptPress();
     if (took("port")) G2.portalPress && G2.portalPress();
-    const free3 = !P3.atk && !P3.cast && P3.dodge <= 0 && p.onGround && !p.air;
+    const free4 = !P3.atk && !P3.cast && P3.dodge <= 0 && p.onGround && !p.air;
     if (P3.wind) {
       P3.wind.t += dt;
       chargeFx(p, dt, P3.wind.t / P3.wind.d, "#ffd060");
@@ -60764,7 +61657,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       }
     }
     if (IN.held.atk) P3.holdT += dt;
-    if (P3.holdT > 0.3 && free3 && !P3.charging && !P3.wind) {
+    if (P3.holdT > 0.3 && free4 && !P3.charging && !P3.wind) {
       P3.charging = true;
       P3.chargeT = 0;
       P3.chain = 0;
@@ -60818,7 +61711,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     }
     if (G2.aliasSkill && took("skill")) G2.aliasSkill.fn(p);
     bar().forEach((k, i) => {
-      if (k && took(KEYS2[i]) && free3 && !P3.atk && !P3.charging && !P3.wind && !P3.whirl && !G2.noSkills) {
+      if (k && took(KEYS2[i]) && free4 && !P3.atk && !P3.charging && !P3.wind && !P3.whirl && !G2.noSkills) {
         if (cds[k] > 0) sfx("deny", { vol: 0.3 });
         else useSkill(p, k);
       }
@@ -61516,9 +62409,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       e.position.set(s * 0.075, 0.03, 0.125);
       e.rotation.y = s * 0.45;
       head2.add(e);
-      const gl2 = blob(0.01, 0.01, 6e-3, new MeshBasicMaterial({ color: "#ffffff" }), 6);
-      gl2.position.set(s * 0.07, 0.045, 0.142);
-      head2.add(gl2);
+      const gl4 = blob(0.01, 0.01, 6e-3, new MeshBasicMaterial({ color: "#ffffff" }), 6);
+      gl4.position.set(s * 0.07, 0.045, 0.142);
+      head2.add(gl4);
       const ear = new Group();
       ear.position.set(s * 0.06, 0.1, -0.02);
       head2.add(ear);
@@ -64295,7 +65188,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     upK: () => upK,
     xpNeed: () => xpNeed2
   });
-  var NETV, PORT, UDP, MAXP2, CAP, STATS2, STATN2, STATD, xpNeed2, RAR, coins, WT2, WTK, TN2, TL2, TC2, FORM, MET, GEM, fix, ITEMS2, U2, PERK, SLOTS2, A5, plate, M6, use, Cz, upCost, upK, upChance, RECIPES, mobHP, mobDMG, mobXP, mobCoin, near2, circ, spot, line, cone, shot2, summ, heal, ring, MOBS, SPAWNS, NODES, REGIONS, WB, ATK, DEF3;
+  var NETV, PORT, UDP, MAXP2, CAP, STATS2, STATN2, STATD, xpNeed2, RAR, coins, WT2, WTK, TN2, TL3, TC2, FORM, MET, GEM, fix, ITEMS2, U2, PERK, SLOTS2, A5, plate, M6, use, Cz, upCost, upK, upChance, RECIPES, mobHP, mobDMG, mobXP, mobCoin, near2, circ, spot, line, cone, shot2, summ, heal, ring, MOBS, SPAWNS, NODES, REGIONS, WB, ATK, DEF3;
   var init_data = __esm({
     "src/net/data.js"() {
       NETV = 7;
@@ -64331,7 +65224,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       };
       WTK = Object.keys(WT2);
       TN2 = ["\u0423\u0447\u0435\u043D\u0438\u0447\u0435\u0441\u043A", "\u0416\u0435\u043B\u0435\u0437\u043D", "\u0421\u0442\u0430\u043B\u044C\u043D", "\u0420\u0443\u043D\u043D", "\u041B\u0443\u043D\u043D", "\u0417\u0432\u0451\u0437\u0434\u043D"];
-      TL2 = [1, 5, 10, 16, 22, 29];
+      TL3 = [1, 5, 10, 16, 22, 29];
       TC2 = [0, 220, 900, 3200, 9e3, 24e3];
       FORM = { fist: ["\u0438\u0435 \u043E\u0431\u043C\u043E\u0442\u043A\u0438", "\u044B\u0435 \u043A\u0430\u0441\u0442\u0435\u0442\u044B", "\u044B\u0435 \u043A\u0430\u0441\u0442\u0435\u0442\u044B", "\u044B\u0435 \u043A\u043E\u0433\u0442\u0438", "\u044B\u0435 \u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438", "\u044B\u0435 \u043A\u0443\u043B\u0430\u043A\u0438"], sword: "\u0438\u0439 \u043C\u0435\u0447 \u0441\u043E \u0449\u0438\u0442\u043E\u043C", great: "\u0438\u0439 \u0434\u0432\u0443\u0440\u0443\u0447\u043D\u0438\u043A", katana: "\u0430\u044F \u043A\u0430\u0442\u0430\u043D\u0430", daggers: "\u0438\u0435 \u043A\u0438\u043D\u0436\u0430\u043B\u044B", spear: "\u043E\u0435 \u043A\u043E\u043F\u044C\u0451", hammer: "\u0438\u0439 \u043C\u043E\u043B\u043E\u0442", bow: "\u0438\u0439 \u043B\u0443\u043A", staff: "\u0438\u0439 \u043F\u043E\u0441\u043E\u0445", tome: "\u0438\u0439 \u0444\u043E\u043B\u0438\u0430\u043D\u0442", scythe: "\u0430\u044F \u043A\u043E\u0441\u0430", rapier: "\u0430\u044F \u0440\u0430\u043F\u0438\u0440\u0430", axes: "\u0438\u0435 \u0442\u043E\u043F\u043E\u0440\u044B", fans: "\u0438\u0435 \u0432\u0435\u0435\u0440\u0430", chakram: "\u0438\u0435 \u0447\u0430\u043A\u0440\u0430\u043C\u044B" };
       MET = ["#9a8a74", "#8a92a0", "#c8d2e0", "#7fb8e8", "#d8d4ff", "#ffe2a0"];
@@ -64343,7 +65236,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
         return a + e;
       };
       ITEMS2 = {};
-      for (const k of WTK) for (let t = 0; t < 6; t++) ITEMS2[k + t] = { n: fix(t, k), slot: "weapon", w: k, t, lv: TL2[t], c: TC2[t], r: [0, 0, 1, 2, 3, 3][t], atk: Math.round([4, 11, 20, 33, 48, 66][t] * WT2[k].m ** 0.35), look: { m: MET[t], g: GEM[t] }, d: WT2[k].d };
+      for (const k of WTK) for (let t = 0; t < 6; t++) ITEMS2[k + t] = { n: fix(t, k), slot: "weapon", w: k, t, lv: TL3[t], c: TC2[t], r: [0, 0, 1, 2, 3, 3][t], atk: Math.round([4, 11, 20, 33, 48, 66][t] * WT2[k].m ** 0.35), look: { m: MET[t], g: GEM[t] }, d: WT2[k].d };
       U2 = (id, w, lv, r, n, d, atk, st4, look3, o = {}) => {
         ITEMS2[id] = Object.assign({ n, slot: "weapon", w, t: 6, lv, c: 0, s: 800 * lv, r, atk, st: st4, look: look3, d, uniq: 1 }, o);
       };
@@ -64762,16 +65655,16 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     y.fillStyle = y.strokeStyle = col2;
     y.lineCap = "round";
     y.lineJoin = "round";
-    const TW3 = Math.PI * 2, star2 = (cx, cy, r, n = 5, m2 = 0.42) => {
+    const TW4 = Math.PI * 2, star2 = (cx, cy, r, n = 5, m2 = 0.42) => {
       y.beginPath();
       for (let i = 0; i < n * 2; i++) {
-        const a = -Math.PI / 2 + i / n / 2 * TW3, d = i % 2 ? r * m2 : r;
+        const a = -Math.PI / 2 + i / n / 2 * TW4, d = i % 2 ? r * m2 : r;
         y[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * d, cy + Math.sin(a) * d);
       }
       y.fill();
     }, dot = (a, b, r) => {
       y.beginPath();
-      y.arc(a, b, r, 0, TW3);
+      y.arc(a, b, r, 0, TW4);
       y.fill();
     };
     let tile3 = 1, sz = 64;
@@ -64844,7 +65737,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       sz = 66;
     } else if (k === 8) {
       const fl2 = (a, b, r) => {
-        for (let i = 0; i < 5; i++) dot(a + Math.cos(i / 5 * TW3) * r, b + Math.sin(i / 5 * TW3) * r, r * 0.72);
+        for (let i = 0; i < 5; i++) dot(a + Math.cos(i / 5 * TW4) * r, b + Math.sin(i / 5 * TW4) * r, r * 0.72);
         y.save();
         y.globalCompositeOperation = "destination-out";
         dot(a, b, r * 0.42);
@@ -65087,14 +65980,14 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     if (w === "tome" && o[0] === "staff" || w === "staff" && o[0] === "tome") return CHAIN2[w][o[1]];
     return (CHAIN2[w] || CHAIN2.fist)[o[1]] || n;
   }
-  var X2, F3, LF, RF, LD, RD, stepR, stepL, B4, wR, hR, eR, wL, hL, eL, wU, hU, eU, wT, hT, mv, arc, RT, EL, sw, SWB, shd, shb, S1e, S2e, gw, GSB, G1e, G2e, kw, KTB, K1e, K2e, K3e, dw, DGB, vR, vL, pw, SPB, hw, HMB, H1e, H2e, tw, STB, open1, back1, T1e, BWB, bwA, bwD, bwR, TMB, bk, FB2, gd, CHAIN2, OWN, addChain, SPINW, MELEE, VARS, animFor, KIT;
+  var X2, F3, LF, RF2, LD, RD, stepR, stepL, B4, wR, hR, eR, wL, hL, eL, wU, hU, eU, wT, hT, mv, arc, RT, EL, sw, SWB, shd, shb, S1e, S2e, gw, GSB, G1e, G2e, kw, KTB, K1e, K2e, K3e, dw, DGB, vR, vL, pw, SPB, hw, HMB, H1e, H2e, tw, STB, open1, back1, T1e, BWB, bwA, bwD, bwR, TMB, bk, FB2, gd, CHAIN2, OWN, addChain, SPINW, MELEE, VARS, animFor, KIT;
   var init_moves = __esm({
     "src/net/moves.js"() {
       init_motions();
       X2 = (a, ...b) => Object.assign({}, a, ...b);
       F3 = (z, y = 0, x = 0.1, yaw = 2, heel = 0, kn2 = 0.06) => [x, y, z, yaw, heel, void 0, kn2];
       LF = { FL: F3(0.24), FR: F3(-0.22, 0, 0.11, 36, 10, 0.1) };
-      RF = { FR: F3(0.24), FL: F3(-0.22, 0, 0.11, 36, 10, 0.1) };
+      RF2 = { FR: F3(0.24), FL: F3(-0.22, 0, 0.11, 36, 10, 0.1) };
       LD = { FL: F3(0.48, 0, 0.1, 0), FR: F3(-0.3, 0, 0.1, 26, 34, 0.06) };
       RD = { FR: F3(0.48, 0, 0.1, 0), FL: F3(-0.3, 0, 0.1, 26, 34, 0.06) };
       stepR = { FR: F3(0.16, 0.12, 0.1, 6, 24), FL: F3(0.04, 0, 0.1, 10, 6) };
@@ -65174,7 +66067,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       Object.assign(MOT, {
         dagIdle: { loop: 1, base: DGB, breathe: 1, wp: dw, keys: [[0, {}], [0.45, { h: [0.012, -0.155, 4e-3], W: [0.2, 1, 0.35, -32, 26], V: [-0.16, 1.06, 0.4, 34, 22] }], [0.9, {}]] },
         dag1: arc(DGB, dw, null, [X2(wR, LF, vR, { W: [0.42, 1.32, 0, 50, 40] }), X2(hR, RD, vR, { W: [0.04, 1.2, 0.66, -4, 6] }), X2(eR, RD, vR, { W: [-0.32, 1.02, 0.42, -84, -8] })], [0.07, 0.11, 0.15, 0.2, 0.34]),
-        dag2: arc(DGB, dw, X2(eR, RD, vR, { W: [-0.32, 1.02, 0.42, -84, -8] }), [X2(wL, RF, vL, { V: [-0.42, 1.32, 0, -50, 40] }), X2(hL, LD, vL, B4([0, -0.18, 0.22], [12, -2, 0], [14, -10, 0], [2, 0, 0]), { V: [-0.04, 1.2, 0.66, 4, 6] }), X2(eL, LD, vL, B4([0, -0.19, 0.23], [12, -36, 0], [14, -28, 0], [2, 0, 0]), { V: [0.32, 1.02, 0.42, 84, -8] })], [0.07, 0.11, 0.15, 0.2, 0.34]),
+        dag2: arc(DGB, dw, X2(eR, RD, vR, { W: [-0.32, 1.02, 0.42, -84, -8] }), [X2(wL, RF2, vL, { V: [-0.42, 1.32, 0, -50, 40] }), X2(hL, LD, vL, B4([0, -0.18, 0.22], [12, -2, 0], [14, -10, 0], [2, 0, 0]), { V: [-0.04, 1.2, 0.66, 4, 6] }), X2(eL, LD, vL, B4([0, -0.19, 0.23], [12, -36, 0], [14, -28, 0], [2, 0, 0]), { V: [0.32, 1.02, 0.42, 84, -8] })], [0.07, 0.11, 0.15, 0.2, 0.34]),
         dag3: arc(DGB, dw, null, [X2(B4([0, -0.2, -0.08], [14, 0, 0], [22, 0, 0], [-6, 0, 0]), LF, { W: [-0.24, 0.92, 0.22, -120, 10], V: [0.24, 0.98, 0.2, 120, 10] }), X2(B4([0, -0.12, 0.26], [6, 0, 0], [2, 0, 0], [-2, 0, 0]), RD, { W: [0.08, 1.2, 0.64, 10, 10], V: [-0.08, 1.24, 0.62, -10, 10] }), X2(B4([0, -0.12, 0.27], [4, 0, 0], [-4, 0, 0], [-2, 0, 0]), RD, { W: [0.5, 1.24, 0.24, 86, 10], V: [-0.5, 1.26, 0.22, -86, 10] })], [0.1, 0.16, 0.2, 0.27, 0.42]),
         dag4: mv(DGB, [[0, {}], [0.09, X2(B4([-0.02, -0.2, -0.04], [10, 50, 0], [12, 30, 0], [0, 0, 0]), LF, { W: [-0.2, 1, 0.2, -130, 6], V: [-0.4, 1.1, 0.02, -70, 10] })], ...[[0.15, -60], [0.21, -150], [0.27, -250]].map(([t, a]) => [t, RT(a, X2(B4([0, -0.14, 0.04], [8, 0, 0], [8, -14, 0], [0, 0, 0]), { FL: F3(0.12, a === -150 ? 0.06 : 0, 0.1, 4, 14), FR: F3(-0.1, a === -60 ? 0.06 : 0, 0.1, 10, 16), W: [0.42, 1.12, 0.3, 70, 6], V: [-0.12, 1.16, 0.52, 20, 6] }))]), [0.33, RT(-360, X2(B4([0, -0.2, 0.24], [12, -12, 0], [14, -16, 0], [0, 0, 0]), LD, { W: [0.4, 1.02, 0.3, 80, -4], V: [0.1, 1.14, 0.6, 12, 0] }))], [0.42, RT(-360, X2(B4([0, -0.2, 0.24], [12, -16, 0], [14, -20, 0], [0, 0, 0]), LD, { W: [0.42, 1.02, 0.26, 88, -4], V: [0.12, 1.14, 0.58, 16, 0] }))], [0.64, RT(-360, DGB)]], 0.24, { wp: dw }),
         dag5: mv(DGB, [[0, {}], [0.12, X2(B4([0, -0.26, -0.06], [16, 0, 0], [24, 0, 0], [-10, 0, 0]), LF, { W: [0.34, 0.92, -0.16, 20, -10], V: [-0.34, 0.92, -0.16, -20, -10] })], [0.22, X2(B4([0, 0.2, 0.1], [0, 0, 0], [-10, 0, 0], [0, 0, 0]), { FL: F3(0.02, 0.32, 0.1, 0, 40), FR: F3(-0.2, 0.38, 0.1, 0, 60), W: [0.22, 1.86, 0.1, 10, 90], V: [-0.22, 1.86, 0.1, -10, 90] })], [0.32, X2(eU, RD, { W: [0.12, 0.74, 0.62, 4, -30], V: [-0.12, 0.74, 0.62, -4, -30] })], [0.44, X2(eU, RD, { W: [0.12, 0.72, 0.6, 4, -32], V: [-0.12, 0.72, 0.6, -4, -32] })], [0.7, {}]], 0.32, { wp: dw })
@@ -65209,7 +66102,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       Object.assign(MOT, {
         stIdle: { loop: 1, base: STB, breathe: 1.2, wp: tw, keys: [[0, {}], [1, { h: [0, -0.058, 3e-3], W: [0.34, 0.99, 0.3, 9, 79] }], [2, {}]] },
         stfC: arc(STB, tw, null, [X2(wR, LF, { W: [0.42, 1.4, -0.12, 40, 96] }, open1), X2(hR, RD, back1, { W: [0.12, 1.24, 0.66, 4, 30] }), T1e, X2(T1e, { W: [-0.22, 1.05, 0.46, -74, 22] })], [0.18, 0.28, 0.34, 0.46, 0.72]),
-        stfD: arc(STB, tw, T1e, [X2(wL, RF, { W: [-0.28, 1.1, 0.2, -100, 40] }), X2(hL, LD, back1, { W: [0.08, 1.26, 0.66, 6, 34] }), X2(eL, LD, back1, { W: [0.48, 1.3, 0.34, 84, 44] })], [0.16, 0.26, 0.32, 0.44, 0.7]),
+        stfD: arc(STB, tw, T1e, [X2(wL, RF2, { W: [-0.28, 1.1, 0.2, -100, 40] }), X2(hL, LD, back1, { W: [0.08, 1.26, 0.66, 6, 34] }), X2(eL, LD, back1, { W: [0.48, 1.3, 0.34, 84, 44] })], [0.16, 0.26, 0.32, 0.44, 0.7]),
         stfB: mv(STB, [[0, {}], [0.24, X2(B4([0, 0, -0.05], [-6, -10, 0], [-14, 0, 0], [-10, 0, 0]), LF, { W: [0.18, 1.62, 0.16, 0, 88], L: [0.4, 0.5, 0.3, "s"], Lf: "spread", Lp: [0, 0.4, 1] })], [0.4, X2(B4([0, 0.02, -0.05], [-7, -10, 0], [-16, 0, 0], [-12, 0, 0]), LF, { W: [0.18, 1.68, 0.16, 0, 92], L: [0.42, 0.56, 0.3, "s"], Lf: "spread", Lp: [0, 0.4, 1] })], [0.5, X2(B4([0, -0.2, 0.22], [14, 0, 0], [18, 6, 0], [-4, 0, 0]), RD, { W: [0.1, 1.16, 0.7, 2, 40], L: [0.5, -0.1, -0.3, "s"], Lf: "spread" })], [0.72, X2(B4([0, -0.2, 0.22], [14, 0, 0], [18, 6, 0], [-4, 0, 0]), RD, { W: [0.1, 1.15, 0.7, 2, 40], L: [0.5, -0.1, -0.3, "s"], Lf: "spread" })], [1.05, {}]], 0.5, { wp: tw }),
         stfSlam: mv(STB, [[0, {}], [0.22, X2(B4([0, 0.02, -0.02], [-4, -6, 0], [-10, 0, 0], [-6, 0, 0]), LF, { W: [0.2, 1.5, 0.26, 0, 90] })], [0.34, X2(B4([0, -0.22, 0.06], [12, 0, 0], [16, 0, 0], [4, 0, 0]), LF, { W: [0.2, 0.92, 0.4, 0, 90], L: [0.5, 0.2, 0.2, "s"], Lf: "spread" })], [0.62, X2(B4([0, -0.2, 0.06], [10, 0, 0], [12, 0, 0], [0, 0, 0]), LF, { W: [0.2, 0.94, 0.4, 0, 90], L: [0.6, 0.4, 0.1, "s"], Lf: "spread", Lp: [0, 0.6, 0.8] })], [0.95, {}]], 0.34, { wp: tw })
       });
@@ -65228,7 +66121,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       Object.assign(MOT, {
         tomIdle: { loop: 1, base: TMB, breathe: 1.2, keys: [[0, {}], [1, { h: [0, -0.056, 3e-3], hd: [9, -8, 0], R: [0.02, -0.26, 0.46, "s"], Rf: "point" }], [2, {}]] },
         tomC: mv(TMB, [[0, {}], [0.14, X2(wR, LF, bk, { hr: [0, -46, 0], R: [0.5, 0.24, -0.14, "s"], Rf: "claw", Rp: [0, 0, 1] })], [0.24, X2(hR, RD, bk, { R: [-0.1, 0.08, 0.96, "s"], Rf: "spread", Rp: [0, 0.1, 1], Rw: [56, 0] })], [0.38, X2(hR, RD, bk, { h: [0, -0.165, 0.19], R: [-0.1, 0.08, 0.95, "s"], Rf: "spread", Rp: [0, 0.1, 1], Rw: [58, 0] })], [0.66, {}]], 0.24),
-        tomD: mv(TMB, [[0, {}], [0.14, X2(wL, RF, bk, { R: [-0.44, -0.1, 0.36, "s"], Rf: "flat", Rp: [0, 0, -1] })], [0.23, X2(hL, LD, bk, { R: [0.1, 0.04, 0.92, "s"], Rf: "flat", Rp: [0, -1, 0] })], [0.29, X2(eL, LD, bk, { R: [0.72, 0.2, 0.4, "s"], Rf: "spread", Rp: [0.2, -0.4, 0.8] })], [0.42, X2(eL, LD, bk, { R: [0.74, 0.22, 0.36, "s"], Rf: "spread", Rp: [0.2, -0.4, 0.8] })], [0.66, {}]], 0.23),
+        tomD: mv(TMB, [[0, {}], [0.14, X2(wL, RF2, bk, { R: [-0.44, -0.1, 0.36, "s"], Rf: "flat", Rp: [0, 0, -1] })], [0.23, X2(hL, LD, bk, { R: [0.1, 0.04, 0.92, "s"], Rf: "flat", Rp: [0, -1, 0] })], [0.29, X2(eL, LD, bk, { R: [0.72, 0.2, 0.4, "s"], Rf: "spread", Rp: [0.2, -0.4, 0.8] })], [0.42, X2(eL, LD, bk, { R: [0.74, 0.22, 0.36, "s"], Rf: "spread", Rp: [0.2, -0.4, 0.8] })], [0.66, {}]], 0.23),
         tomB: mv(TMB, [[0, {}], [0.26, X2(B4([0, 0.01, -0.02], [-4, 0, 0], [-14, 0, 0], [-8, 0, 0]), { FL: F3(0.12, 0, 0.1, 10, 20), FR: F3(-0.08, 0, 0.1, 14, 26), L: [0.1, 0.1, 0.62, "s"], Lf: "spread", R: [0.4, 0.72, 0.16, "s"], Rf: "spread", Rp: [0, 0.3, 1] })], [0.4, X2(B4([0, 0.03, -0.02], [-5, 0, 0], [-16, 0, 0], [-10, 0, 0]), { FL: F3(0.12, 0, 0.1, 10, 26), FR: F3(-0.08, 0, 0.1, 14, 32), L: [0.1, 0.16, 0.62, "s"], Lf: "spread", R: [0.4, 0.78, 0.16, "s"], Rf: "spread", Rp: [0, 0.3, 1] })], [0.5, X2(B4([0, -0.2, 0.18], [14, 0, 0], [18, 6, 0], [-4, 0, 0]), RD, { L: [0.02, -0.16, 0.66, "s"], Lf: "spread", R: [-0.02, -0.06, 0.96, "s"], Rf: "spread", Rp: [0, -0.5, 1], Rw: [50, 0] })], [0.72, X2(B4([0, -0.19, 0.18], [14, 0, 0], [18, 6, 0], [-4, 0, 0]), RD, { L: [0.02, -0.16, 0.66, "s"], Lf: "spread", R: [-0.02, -0.06, 0.95, "s"], Rf: "spread", Rp: [0, -0.5, 1], Rw: [50, 0] })], [1, {}]], 0.5)
       });
       FB2 = MOT.fight.base;
@@ -65268,18 +66161,18 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       MELEE = ["sword", "great", "katana", "daggers", "spear", "hammer"];
       VARS = {};
       animFor = (n, w) => VARS[n] ? VARS[n](w) : animFor0(n, w);
-      KIT = { X: X2, F: F3, LF, RF, LD, RD, stepR, stepL, B: B4, wR, hR, eR, wL, hL, eL, wU, hU, eU, wT, hT, mv, arc, RT, EL, SWB, sw, GSB, gw, KTB, kw, DGB, dw, SPB, pw, HMB, hw, STB, tw, BWB, TMB, FB: FB2 };
+      KIT = { X: X2, F: F3, LF, RF: RF2, LD, RD, stepR, stepL, B: B4, wR, hR, eR, wL, hL, eL, wU, hU, eU, wT, hT, mv, arc, RT, EL, SWB, sw, GSB, gw, KTB, kw, DGB, dw, SPB, pw, HMB, hw, STB, tw, BWB, TMB, FB: FB2 };
     }
   });
 
   // src/net/moves2.js
-  var X3, F4, LF2, RF2, LD2, RD2, stepR2, stepL2, B5, wR2, hR2, eR2, wL2, hL2, eL2, wU2, hU2, eU2, wT2, hT2, mv2, arc2, RT2, EL2, SWB2, sw2, GSB2, gw2, KTB2, kw2, DGB2, dw2, SPB2, pw2, HMB2, hw2, STB2, tw2, BWB2, TMB2, FB3, idle3, cw, SCB, C1e, C2e, rw, off, RPB, RPs, th, xw, AXB, xr, xl, vw, FNB, nr, nl, kc, CKB, airL, crash, CR2, plunge, G0, GF, GP, BASE, BASE2, GUARDS;
+  var X3, F4, LF2, RF3, LD2, RD2, stepR2, stepL2, B5, wR2, hR2, eR2, wL2, hL2, eL2, wU2, hU2, eU2, wT2, hT2, mv2, arc2, RT2, EL2, SWB2, sw2, GSB2, gw2, KTB2, kw2, DGB2, dw2, SPB2, pw2, HMB2, hw2, STB2, tw2, BWB2, TMB2, FB3, idle3, cw, SCB, C1e, C2e, rw, off, RPB, RPs, th, xw, AXB, xr, xl, vw, FNB, nr, nl, kc, CKB, airL, crash, CR2, plunge, G0, GF, GP, BASE, BASE2, GUARDS;
   var init_moves2 = __esm({
     "src/net/moves2.js"() {
       init_motions();
       init_moves();
       init_motions2();
-      ({ X: X3, F: F4, LF: LF2, RF: RF2, LD: LD2, RD: RD2, stepR: stepR2, stepL: stepL2, B: B5, wR: wR2, hR: hR2, eR: eR2, wL: wL2, hL: hL2, eL: eL2, wU: wU2, hU: hU2, eU: eU2, wT: wT2, hT: hT2, mv: mv2, arc: arc2, RT: RT2, EL: EL2, SWB: SWB2, sw: sw2, GSB: GSB2, gw: gw2, KTB: KTB2, kw: kw2, DGB: DGB2, dw: dw2, SPB: SPB2, pw: pw2, HMB: HMB2, hw: hw2, STB: STB2, tw: tw2, BWB: BWB2, TMB: TMB2, FB: FB3 } = KIT);
+      ({ X: X3, F: F4, LF: LF2, RF: RF3, LD: LD2, RD: RD2, stepR: stepR2, stepL: stepL2, B: B5, wR: wR2, hR: hR2, eR: eR2, wL: wL2, hL: hL2, eL: eL2, wU: wU2, hU: hU2, eU: eU2, wT: wT2, hT: hT2, mv: mv2, arc: arc2, RT: RT2, EL: EL2, SWB: SWB2, sw: sw2, GSB: GSB2, gw: gw2, KTB: KTB2, kw: kw2, DGB: DGB2, dw: dw2, SPB: SPB2, pw: pw2, HMB: HMB2, hw: hw2, STB: STB2, tw: tw2, BWB: BWB2, TMB: TMB2, FB: FB3 } = KIT);
       idle3 = (b, wp2, d, e = {}) => ({ loop: 1, base: b, breathe: 1.1, wp: wp2, keys: [[0, {}], [d / 2, X3({ h: [b.h[0], b.h[1] - 0.013, b.h[2] + 4e-3] }, e)], [d, {}]] });
       cw = { rx: 0.3, l: -0.36 };
       SCB = X3(EL2, LF2, B5([0, -0.09, 0], [5, -32, 0], [9, 6, 0]), { W: [0.2, 1.04, 0.3, -34, 60] });
@@ -65332,7 +66225,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       Object.assign(MOT, {
         chkIdle: idle3(CKB, kc, 1.3),
         chk1: mv2(CKB, [[0, {}], [0.14, X3(wR2, stepR2, { W: [0.44, 1.36, -0.16, 110, 14], V: [-0.1, 1.1, 0.56, -10, 20] })], [0.23, X3(hR2, RD2, { W: [0.08, 1.24, 0.74, 4, 4], V: [-0.36, 0.98, 0.06, -60, 10] })], [0.36, X3(eR2, RD2, { W: [-0.24, 1.04, 0.56, -70, -8], V: [-0.4, 0.96, 0, -70, 10] })], [0.62, {}]], 0.23, { wp: kc }),
-        chk2: mv2(CKB, [[0, X3(eR2, RD2, { W: [-0.24, 1.04, 0.56, -70, -8], V: [-0.4, 0.96, 0, -70, 10] })], [0.12, X3(wL2, RF2, { V: [-0.44, 1.34, -0.12, -110, 14], W: [0.12, 1.1, 0.5, 20, 20] })], [0.21, X3(hL2, LD2, { V: [-0.08, 1.24, 0.74, -4, 4], W: [0.4, 1, 0.02, 70, 10] })], [0.34, X3(eL2, LD2, { V: [0.24, 1.06, 0.56, 70, -8], W: [0.42, 0.98, 0, 76, 10] })], [0.58, {}]], 0.21, { wp: kc }),
+        chk2: mv2(CKB, [[0, X3(eR2, RD2, { W: [-0.24, 1.04, 0.56, -70, -8], V: [-0.4, 0.96, 0, -70, 10] })], [0.12, X3(wL2, RF3, { V: [-0.44, 1.34, -0.12, -110, 14], W: [0.12, 1.1, 0.5, 20, 20] })], [0.21, X3(hL2, LD2, { V: [-0.08, 1.24, 0.74, -4, 4], W: [0.4, 1, 0.02, 70, 10] })], [0.34, X3(eL2, LD2, { V: [0.24, 1.06, 0.56, 70, -8], W: [0.42, 0.98, 0, 76, 10] })], [0.58, {}]], 0.21, { wp: kc }),
         chk3: mv2(CKB, [[0, {}], [0.2, X3(B5([0, -0.24, -0.06], [14, 0, 0], [22, 0, 0], [-8, 0, 0]), LF2, { W: [-0.2, 1, 0.1, -130, 8], V: [0.2, 1.06, 0.06, 130, 8] })], [0.31, X3(B5([0, 0.12, 0.06], [-2, 0, 0], [-14, 0, 0], [0, 0, 0]), { FL: F4(0.06, 0.24, 0.1, 0, 40), FR: F4(-0.2, 0.3, 0.1, 0, 60), W: [0.5, 1.6, -0.1, 60, 60], V: [-0.5, 1.6, -0.1, -60, 60] })], [0.42, X3(hU2, RD2, { W: [0.14, 1.16, 0.72, 4, 0], V: [-0.14, 1.16, 0.72, -4, 0] })], [0.58, X3(hU2, RD2, { W: [0.1, 1.1, 0.7, 0, -6], V: [-0.1, 1.1, 0.7, 0, -6] })], [0.92, {}]], 0.42, { wp: kc })
       });
       Object.assign(IDLE, { scythe: "scyIdle", rapier: "rapIdle", axes: "axeIdle", fans: "fanIdle", chakram: "chkIdle" });
@@ -65391,14 +66284,14 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
   });
 
   // src/net/admoves.js
-  var X4, F5, LF3, RF3, LD3, RD3, stepR3, stepL3, B6, wR3, hR3, eR3, wL3, hL3, eL3, wU3, hU3, eU3, wT3, hT3, mv3, RT3, FB4, fs, sp, cl, fl, gd2, bk2, CR3, WD2, ML, hold2, AIR2;
+  var X4, F5, LF3, RF4, LD3, RD3, stepR3, stepL3, B6, wR3, hR3, eR3, wL3, hL3, eL3, wU3, hU3, eU3, wT3, hT3, mv3, RT3, FB4, fs, sp, cl, fl, gd2, bk2, CR3, WD2, ML, hold2, AIR2;
   var init_admoves = __esm({
     "src/net/admoves.js"() {
       init_motions();
       init_rig();
       init_moves();
       init_moves2();
-      ({ X: X4, F: F5, LF: LF3, RF: RF3, LD: LD3, RD: RD3, stepR: stepR3, stepL: stepL3, B: B6, wR: wR3, hR: hR3, eR: eR3, wL: wL3, hL: hL3, eL: eL3, wU: wU3, hU: hU3, eU: eU3, wT: wT3, hT: hT3, mv: mv3, RT: RT3, FB: FB4 } = KIT);
+      ({ X: X4, F: F5, LF: LF3, RF: RF4, LD: LD3, RD: RD3, stepR: stepR3, stepL: stepL3, B: B6, wR: wR3, hR: hR3, eR: eR3, wL: wL3, hL: hL3, eL: eL3, wU: wU3, hU: hU3, eU: eU3, wT: wT3, hT: hT3, mv: mv3, RT: RT3, FB: FB4 } = KIT);
       fs = { Lf: "fist", Rf: "fist" };
       sp = { Lf: "spread", Rf: "spread" };
       cl = { Lf: "claw", Rf: "claw" };
@@ -65442,7 +66335,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
         // подсечка по кругу
         adSweep: mv3(FB4, [[0, {}], [0.1, X4(CR3, LF3, gd2, { hr: [18, -40, 0] })], ...[[0.16, 0], [0.22, 120], [0.28, 240], [0.34, 360]].map(([t, a]) => [t, RT3(-a, X4(B6([0, -0.48, -0.08], [20, 0, 0], [30, 0, 0], [0, 0, 0]), { FL: F5(-0.02, 0, 0.06, 20, 10), FR: [0.18, 0.06, 0.82, 0, -6, 0, 0.04], L: [0.5, -0.5, 0.1, "s"], R: [0.5, -0.4, 0.1, "s"], ...cl }))]), [0.48, RT3(-360, X4(CR3, LF3, gd2))], [0.72, RT3(-360, FB4)]], 0.22),
         // вертушка в голову
-        adRound: mv3(FB4, [[0, {}], [0.12, X4(wR3, RF3, gd2, B6([-0.02, -0.12, 0.02], [6, 40, 0], [8, 30, 0], [0, 0, 0]))], [0.2, RT3(-150, X4(B6([0, -0.02, 0], [0, 0, 0], [6, 0, 0], [0, 0, 0]), { FL: F5(0, 0, 0.06, 0, 16), FR: [0.06, 0.6, 0.3, 0, 60, 0, 0.1], ...gd2 }))], [0.28, RT3(-290, X4(B6([-0.02, 0, -0.02], [-18, 0, -8], [-6, 0, -12], [10, 0, 0]), { FL: F5(-0.04, 0, 0.06, 0, 18), FR: [0.12, 1.3, 0.92, 0, 10, 0, 0.06], L: [0.5, -0.1, 0.2, "s"], R: [0.6, -0.4, -0.2, "s"], ...fs }))], [0.36, RT3(-360, X4(B6([-0.02, -0.02, -0.02], [-14, 0, -8], [-4, 0, -10], [10, 0, 0]), { FL: F5(-0.04, 0, 0.06, 0, 14), FR: [0.2, 1.1, 0.7, 0, 10, 0, 0.06], L: [0.5, -0.1, 0.2, "s"], R: [0.6, -0.4, -0.2, "s"], ...fs }))], [0.52, RT3(-360, X4(CR3, LF3, gd2, { h: [0, -0.16, 0.04] }))], [0.74, RT3(-360, FB4)]], 0.28),
+        adRound: mv3(FB4, [[0, {}], [0.12, X4(wR3, RF4, gd2, B6([-0.02, -0.12, 0.02], [6, 40, 0], [8, 30, 0], [0, 0, 0]))], [0.2, RT3(-150, X4(B6([0, -0.02, 0], [0, 0, 0], [6, 0, 0], [0, 0, 0]), { FL: F5(0, 0, 0.06, 0, 16), FR: [0.06, 0.6, 0.3, 0, 60, 0, 0.1], ...gd2 }))], [0.28, RT3(-290, X4(B6([-0.02, 0, -0.02], [-18, 0, -8], [-6, 0, -12], [10, 0, 0]), { FL: F5(-0.04, 0, 0.06, 0, 18), FR: [0.12, 1.3, 0.92, 0, 10, 0, 0.06], L: [0.5, -0.1, 0.2, "s"], R: [0.6, -0.4, -0.2, "s"], ...fs }))], [0.36, RT3(-360, X4(B6([-0.02, -0.02, -0.02], [-14, 0, -8], [-4, 0, -10], [10, 0, 0]), { FL: F5(-0.04, 0, 0.06, 0, 14), FR: [0.2, 1.1, 0.7, 0, 10, 0, 0.06], L: [0.5, -0.1, 0.2, "s"], R: [0.6, -0.4, -0.2, "s"], ...fs }))], [0.52, RT3(-360, X4(CR3, LF3, gd2, { h: [0, -0.16, 0.04] }))], [0.74, RT3(-360, FB4)]], 0.28),
         // колено в прыжке
         adKnee: mv3(FB4, [[0, X4(CR3, LF3, gd2)], [0.08, X4(B6([0, 0.06, 0.1], [8, 10, 0], [10, 0, 0], [-6, 0, 0]), { FL: F5(-0.3, 0.2, 0.08, 4, 60), FR: [0.05, 0.62, 0.34, 0, 70, 0, 0.06], L: [-0.02, 0.24, 0.56, "s"], R: [0.3, -0.3, -0.2, "s"], ...fs })], [0.3, X4(B6([0, 0.08, 0.14], [-6, 14, 0], [6, 0, 0], [-4, 0, 0]), { FL: F5(-0.36, 0.24, 0.08, 4, 66), FR: [0.05, 0.74, 0.42, 0, 80, 0, 0.06], L: [-0.02, 0.3, 0.5, "s"], R: [0.4, -0.36, -0.24, "s"], ...fs })], [0.44, X4(CR3, LF3, gd2)], [0.7, {}]], 0.16),
         // вытянутая рука — оглобля
@@ -65614,7 +66507,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     clanNeed: () => clanNeed,
     clanUp: () => clanUp
   });
-  var SKILLS, K, CLASSES, C6, cs2, SUBS, SB, ss2, INST, TOWER, TBOSS, tier, slotOf, SHOPS, NPCS, RESET_COST, QUESTS, Q4, kq, gq, DAILY, EVENTS, RIGHTS, ROLES, DUTYN, CLAN_COST, CLAN_MAX, clanNeed, clanUp, CLAN_BUFF, ACH, EMOTES, FIRSTN, LASTN, addQ;
+  var SKILLS, K, CLASSES, C6, cs2, SUBS, SB, ss2, INST, TOWER, TBOSS, tier, slotOf, SHOPS, NPCS, RESET_COST, QUESTS, Q5, kq, gq, DAILY, EVENTS, RIGHTS, ROLES, DUTYN, CLAN_COST, CLAN_MAX, clanNeed, clanUp, CLAN_BUFF, ACH, EMOTES, FIRSTN, LASTN, addQ;
   var init_data2 = __esm({
     "src/net/data2.js"() {
       init_data();
@@ -65812,32 +66705,32 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       };
       RESET_COST = 300;
       QUESTS = {};
-      Q4 = (id, by, lv, n, d, goal, rw2, o = {}) => {
+      Q5 = (id, by, lv, n, d, goal, rw2, o = {}) => {
         QUESTS[id] = Object.assign({ id, by, lv, n, d, goal, xp: rw2[0], c: rw2[1], it: rw2[2] || {} }, o);
       };
-      Q4("n1", "guild", 1, "\u0421 \u0434\u043D\u0451\u043C \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u044F", "\xAB\u0415\u0449\u0451 \u043E\u0434\u0438\u043D \u0448\u0435\u0441\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u0438\u043B\u0435\u0442\u043D\u0438\u0439? \u041F\u043E\u0437\u0434\u0440\u0430\u0432\u043B\u044F\u044E. \u0417\u0430\u043F\u0438\u0448\u0443. \u041F\u0440\u043E\u0439\u0434\u0438\u0441\u044C \u043F\u043E \u0440\u044B\u043D\u043A\u0443, \u0437\u0430\u0433\u043B\u044F\u043D\u0438 \u043A \u0411\u0440\u044E\u0441\u0443 \u2014 \u043E\u043D \u043F\u043E\u043A\u0430\u0436\u0435\u0442, \u0441 \u043A\u0430\u043A\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0434\u0435\u0440\u0436\u0430\u0442 \u043A\u0443\u043B\u0430\u043A\xBB.", [["talk", "train"]], [80, 10, { p_hp1: 3 }], { main: 1 });
-      Q4("n2", "guild", 1, "\u041F\u0440\u0438\u043D\u0435\u0441\u0438-\u043F\u043E\u0434\u0430\u0439", "\xAB\u041A\u0440\u043E\u043B\u0438\u043A\u0438 \u043E\u0431\u043D\u0430\u0433\u043B\u0435\u043B\u0438. \u041D\u0430 \u043F\u043E\u043B\u0435 \u0437\u0430 \u0441\u0435\u0432\u0435\u0440\u043D\u044B\u043C\u0438 \u0432\u043E\u0440\u043E\u0442\u0430\u043C\u0438 \u043F\u0440\u043E\u0445\u043E\u0434\u0443 \u043D\u0435 \u0434\u0430\u044E\u0442. \u0412\u043E\u0441\u0435\u043C\u044C \u0448\u0442\u0443\u043A, \u0438 \u043F\u043E\u043B\u0435 \u0432\u0437\u0434\u043E\u0445\u043D\u0451\u0442\xBB.", [["kill", "rabbit", 8]], [180, 24, { f_boots: 1 }], { main: 1, after: "n1" });
-      Q4("n3", "cook", 1, "\u041C\u043E\u0440\u043A\u043E\u0432\u044C \u0434\u043B\u044F \u043F\u0438\u0440\u043E\u0433\u0430", "\xAB\u0423 \u0411\u0440\u0430\u043C\u0430 \u0432 \u043E\u0433\u043E\u0440\u043E\u0434\u0435 \u043C\u043E\u0440\u043A\u043E\u0432\u044C \u043F\u043E\u0441\u043F\u0435\u043B\u0430, \u0430 \u043D\u043E\u0433\u0438 \u043C\u043E\u0438 \u043D\u0435 \u043F\u043E\u0441\u043F\u0435\u043B\u0438. \u041F\u0440\u0438\u043D\u0435\u0441\u0451\u0448\u044C \u0448\u0435\u0441\u0442\u044C \u2014 \u043D\u0430\u043A\u043E\u0440\u043C\u043B\u044E\xBB.", [["get", "m_carrot", 6]], [140, 20, { food_carrot: 3 }]);
-      Q4("n4", "guild", 3, "\u041B\u0438\u043F\u043A\u0430\u044F \u0440\u0430\u0431\u043E\u0442\u0430", "\xAB\u0421\u043B\u0438\u0437\u043D\u0438 \u0437\u0430\u043F\u043E\u043B\u0437\u0430\u044E\u0442 \u0432 \u0433\u043E\u0440\u043E\u0434. \u0421\u0442\u0440\u0430\u0436\u0430 \u0440\u0443\u0433\u0430\u0435\u0442\u0441\u044F, \u0441\u0430\u043F\u043E\u0433\u0438 \u0442\u043E\u0436\u0435. \u0420\u0430\u0437\u0431\u0435\u0440\u0438\u0441\u044C\xBB.", [["kill", "slime", 10]], [320, 40, { p_mp1: 2, g_wrap: 1 }], { main: 1, after: "n2" });
-      Q4("n5", "guild", 4, "\u0417\u0443\u0431\u044B \u0443 \u0434\u043E\u0440\u043E\u0433\u0438", "\xAB\u0412\u043E\u043B\u043A\u0438 \u043F\u043E\u0434\u043E\u0448\u043B\u0438 \u043A \u0442\u0440\u0430\u043A\u0442\u0443. \u041A\u0430\u0440\u0430\u0432\u0430\u043D\u044B \u0432\u0441\u0442\u0430\u043B\u0438, \u0430 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u043D\u0438\u043C\u0438 \u0438 \u043C\u043E\u0451 \u0436\u0430\u043B\u043E\u0432\u0430\u043D\u044C\u0435\xBB.", [["kill", "wolf", 10]], [480, 60, { b_leather: 1 }], { main: 1, after: "n4" });
-      Q4("n6", "guild", 5, "\u041F\u043E\u0434\u0432\u0430\u043B \u0445\u0440\u0430\u043C\u0430", "\xAB\u041F\u043E\u0434 \u0445\u0440\u0430\u043C\u043E\u043C \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u043E\u043F\u044F\u0442\u044C \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F \u0437\u0435\u043B\u0451\u043D\u044B\u043C. \u0412 \u043F\u0440\u043E\u0448\u043B\u044B\u0439 \u0440\u0430\u0437 \u043E\u0442\u0442\u0443\u0434\u0430 \u0432\u044B\u0448\u043B\u0438 \u0434\u0432\u043E\u0435. \u0421\u043F\u0443\u0441\u043A\u0430\u0439\u0441\u044F, \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u043E\u0434\u0438\u043D\xBB.", [["inst", "crypt"]], [700, 110, { h_wiz: 1 }], { main: 1, after: "n5" });
-      Q4("n7", "guild", 7, "\u0420\u0443\u0434\u043D\u0438\u043A \u043C\u043E\u043B\u0447\u0438\u0442", "\xAB\u0420\u0443\u0434\u043E\u043A\u043E\u043F\u044B \u0441\u0431\u0435\u0436\u0430\u043B\u0438. \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u043A\u0430\u043C\u043D\u0438 \u0432\u0441\u0442\u0430\u043B\u0438 \u0438 \u043F\u043E\u0448\u043B\u0438. \u041F\u0440\u043E\u0432\u0435\u0440\u044C, \u043A\u0430\u043C\u043D\u0438 \u043B\u0438 \u044D\u0442\u043E\xBB.", [["kill", "golem", 8], ["inst", "mine"]], [950, 160, { w_flask: 1 }], { main: 1, after: "n6" });
-      Q4("n8", "guild", 9, "\u0411\u043E\u043B\u043E\u0442\u043D\u0430\u044F \u043F\u0435\u0441\u043D\u044F", "\xAB\u041A\u0442\u043E-\u0442\u043E \u043F\u043E\u0451\u0442 \u043D\u0430 \u0431\u043E\u043B\u043E\u0442\u0435, \u0438 \u043B\u044E\u0434\u0438 \u0438\u0434\u0443\u0442 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u041D\u0435 \u0438\u0434\u0438 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u0418\u0434\u0438 \u0437\u0430 \u043D\u0438\u043C\xBB.", [["inst", "swamp"]], [1200, 220, { n_amber: 1 }], { main: 1, after: "n7" });
-      Q4("n9", "guild", 10, "\u041A\u0442\u043E \u044F \u0442\u0435\u043F\u0435\u0440\u044C", "\xAB\u0414\u0435\u0441\u044F\u0442\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C? \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0410\u0440\u043A\u0430\u043D \u0441\u0430\u043C \u0440\u0435\u0448\u0430\u0435\u0442, \u043A\u0435\u043C \u0442\u0435\u0431\u0435 \u0431\u044B\u0442\u044C. \u041F\u043E\u0434\u0443\u043C\u0430\u0439 \u0445\u043E\u0440\u043E\u0448\u043E, \u043D\u0430\u0437\u0430\u0434 \u043D\u0435 \u043E\u0442\u044B\u0433\u0440\u0430\u0435\u0448\u044C\xBB.", [["do", "class", 1]], [900, 250, { p_xp: 1 }], { main: 1, after: "n8" });
-      Q4("n10", "guild", 13, "\u0411\u0430\u0440\u0430\u0431\u0430\u043D\u044B \u0437\u0430 \u043B\u0435\u0441\u043E\u043C", "\xAB\u0413\u043E\u0431\u043B\u0438\u043D\u044B \u043D\u0435 \u0432\u043E\u044E\u044E\u0442 \u043F\u0440\u043E\u0441\u0442\u043E \u0442\u0430\u043A. \u041A\u0442\u043E-\u0442\u043E \u0438\u0445 \u0441\u043E\u0431\u0440\u0430\u043B\xBB.", [["kill", "goblin", 15], ["inst", "camp"]], [2200, 420, { c_red: 1 }], { main: 1, after: "n9" });
-      Q4("n11", "guild", 15, "\u0422\u0435\u043D\u0438 \u043D\u0430 \u0434\u043E\u0440\u043E\u0433\u0435", "\xAB\u0422\u0435\u043D\u0435\u0432\u0430\u044F \u0441\u0442\u0430\u044F \u0432\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C. \u0412\u043E\u0436\u0430\u043A \u2014 \u0442\u043E\u0442 \u0441\u0430\u043C\u044B\u0439. \u0418\u043B\u0438 \u0435\u0433\u043E \u0441\u044B\u043D. \u041D\u0430\u043C \u043E\u0442 \u044D\u0442\u043E\u0433\u043E \u043D\u0435 \u043B\u0435\u0433\u0447\u0435\xBB.", [["kill", "swolf", 14], ["inst", "den"]], [2800, 520, { h_hood: 1 }], { main: 1, after: "n10" });
-      Q4("n12", "guild", 18, "\u0413\u043E\u043B\u043E\u0441 \u0437\u0430 \u0434\u0432\u0435\u0440\u044C\u044E", "\xAB\u0412 \u043A\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u043F\u0430\u043B\u0438 \u0442\u0440\u043E\u0435. \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043F\u0438\u0441\u0430\u043B: \u201E\u0442\u0430\u043C \u043A\u0442\u043E-\u0442\u043E \u0441\u043C\u0435\u0451\u0442\u0441\u044F\u201C. \u0421\u0430\u043C \u0441\u043C\u0435\u044F\u043B\u0441\u044F, \u0434\u0443\u0440\u0430\u043A\xBB.", [["inst", "sewer"]], [3600, 700, { r_fate: 1 }], { main: 1, after: "n11" });
-      Q4("n13", "guild", 20, "\u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u0442\u044C", "\xAB\u0414\u0432\u0430\u0434\u0446\u0430\u0442\u044B\u0439. \u0422\u0435\u043F\u0435\u0440\u044C \u043F\u043E\u0434\u043A\u043B\u0430\u0441\u0441. \u0423 \u0432\u0441\u0435\u0445 \u043E\u043D \u043E\u0434\u0438\u043D\u0430\u043A\u043E\u0432\u044B\u0439 \u043D\u0430 \u0432\u044B\u0431\u043E\u0440 \u2014 \u0440\u0430\u0437\u043D\u044B\u0439 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u044B\xBB.", [["do", "sub", 1]], [3e3, 600, { p_xp: 2 }], { main: 1, after: "n12" });
-      Q4("n14", "brun", 22, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0432\u043E\u0436\u0430\u043A", "\xAB\u041C\u044B \u043E\u0445\u043E\u0442\u0438\u043C\u0441\u044F \u043D\u0430 \u043D\u0438\u0445 \u0432\u0435\u043A\u0430\u043C\u0438. \u0410 \u043D\u0430\u0434\u043E \u0431\u044B\u043B\u043E \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u0442\u044C. \u0421\u0434\u0435\u043B\u0430\u0439 \u0442\u043E, \u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u043C\u043E\u0433\u043B\u0438 \u043C\u044B\xBB.", [["inst", "pack"]], [6500, 1200, { f_rune: 1 }], { main: 1, after: "n13" });
-      Q4("n15", "brun", 28, "\u0420\u0430\u0437\u043E\u0440\u0432\u0430\u0442\u044C \u0434\u043E\u0433\u043E\u0432\u043E\u0440", "\xAB\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u0435 \u043D\u0435 \u0441\u0430\u043C\u043E \u043F\u0440\u0438\u0448\u043B\u043E. \u0423 \u043D\u0435\u0433\u043E \u0435\u0441\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D, \u0438 \u044F \u0437\u043D\u0430\u044E, \u0433\u0434\u0435 \u0443 \u043D\u0435\u0433\u043E \u0434\u0432\u0435\u0440\u044C\xBB.", [["inst", "demon"]], [12e3, 3e3, { p_hp3: 5 }], { main: 1, after: "n14" });
-      kq = (id, by, lv, n, d, mob, c, xp, m2, it) => Q4(id, by, lv, n, d, [["kill", mob, c]], [xp, m2, it]);
-      gq = (id, by, lv, n, d, item, c, xp, m2, it) => Q4(id, by, lv, n, d, [["get", item, c]], [xp, m2, it]);
+      Q5("n1", "guild", 1, "\u0421 \u0434\u043D\u0451\u043C \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u044F", "\xAB\u0415\u0449\u0451 \u043E\u0434\u0438\u043D \u0448\u0435\u0441\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u0438\u043B\u0435\u0442\u043D\u0438\u0439? \u041F\u043E\u0437\u0434\u0440\u0430\u0432\u043B\u044F\u044E. \u0417\u0430\u043F\u0438\u0448\u0443. \u041F\u0440\u043E\u0439\u0434\u0438\u0441\u044C \u043F\u043E \u0440\u044B\u043D\u043A\u0443, \u0437\u0430\u0433\u043B\u044F\u043D\u0438 \u043A \u0411\u0440\u044E\u0441\u0443 \u2014 \u043E\u043D \u043F\u043E\u043A\u0430\u0436\u0435\u0442, \u0441 \u043A\u0430\u043A\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0434\u0435\u0440\u0436\u0430\u0442 \u043A\u0443\u043B\u0430\u043A\xBB.", [["talk", "train"]], [80, 10, { p_hp1: 3 }], { main: 1 });
+      Q5("n2", "guild", 1, "\u041F\u0440\u0438\u043D\u0435\u0441\u0438-\u043F\u043E\u0434\u0430\u0439", "\xAB\u041A\u0440\u043E\u043B\u0438\u043A\u0438 \u043E\u0431\u043D\u0430\u0433\u043B\u0435\u043B\u0438. \u041D\u0430 \u043F\u043E\u043B\u0435 \u0437\u0430 \u0441\u0435\u0432\u0435\u0440\u043D\u044B\u043C\u0438 \u0432\u043E\u0440\u043E\u0442\u0430\u043C\u0438 \u043F\u0440\u043E\u0445\u043E\u0434\u0443 \u043D\u0435 \u0434\u0430\u044E\u0442. \u0412\u043E\u0441\u0435\u043C\u044C \u0448\u0442\u0443\u043A, \u0438 \u043F\u043E\u043B\u0435 \u0432\u0437\u0434\u043E\u0445\u043D\u0451\u0442\xBB.", [["kill", "rabbit", 8]], [180, 24, { f_boots: 1 }], { main: 1, after: "n1" });
+      Q5("n3", "cook", 1, "\u041C\u043E\u0440\u043A\u043E\u0432\u044C \u0434\u043B\u044F \u043F\u0438\u0440\u043E\u0433\u0430", "\xAB\u0423 \u0411\u0440\u0430\u043C\u0430 \u0432 \u043E\u0433\u043E\u0440\u043E\u0434\u0435 \u043C\u043E\u0440\u043A\u043E\u0432\u044C \u043F\u043E\u0441\u043F\u0435\u043B\u0430, \u0430 \u043D\u043E\u0433\u0438 \u043C\u043E\u0438 \u043D\u0435 \u043F\u043E\u0441\u043F\u0435\u043B\u0438. \u041F\u0440\u0438\u043D\u0435\u0441\u0451\u0448\u044C \u0448\u0435\u0441\u0442\u044C \u2014 \u043D\u0430\u043A\u043E\u0440\u043C\u043B\u044E\xBB.", [["get", "m_carrot", 6]], [140, 20, { food_carrot: 3 }]);
+      Q5("n4", "guild", 3, "\u041B\u0438\u043F\u043A\u0430\u044F \u0440\u0430\u0431\u043E\u0442\u0430", "\xAB\u0421\u043B\u0438\u0437\u043D\u0438 \u0437\u0430\u043F\u043E\u043B\u0437\u0430\u044E\u0442 \u0432 \u0433\u043E\u0440\u043E\u0434. \u0421\u0442\u0440\u0430\u0436\u0430 \u0440\u0443\u0433\u0430\u0435\u0442\u0441\u044F, \u0441\u0430\u043F\u043E\u0433\u0438 \u0442\u043E\u0436\u0435. \u0420\u0430\u0437\u0431\u0435\u0440\u0438\u0441\u044C\xBB.", [["kill", "slime", 10]], [320, 40, { p_mp1: 2, g_wrap: 1 }], { main: 1, after: "n2" });
+      Q5("n5", "guild", 4, "\u0417\u0443\u0431\u044B \u0443 \u0434\u043E\u0440\u043E\u0433\u0438", "\xAB\u0412\u043E\u043B\u043A\u0438 \u043F\u043E\u0434\u043E\u0448\u043B\u0438 \u043A \u0442\u0440\u0430\u043A\u0442\u0443. \u041A\u0430\u0440\u0430\u0432\u0430\u043D\u044B \u0432\u0441\u0442\u0430\u043B\u0438, \u0430 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u043D\u0438\u043C\u0438 \u0438 \u043C\u043E\u0451 \u0436\u0430\u043B\u043E\u0432\u0430\u043D\u044C\u0435\xBB.", [["kill", "wolf", 10]], [480, 60, { b_leather: 1 }], { main: 1, after: "n4" });
+      Q5("n6", "guild", 5, "\u041F\u043E\u0434\u0432\u0430\u043B \u0445\u0440\u0430\u043C\u0430", "\xAB\u041F\u043E\u0434 \u0445\u0440\u0430\u043C\u043E\u043C \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u043E\u043F\u044F\u0442\u044C \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F \u0437\u0435\u043B\u0451\u043D\u044B\u043C. \u0412 \u043F\u0440\u043E\u0448\u043B\u044B\u0439 \u0440\u0430\u0437 \u043E\u0442\u0442\u0443\u0434\u0430 \u0432\u044B\u0448\u043B\u0438 \u0434\u0432\u043E\u0435. \u0421\u043F\u0443\u0441\u043A\u0430\u0439\u0441\u044F, \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u043E\u0434\u0438\u043D\xBB.", [["inst", "crypt"]], [700, 110, { h_wiz: 1 }], { main: 1, after: "n5" });
+      Q5("n7", "guild", 7, "\u0420\u0443\u0434\u043D\u0438\u043A \u043C\u043E\u043B\u0447\u0438\u0442", "\xAB\u0420\u0443\u0434\u043E\u043A\u043E\u043F\u044B \u0441\u0431\u0435\u0436\u0430\u043B\u0438. \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u043A\u0430\u043C\u043D\u0438 \u0432\u0441\u0442\u0430\u043B\u0438 \u0438 \u043F\u043E\u0448\u043B\u0438. \u041F\u0440\u043E\u0432\u0435\u0440\u044C, \u043A\u0430\u043C\u043D\u0438 \u043B\u0438 \u044D\u0442\u043E\xBB.", [["kill", "golem", 8], ["inst", "mine"]], [950, 160, { w_flask: 1 }], { main: 1, after: "n6" });
+      Q5("n8", "guild", 9, "\u0411\u043E\u043B\u043E\u0442\u043D\u0430\u044F \u043F\u0435\u0441\u043D\u044F", "\xAB\u041A\u0442\u043E-\u0442\u043E \u043F\u043E\u0451\u0442 \u043D\u0430 \u0431\u043E\u043B\u043E\u0442\u0435, \u0438 \u043B\u044E\u0434\u0438 \u0438\u0434\u0443\u0442 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u041D\u0435 \u0438\u0434\u0438 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u0418\u0434\u0438 \u0437\u0430 \u043D\u0438\u043C\xBB.", [["inst", "swamp"]], [1200, 220, { n_amber: 1 }], { main: 1, after: "n7" });
+      Q5("n9", "guild", 10, "\u041A\u0442\u043E \u044F \u0442\u0435\u043F\u0435\u0440\u044C", "\xAB\u0414\u0435\u0441\u044F\u0442\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C? \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0410\u0440\u043A\u0430\u043D \u0441\u0430\u043C \u0440\u0435\u0448\u0430\u0435\u0442, \u043A\u0435\u043C \u0442\u0435\u0431\u0435 \u0431\u044B\u0442\u044C. \u041F\u043E\u0434\u0443\u043C\u0430\u0439 \u0445\u043E\u0440\u043E\u0448\u043E, \u043D\u0430\u0437\u0430\u0434 \u043D\u0435 \u043E\u0442\u044B\u0433\u0440\u0430\u0435\u0448\u044C\xBB.", [["do", "class", 1]], [900, 250, { p_xp: 1 }], { main: 1, after: "n8" });
+      Q5("n10", "guild", 13, "\u0411\u0430\u0440\u0430\u0431\u0430\u043D\u044B \u0437\u0430 \u043B\u0435\u0441\u043E\u043C", "\xAB\u0413\u043E\u0431\u043B\u0438\u043D\u044B \u043D\u0435 \u0432\u043E\u044E\u044E\u0442 \u043F\u0440\u043E\u0441\u0442\u043E \u0442\u0430\u043A. \u041A\u0442\u043E-\u0442\u043E \u0438\u0445 \u0441\u043E\u0431\u0440\u0430\u043B\xBB.", [["kill", "goblin", 15], ["inst", "camp"]], [2200, 420, { c_red: 1 }], { main: 1, after: "n9" });
+      Q5("n11", "guild", 15, "\u0422\u0435\u043D\u0438 \u043D\u0430 \u0434\u043E\u0440\u043E\u0433\u0435", "\xAB\u0422\u0435\u043D\u0435\u0432\u0430\u044F \u0441\u0442\u0430\u044F \u0432\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C. \u0412\u043E\u0436\u0430\u043A \u2014 \u0442\u043E\u0442 \u0441\u0430\u043C\u044B\u0439. \u0418\u043B\u0438 \u0435\u0433\u043E \u0441\u044B\u043D. \u041D\u0430\u043C \u043E\u0442 \u044D\u0442\u043E\u0433\u043E \u043D\u0435 \u043B\u0435\u0433\u0447\u0435\xBB.", [["kill", "swolf", 14], ["inst", "den"]], [2800, 520, { h_hood: 1 }], { main: 1, after: "n10" });
+      Q5("n12", "guild", 18, "\u0413\u043E\u043B\u043E\u0441 \u0437\u0430 \u0434\u0432\u0435\u0440\u044C\u044E", "\xAB\u0412 \u043A\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u043F\u0430\u043B\u0438 \u0442\u0440\u043E\u0435. \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043F\u0438\u0441\u0430\u043B: \u201E\u0442\u0430\u043C \u043A\u0442\u043E-\u0442\u043E \u0441\u043C\u0435\u0451\u0442\u0441\u044F\u201C. \u0421\u0430\u043C \u0441\u043C\u0435\u044F\u043B\u0441\u044F, \u0434\u0443\u0440\u0430\u043A\xBB.", [["inst", "sewer"]], [3600, 700, { r_fate: 1 }], { main: 1, after: "n11" });
+      Q5("n13", "guild", 20, "\u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u0442\u044C", "\xAB\u0414\u0432\u0430\u0434\u0446\u0430\u0442\u044B\u0439. \u0422\u0435\u043F\u0435\u0440\u044C \u043F\u043E\u0434\u043A\u043B\u0430\u0441\u0441. \u0423 \u0432\u0441\u0435\u0445 \u043E\u043D \u043E\u0434\u0438\u043D\u0430\u043A\u043E\u0432\u044B\u0439 \u043D\u0430 \u0432\u044B\u0431\u043E\u0440 \u2014 \u0440\u0430\u0437\u043D\u044B\u0439 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u044B\xBB.", [["do", "sub", 1]], [3e3, 600, { p_xp: 2 }], { main: 1, after: "n12" });
+      Q5("n14", "brun", 22, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0432\u043E\u0436\u0430\u043A", "\xAB\u041C\u044B \u043E\u0445\u043E\u0442\u0438\u043C\u0441\u044F \u043D\u0430 \u043D\u0438\u0445 \u0432\u0435\u043A\u0430\u043C\u0438. \u0410 \u043D\u0430\u0434\u043E \u0431\u044B\u043B\u043E \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u0442\u044C. \u0421\u0434\u0435\u043B\u0430\u0439 \u0442\u043E, \u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u043C\u043E\u0433\u043B\u0438 \u043C\u044B\xBB.", [["inst", "pack"]], [6500, 1200, { f_rune: 1 }], { main: 1, after: "n13" });
+      Q5("n15", "brun", 28, "\u0420\u0430\u0437\u043E\u0440\u0432\u0430\u0442\u044C \u0434\u043E\u0433\u043E\u0432\u043E\u0440", "\xAB\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u0435 \u043D\u0435 \u0441\u0430\u043C\u043E \u043F\u0440\u0438\u0448\u043B\u043E. \u0423 \u043D\u0435\u0433\u043E \u0435\u0441\u0442\u044C \u0445\u043E\u0437\u044F\u0438\u043D, \u0438 \u044F \u0437\u043D\u0430\u044E, \u0433\u0434\u0435 \u0443 \u043D\u0435\u0433\u043E \u0434\u0432\u0435\u0440\u044C\xBB.", [["inst", "demon"]], [12e3, 3e3, { p_hp3: 5 }], { main: 1, after: "n14" });
+      kq = (id, by, lv, n, d, mob, c, xp, m2, it) => Q5(id, by, lv, n, d, [["kill", mob, c]], [xp, m2, it]);
+      gq = (id, by, lv, n, d, item, c, xp, m2, it) => Q5(id, by, lv, n, d, [["get", item, c]], [xp, m2, it]);
       gq("s1", "cook", 2, "\u0422\u0451\u043F\u043B\u044B\u0435 \u0432\u0430\u0440\u0435\u0436\u043A\u0438", "\xAB\u0417\u0438\u043C\u0430 \u0441\u043A\u043E\u0440\u043E. \u041D\u0443 \u0438 \u0447\u0442\u043E, \u0447\u0442\u043E \u0442\u0443\u0442 \u0432\u0441\u0435\u0433\u0434\u0430 \u043B\u0435\u0442\u043E? \u041C\u0435\u0445 \u043D\u0435\u0441\u0438\xBB.", "m_fur", 8, 200, 34, { n_scarf: 1 });
       kq("s2", "brun", 4, "\u041A\u0440\u044B\u043B\u044C\u044F \u0432 \u0442\u0435\u043C\u043D\u043E\u0442\u0435", "\xAB\u041C\u044B\u0448\u0438 \u0432 \u0440\u0443\u0434\u043D\u0438\u043A\u0435. \u0411\u043E\u043B\u044C\u0448\u0438\u0435. \u041D\u0430\u0441\u0442\u0443\u043F\u0430\u0442\u044C \u043D\u0435\u043B\u044C\u0437\u044F: \u043B\u0435\u0442\u0430\u044E\u0442\xBB.", "bat", 10, 420, 55, { p_hp1: 4 });
       gq("s3", "bard", 5, "\u041A\u043E\u0440\u0435\u043D\u044C, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043C\u043E\u043B\u0447\u0438\u0442", "\xAB\u041C\u043D\u0435 \u043D\u0443\u0436\u0435\u043D \u043A\u043E\u0440\u0435\u043D\u044C \u043C\u0430\u043D\u0434\u0440\u0430\u0433\u043E\u0440\u044B. \u0414\u043B\u044F \u043F\u0435\u0441\u043D\u0438. \u041D\u0435 \u0441\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u0439\xBB.", "m_root", 8, 560, 80, { p_mp1: 4 });
       kq("s4", "brun", 7, "\u0412\u043E\u0441\u0435\u043C\u044C \u043D\u043E\u0433", "\xAB\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0433 \u0443 \u0434\u0435\u0441\u044F\u0442\u0438 \u043F\u0430\u0443\u043A\u043E\u0432? \u041F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E: \u043D\u043E\u043B\u044C, \u043A\u043E\u0433\u0434\u0430 \u0442\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0448\u044C\xBB.", "spider", 10, 780, 110, { g_leather: 1 });
-      Q4("s5", "bard", 3, "\u041A\u0430\u043C\u0435\u043D\u044C \u043D\u0430 \u043F\u0435\u0440\u0435\u043A\u0440\u0451\u0441\u0442\u043A\u0435", "\xAB\u041D\u0430 \u0432\u043E\u0441\u0442\u043E\u0447\u043D\u043E\u043C \u0442\u0440\u0430\u043A\u0442\u0435 \u0441\u0442\u043E\u0438\u0442 \u043A\u0430\u043C\u0435\u043D\u044C. \u0414\u043E\u0442\u0440\u043E\u043D\u044C\u0441\u044F. \u042F \u0441\u043A\u0430\u0436\u0443, \u0447\u0442\u043E \u043F\u043E\u0447\u0443\u0432\u0441\u0442\u0432\u043E\u0432\u0430\u043B\xBB.", [["go", "arkanum", 104, -159, 7]], [380, 40, { c_travel: 1 }]);
-      Q4("s6", "bard", 6, "\u0414\u0435\u0440\u0435\u0432\u043D\u044F \u0443 \u0434\u043E\u0440\u043E\u0433\u0438", "\xAB\u0422\u0430\u043C \u0442\u0440\u0430\u043A\u0442\u0438\u0440, \u0433\u0434\u0435 \u043D\u0430\u043B\u0438\u0432\u0430\u044E\u0442 \u0447\u0435\u0441\u0442\u043D\u043E. \u0414\u043E\u0439\u0434\u0438 \u0438 \u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0442\u0440\u0435\u0437\u0432\u044B\u043C\xBB.", [["go", "arkanum", -99, -186, 9]], [520, 60, { food_soup: 3 }]);
+      Q5("s5", "bard", 3, "\u041A\u0430\u043C\u0435\u043D\u044C \u043D\u0430 \u043F\u0435\u0440\u0435\u043A\u0440\u0451\u0441\u0442\u043A\u0435", "\xAB\u041D\u0430 \u0432\u043E\u0441\u0442\u043E\u0447\u043D\u043E\u043C \u0442\u0440\u0430\u043A\u0442\u0435 \u0441\u0442\u043E\u0438\u0442 \u043A\u0430\u043C\u0435\u043D\u044C. \u0414\u043E\u0442\u0440\u043E\u043D\u044C\u0441\u044F. \u042F \u0441\u043A\u0430\u0436\u0443, \u0447\u0442\u043E \u043F\u043E\u0447\u0443\u0432\u0441\u0442\u0432\u043E\u0432\u0430\u043B\xBB.", [["go", "arkanum", 104, -159, 7]], [380, 40, { c_travel: 1 }]);
+      Q5("s6", "bard", 6, "\u0414\u0435\u0440\u0435\u0432\u043D\u044F \u0443 \u0434\u043E\u0440\u043E\u0433\u0438", "\xAB\u0422\u0430\u043C \u0442\u0440\u0430\u043A\u0442\u0438\u0440, \u0433\u0434\u0435 \u043D\u0430\u043B\u0438\u0432\u0430\u044E\u0442 \u0447\u0435\u0441\u0442\u043D\u043E. \u0414\u043E\u0439\u0434\u0438 \u0438 \u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0442\u0440\u0435\u0437\u0432\u044B\u043C\xBB.", [["go", "arkanum", -99, -186, 9]], [520, 60, { food_soup: 3 }]);
       kq("s7", "brun", 9, "\u041A\u0438\u0441\u043B\u044B\u0439 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440", "\xAB\u0421\u043B\u0438\u0437\u044C \u0440\u0430\u0437\u044A\u0435\u043B\u0430 \u043C\u043D\u0435 \u0441\u0430\u043F\u043E\u0433. \u041B\u0435\u0432\u044B\u0439. \u042D\u0442\u043E \u043B\u0438\u0447\u043D\u043E\u0435\xBB.", "bslime", 8, 900, 130, { f_light: 1 });
       gq("s8", "cook", 8, "\u0421\u0443\u043F \u0438\u0437 \u0442\u043E\u0433\u043E, \u0447\u0442\u043E \u0431\u044B\u043B\u043E", "\xAB\u041C\u044F\u0442\u044B, \u043C\u044F\u0442\u044B \u0438 \u0435\u0449\u0451 \u0440\u0430\u0437 \u043C\u044F\u0442\u044B\xBB.", "h_mint", 10, 760, 100, { food_soup: 5 });
       kq("s9", "brun", 10, "\u0414\u0435\u0440\u0435\u0432\u044C\u044F \u0445\u043E\u0434\u044F\u0442", "\xAB\u041B\u0435\u0441\u043D\u0438\u043A \u043A\u043B\u044F\u043D\u0451\u0442\u0441\u044F, \u0447\u0442\u043E \u0440\u043E\u0449\u0430 \u043F\u0435\u0440\u0435\u0435\u0445\u0430\u043B\u0430. \u0412\u0435\u0440\u043D\u0438 \u043D\u0430 \u043C\u0435\u0441\u0442\u043E\xBB.", "treant", 8, 1300, 190, { h_feather: 1 });
@@ -65852,49 +66745,49 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       gq("s18", "brun", 21, "\u041A\u043B\u044B\u043A\u0438 \u0432 \u0443\u043F\u043B\u0430\u0442\u0443", "\xAB\u0421\u0435\u0440\u0435\u0431\u0440\u043E\u043C \u0437\u0430 \u043A\u043B\u044B\u043A. \u041F\u043E \u0432\u0435\u0441\u0443. \u0411\u0435\u0437 \u0442\u043E\u0440\u0433\u0430\xBB.", "m_wfang", 10, 3600, 1100, {});
       kq("s19", "bard", 22, "\u041F\u0443\u0441\u0442\u044B\u0435 \u0434\u043E\u0441\u043F\u0435\u0445\u0438", "\xAB\u041F\u043E\u0434\u043D\u0438\u043C\u0438 \u0437\u0430\u0431\u0440\u0430\u043B\u043E. \u041F\u0443\u0441\u0442\u043E? \u0412\u043E\u0442 \u0438 \u043C\u043D\u0435 \u043D\u0435 \u043F\u043E \u0441\u0435\u0431\u0435\xBB.", "knight", 8, 4600, 860, { c_star: 1 });
       kq("s20", "brun", 25, "\u0420\u043E\u0433\u0430\u0442\u044B\u0435 \u0433\u043E\u0441\u0442\u0438", "\xAB\u0411\u0435\u0441\u044B. \u0417\u043D\u0430\u0447\u0438\u0442, \u0434\u0432\u0435\u0440\u044C \u0433\u0434\u0435-\u0442\u043E \u043F\u0440\u0438\u043E\u0442\u043A\u0440\u044B\u0442\u0430\xBB.", "imp", 14, 6400, 1200, { g_claw: 1 });
-      Q4("s21", "guild", 12, "\u0411\u0430\u0448\u043D\u044F \u0421\u0443\u0434\u044C\u0431\u044B", "\xAB\u041F\u044F\u0442\u044C \u044D\u0442\u0430\u0436\u0435\u0439 \u2014 \u0438 \u044F \u043A\u0443\u043F\u043B\u044E \u0442\u0435\u0431\u0435 \u0432\u044B\u043F\u0438\u0442\u044C. \u0414\u0435\u0441\u044F\u0442\u044C \u2014 \u0438 \u0442\u044B \u043C\u043D\u0435\xBB.", [["do", "floor", 5]], [2e3, 400, { p_hp2: 5 }]);
-      Q4("s22", "guild", 14, "\u0421\u0442\u0443\u043F\u0438\u0442\u044C \u043D\u0430 \u0410\u0440\u0435\u043D\u0443", "\xAB\u0412\u044B\u0439\u0434\u0438 \u043F\u0440\u043E\u0442\u0438\u0432 \u0434\u0443\u044D\u0442\u043E\u0432. \u0422\u043E\u043B\u043F\u0430 \u043B\u044E\u0431\u0438\u0442 \u043D\u043E\u0432\u0438\u0447\u043A\u043E\u0432. \u0415\u0441\u0442\u044C\xBB.", [["inst", "arena"]], [2600, 600, { w_champ: 1 }]);
-      Q4("s23", "guild", 19, "\u0412\u0441\u0442\u0440\u0435\u0447\u0430 \u0441 \u0441\u043E\u0431\u043E\u0439", "\xAB\u0411\u043E\u0433\u0438\u043D\u044F \u043F\u0440\u0438\u0433\u043B\u0430\u0448\u0430\u0435\u0442 \u043D\u0435 \u0432\u0441\u0435\u0445. \u0422\u0435\u0431\u044F \u2014 \u043F\u043E\u0447\u0435\u043C\u0443-\u0442\u043E \u0434\u0430\xBB.", [["inst", "trial"]], [4200, 900, { m_fate: 1 }]);
-      Q4("s24", "alch", 11, "\u0421\u0430\u0434 \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u0441\u0435\u0431\u044F", "\xAB\u0421\u0430\u0434 \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u0446\u0432\u0435\u0442\u0451\u0442 \u0437\u0443\u0431\u0430\u043C\u0438. \u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u044B \u0436\u0438\u0432\u044B\u0435 \u0441\u0435\u043C\u0435\u043D\u0430. \u0418 \u0436\u0438\u0432\u043E\u0439 \u0442\u044B\xBB.", [["inst", "garden"]], [1800, 340, { p_mp1: 6, b_robe: 1 }]);
-      Q4("s25", "smith", 4, "\u041F\u0435\u0440\u0432\u0430\u044F \u0437\u0430\u043A\u0430\u043B\u043A\u0430", "\xAB\u041A\u043B\u0438\u043D\u043E\u043A \u043A\u0430\u043A \u0447\u0435\u043B\u043E\u0432\u0435\u043A: \u043F\u043E\u043A\u0430 \u043D\u0435 \u0431\u0438\u043B\u0438 \u2014 \u043D\u0435 \u043F\u043E\u0439\u043C\u0451\u0448\u044C, \u0447\u0435\u0433\u043E \u0441\u0442\u043E\u0438\u0442. \u041D\u0435\u0441\u0438, \u0437\u0430\u043A\u0430\u043B\u0438\u043C\xBB.", [["do", "up", 1]], [300, 40, { o_copper: 6 }]);
-      Q4("s26", "smith", 12, "\u0414\u043E \u043F\u044F\u0442\u0451\u0440\u043A\u0438", "\xAB\u041F\u044F\u0442\u0430\u044F \u0437\u0430\u043A\u0430\u043B\u043A\u0430 \u043E\u0442\u043B\u0438\u0447\u0430\u0435\u0442 \u0436\u0435\u043B\u0435\u0437\u043E \u043E\u0442 \u043E\u0440\u0443\u0436\u0438\u044F\xBB.", [["do", "up5", 1]], [1500, 300, { o_silver: 4 }]);
-      Q4("s27", "alch", 2, "\u0421\u043E\u0431\u0435\u0440\u0438 \u0438 \u0441\u0432\u0430\u0440\u0438", "\xAB\u0422\u0440\u0430\u0432\u0430 \u0441\u0430\u043C\u0430 \u0432 \u043A\u043E\u0442\u0451\u043B \u043D\u0435 \u043F\u0440\u044B\u0433\u043D\u0435\u0442. \u0421\u0432\u0430\u0440\u0438 \u0445\u043E\u0442\u044C \u0447\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C\xBB.", [["do", "craft", 2]], [260, 30, { p_hp1: 4 }]);
+      Q5("s21", "guild", 12, "\u0411\u0430\u0448\u043D\u044F \u0421\u0443\u0434\u044C\u0431\u044B", "\xAB\u041F\u044F\u0442\u044C \u044D\u0442\u0430\u0436\u0435\u0439 \u2014 \u0438 \u044F \u043A\u0443\u043F\u043B\u044E \u0442\u0435\u0431\u0435 \u0432\u044B\u043F\u0438\u0442\u044C. \u0414\u0435\u0441\u044F\u0442\u044C \u2014 \u0438 \u0442\u044B \u043C\u043D\u0435\xBB.", [["do", "floor", 5]], [2e3, 400, { p_hp2: 5 }]);
+      Q5("s22", "guild", 14, "\u0421\u0442\u0443\u043F\u0438\u0442\u044C \u043D\u0430 \u0410\u0440\u0435\u043D\u0443", "\xAB\u0412\u044B\u0439\u0434\u0438 \u043F\u0440\u043E\u0442\u0438\u0432 \u0434\u0443\u044D\u0442\u043E\u0432. \u0422\u043E\u043B\u043F\u0430 \u043B\u044E\u0431\u0438\u0442 \u043D\u043E\u0432\u0438\u0447\u043A\u043E\u0432. \u0415\u0441\u0442\u044C\xBB.", [["inst", "arena"]], [2600, 600, { w_champ: 1 }]);
+      Q5("s23", "guild", 19, "\u0412\u0441\u0442\u0440\u0435\u0447\u0430 \u0441 \u0441\u043E\u0431\u043E\u0439", "\xAB\u0411\u043E\u0433\u0438\u043D\u044F \u043F\u0440\u0438\u0433\u043B\u0430\u0448\u0430\u0435\u0442 \u043D\u0435 \u0432\u0441\u0435\u0445. \u0422\u0435\u0431\u044F \u2014 \u043F\u043E\u0447\u0435\u043C\u0443-\u0442\u043E \u0434\u0430\xBB.", [["inst", "trial"]], [4200, 900, { m_fate: 1 }]);
+      Q5("s24", "alch", 11, "\u0421\u0430\u0434 \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u0441\u0435\u0431\u044F", "\xAB\u0421\u0430\u0434 \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u0446\u0432\u0435\u0442\u0451\u0442 \u0437\u0443\u0431\u0430\u043C\u0438. \u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u044B \u0436\u0438\u0432\u044B\u0435 \u0441\u0435\u043C\u0435\u043D\u0430. \u0418 \u0436\u0438\u0432\u043E\u0439 \u0442\u044B\xBB.", [["inst", "garden"]], [1800, 340, { p_mp1: 6, b_robe: 1 }]);
+      Q5("s25", "smith", 4, "\u041F\u0435\u0440\u0432\u0430\u044F \u0437\u0430\u043A\u0430\u043B\u043A\u0430", "\xAB\u041A\u043B\u0438\u043D\u043E\u043A \u043A\u0430\u043A \u0447\u0435\u043B\u043E\u0432\u0435\u043A: \u043F\u043E\u043A\u0430 \u043D\u0435 \u0431\u0438\u043B\u0438 \u2014 \u043D\u0435 \u043F\u043E\u0439\u043C\u0451\u0448\u044C, \u0447\u0435\u0433\u043E \u0441\u0442\u043E\u0438\u0442. \u041D\u0435\u0441\u0438, \u0437\u0430\u043A\u0430\u043B\u0438\u043C\xBB.", [["do", "up", 1]], [300, 40, { o_copper: 6 }]);
+      Q5("s26", "smith", 12, "\u0414\u043E \u043F\u044F\u0442\u0451\u0440\u043A\u0438", "\xAB\u041F\u044F\u0442\u0430\u044F \u0437\u0430\u043A\u0430\u043B\u043A\u0430 \u043E\u0442\u043B\u0438\u0447\u0430\u0435\u0442 \u0436\u0435\u043B\u0435\u0437\u043E \u043E\u0442 \u043E\u0440\u0443\u0436\u0438\u044F\xBB.", [["do", "up5", 1]], [1500, 300, { o_silver: 4 }]);
+      Q5("s27", "alch", 2, "\u0421\u043E\u0431\u0435\u0440\u0438 \u0438 \u0441\u0432\u0430\u0440\u0438", "\xAB\u0422\u0440\u0430\u0432\u0430 \u0441\u0430\u043C\u0430 \u0432 \u043A\u043E\u0442\u0451\u043B \u043D\u0435 \u043F\u0440\u044B\u0433\u043D\u0435\u0442. \u0421\u0432\u0430\u0440\u0438 \u0445\u043E\u0442\u044C \u0447\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C\xBB.", [["do", "craft", 2]], [260, 30, { p_hp1: 4 }]);
       gq("s28", "smith", 9, "\u0416\u0435\u043B\u0435\u0437\u043D\u044B\u0439 \u0433\u043E\u043B\u043E\u0434", "\xAB\u0413\u043E\u0440\u043D \u043F\u0440\u043E\u0441\u0442\u0430\u0438\u0432\u0430\u0435\u0442. \u0414\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043A\u0443\u0441\u043A\u043E\u0432 \u0436\u0435\u043B\u0435\u0437\u0430\xBB.", "o_iron", 12, 1e3, 200, { f_iron: 1 });
-      Q4("s29", "guild", 3, "\u041D\u0435 \u0432 \u043E\u0434\u0438\u043D\u043E\u0447\u043A\u0443", "\xAB\u0421\u043E\u0431\u0435\u0440\u0438 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 \u0438 \u0441\u0445\u043E\u0434\u0438\u0442\u0435 \u0445\u043E\u0442\u044C \u043D\u0430 \u043A\u0440\u043E\u043B\u0438\u043A\u043E\u0432. \u0412\u043C\u0435\u0441\u0442\u0435 \u0441\u0442\u0440\u0430\u0448\u043D\u0435\u0435. \u0414\u043B\u044F \u043A\u0440\u043E\u043B\u0438\u043A\u043E\u0432\xBB.", [["do", "pkill", 20]], [420, 60, { p_hp1: 5 }]);
-      Q4("s30", "guild", 6, "\u0420\u0443\u043A\u0430 \u0434\u0440\u0443\u0433\u0430", "\xAB\u0414\u043E\u0431\u0430\u0432\u044C \u043A\u043E\u0433\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u0432 \u0434\u0440\u0443\u0437\u044C\u044F. \u042F \u0432\u043E\u0442 \u0442\u0430\u043A \u0436\u0435\u043D\u0438\u043B\u0441\u044F\xBB.", [["do", "friend", 1]], [300, 50, { x_flow: 1 }]);
-      Q4("s31", "clan", 8, "\u041F\u043E\u0434 \u043E\u0434\u043D\u0438\u043C \u0437\u043D\u0430\u043C\u0435\u043D\u0435\u043C", "\xAB\u041A\u043B\u0430\u043D \u2014 \u044D\u0442\u043E \u043D\u0435 \u0446\u0432\u0435\u0442 \u043F\u043B\u0430\u0449\u0430. \u042D\u0442\u043E \u043A\u0442\u043E \u043F\u0440\u0438\u0434\u0451\u0442, \u0435\u0441\u043B\u0438 \u043F\u043E\u0437\u0432\u0430\u0442\u044C. \u0412\u0441\u0442\u0443\u043F\u0438 \u0438\u043B\u0438 \u0441\u043E\u0437\u0434\u0430\u0439 \u0441\u0432\u043E\u0439\xBB.", [["do", "clan", 1]], [900, 150, { p_str: 2 }]);
-      Q4("s32", "auc", 7, "\u041F\u0435\u0440\u0432\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430", "\xAB\u0412\u044B\u0441\u0442\u0430\u0432\u044C \u0447\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u043D\u0430 \u0442\u043E\u0440\u0433\u0438. \u0425\u043E\u0442\u044C \u0441\u0442\u0430\u0440\u044B\u0439 \u0441\u0430\u043F\u043E\u0433. \u041E\u0441\u043E\u0431\u0435\u043D\u043D\u043E \u0441\u0442\u0430\u0440\u044B\u0439 \u0441\u0430\u043F\u043E\u0433\xBB.", [["do", "lot", 1]], [600, 80, {}]);
-      Q4("s33", "train", 5, "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043A\u0443\u043B\u0430\u043A\u043E\u0432", "\xAB\u041F\u043E\u0431\u0435\u0434\u0438 \u043A\u043E\u0433\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u0432 \u0434\u0443\u044D\u043B\u0438. \u0412\u0435\u0436\u043B\u0438\u0432\u043E\xBB.", [["do", "duel", 1]], [600, 90, { h_band: 1 }]);
-      Q4("s34", "jewel", 16, "\u041F\u0435\u043F\u0435\u043B \u0434\u043B\u044F \u043E\u043F\u0440\u0430\u0432\u044B", "\xAB\u0414\u0443\u0445-\u043F\u0435\u043F\u0435\u043B \u0434\u0430\u0451\u0442 \u0441\u0435\u0440\u0435\u0431\u0440\u0443 \u0433\u043B\u0443\u0431\u0438\u043D\u0443. \u0428\u0435\u0441\u0442\u044C \u0449\u0435\u043F\u043E\u0442\u043E\u043A\xBB.", [["get", "m_ash", 6]], [2200, 380, { r_fate: 1 }]);
-      Q4("s35", "brun", 18, "\u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A", "\xAB\u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0432\u0438\u0434\u0435\u043B\u0438 \u0435\u0433\u043E \u043D\u0430 \u0442\u0440\u0430\u043A\u0442\u0435. \u041E\u0434\u0438\u043D \u043D\u0435 \u0445\u043E\u0434\u0438. \u0414\u0430 \u0438 \u0432\u0434\u0435\u0441\u044F\u0442\u0435\u0440\u043E\u043C \u043F\u043E\u0434\u0443\u043C\u0430\u0439\xBB.", [["kill", "b_padal", 1]], [6e3, 1500, { p_xp: 2 }]);
-      Q4("s36", "bard", 28, "\u0414\u0432\u0430 \u043B\u0438\u0446\u0430", "\xAB\u041E\u0434\u043D\u043E \u043B\u0438\u0446\u043E \u0432\u0440\u0451\u0442, \u0434\u0440\u0443\u0433\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442. \u041F\u043E\u0441\u043C\u043E\u0442\u0440\u0438 \u0432 \u043E\u0431\u0430\xBB.", [["kill", "b_two", 1]], [14e3, 4e3, { m_fate: 3 }]);
-      Q4("s37", "fancy", 10, "\u0425\u043E\u0434\u044F\u0447\u0438\u0439 \u0441\u0443\u043D\u0434\u0443\u043A", "\xAB\u0415\u0441\u043B\u0438 \u0441\u0443\u043D\u0434\u0443\u043A \u0442\u0435\u0431\u0435 \u043F\u043E\u0434\u043C\u0438\u0433\u043D\u0443\u043B \u2014 \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0439. \u0411\u0435\u0439\xBB.", [["kill", "mimic", 2]], [1600, 400, { x_patch: 1 }]);
-      Q4("s38", "mage", 13, "\u0427\u0443\u0436\u0438\u0435 \u0441\u043D\u044B", "\xAB\u042F \u0441\u043B\u044B\u0448\u0443 \u0431\u0430\u0448\u043D\u044E \u0432\u043E \u0441\u043D\u0435. \u041F\u043E\u0434\u043D\u0438\u043C\u0438\u0441\u044C \u043D\u0430 \u0432\u043E\u0441\u044C\u043C\u043E\u0439 \u044D\u0442\u0430\u0436 \u0438 \u0441\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u0442\u0430\u043C \u043F\u0443\u0441\u0442\u043E\xBB.", [["do", "floor", 8]], [2600, 500, { g_mage: 1 }]);
-      Q4("s39", "armor", 17, "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0435 \u0436\u0435\u043B\u0435\u0437\u043E", "\xAB\u0421\u0433\u0443\u0441\u0442\u043E\u043A \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u044F. \u0427\u0435\u0442\u044B\u0440\u0435. \u041D\u0430\u0434\u0435\u043D\u0443 \u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438 \u0438 \u043D\u0435 \u0431\u0443\u0434\u0443 \u0434\u044B\u0448\u0430\u0442\u044C\xBB.", [["get", "m_curse", 4]], [2900, 700, { b_steel: 1 }]);
-      Q4("s40", "food", 1, "\u041F\u0440\u043E\u0431\u0435\u0436\u043A\u0430 \u043F\u0435\u0440\u0435\u0434 \u0437\u0430\u0432\u0442\u0440\u0430\u043A\u043E\u043C", "\xAB\u0410\u043F\u043F\u0435\u0442\u0438\u0442 \u043B\u0435\u0436\u0438\u0442 \u0432\u043E\u043D \u0442\u0430\u043C, \u0443 \u0440\u0430\u0437\u0432\u0438\u043B\u043A\u0438. \u0421\u0431\u0435\u0433\u0430\u0439 \u0437\u0430 \u043D\u0438\u043C\xBB.", [["go", "arkanum", -40, -138, 8]], [160, 18, { food_carrot: 2 }]);
-      Q4("c1", "guild", 9, "\u041F\u0438\u0441\u044C\u043C\u043E \u043A \u043C\u043E\u0440\u044E", "\xAB\u041D\u0430 \u043F\u043E\u0431\u0435\u0440\u0435\u0436\u044C\u0435 \u0436\u0434\u0443\u0442 \u043D\u0430\u0448\u0435\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430. \u0414\u043E\u0440\u043E\u0433\u0430 \u0437\u0430 \u0421\u0442\u0430\u0440\u043E\u0439 \u0440\u043E\u0449\u0435\u0439, \u0441\u043F\u0440\u043E\u0441\u0438 \u0410\u0433\u043D\u0443. \u0421\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u043E\u0442 \u0421\u0442\u0435\u0444\u0430\u043D\u0430. \u041D\u0435\u0442, \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\xBB.", [["talk", "agna"]], [900, 120, { p_hp2: 2 }]);
+      Q5("s29", "guild", 3, "\u041D\u0435 \u0432 \u043E\u0434\u0438\u043D\u043E\u0447\u043A\u0443", "\xAB\u0421\u043E\u0431\u0435\u0440\u0438 \u043A\u043E\u043C\u0430\u043D\u0434\u0443 \u0438 \u0441\u0445\u043E\u0434\u0438\u0442\u0435 \u0445\u043E\u0442\u044C \u043D\u0430 \u043A\u0440\u043E\u043B\u0438\u043A\u043E\u0432. \u0412\u043C\u0435\u0441\u0442\u0435 \u0441\u0442\u0440\u0430\u0448\u043D\u0435\u0435. \u0414\u043B\u044F \u043A\u0440\u043E\u043B\u0438\u043A\u043E\u0432\xBB.", [["do", "pkill", 20]], [420, 60, { p_hp1: 5 }]);
+      Q5("s30", "guild", 6, "\u0420\u0443\u043A\u0430 \u0434\u0440\u0443\u0433\u0430", "\xAB\u0414\u043E\u0431\u0430\u0432\u044C \u043A\u043E\u0433\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u0432 \u0434\u0440\u0443\u0437\u044C\u044F. \u042F \u0432\u043E\u0442 \u0442\u0430\u043A \u0436\u0435\u043D\u0438\u043B\u0441\u044F\xBB.", [["do", "friend", 1]], [300, 50, { x_flow: 1 }]);
+      Q5("s31", "clan", 8, "\u041F\u043E\u0434 \u043E\u0434\u043D\u0438\u043C \u0437\u043D\u0430\u043C\u0435\u043D\u0435\u043C", "\xAB\u041A\u043B\u0430\u043D \u2014 \u044D\u0442\u043E \u043D\u0435 \u0446\u0432\u0435\u0442 \u043F\u043B\u0430\u0449\u0430. \u042D\u0442\u043E \u043A\u0442\u043E \u043F\u0440\u0438\u0434\u0451\u0442, \u0435\u0441\u043B\u0438 \u043F\u043E\u0437\u0432\u0430\u0442\u044C. \u0412\u0441\u0442\u0443\u043F\u0438 \u0438\u043B\u0438 \u0441\u043E\u0437\u0434\u0430\u0439 \u0441\u0432\u043E\u0439\xBB.", [["do", "clan", 1]], [900, 150, { p_str: 2 }]);
+      Q5("s32", "auc", 7, "\u041F\u0435\u0440\u0432\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430", "\xAB\u0412\u044B\u0441\u0442\u0430\u0432\u044C \u0447\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u043D\u0430 \u0442\u043E\u0440\u0433\u0438. \u0425\u043E\u0442\u044C \u0441\u0442\u0430\u0440\u044B\u0439 \u0441\u0430\u043F\u043E\u0433. \u041E\u0441\u043E\u0431\u0435\u043D\u043D\u043E \u0441\u0442\u0430\u0440\u044B\u0439 \u0441\u0430\u043F\u043E\u0433\xBB.", [["do", "lot", 1]], [600, 80, {}]);
+      Q5("s33", "train", 5, "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043A\u0443\u043B\u0430\u043A\u043E\u0432", "\xAB\u041F\u043E\u0431\u0435\u0434\u0438 \u043A\u043E\u0433\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u0432 \u0434\u0443\u044D\u043B\u0438. \u0412\u0435\u0436\u043B\u0438\u0432\u043E\xBB.", [["do", "duel", 1]], [600, 90, { h_band: 1 }]);
+      Q5("s34", "jewel", 16, "\u041F\u0435\u043F\u0435\u043B \u0434\u043B\u044F \u043E\u043F\u0440\u0430\u0432\u044B", "\xAB\u0414\u0443\u0445-\u043F\u0435\u043F\u0435\u043B \u0434\u0430\u0451\u0442 \u0441\u0435\u0440\u0435\u0431\u0440\u0443 \u0433\u043B\u0443\u0431\u0438\u043D\u0443. \u0428\u0435\u0441\u0442\u044C \u0449\u0435\u043F\u043E\u0442\u043E\u043A\xBB.", [["get", "m_ash", 6]], [2200, 380, { r_fate: 1 }]);
+      Q5("s35", "brun", 18, "\u041F\u0430\u0434\u0430\u043B\u044C\u0449\u0438\u043A", "\xAB\u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0432\u0438\u0434\u0435\u043B\u0438 \u0435\u0433\u043E \u043D\u0430 \u0442\u0440\u0430\u043A\u0442\u0435. \u041E\u0434\u0438\u043D \u043D\u0435 \u0445\u043E\u0434\u0438. \u0414\u0430 \u0438 \u0432\u0434\u0435\u0441\u044F\u0442\u0435\u0440\u043E\u043C \u043F\u043E\u0434\u0443\u043C\u0430\u0439\xBB.", [["kill", "b_padal", 1]], [6e3, 1500, { p_xp: 2 }]);
+      Q5("s36", "bard", 28, "\u0414\u0432\u0430 \u043B\u0438\u0446\u0430", "\xAB\u041E\u0434\u043D\u043E \u043B\u0438\u0446\u043E \u0432\u0440\u0451\u0442, \u0434\u0440\u0443\u0433\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442. \u041F\u043E\u0441\u043C\u043E\u0442\u0440\u0438 \u0432 \u043E\u0431\u0430\xBB.", [["kill", "b_two", 1]], [14e3, 4e3, { m_fate: 3 }]);
+      Q5("s37", "fancy", 10, "\u0425\u043E\u0434\u044F\u0447\u0438\u0439 \u0441\u0443\u043D\u0434\u0443\u043A", "\xAB\u0415\u0441\u043B\u0438 \u0441\u0443\u043D\u0434\u0443\u043A \u0442\u0435\u0431\u0435 \u043F\u043E\u0434\u043C\u0438\u0433\u043D\u0443\u043B \u2014 \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0439. \u0411\u0435\u0439\xBB.", [["kill", "mimic", 2]], [1600, 400, { x_patch: 1 }]);
+      Q5("s38", "mage", 13, "\u0427\u0443\u0436\u0438\u0435 \u0441\u043D\u044B", "\xAB\u042F \u0441\u043B\u044B\u0448\u0443 \u0431\u0430\u0448\u043D\u044E \u0432\u043E \u0441\u043D\u0435. \u041F\u043E\u0434\u043D\u0438\u043C\u0438\u0441\u044C \u043D\u0430 \u0432\u043E\u0441\u044C\u043C\u043E\u0439 \u044D\u0442\u0430\u0436 \u0438 \u0441\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u0442\u0430\u043C \u043F\u0443\u0441\u0442\u043E\xBB.", [["do", "floor", 8]], [2600, 500, { g_mage: 1 }]);
+      Q5("s39", "armor", 17, "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0435 \u0436\u0435\u043B\u0435\u0437\u043E", "\xAB\u0421\u0433\u0443\u0441\u0442\u043E\u043A \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u044F. \u0427\u0435\u0442\u044B\u0440\u0435. \u041D\u0430\u0434\u0435\u043D\u0443 \u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438 \u0438 \u043D\u0435 \u0431\u0443\u0434\u0443 \u0434\u044B\u0448\u0430\u0442\u044C\xBB.", [["get", "m_curse", 4]], [2900, 700, { b_steel: 1 }]);
+      Q5("s40", "food", 1, "\u041F\u0440\u043E\u0431\u0435\u0436\u043A\u0430 \u043F\u0435\u0440\u0435\u0434 \u0437\u0430\u0432\u0442\u0440\u0430\u043A\u043E\u043C", "\xAB\u0410\u043F\u043F\u0435\u0442\u0438\u0442 \u043B\u0435\u0436\u0438\u0442 \u0432\u043E\u043D \u0442\u0430\u043C, \u0443 \u0440\u0430\u0437\u0432\u0438\u043B\u043A\u0438. \u0421\u0431\u0435\u0433\u0430\u0439 \u0437\u0430 \u043D\u0438\u043C\xBB.", [["go", "arkanum", -40, -138, 8]], [160, 18, { food_carrot: 2 }]);
+      Q5("c1", "guild", 9, "\u041F\u0438\u0441\u044C\u043C\u043E \u043A \u043C\u043E\u0440\u044E", "\xAB\u041D\u0430 \u043F\u043E\u0431\u0435\u0440\u0435\u0436\u044C\u0435 \u0436\u0434\u0443\u0442 \u043D\u0430\u0448\u0435\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430. \u0414\u043E\u0440\u043E\u0433\u0430 \u0437\u0430 \u0421\u0442\u0430\u0440\u043E\u0439 \u0440\u043E\u0449\u0435\u0439, \u0441\u043F\u0440\u043E\u0441\u0438 \u0410\u0433\u043D\u0443. \u0421\u043A\u0430\u0436\u0438, \u0447\u0442\u043E \u043E\u0442 \u0421\u0442\u0435\u0444\u0430\u043D\u0430. \u041D\u0435\u0442, \u043B\u0443\u0447\u0448\u0435 \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\xBB.", [["talk", "agna"]], [900, 120, { p_hp2: 2 }]);
       kq("c2", "agna", 10, "\u0411\u043E\u043A\u043E\u043C, \u0431\u043E\u043A\u043E\u043C", "\xAB\u0421\u0435\u0442\u0438 \u0440\u0435\u0436\u0443\u0442. \u0414\u0443\u043C\u0430\u043B\u0430, \u0441\u043E\u0441\u0435\u0434\u0438. \u041E\u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C, \u043A\u0440\u0430\u0431\u044B. \u041F\u0435\u0440\u0435\u0434 \u0441\u043E\u0441\u0435\u0434\u044F\u043C\u0438 \u0443\u0436\u0435 \u0438\u0437\u0432\u0438\u043D\u0438\u043B\u0430\u0441\u044C\xBB.", "crab", 12, 1500, 220, { r_pearl: 1 });
       gq("c3", "agna", 10, "\u0427\u0442\u043E \u0448\u0435\u043F\u0447\u0435\u0442 \u0440\u0430\u043A\u0443\u0448\u043A\u0430", "\xAB\u0421\u043E\u0431\u0435\u0440\u0438 \u0432\u0438\u0442\u044B\u0445, \u0448\u0442\u0443\u043A \u0434\u0435\u0441\u044F\u0442\u044C. \u0421\u0435\u0441\u0442\u0440\u0430 \u0431\u0443\u0441\u044B \u043F\u0440\u043E\u0441\u0438\u0442, \u0430 \u043C\u043D\u0435 \u043E\u0442 \u043F\u0440\u0438\u0441\u0442\u0430\u043D\u0438 \u043D\u0435 \u043E\u0442\u043E\u0439\u0442\u0438\xBB.", "m_shell", 10, 1200, 180, { p_hp2: 3 });
       kq("c4", "agna", 12, "\u041D\u0435 \u0442\u0440\u043E\u0433\u0430\u0439, \u0436\u0436\u0451\u0442\u0441\u044F", "\xAB\u041A\u0440\u0430\u0441\u0438\u0432\u044B\u0435, \u0434\u0430. \u0411\u0440\u0430\u0442 \u0442\u043E\u0436\u0435 \u0442\u0430\u043A \u0441\u043A\u0430\u0437\u0430\u043B. \u041C\u0435\u0441\u044F\u0446 \u043B\u043E\u0436\u043A\u0443 \u043B\u0435\u0432\u043E\u0439 \u0434\u0435\u0440\u0436\u0430\u043B\xBB.", "jelly", 12, 1900, 300, { p_def: 2 });
       kq("c5", "agna", 14, "\u0427\u0443\u0436\u043E\u0439 \u0444\u043B\u0430\u0433", "\xAB\u0412\u0441\u0442\u0430\u043B\u0438 \u0432 \u0431\u0443\u0445\u0442\u0435, \u0436\u0433\u0443\u0442 \u043A\u043E\u0441\u0442\u0440\u044B, \u0441\u043C\u0435\u044E\u0442\u0441\u044F. \u0421\u043C\u0435\u044F\u0442\u044C\u0441\u044F \u0443 \u043D\u0430\u0441 \u0438 \u0441\u0432\u043E\u0438\u043C \u0435\u0441\u0442\u044C \u043A\u043E\u043C\u0443\xBB.", "pirate", 14, 2500, 420, { h_tri: 1 });
-      Q4("c6", "agna", 15, "\u041A\u0442\u043E \u043A\u043E\u043F\u0430\u0435\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C", "\xAB\u0417\u0430 \u0441\u0442\u0430\u0440\u044B\u043C\u0438 \u043A\u043E\u0440\u0430\u0431\u043B\u044F\u043C\u0438 \u0435\u0441\u0442\u044C \u0448\u0442\u043E\u043B\u044C\u043D\u044F. \u041D\u0430\u0448\u0438 \u0435\u0451 \u0431\u0440\u043E\u0441\u0438\u043B\u0438, \u0430 \u043A\u0438\u0440\u043A\u0438 \u0441\u0442\u0443\u0447\u0430\u0442. \u0413\u043D\u043E\u043B\u043B\u044B. \u0421\u0445\u043E\u0434\u0438\u0448\u044C?\xBB", [["kill", "pirateB", 1], ["inst", "wreck"]], [3600, 700, { b_sea: 1 }], { after: "c5" });
-      Q4("c7", "agna", 17, "\u0421\u0442\u0430\u0440\u044B\u0439 \u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439", "\xAB\u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A. \u0414\u0435\u0434 \u043F\u0440\u043E \u043D\u0435\u0433\u043E \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u043B. \u0414\u0435\u0434 \u0432\u0440\u0430\u043B \u043F\u0440\u043E \u0432\u0441\u0451, \u043A\u0440\u043E\u043C\u0435 \u044D\u0442\u043E\u0433\u043E\xBB.", [["kill", "b_crab", 1]], [5200, 1200, { p_xp: 2 }]);
-      Q4("f1", "guild", 19, "\u0422\u0443\u0434\u0430, \u0433\u0434\u0435 \u0441\u043D\u0435\u0433", "\xAB\u0417\u0430 \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u043C \u043B\u0435\u0441\u043E\u043C \u0442\u0440\u043E\u043F\u0430 \u0432\u0432\u0435\u0440\u0445. \u041F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u0438 \u043F\u0440\u043E\u0441\u044F\u0442 \u043F\u043E\u043C\u043E\u0449\u0438, \u0430 \u043E\u043D\u0438 \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u043F\u0440\u043E\u0441\u044F\u0442. \u0421\u043F\u0440\u043E\u0441\u0438 \u042E\u0440\u0433\u0443. \u0418 \u0448\u0430\u0440\u0444 \u0432\u043E\u0437\u044C\u043C\u0438\xBB.", [["talk", "yurga"]], [2600, 400, { p_hp3: 1 }]);
+      Q5("c6", "agna", 15, "\u041A\u0442\u043E \u043A\u043E\u043F\u0430\u0435\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C", "\xAB\u0417\u0430 \u0441\u0442\u0430\u0440\u044B\u043C\u0438 \u043A\u043E\u0440\u0430\u0431\u043B\u044F\u043C\u0438 \u0435\u0441\u0442\u044C \u0448\u0442\u043E\u043B\u044C\u043D\u044F. \u041D\u0430\u0448\u0438 \u0435\u0451 \u0431\u0440\u043E\u0441\u0438\u043B\u0438, \u0430 \u043A\u0438\u0440\u043A\u0438 \u0441\u0442\u0443\u0447\u0430\u0442. \u0413\u043D\u043E\u043B\u043B\u044B. \u0421\u0445\u043E\u0434\u0438\u0448\u044C?\xBB", [["kill", "pirateB", 1], ["inst", "wreck"]], [3600, 700, { b_sea: 1 }], { after: "c5" });
+      Q5("c7", "agna", 17, "\u0421\u0442\u0430\u0440\u044B\u0439 \u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439", "\xAB\u041F\u0430\u043D\u0446\u0438\u0440\u043D\u0438\u043A. \u0414\u0435\u0434 \u043F\u0440\u043E \u043D\u0435\u0433\u043E \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u043B. \u0414\u0435\u0434 \u0432\u0440\u0430\u043B \u043F\u0440\u043E \u0432\u0441\u0451, \u043A\u0440\u043E\u043C\u0435 \u044D\u0442\u043E\u0433\u043E\xBB.", [["kill", "b_crab", 1]], [5200, 1200, { p_xp: 2 }]);
+      Q5("f1", "guild", 19, "\u0422\u0443\u0434\u0430, \u0433\u0434\u0435 \u0441\u043D\u0435\u0433", "\xAB\u0417\u0430 \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044B\u043C \u043B\u0435\u0441\u043E\u043C \u0442\u0440\u043E\u043F\u0430 \u0432\u0432\u0435\u0440\u0445. \u041F\u043E\u0433\u043E\u043D\u0449\u0438\u043A\u0438 \u043F\u0440\u043E\u0441\u044F\u0442 \u043F\u043E\u043C\u043E\u0449\u0438, \u0430 \u043E\u043D\u0438 \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u043F\u0440\u043E\u0441\u044F\u0442. \u0421\u043F\u0440\u043E\u0441\u0438 \u042E\u0440\u0433\u0443. \u0418 \u0448\u0430\u0440\u0444 \u0432\u043E\u0437\u044C\u043C\u0438\xBB.", [["talk", "yurga"]], [2600, 400, { p_hp3: 1 }]);
       kq("f2", "yurga", 20, "\u0411\u0435\u043B\u043E\u0435 \u043D\u0430 \u0431\u0435\u043B\u043E\u043C", "\xAB\u0421\u0442\u0430\u044F \u0445\u043E\u0434\u0438\u0442 \u0437\u0430 \u0441\u0442\u0430\u0434\u043E\u043C. \u0412\u0438\u0434\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0433\u043B\u0430\u0437\u0430. \u041F\u043E \u0433\u043B\u0430\u0437\u0430\u043C \u0438 \u0431\u0435\u0439\xBB.", "iwolf", 14, 4200, 760, { g_furm: 1 });
       gq("f3", "yurga", 21, "\u0426\u0432\u0435\u0442\u043E\u043A, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0435 \u043C\u0451\u0440\u0437\u043D\u0435\u0442", "\xAB\u0421\u043D\u0435\u0436\u043D\u043E\u0446\u0432\u0435\u0442. \u0420\u0430\u0441\u0442\u0451\u0442 \u0443 \u043E\u0437\u0435\u0440\u0430 \u0438 \u043F\u043E\u0434 \u0433\u043B\u044B\u0431\u0430\u043C\u0438. \u0412\u043E\u0441\u0435\u043C\u044C, \u0438 \u0443 \u0434\u0435\u0442\u0435\u0439 \u0441\u043F\u0430\u0434\u0451\u0442 \u0436\u0430\u0440\xBB.", "h_ice", 8, 3800, 640, { p_hp3: 3 });
       kq("f4", "yurga", 22, "\u0414\u044B\u0445\u0430\u043D\u0438\u0435 \u0441\u0442\u0443\u0436\u0438", "\xAB\u041E\u043D\u0438 \u0431\u044B\u043B\u0438 \u043B\u044E\u0434\u044C\u043C\u0438, \u043F\u043E\u043A\u0430 \u043D\u0435 \u043B\u0435\u0433\u043B\u0438 \u043E\u0442\u0434\u043E\u0445\u043D\u0443\u0442\u044C \u0432 \u0441\u043D\u0435\u0433. \u0422\u0435\u043F\u0435\u0440\u044C \u0437\u043E\u0432\u0443\u0442 \u0434\u0440\u0443\u0433\u0438\u0445\xBB.", "fwisp", 12, 4600, 840, { p_mp1: 5 });
       kq("f5", "yurga", 24, "\u0411\u043E\u043B\u044C\u0448\u043E\u0439, \u0431\u0435\u043B\u044B\u0439, \u0437\u043B\u043E\u0439", "\xAB\u0419\u0435\u0442\u0438. \u041D\u0435 \u0434\u0440\u0430\u0437\u043D\u0438. \u0410, \u0442\u044B \u0437\u0430 \u044D\u0442\u0438\u043C \u0438 \u043F\u0440\u0438\u0448\u0451\u043B\xBB.", "yeti", 10, 5600, 1050, { f_ice: 1 });
-      Q4("f6", "yurga", 26, "\u0421\u0442\u0443\u043A \u043F\u043E\u0434\u043E \u043B\u044C\u0434\u043E\u043C", "\xAB\u0421\u0442\u0430\u0440\u0438\u043A\u0438 \u0433\u043E\u0432\u043E\u0440\u044F\u0442: \u0443 \u043B\u0435\u0434\u043D\u0438\u043A\u0430 \u0435\u0441\u0442\u044C \u0441\u0435\u0440\u0434\u0446\u0435. \u041F\u043E\u043A\u0430 \u0441\u0442\u0443\u0447\u0438\u0442 \u0440\u0435\u0434\u043A\u043E, \u0436\u0438\u0432\u0451\u043C. \u041E\u043D\u043E \u0447\u0430\u0441\u0442\u0438\u0442\xBB.", [["kill", "igolem", 8], ["inst", "ice"]], [9e3, 1900, { n_ice: 1 }], { after: "f5" });
-      Q4("f7", "yurga", 28, "\u0421\u0442\u0430\u0440\u0435\u0446", "\xAB\u041E\u043D \u0441\u0442\u0430\u0440\u0448\u0435 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430. \u041C\u044B \u0435\u043C\u0443 \u043A\u043B\u0430\u043D\u044F\u0435\u043C\u0441\u044F. \u0412 \u044D\u0442\u043E\u043C \u0433\u043E\u0434\u0443 \u043F\u043E\u043A\u043B\u043E\u043D\u0430 \u0435\u043C\u0443 \u043C\u0430\u043B\u043E\xBB.", [["kill", "b_yeti", 1]], [12e3, 2600, { b_furc: 1 }]);
-      Q4("d1", "guild", 27, "\u0413\u043E\u0440\u044F\u0447\u0438\u0439 \u043F\u0435\u0441\u043E\u043A", "\xAB\u041A\u0430\u0440\u0430\u0432\u0430\u043D \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u0422\u0438\u0445\u043E\u0433\u043E \u0414\u043E\u043B\u0430 \u0438 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u0412\u0442\u043E\u0440\u043E\u0439 \u0442\u043E\u0436\u0435. \u0422\u0440\u0435\u0442\u0438\u0439 \u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E \u0432 \u0442\u0432\u043E\u0451\u043C \u043B\u0438\u0446\u0435. \u0421\u043F\u0440\u043E\u0441\u0438 \u0421\u0430\u0444\u0438\u0440\u0430\xBB.", [["talk", "safir"]], [6e3, 900, { p_spd: 3 }]);
+      Q5("f6", "yurga", 26, "\u0421\u0442\u0443\u043A \u043F\u043E\u0434\u043E \u043B\u044C\u0434\u043E\u043C", "\xAB\u0421\u0442\u0430\u0440\u0438\u043A\u0438 \u0433\u043E\u0432\u043E\u0440\u044F\u0442: \u0443 \u043B\u0435\u0434\u043D\u0438\u043A\u0430 \u0435\u0441\u0442\u044C \u0441\u0435\u0440\u0434\u0446\u0435. \u041F\u043E\u043A\u0430 \u0441\u0442\u0443\u0447\u0438\u0442 \u0440\u0435\u0434\u043A\u043E, \u0436\u0438\u0432\u0451\u043C. \u041E\u043D\u043E \u0447\u0430\u0441\u0442\u0438\u0442\xBB.", [["kill", "igolem", 8], ["inst", "ice"]], [9e3, 1900, { n_ice: 1 }], { after: "f5" });
+      Q5("f7", "yurga", 28, "\u0421\u0442\u0430\u0440\u0435\u0446", "\xAB\u041E\u043D \u0441\u0442\u0430\u0440\u0448\u0435 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0430. \u041C\u044B \u0435\u043C\u0443 \u043A\u043B\u0430\u043D\u044F\u0435\u043C\u0441\u044F. \u0412 \u044D\u0442\u043E\u043C \u0433\u043E\u0434\u0443 \u043F\u043E\u043A\u043B\u043E\u043D\u0430 \u0435\u043C\u0443 \u043C\u0430\u043B\u043E\xBB.", [["kill", "b_yeti", 1]], [12e3, 2600, { b_furc: 1 }]);
+      Q5("d1", "guild", 27, "\u0413\u043E\u0440\u044F\u0447\u0438\u0439 \u043F\u0435\u0441\u043E\u043A", "\xAB\u041A\u0430\u0440\u0430\u0432\u0430\u043D \u0432\u044B\u0448\u0435\u043B \u0438\u0437 \u0422\u0438\u0445\u043E\u0433\u043E \u0414\u043E\u043B\u0430 \u0438 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u0412\u0442\u043E\u0440\u043E\u0439 \u0442\u043E\u0436\u0435. \u0422\u0440\u0435\u0442\u0438\u0439 \u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E \u0432 \u0442\u0432\u043E\u0451\u043C \u043B\u0438\u0446\u0435. \u0421\u043F\u0440\u043E\u0441\u0438 \u0421\u0430\u0444\u0438\u0440\u0430\xBB.", [["talk", "safir"]], [6e3, 900, { p_spd: 3 }]);
       kq("d2", "safir", 28, "\u0412\u043E\u0441\u0435\u043C\u044C \u043D\u043E\u0433, \u043E\u0434\u0438\u043D \u0445\u0432\u043E\u0441\u0442", "\xAB\u0413\u043E\u0441\u0442\u044C, \u0442\u0435\u043D\u044C, \u0432\u043E\u0434\u0430. \u0422\u0440\u0438 \u0432\u0435\u0449\u0438, \u043A\u043E\u0442\u043E\u0440\u044B\u043C\u0438 \u043C\u044B \u0434\u0435\u043B\u0438\u043C\u0441\u044F. \u0421\u043A\u043E\u0440\u043F\u0438\u043E\u043D\u0430\u043C\u0438 \u043D\u0435 \u0434\u0435\u043B\u0438\u043C\u0441\u044F, \u0437\u0430\u0431\u0438\u0440\u0430\u0439 \u0432\u0441\u0435\u0445\xBB.", "scorp", 14, 9500, 1700, { p_str: 3 });
       gq("d3", "safir", 28, "\u041B\u0438\u0441\u0442, \u0447\u0442\u043E \u0441\u043C\u043E\u0442\u0440\u0438\u0442 \u043D\u0430 \u0441\u043E\u043B\u043D\u0446\u0435", "\xAB\u0421\u043E\u043B\u043D\u0446\u0435\u043B\u0438\u0441\u0442 \u0441\u0443\u0448\u0430\u0442, \u043F\u043E\u043A\u0430 \u043E\u043D \u043D\u0435 \u043E\u0442\u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F. \u0421\u0435\u043C\u044C \u043B\u0438\u0441\u0442\u044C\u0435\u0432, \u0438 \u044F \u0437\u0430\u0431\u0443\u0434\u0443, \u0447\u0442\u043E \u0442\u044B \u0447\u0443\u0436\u043E\u0439\xBB.", "h_sun", 7, 8800, 1500, { p_xp: 1 });
       kq("d4", "safir", 30, "\u041A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u043B\u0430\u0442\u043A\u0438", "\xAB\u0420\u044B\u0436\u0438\u0439 \u0412\u0435\u0442\u0435\u0440. \u0420\u0430\u043D\u044C\u0448\u0435 \u043E\u043D\u0438 \u0432\u043E\u0437\u0438\u043B\u0438 \u0441\u043E\u043B\u044C. \u041F\u043E\u0442\u043E\u043C \u0440\u0435\u0448\u0438\u043B\u0438, \u0447\u0442\u043E \u043F\u0440\u043E\u0449\u0435 \u0432\u043E\u0437\u0438\u0442\u044C \u0447\u0443\u0436\u0443\u044E\xBB.", "nomad", 16, 11e3, 2100, { h_turb: 1 });
-      Q4("d5", "safir", 33, "\u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u0441 \u0412\u0435\u0442\u0440\u043E\u043C", "\xAB\u0423 \u043D\u0430\u043B\u0451\u0442\u0447\u0438\u043A\u043E\u0432 \u043E\u0434\u0438\u043D \u0433\u043E\u043B\u043E\u0441. \u0421\u0434\u0435\u043B\u0430\u0439 \u0442\u0430\u043A, \u0447\u0442\u043E\u0431\u044B \u043E\u043D \u0437\u0430\u043C\u043E\u043B\u0447\u0430\u043B\xBB.", [["kill", "nomadB", 2]], [13e3, 2700, { b_dune: 1 }], { after: "d4" });
+      Q5("d5", "safir", 33, "\u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u0441 \u0412\u0435\u0442\u0440\u043E\u043C", "\xAB\u0423 \u043D\u0430\u043B\u0451\u0442\u0447\u0438\u043A\u043E\u0432 \u043E\u0434\u0438\u043D \u0433\u043E\u043B\u043E\u0441. \u0421\u0434\u0435\u043B\u0430\u0439 \u0442\u0430\u043A, \u0447\u0442\u043E\u0431\u044B \u043E\u043D \u0437\u0430\u043C\u043E\u043B\u0447\u0430\u043B\xBB.", [["kill", "nomadB", 2]], [13e3, 2700, { b_dune: 1 }], { after: "d4" });
       kq("d6", "safir", 34, "\u0421\u0442\u043E\u0440\u043E\u0436\u0430 \u0431\u0435\u0437 \u0441\u043C\u0435\u043D\u044B", "\xAB\u0418\u0445 \u0437\u0430\u0432\u0435\u0440\u043D\u0443\u043B\u0438, \u0447\u0442\u043E\u0431\u044B \u043E\u043D\u0438 \u043F\u043E\u043C\u043D\u0438\u043B\u0438 \u043F\u0440\u0438\u043A\u0430\u0437. \u041F\u0440\u0438\u043A\u0430\u0437 \u0434\u0430\u0432\u043D\u043E \u043D\u0438\u043A\u043E\u043C\u0443 \u043D\u0435 \u043D\u0443\u0436\u0435\u043D. \u041E\u0442\u043F\u0443\u0441\u0442\u0438 \u0438\u0445\xBB.", "mummy", 18, 14500, 2900, { r_sun: 1 });
-      Q4("d7", "safir", 36, "\u0418\u043C\u044F, \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u043D\u0435\u0442", "\xAB\u041D\u0430 \u0432\u043E\u0440\u043E\u0442\u0430\u0445 \u0432\u044B\u0431\u0438\u043B\u0438 \u0438\u043C\u044F, \u0430 \u0437\u0430\u043C\u043E\u043A \u0441\u0434\u0435\u043B\u0430\u043B\u0438 \u0438\u0437 \u043A\u0430\u043C\u043D\u044F \u0432 \u0432\u0438\u0434\u0435 \u0441\u0435\u0440\u0434\u0446\u0430. \u0422\u0430\u043A\u043E\u0435 \u0441\u0435\u0440\u0434\u0446\u0435 \u0431\u044C\u0451\u0442\u0441\u044F \u0432 \u0447\u0435\u0440\u0432\u0435. \u0414\u043E\u0431\u0443\u0434\u044C \u0438 \u0432\u043E\u0439\u0434\u0438\xBB.", [["kill", "worm", 1], ["inst", "tomb"]], [22e3, 5200, { n_scar: 1, q_heart: 1 }], { after: "d6" });
-      Q4("d9", "safir", 38, "\u0413\u0443\u043B \u043F\u043E\u0434 \u043F\u0435\u0441\u043A\u043E\u043C", "\xAB\u041F\u0440\u0438\u043B\u043E\u0436\u0438 \u0443\u0445\u043E. \u0421\u043B\u044B\u0448\u0438\u0448\u044C? \u042D\u0442\u043E \u043D\u0435 \u0432\u0435\u0442\u0435\u0440. \u042D\u0442\u043E \u043E\u043D\u0438 \u0441\u0442\u0440\u043E\u044F\u0442\xBB.", [["kill", "ant", 10], ["inst", "hive"]], [26e3, 6400, { p_xp: 3 }], { after: "d7" });
-      Q4("d8", "safir", 37, "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043C\u0430\u0442\u044C", "\xAB\u041E\u043D\u0430 \u0441\u043F\u0438\u0442 \u043F\u043E\u0434 \u0433\u0440\u0435\u0431\u043D\u0435\u043C. \u041C\u044B \u0445\u043E\u0434\u0438\u043C \u0442\u0438\u0445\u043E. \u0422\u044B \u0442\u0438\u0445\u043E \u043D\u0435 \u0443\u043C\u0435\u0435\u0448\u044C, \u044F \u0432\u0438\u0434\u0435\u043B\xBB.", [["kill", "b_scorp", 1]], [24e3, 6e3, { p_xp: 3 }]);
+      Q5("d7", "safir", 36, "\u0418\u043C\u044F, \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u043D\u0435\u0442", "\xAB\u041D\u0430 \u0432\u043E\u0440\u043E\u0442\u0430\u0445 \u0432\u044B\u0431\u0438\u043B\u0438 \u0438\u043C\u044F, \u0430 \u0437\u0430\u043C\u043E\u043A \u0441\u0434\u0435\u043B\u0430\u043B\u0438 \u0438\u0437 \u043A\u0430\u043C\u043D\u044F \u0432 \u0432\u0438\u0434\u0435 \u0441\u0435\u0440\u0434\u0446\u0430. \u0422\u0430\u043A\u043E\u0435 \u0441\u0435\u0440\u0434\u0446\u0435 \u0431\u044C\u0451\u0442\u0441\u044F \u0432 \u0447\u0435\u0440\u0432\u0435. \u0414\u043E\u0431\u0443\u0434\u044C \u0438 \u0432\u043E\u0439\u0434\u0438\xBB.", [["kill", "worm", 1], ["inst", "tomb"]], [22e3, 5200, { n_scar: 1, q_heart: 1 }], { after: "d6" });
+      Q5("d9", "safir", 38, "\u0413\u0443\u043B \u043F\u043E\u0434 \u043F\u0435\u0441\u043A\u043E\u043C", "\xAB\u041F\u0440\u0438\u043B\u043E\u0436\u0438 \u0443\u0445\u043E. \u0421\u043B\u044B\u0448\u0438\u0448\u044C? \u042D\u0442\u043E \u043D\u0435 \u0432\u0435\u0442\u0435\u0440. \u042D\u0442\u043E \u043E\u043D\u0438 \u0441\u0442\u0440\u043E\u044F\u0442\xBB.", [["kill", "ant", 10], ["inst", "hive"]], [26e3, 6400, { p_xp: 3 }], { after: "d7" });
+      Q5("d8", "safir", 37, "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043C\u0430\u0442\u044C", "\xAB\u041E\u043D\u0430 \u0441\u043F\u0438\u0442 \u043F\u043E\u0434 \u0433\u0440\u0435\u0431\u043D\u0435\u043C. \u041C\u044B \u0445\u043E\u0434\u0438\u043C \u0442\u0438\u0445\u043E. \u0422\u044B \u0442\u0438\u0445\u043E \u043D\u0435 \u0443\u043C\u0435\u0435\u0448\u044C, \u044F \u0432\u0438\u0434\u0435\u043B\xBB.", [["kill", "b_scorp", 1]], [24e3, 6e3, { p_xp: 3 }]);
       DAILY = [["\u041E\u0445\u043E\u0442\u0430 \u0434\u043D\u044F", "kill", null, 25], ["\u0414\u043E\u0431\u044B\u0447\u0430 \u0434\u043D\u044F", "do", "gather", 15], ["\u0418\u043D\u0441\u0442\u0430\u043D\u0441 \u0434\u043D\u044F", "do", "inst", 1], ["\u0412\u043C\u0435\u0441\u0442\u0435 \u0432\u0435\u0441\u0435\u043B\u0435\u0435", "do", "pkill", 30], ["\u0411\u0430\u0448\u043D\u044F \u0437\u043E\u0432\u0451\u0442", "do", "floor", 3], ["\u0421\u043F\u0430\u0440\u0440\u0438\u043D\u0433", "do", "duel", 1], ["\u041A\u043E\u0442\u0451\u043B \u043A\u0438\u043F\u0438\u0442", "do", "craft", 4], ["\u041A\u043B\u0430\u043D\u043E\u0432\u044B\u0439 \u0432\u043A\u043B\u0430\u0434", "do", "cpt", 50]];
       EVENTS = [{ id: "xp", n: "\u0411\u043B\u0430\u0433\u043E\u0441\u043B\u043E\u0432\u0435\u043D\u0438\u0435 \u0410\u0444\u043E\u043D\u0435\u0441\u044B", d: "\u041E\u043F\u044B\u0442 +50% \u043D\u0430 \u0434\u0435\u0441\u044F\u0442\u044C \u043C\u0438\u043D\u0443\u0442", t: 600, xp: 0.5 }, { id: "loot", n: "\u0429\u0435\u0434\u0440\u044B\u0439 \u0434\u0435\u043D\u044C", d: "\u0414\u043E\u0431\u044B\u0447\u0430 +60% \u043D\u0430 \u0434\u0435\u0441\u044F\u0442\u044C \u043C\u0438\u043D\u0443\u0442", t: 600, loot: 0.6 }, { id: "moon", n: "\u0411\u0430\u0433\u0440\u043E\u0432\u0430\u044F \u043B\u0443\u043D\u0430", d: "\u0412\u0440\u0430\u0433\u0438 \u0441\u0438\u043B\u044C\u043D\u0435\u0435, \u043D\u0430\u0433\u0440\u0430\u0434\u0430 \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0435", t: 600, xp: 1, loot: 0.5, hard: 0.35 }];
       RIGHTS = { inv: "\u0437\u0432\u0430\u0442\u044C \u0432 \u043A\u043B\u0430\u043D", kick: "\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u0442\u044C", bank: "\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u043A\u0430\u0437\u043D\u044B", desc: "\u043C\u0435\u043D\u044F\u0442\u044C \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435", roles: "\u043D\u0430\u0437\u043D\u0430\u0447\u0430\u0442\u044C \u0440\u043E\u043B\u0438", duty: "\u0434\u0430\u0432\u0430\u0442\u044C \u043F\u043E\u0440\u0443\u0447\u0435\u043D\u0438\u044F", build: "\u0443\u043B\u0443\u0447\u0448\u0430\u0442\u044C \u043A\u043B\u0430\u043D", war: "\u043E\u0431\u044A\u044F\u0432\u043B\u044F\u0442\u044C \u0432\u043E\u0439\u043D\u0443" };
@@ -65919,7 +66812,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       EMOTES = [["wave", "\u041F\u0440\u0438\u0432\u0435\u0442", "wave", { t: 2.2 }], ["bow", "\u041F\u043E\u043A\u043B\u043E\u043D", "bow", { t: 2.4 }], ["cheer", "\u0423\u0440\u0430", "cheer", { t: 3 }], ["yes", "\u0414\u0430", "yes", { t: 1.6 }], ["no", "\u041D\u0435\u0442", "no", { t: 1.6 }], ["point", "\u0422\u0443\u0434\u0430", "point", { t: 2 }], ["shrug", "\u041D\u0435 \u0437\u043D\u0430\u044E", "shrug", { t: 2 }], ["headhands", "\u041E \u043D\u0435\u0442", "dizzy", { t: 3.4, b: "gloom" }], ["heart", "\u0421\u043F\u0430\u0441\u0438\u0431\u043E", "bow", { t: 2.4, b: "heart" }], ["sitGround", "\u0421\u0435\u0441\u0442\u044C", "sitGround", {}], ["lieBack", "\u041B\u0435\u0447\u044C", "lieBack", {}], ["stretch", "\u0420\u0430\u0437\u043C\u044F\u0442\u044C\u0441\u044F", "stretch", { t: 3 }], ["flex", "\u0421\u0438\u043B\u0430", "flexUp", { t: 2.4 }], ["think", "\u0414\u0443\u043C\u0430\u044E", "think", { t: 3.4, b: "dots" }], ["lute", "\u041C\u0443\u0437\u044B\u043A\u0430", "lute", { b: "music" }], ["kneel", "\u041D\u0430 \u043A\u043E\u043B\u0435\u043D\u043E", "kneel", {}], ["sitCross", "\u041F\u043E-\u0442\u0443\u0440\u0435\u0446\u043A\u0438", "sitCross", {}], ["sitKnees", "\u041D\u0430 \u043A\u043E\u043B\u0435\u043D\u0438", "sitKnees", {}], ["fixHair", "\u041F\u0440\u0438\u0447\u0451\u0441\u043A\u0430", "fixHair", { t: 2.6 }], ["look", "\u041E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C\u0441\u044F", "lookAround", { t: 3 }], ["neck", "\u041D\u0435\u043B\u043E\u0432\u043A\u043E", "neckRub", { t: 2.6, b: "sweat" }], ["shout", "\u041A\u043B\u0438\u0447", "shout", { t: 2.2, b: "anger" }], ["heart2", "\u0421\u0435\u0440\u0434\u0435\u0447\u043A\u043E", "heart", { t: 2.6, b: "heart" }], ["read", "\u0427\u0438\u0442\u0430\u0442\u044C", "readStand", {}], ["rage", "\u042F\u0440\u043E\u0441\u0442\u044C", "rage", { t: 2.6, b: "anger" }]];
       FIRSTN = ["\u0425\u0430\u0440\u0443\u0442\u043E", "\u042E\u0438", "\u0421\u043E\u0442\u0430", "\u0410\u043A\u0438\u0440\u0430", "\u0420\u0435\u043D", "\u0425\u0438\u043D\u0430\u0442\u0430", "\u0414\u0430\u0439\u043A\u0438", "\u0410\u043E\u0438", "\u041A\u044D\u043D\u0434\u0437\u0438", "\u041C\u0438\u043A\u043E", "\u0420\u044E\u0438\u0447\u0438", "\u0421\u0430\u043A\u0443\u0440\u0430", "\u0422\u0430\u043A\u0435\u0448\u0438", "\u041D\u0430\u043E", "\u042E\u0442\u043E", "\u042D\u043C\u0438", "\u041A\u0430\u0439\u0442\u043E", "\u041C\u044D\u0439", "\u0418\u0441\u0441\u0435\u0439", "\u0420\u0438\u043D\u0430"];
       LASTN = ["\u0410\u043E\u043A\u0438", "\u0422\u0430\u043D\u0430\u043A\u0430", "\u0421\u0443\u0434\u0437\u0443\u043A\u0438", "\u042F\u043C\u0430\u0434\u0430", "\u041A\u043E\u0431\u0430\u044F\u0441\u0438", "\u041C\u043E\u0440\u0438", "\u041D\u0430\u043A\u0430\u043C\u0443\u0440\u0430", "\u0424\u0443\u0434\u0437\u0438\u0442\u0430", "\u041E\u043A\u0430\u0434\u0430", "\u0425\u0430\u044F\u0441\u0438", "\u041A\u0430\u0442\u043E", "\u0418\u0441\u0438\u0434\u0430", "\u0421\u0430\u0439\u0442\u043E", "\u041A\u0438\u043C\u0443\u0440\u0430", "\u041C\u0430\u0446\u0443\u0434\u0430", "\u0423\u044D\u043D\u043E", "\u041D\u0438\u0441\u0438\u0434\u0430", "\u0422\u0430\u0433\u0430\u0432\u0430"];
-      addQ = Q4;
+      addQ = Q5;
     }
   });
 
@@ -65967,7 +66860,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     }
     return o;
   }
-  var VAR, PATHS, add2, PT, ARCH, SUBTREE, EFT, PCT, TREE_FROM, treeOf, treePts, treeUsed, NEED, inBranch, STEP, stepOf, TUNE;
+  var VAR, PATHS, add3, PT, ARCH, SUBTREE, EFT, PCT, TREE_FROM, treeOf, treePts, treeUsed, NEED, inBranch, STEP, stepOf, TUNE;
   var init_data3 = __esm({
     "src/net/data3.js"() {
       init_data2();
@@ -65990,7 +66883,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
         orbit: [["\u0428\u0438\u0440\u0435", "\u0420\u0430\u0434\u0438\u0443\u0441 +50%", (s) => ({ r: s.r * 1.5 })], ["\u0427\u0430\u0449\u0435", "\u0423\u0434\u0430\u0440\u044B \u0432 \u043F\u043E\u043B\u0442\u043E\u0440\u0430 \u0440\u0430\u0437\u0430 \u0447\u0430\u0449\u0435", (s) => ({ dt: s.dt / 1.5 })]]
       };
       PATHS = {};
-      add2 = (cls, list3) => list3.map((a, i) => {
+      add3 = (cls, list3) => list3.map((a, i) => {
         const [lv, n, ty, mul, cd, mp, an, ic, c, d, p = {}] = a, id = cls + "_" + (i + 2);
         SKILLS[id] = { id, w: "class", cls, lv, n, ty, mul, cd, mp, an, ic, c, d, p, v: (VAR[ty] || VAR.strike).map(([x, y, z]) => [x, y, typeof z === "function" ? z(p) : z]) };
         return id;
@@ -65998,7 +66891,7 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       PT = (id, res, list3, trees, main) => {
         const K7 = CLASSES[id];
         SKILLS[K7.sk].cls = id;
-        const sk = [K7.sk, ...add2(id, list3)];
+        const sk = [K7.sk, ...add3(id, list3)];
         PATHS[id] = { id, res: { n: res[0], c: res[1], g: res[2], b: res[3], dec: res[4] ?? 5 }, sk, tr: trees.map(([n, d, arch, cn, cd, ce]) => ({ n, d, nodes: [...ARCH[arch], [cn, 1, ce, cd]] })), main };
       };
       ARCH = {
@@ -66654,7 +67547,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
       };
       let A10 = X5(tw3(BW2[g], 0), put11(a, 0)), H5 = X5(tw3(BH[g], 1), put11(h, 1)), E8 = X5(tw3(BE[g], 2), put11(e, 2));
       if (i % 2 && g !== "L") {
-        A10 = X5(A10, i % 4 === 1 ? LF4 : RF4);
+        A10 = X5(A10, i % 4 === 1 ? LF4 : RF5);
       }
       if (full2) {
         const k0 = i / m2, k1 = (i + 0.55) / m2, k2 = (i + 0.9) / m2, fl2 = (P14, a22) => RT4(-360 * a22, X5({ FL: LF4.FL, FR: LF4.FR }, P14, i || a22 > 0.2 ? { h: [0, -0.13, 0.02], FL: F6(0.13, 0.03, 0.09, 6, 12), FR: F6(-0.11, 0.03, 0.12, 10, 14) } : {}));
@@ -66683,7 +67576,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
     K7.push([+(T7 + 0.3).toFixed(3), RT4(-R3, base2)]);
     return mv4(base2, K7, 0.24, BB ? { wp: BB[1] } : {});
   }
-  function build3(id, w) {
+  function build4(id, w) {
     const s = SKILLS[id], r = SKINS[id][0], k = r.slice(0, 2), a = r.slice(2);
     if (k === "W:") return strike(a, w, s);
     if (k === "P:") return spin(a, w, s);
@@ -66705,7 +67598,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
   function sqz() {
     return X5(B7([0, -0.4, 0.04], [24, 0, 0], [26, 0, 0], [-12, 0, 0]), { FL: F6(0.09, 0, 0.09, 6), FR: F6(-0.09, 0, 0.09, 6) });
   }
-  var X5, F6, LF4, RF4, LD4, RD4, stepR4, stepL4, B7, wR4, hR4, eR4, wL4, hL4, eL4, wU4, hU4, eU4, wT4, hT4, mv4, FB5, BWB3, TMB3, RT0, RT4, WD3, AIR3, ST2, HP, arm, pose, gest, PW, PH, PE, HW2, HH, HE, GR, BW2, BH, BE, DUAL, MIR, lowr, fs2, gr, RXp, crash2, kn1, go, tuck2, fly, a2, LP, low, DS, foot, SP2, NEW, AL, ALT, ZL;
+  var X5, F6, LF4, RF5, LD4, RD4, stepR4, stepL4, B7, wR4, hR4, eR4, wL4, hL4, eL4, wU4, hU4, eU4, wT4, hT4, mv4, FB5, BWB3, TMB3, RT0, RT4, WD3, AIR3, ST2, HP, arm, pose, gest, PW, PH, PE, HW2, HH, HE, GR, BW2, BH, BE, DUAL, MIR, lowr, fs2, gr, RXp, crash2, kn1, go, tuck2, fly, a2, LP, low, DS, foot, SP2, NEW, AL, ALT, ZL;
   var init_moves3 = __esm({
     "src/net/moves3.js"() {
       init_motions();
@@ -66716,7 +67609,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
       init_data2();
       init_data3();
       init_skins();
-      ({ X: X5, F: F6, LF: LF4, RF: RF4, LD: LD4, RD: RD4, stepR: stepR4, stepL: stepL4, B: B7, wR: wR4, hR: hR4, eR: eR4, wL: wL4, hL: hL4, eL: eL4, wU: wU4, hU: hU4, eU: eU4, wT: wT4, hT: hT4, mv: mv4, FB: FB5, BWB: BWB3, TMB: TMB3 } = KIT);
+      ({ X: X5, F: F6, LF: LF4, RF: RF5, LD: LD4, RD: RD4, stepR: stepR4, stepL: stepL4, B: B7, wR: wR4, hR: hR4, eR: eR4, wL: wL4, hL: hL4, eL: eL4, wU: wU4, hU: hU4, eU: eU4, wT: wT4, hT: hT4, mv: mv4, FB: FB5, BWB: BWB3, TMB: TMB3 } = KIT);
       RT0 = KIT.RT;
       RT4 = (a, K7) => typeof K7 === "string" ? { __b: a } : RT0(a, K7.FL && K7.h && K7.hr && K7.hd ? K7 : X5(FB5, K7));
       WD3 = { FL: F6(0.1, 0, 0.19, 16), FR: F6(-0.1, 0, 0.19, 22) };
@@ -66846,7 +67739,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
         }
         const own3 = BASE2[s.w] || ["bow", "tome", "fist"].includes(s.w) ? s.w : "fist", n = "x_" + id;
         try {
-          MOT[n] = build3(id, own3);
+          MOT[n] = build4(id, own3);
         } catch (e) {
           console.warn("\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435", id, e.message);
           continue;
@@ -66857,7 +67750,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
           if (w === own3) return n;
           const k = n + "__" + w;
           if (!MOT[k]) try {
-            MOT[k] = build3(id, w);
+            MOT[k] = build4(id, w);
           } catch (e) {
             return n;
           }
@@ -66975,13 +67868,13 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
 
   // src/net/school.js
   function schoolBonus(c) {
-    const f = fsOf(c), o = {}, add4 = (q) => {
+    const f = fsOf(c), o = {}, add5 = (q) => {
       for (const k in q) o[k] = (o[k] || 0) + q[k];
     };
-    if (f.w) add4(WAYS[f.w][4]);
+    if (f.w) add5(WAYS[f.w][4]);
     if (f.e) {
-      add4(ELEMS[f.e][4]);
-      if (f.w === "storm") add4(ELEMS[f.e][4]);
+      add5(ELEMS[f.e][4]);
+      if (f.w === "storm") add5(ELEMS[f.e][4]);
     }
     return o;
   }
@@ -67143,7 +68036,7 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
   });
 
   // src/net/data5.js
-  var near3, circ2, spot2, line2, cone2, shot3, summ2, ring2, heal2, M7, A6, U3, HTL, HN, HM2, HG, HA, HF, HD, HEX3, recol, AR2, S5, D5, W02, m, B8, E5, I5, htier, P9, Q5, K2, G3, I, Mn, echoDrop, STARS, starBonus;
+  var near3, circ2, spot2, line2, cone2, shot3, summ2, ring2, heal2, M7, A6, U3, HTL, HN, HM2, HG, HA, HF, HD, HEX3, recol, AR2, S5, D5, W02, m, B8, E5, I5, htier, P9, Q52, K2, G3, I, Mn, echoDrop, STARS, starBonus;
   var init_data5 = __esm({
     "src/net/data5.js"() {
       init_data();
@@ -67330,84 +68223,84 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
       htier = (a, b) => WTK.flatMap((k) => Array.from({ length: b - a }, (_, i) => k + "h" + (a + i + 1)));
       P9 = ["p_hp3", "p_mp1", "p_str", "p_def", "p_spd", "p_xp", "p_home"];
       Object.assign(SHOPS, { ash: { n: "\u0417\u043E\u043B\u0430", t: "\u0441\u043A\u0443\u043F\u0449\u0438\u043A \u0443\u0433\u043B\u0435\u0439", sell: [...P9, "r_ash", "h_ash", "b_ash", "g_ash", ...htier(0, 2)] }, glow: { n: "\u041F\u044B\u0445", t: "\u0433\u0440\u0438\u0431\u043D\u0438\u043A", sell: [...P9, "r_glo", "h_glo", "b_glo", "g_glo", ...htier(2, 4)] }, deep: { n: "\u0422\u043E\u043B\u043B", t: "\u0442\u043E\u0440\u0433\u043E\u0432\u0435\u0446 \u043D\u0430\u0445\u043E\u0434\u043A\u0430\u043C\u0438", sell: [...P9, "r_dep", "h_dep", "b_dep", "g_dep", ...htier(4, 6)] }, edge: { n: "\u0418\u0432\u0430", t: "\u043C\u0435\u043D\u044F\u043B\u0430", sell: [...P9, "r_rim", "h_rim", "b_rim", "g_rim", ...htier(6, 8)] } });
-      Q5 = (id, by, lv, n, d, goal, f, it, o) => addQ(id, by, lv, n, d, goal, [Math.round(xpNeed2(lv) * f / 50) * 50, Math.round(mobCoin(lv) * (28 + f * 60) / 10) * 10, it || {}], o);
+      Q52 = (id, by, lv, n, d, goal, f, it, o) => addQ(id, by, lv, n, d, goal, [Math.round(xpNeed2(lv) * f / 50) * 50, Math.round(mobCoin(lv) * (28 + f * 60) / 10) * 10, it || {}], o);
       K2 = "kill";
       G3 = "get";
       I = "inst";
       Mn = (o = {}) => Object.assign({ main: 1 }, o);
-      Q5("g1", "guild", 30, "\u0422\u0440\u0438\u0434\u0446\u0430\u0442\u044B\u0439", "\xAB\u0422\u0440\u0438\u0434\u0446\u0430\u0442\u044C. \u041F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0442\u0435\u0445, \u043A\u0442\u043E \u0434\u043E\u0448\u0451\u043B, \u0443\u0436\u0435 \u043E\u0442\u043A\u0440\u044B\u043B\u0438 \u0442\u0430\u0432\u0435\u0440\u043D\u044B. \u0422\u044B \u043A\u0443\u0434\u0430?\xBB", [["do", "inst", 3]], 0.5, { p_xp: 1 });
-      Q5("g2", "brun", 31, "\u041D\u0435 \u0442\u0435 \u0431\u0435\u0441\u044B", "\xAB\u0411\u0435\u0441\u043E\u0432 \u0441\u0442\u0430\u043B\u043E \u0431\u043E\u043B\u044C\u0448\u0435, \u0438 \u043E\u043D\u0438 \u0432\u0435\u0436\u043B\u0438\u0432\u044B\u0435. \u042D\u0442\u043E \u043F\u043B\u043E\u0445\u043E\xBB.", [[K2, "imp", 14], [K2, "knight", 6]], 0.42, { p_hp3: 3 });
-      Q5("g3", "brun", 32, "\u041D\u043E\u0447\u043D\u0430\u044F \u0441\u043C\u0435\u043D\u0430", "\xAB\u0413\u043D\u043E\u043B\u043B\u044B \u0441\u043D\u043E\u0432\u0430 \u0432 \u0440\u0443\u0434\u043D\u0438\u043A\u0435. \u0421\u0442\u0443\u0447\u0430\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C, \u0430 \u0443 \u043C\u0435\u043D\u044F \u0433\u043E\u043B\u043E\u0432\u0430\xBB.", [[I, "e_wreck"]], 0.55, { o_rune: 4 });
-      Q5("g4", "agna", 34, "\u0414\u043E\u043B\u0433 \u043F\u0435\u0440\u0435\u0434 \u043C\u043E\u0440\u0435\u043C", "\xAB\u041F\u043E\u043C\u043D\u0438\u0448\u044C \u043C\u0435\u043D\u044F? \u0410 \u043A\u0440\u0430\u0431\u044B \u043F\u043E\u043C\u043D\u044F\u0442\xBB.", [[K2, "ecrab", 2], [G3, "m_shell", 12]], 0.4, { p_def: 3 });
-      Q5("g5", "yurga", 35, "\u0428\u0435\u0440\u0441\u0442\u044C \u043D\u0430 \u0437\u0438\u043C\u0443", "\xAB\u0417\u0438\u043C\u0430 \u0442\u0443\u0442 \u043E\u0434\u043D\u0430, \u0437\u0430\u0442\u043E \u043A\u0440\u0443\u0433\u043B\u044B\u0439 \u0433\u043E\u0434\xBB.", [[G3, "m_yfur", 8], [K2, "eyeti", 1]], 0.45, { p_hp3: 3 });
-      Q5("g6", "safir", 39, "\u0414\u044B\u043C \u043D\u0430 \u0432\u043E\u0441\u0442\u043E\u043A\u0435", "\xAB\u0417\u0430 \u0443\u0449\u0435\u043B\u044C\u0435\u043C \u0433\u043E\u0440\u0438\u0442 \u0437\u0435\u043C\u043B\u044F. \u041C\u044B \u0442\u0443\u0434\u0430 \u043D\u0435 \u0445\u043E\u0434\u0438\u043C. \u0422\u044B, \u043D\u0430\u0432\u0435\u0440\u043D\u043E\u0435, \u043F\u043E\u0439\u0434\u0451\u0448\u044C\xBB.", [[K2, "mummy", 12], ["talk", "gorm"]], 0.5, { p_home: 2 }, Mn({ after: "d7" }));
-      Q5("a1", "gorm", 40, "\u0427\u0435\u0439 \u044D\u0442\u043E \u0434\u044B\u043C", "\xAB\u0416\u0438\u0432\u043E\u0439? \u0425\u043E\u0440\u043E\u0448\u043E. \u0421\u0430\u0434\u0438\u0441\u044C, \u0433\u0434\u0435 \u043D\u0435 \u0433\u043E\u0440\u0438\u0442. \u041D\u0435\u0442, \u043D\u0435 \u0442\u0430\u043C\xBB.", [[K2, "salam", 12]], 0.45, { r_ash: 1 }, Mn());
-      Q5("a2", "gorm", 41, "\u0423\u0433\u043E\u043B\u044C\u043A\u0438 \u043D\u0430 \u043F\u0430\u043C\u044F\u0442\u044C", "\xAB\u0413\u043E\u0440\u043D \u043D\u0430\u0434\u043E \u043A\u043E\u0440\u043C\u0438\u0442\u044C. \u041E\u043D \u0435\u0441\u0442 \u0442\u043E \u0436\u0435, \u0447\u0442\u043E \u0438 \u0432\u0441\u0435 \u0437\u0434\u0435\u0441\u044C: \u0443\u0433\u043E\u043B\u044C \u0438 \u0434\u0443\u0440\u0430\u043A\u043E\u0432\xBB.", [[G3, "m_coal", 14]], 0.4, { p_str: 3 });
-      Q5("a3", "zola", 42, "\u0421\u0435\u0440\u044B\u0435 \u043B\u0430\u043F\u044B", "\xAB\u0412\u043E\u043B\u043A\u0438 \u043A\u0430\u043A \u0432\u043E\u043B\u043A\u0438. \u0422\u043E\u043B\u044C\u043A\u043E \u0435\u0441\u043B\u0438 \u043F\u043E\u0433\u043B\u0430\u0434\u0438\u0442\u044C, \u0440\u0443\u043A\u0430 \u0447\u0451\u0440\u043D\u0430\u044F. \u0415\u0441\u043B\u0438 \u0440\u0443\u043A\u0430 \u043E\u0441\u0442\u0430\u043B\u0430\u0441\u044C\xBB.", [[K2, "ewolf", 14]], 0.42, { p_spd: 3 });
-      Q5("a4", "gorm", 43, "\u041A\u0442\u043E \u043A\u0443\u0451\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C", "\xAB\u041F\u043E\u0434 \u0433\u043E\u0440\u043E\u0439 \u0441\u0442\u0443\u0447\u0438\u0442 \u043C\u043E\u043B\u043E\u0442. \u0410 \u043A\u0443\u0437\u043D\u0435\u0446\u0430 \u043C\u044B \u0441\u0445\u043E\u0440\u043E\u043D\u0438\u043B\u0438. \u0422\u0440\u0438\u0441\u0442\u0430 \u043B\u0435\u0442 \u043A\u0430\u043A\xBB.", [[K2, "cinder", 10], [I, "forge"]], 0.6, { h_ash: 1 }, Mn({ after: "a1" }));
-      Q5("a5", "zola", 44, "\u0427\u0451\u0440\u043D\u0430\u044F \u0441\u0442\u0430\u043B\u044C", "\xAB\u041A\u0443\u043F\u043B\u044E \u0434\u043E\u0440\u043E\u0433\u043E. \u041F\u0440\u043E\u0434\u0430\u043C \u0435\u0449\u0451 \u0434\u043E\u0440\u043E\u0436\u0435. \u0427\u0435\u0441\u0442\u043D\u043E \u0433\u043E\u0432\u043E\u0440\u044E, \u0446\u0435\u043D\u0438\xBB.", [[G3, "o_black", 8]], 0.4, { p_def: 3 });
-      Q5("a6", "gorm", 45, "\u041F\u043E\u043A\u043B\u043E\u043D\u043D\u0438\u043A\u0438 \u043E\u0433\u043D\u044F", "\xAB\u041E\u043D\u0438 \u043C\u043E\u043B\u044F\u0442\u0441\u044F \u0436\u0435\u0440\u043B\u0443. \u0416\u0435\u0440\u043B\u043E \u043F\u043E\u043A\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442. \u041D\u0435 \u0445\u043E\u0447\u0443 \u0434\u043E\u0436\u0434\u0430\u0442\u044C\u0441\u044F\xBB.", [[K2, "ashman", 12], [K2, "ashwit", 6]], 0.48, { g_ash: 1 }, Mn({ after: "a4" }));
-      Q5("a7", "brun", 46, "\u0421\u0442\u0430\u0440\u0430\u044F \u043A\u0440\u043E\u0432\u044C", "\xAB\u0412\u043E\u0440\u0434\u0443\u043A \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u0418\u043B\u0438 \u0441\u044B\u043D. \u0418\u043B\u0438 \u0432\u043D\u0443\u043A. \u0412\u043E\u043B\u043A\u0438 \u0431\u044B\u0441\u0442\u0440\u043E \u0440\u0430\u0441\u0442\u0443\u0442\xBB.", [[I, "e_den"]], 0.5, { p_hp3: 4 });
-      Q5("a8", "gorm", 47, "\u0426\u0432\u0435\u0442\u044B \u043D\u0430 \u043F\u0435\u043F\u043B\u0435", "\xAB\u041E\u0433\u043D\u0435\u0446\u0432\u0435\u0442 \u043E\u0442 \u043E\u0436\u043E\u0433\u043E\u0432. \u0421\u043E\u0431\u0438\u0440\u0430\u0442\u044C \u0435\u0433\u043E \u043C\u043E\u0436\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u0436\u0438\u0433\u0430\u044F\u0441\u044C. \u0428\u0443\u0442\u043A\u0430 \u043F\u0440\u0438\u0440\u043E\u0434\u044B\xBB.", [[G3, "h_fire", 10]], 0.4, { p_hp3: 4 });
-      Q5("a9", "zola", 48, "\u041A\u0430\u043C\u043D\u0438 \u0441 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043E\u043C", "\xAB\u0411\u0430\u0437\u0430\u043B\u044C\u0442 \u0432\u0441\u0442\u0430\u043B \u0438 \u043F\u043E\u0448\u0451\u043B. \u041C\u044B \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043E\u0431\u0440\u0430\u0434\u043E\u0432\u0430\u043B\u0438\u0441\u044C: \u0434\u0443\u043C\u0430\u043B\u0438, \u0441\u0430\u043C \u0432 \u043A\u0443\u0437\u043D\u044E\xBB.", [[K2, "bgolem", 10], [K2, "ebgolem", 1]], 0.5, { p_xp: 1 });
-      Q5("a10", "gorm", 49, "\u0414\u0435\u0440\u0435\u0432\u044C\u044F, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043F\u043E\u043C\u043D\u044F\u0442", "\xAB\u0422\u0443\u0442 \u0431\u044B\u043B \u043B\u0435\u0441. \u041E\u043D \u0434\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u0437\u043B\u0438\u0442\u0441\u044F\xBB.", [[K2, "btreant", 9]], 0.42, { f_ash: 1 }, Mn({ after: "a6" }));
-      Q5("a11", "gorm", 50, "\u0416\u0435\u0440\u043B\u043E", "\xAB\u041F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0441\u043E\u0442\u043D\u0438! \u0417\u043D\u0430\u0435\u0448\u044C, \u0447\u0442\u043E \u0443 \u043D\u0430\u0441 \u0434\u0430\u0440\u044F\u0442 \u043D\u0430 \u043F\u044F\u0442\u0438\u0434\u0435\u0441\u044F\u0442\u044B\u0439? \u041F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E, \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B\xBB.", [[K2, "esalam", 2], [I, "crater"]], 0.7, { c_ash: 1 }, Mn({ after: "a10" }));
-      Q5("a12", "zola", 51, "\u0412\u0435\u0436\u043B\u0438\u0432\u044B\u0439 \u0438\u0444\u0440\u0438\u0442", "\xAB\u041E\u0434\u0438\u043D \u0438\u0444\u0440\u0438\u0442 \u0432\u0441\u0435\u0433\u0434\u0430 \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u0435\u0442\u0441\u044F. \u041E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0445 \u043C\u043E\u0436\u043D\u043E\xBB.", [[K2, "ifrit", 14]], 0.42, { p_mp1: 6 });
-      Q5("a13", "agna", 51, "\u0412\u0442\u043E\u0440\u043E\u0439 \u0443\u0440\u043E\u0436\u0430\u0439", "\xAB\u0421\u0442\u0435\u0444\u0430\u043D \u043F\u0440\u043E\u0441\u0438\u043B \u043F\u0435\u0440\u0435\u0434\u0430\u0442\u044C: \u0441\u0430\u0434 \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u043E\u043F\u044F\u0442\u044C. \u041E\u043D \u0441\u043A\u0430\u0437\u0430\u043B \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E, \u044F \u0441\u043C\u044F\u0433\u0447\u0438\u043B\u0430\xBB.", [[I, "e_garden"]], 0.5, { p_xp: 1 });
-      Q5("a14", "gorm", 52, "\u041D\u0435 \u043D\u0430\u0448 \u0434\u043E\u0441\u043F\u0435\u0445", "\xAB\u0420\u044B\u0446\u0430\u0440\u0438 \u0432 \u043F\u0435\u043F\u043B\u0435. \u0425\u043E\u0434\u044F\u0442 \u0441\u0442\u0440\u043E\u0435\u043C \u0432\u043E\u043A\u0440\u0443\u0433 \u043F\u0443\u0441\u0442\u043E\u0433\u043E \u043C\u0435\u0441\u0442\u0430. \u0422\u0430\u043C \u0431\u044B\u043B\u0430 \u0438\u0445 \u043A\u0440\u0435\u043F\u043E\u0441\u0442\u044C\xBB.", [[K2, "ashkn", 10], [G3, "m_obsid", 6]], 0.48, { n_ash: 1 }, Mn({ after: "a11" }));
-      Q5("a15", "gorm", 53, "\u0421\u0442\u0430\u0440\u044B\u0439 \u043F\u0435\u043F\u0435\u043B", "\xAB\u041E\u043D \u0441\u0442\u0430\u0440\u0448\u0435 \u0436\u0435\u0440\u043B\u0430. \u041B\u0435\u0442\u0430\u0435\u0442 \u043D\u0438\u0437\u043A\u043E, \u043F\u043E\u0442\u043E\u043C\u0443 \u0447\u0442\u043E \u0441\u0442\u0430\u0440. \u041D\u0435 \u0441\u043C\u043E\u0442\u0440\u0438, \u0447\u0442\u043E \u0441\u0442\u0430\u0440\xBB.", [[K2, "w_ash", 1]], 0.7, { p_xp: 2 });
-      Q5("a16", "gorm", 54, "\u0422\u0440\u043E\u043F\u0430 \u0432 \u0442\u0435\u043C\u043D\u043E\u0442\u0443", "\xAB\u0417\u0430 \u0441\u0435\u0432\u0435\u0440\u043D\u044B\u043C \u0433\u0440\u0435\u0431\u043D\u0435\u043C \u0442\u0435\u043C\u043D\u043E, \u043D\u043E \u043D\u0435 \u043A\u0430\u043A \u043D\u043E\u0447\u044C\u044E. \u0422\u0430\u043C \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F \u0442\u0440\u0430\u0432\u0430. \u041C\u043D\u0435 \u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F \u0442\u0440\u0430\u0432\u0430, \u043A\u043E\u0442\u043E\u0440\u0430\u044F \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F\xBB.", [["talk", "liss"]], 0.35, { p_home: 2 }, Mn({ after: "a14" }));
-      Q5("w1", "liss", 55, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0443\u043F\u0438 \u043D\u0430 \u0441\u0432\u0435\u0442", "\xAB\u0422\u0438\u0448\u0435. \u041C\u043E\u0442\u044B\u043B\u044C\u043A\u0438 \u0438\u0434\u0443\u0442 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u0418 \u043D\u0430 \u0441\u0432\u0435\u0442. \u0418 \u043D\u0430 \u0441\u0442\u0440\u0430\u0445. \u0412 \u043E\u0431\u0449\u0435\u043C, \u043F\u0440\u043E\u0441\u0442\u043E \u0431\u0435\u0439\xBB.", [[K2, "moth", 14]], 0.45, { r_glo: 1 }, Mn({ after: "a16" }));
-      Q5("w2", "puch", 56, "\u0413\u0440\u0438\u0431\u043D\u043E\u0439 \u0441\u0435\u0437\u043E\u043D", "\xAB\u0421\u0438\u043D\u0438\u0435 \u0441\u044A\u0435\u0434\u043E\u0431\u043D\u044B. \u0417\u0435\u043B\u0451\u043D\u044B\u0435 \u0442\u043E\u0436\u0435. \u0422\u0435, \u0447\u0442\u043E \u0431\u0435\u0433\u0443\u0442, \u0443\u0436\u0435 \u0441\u043F\u043E\u0440\u043D\u043E\xBB.", [[K2, "gmandr", 12]], 0.42, { p_hp3: 4 });
-      Q5("w3", "liss", 57, "\u041F\u044B\u043B\u044C\u0446\u0430 \u043D\u0430 \u043B\u0430\u0434\u043E\u043D\u044F\u0445", "\xAB\u041F\u044B\u043B\u044C\u0446\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0434\u043E\u0440\u043E\u0433\u0443. \u041D\u0430\u0431\u0435\u0440\u0438, \u043F\u043E\u043A\u0430 \u043E\u043D\u0430 \u043D\u0435 \u0440\u0435\u0448\u0438\u043B\u0430 \u0438\u043D\u0430\u0447\u0435\xBB.", [[G3, "m_dust", 14]], 0.42, { h_glo: 1 }, Mn({ after: "w1" }));
-      Q5("w4", "liss", 58, "\u041A\u043E\u043C\u0443 \u043D\u0430\u0434\u043E\u0435\u043B\u043E \u0434\u0435\u0440\u0436\u0430\u0442\u044C", "\xAB\u041F\u043E\u0434 \u043B\u0435\u0441\u043E\u043C \u043E\u0434\u0438\u043D \u043A\u043E\u0440\u0435\u043D\u044C. \u041E\u043D \u0443\u0441\u0442\u0430\u043B. \u0423\u0433\u043E\u0432\u043E\u0440\u0438. \u0418\u043B\u0438 \u043A\u0430\u043A \u0443\u043C\u0435\u0435\u0448\u044C\xBB.", [[K2, "gslime", 8], [I, "roots"]], 0.62, { b_glo: 1 }, Mn({ after: "w3" }));
-      Q5("w5", "puch", 59, "\u041A\u043E\u0441\u0430\u0440\u0438", "\xAB\u0411\u043E\u0433\u043E\u043C\u043E\u043B\u044B \u043C\u043E\u043B\u044F\u0442\u0441\u044F. \u0417\u043D\u0430\u0435\u0448\u044C \u043E \u0447\u0451\u043C? \u041E \u0442\u0435\u0431\u0435\xBB.", [[K2, "mantl", 12]], 0.44, { p_str: 4 });
-      Q5("w6", "brun", 59, "\u0420\u0435\u0432\u0430\u043D\u0448", "\xAB\u0410\u0440\u0435\u043D\u0430 \u0437\u043E\u0432\u0451\u0442. \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0427\u0430\u043A\u0430\u043D \u043E\u0442\u0436\u0438\u043C\u0430\u0435\u0442\u0441\u044F \u0443 \u0432\u0445\u043E\u0434\u0430 \u0442\u0440\u0435\u0442\u0438\u0439 \u0434\u0435\u043D\u044C\xBB.", [[I, "e_arena"]], 0.5, { p_xp: 1 });
-      Q5("w7", "liss", 60, "\u0424\u043E\u043D\u0430\u0440\u0438 \u0441 \u043D\u043E\u0433\u0430\u043C\u0438", "\xAB\u041F\u0430\u0443\u043A\u0438 \u0432\u0435\u0448\u0430\u044E\u0442 \u0444\u043E\u043D\u0430\u0440\u0438. \u041A\u0440\u0430\u0441\u0438\u0432\u043E. \u041F\u043E\u043A\u0430 \u043D\u0435 \u043F\u043E\u0439\u043C\u0451\u0448\u044C \u0437\u0430\u0447\u0435\u043C\xBB.", [[K2, "gspider", 14]], 0.44, { g_glo: 1 }, Mn({ after: "w4" }));
-      Q5("w8", "puch", 61, "\u042F\u043D\u0442\u0430\u0440\u044C \u043A \u0443\u0436\u0438\u043D\u0443", "\xAB\u0421\u043C\u043E\u043B\u0430 \u0437\u0430\u0441\u0442\u044B\u0432\u0430\u0435\u0442, \u0435\u0441\u043B\u0438 \u043D\u0430 \u043D\u0435\u0451 \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C. \u041E\u0442\u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0438 \u0441\u043E\u0431\u0438\u0440\u0430\u0439\xBB.", [[G3, "m_resin", 12]], 0.42, { p_def: 4 });
-      Q5("w9", "liss", 62, "\u0414\u043E\u0436\u0434\u044C \u0432\u0432\u0435\u0440\u0445", "\xAB\u041C\u0435\u0434\u0443\u0437\u044B \u0437\u0430\u0431\u044B\u043B\u0438, \u0447\u0442\u043E \u043C\u043E\u0440\u044F \u0437\u0434\u0435\u0441\u044C \u043D\u0435\u0442. \u041D\u0435 \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439. \u041F\u0440\u043E\u0441\u0442\u043E \u0441\u043D\u0438\u043C\u0438\xBB.", [[K2, "fjelly", 12]], 0.44, { p_mp1: 6 }, Mn({ after: "w7" }));
-      Q5("w10", "yurga", 62, "\u041B\u0438\u043D\u044C\u043A\u0430", "\xAB\u041F\u0430\u0443\u0447\u0438\u0445\u0430 \u0441\u043C\u0435\u043D\u0438\u043B\u0430 \u0448\u043A\u0443\u0440\u0443. \u0421\u0442\u0430\u0440\u0430\u044F \u0432\u0438\u0441\u0438\u0442 \u043D\u0430 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0435. \u0411\u043E\u043B\u044C\u0448\u0430\u044F\xBB.", [[I, "e_ice"]], 0.5, { p_hp3: 5 });
-      Q5("w11", "liss", 63, "\u0421\u0432\u043E\u0438 \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0432\u043E\u0438\u0445", "\xAB\u0421\u0442\u0440\u0435\u043B\u043A\u0438 \u0431\u044B\u043B\u0438 \u043D\u0430\u0448\u0438\u043C\u0438. \u041F\u043E\u0442\u043E\u043C \u0443\u0441\u043B\u044B\u0448\u0430\u043B\u0438 \u043A\u0440\u044B\u043B\u044C\u044F\xBB.", [[K2, "fay", 10], [K2, "fayk", 6]], 0.5, { f_glo: 1 }, Mn({ after: "w9" }));
-      Q5("w12", "puch", 64, "\u041F\u043E\u044E\u0449\u0438\u0439 \u043A\u0430\u043C\u0435\u043D\u044C", "\xAB\u0425\u0440\u0443\u0441\u0442\u0430\u043B\u044C \u043F\u043E\u0451\u0442 \u043D\u0430 \u043E\u0434\u043D\u043E\u0439 \u043D\u043E\u0442\u0435. \u0421\u043E\u0441\u0435\u0434\u0438 \u0436\u0430\u043B\u0443\u044E\u0442\u0441\u044F\xBB.", [[K2, "cgolem", 9], [G3, "o_crys", 5]], 0.48, { p_xp: 1 });
-      Q5("w13", "liss", 65, "\u0412\u0441\u0435 \u043E\u0433\u043D\u0438 \u043B\u0435\u0442\u044F\u0442 \u0442\u0443\u0434\u0430", "\xAB\u0413\u043D\u0435\u0437\u0434\u043E \u0432 \u0441\u0430\u043C\u043E\u0439 \u0442\u0435\u043C\u043D\u043E\u0442\u0435. \u041C\u0430\u0442\u044C \u043D\u0435 \u0437\u043B\u0430\u044F. \u041F\u0440\u043E\u0441\u0442\u043E \u0445\u043E\u0447\u0435\u0442 \u0432\u0435\u0441\u044C \u0441\u0432\u0435\u0442\xBB.", [[I, "cocoon"]], 0.66, { c_glo: 1 }, Mn({ after: "w11" }));
-      Q5("w14", "puch", 66, "\u0414\u0440\u043E\u0432\u043E\u0441\u0435\u043A \u043F\u043E\u043D\u0435\u0432\u043E\u043B\u0435", "\xAB\u0421\u0432\u0435\u0442\u044F\u0449\u0435\u0435\u0441\u044F \u0434\u0435\u0440\u0435\u0432\u043E \u043D\u0435 \u0433\u043E\u0440\u0438\u0442. \u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E. \u0414\u0432\u0430\u0436\u0434\u044B\xBB.", [[K2, "gtreant", 10]], 0.44, { p_spd: 4 });
-      Q5("w15", "liss", 67, "\u0411\u0440\u0430\u0436\u043D\u0438\u043A\u0438", "\xAB\u0411\u043E\u043B\u044C\u0448\u0438\u0435. \u041F\u0443\u0448\u0438\u0441\u0442\u044B\u0435. \u0413\u043B\u0430\u0434\u0438\u0442\u044C \u043D\u0435\u043B\u044C\u0437\u044F, \u0445\u043E\u0442\u044F \u0445\u043E\u0447\u0435\u0442\u0441\u044F\xBB.", [[K2, "emoth", 2], [G3, "m_chry", 8]], 0.5, { n_glo: 1 }, Mn({ after: "w13" }));
-      Q5("w16", "liss", 68, "\u0425\u043E\u0437\u044F\u0438\u043D \u043F\u043E\u043B\u044F\u043D\u044B", "\xAB\u0414\u0432\u0435 \u0433\u043E\u043B\u043E\u0432\u044B, \u043E\u0434\u0438\u043D \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440. \u041F\u043B\u043E\u0445\u043E\u0439\xBB.", [[K2, "w_glo", 1]], 0.7, { p_xp: 2 });
-      Q5("w17", "brun", 68, "\u042D\u0445\u043E \u0441\u0442\u0430\u0438", "\xAB\u042F \u0434\u0443\u043C\u0430\u043B, \u043C\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0438 \u0441 \u044D\u0442\u0438\u043C. \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u0435 \u0434\u0443\u043C\u0430\u043B\u043E \u0438\u043D\u0430\u0447\u0435\xBB.", [[I, "e_pack"]], 0.52, { p_hp3: 5 });
-      Q5("w18", "liss", 69, "\u0421\u043E\u043B\u0451\u043D\u044B\u0439 \u0432\u0435\u0442\u0435\u0440", "\xAB\u0427\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0448\u044C? \u0421\u043E\u043B\u044C. \u0410 \u043C\u043E\u0440\u044F \u043D\u0435\u0442. \u0417\u0430\u0442\u043E \u0435\u0441\u0442\u044C \u0433\u043E\u0440\u043E\u0434, \u043D\u0430\u0434 \u043A\u043E\u0442\u043E\u0440\u044B\u043C \u043E\u043D\u043E \u0431\u044B\u043B\u043E\xBB.", [["talk", "maren"]], 0.35, { p_home: 2 }, Mn({ after: "w15" }));
-      Q5("r1", "maren", 70, "\u0413\u043E\u0440\u043E\u0434 \u0431\u0435\u0437 \u0431\u0435\u0440\u0435\u0433\u0430", "\xAB\u041D\u0435 \u0431\u043E\u0439\u0441\u044F, \u0432\u043E\u0434\u0430 \u0443\u0448\u043B\u0430. \u041F\u043E\u0447\u0442\u0438. \u0416\u0438\u0442\u0435\u043B\u0438 \u043E\u0441\u0442\u0430\u043B\u0438\u0441\u044C. \u041F\u043E\u0447\u0442\u0438\xBB.", [[K2, "drown", 14]], 0.45, { r_dep: 1 }, Mn({ after: "w18" }));
-      Q5("r2", "toll", 71, "\u0427\u0443\u0436\u0438\u0435 \u0433\u0435\u0440\u0431\u044B", "\xAB\u041A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u043E\u043D\u0435\u0440 \u043F\u043B\u0430\u0442\u0438\u0442 \u0437\u0430 \u0433\u0435\u0440\u0431. \u041A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u043E\u043D\u0435\u0440 \u2014 \u044D\u0442\u043E \u044F\xBB.", [[G3, "m_rust", 12]], 0.42, { p_def: 4 });
-      Q5("r3", "maren", 72, "\u0413\u0430\u0440\u043F\u0443\u043D \u0432 \u0441\u043F\u0438\u043D\u0443", "\xAB\u041E\u043D\u0438 \u0435\u0449\u0451 \u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442 \u0433\u0430\u0432\u0430\u043D\u044C. \u041E\u0442 \u043A\u043E\u0433\u043E \u2014 \u0437\u0430\u0431\u044B\u043B\u0438\xBB.", [[K2, "drownA", 10], [K2, "dcrab", 6]], 0.48, { h_dep: 1 }, Mn({ after: "r1" }));
-      Q5("r4", "maren", 73, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0435 \u0438\u043C\u044F", "\xAB\u0412 \u0430\u0440\u0445\u0438\u0432\u0435 \u0441\u043F\u0438\u0441\u043E\u043A \u0443\u0442\u043E\u043D\u0443\u0432\u0448\u0438\u0445. \u042F \u043D\u0430\u0448\u043B\u0430 \u0442\u0430\u043C \u0441\u0435\u0431\u044F. \u0412\u044B\u0447\u0435\u0440\u043A\u043D\u0438, \u043F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430\xBB.", [[I, "archive"]], 0.64, { b_dep: 1 }, Mn({ after: "r3" }));
-      Q5("r5", "toll", 74, "\u0416\u0435\u043C\u0447\u0443\u0433 \u0441 \u0433\u043B\u0430\u0437\u0430\u043C\u0438", "\xAB\u0415\u0441\u043B\u0438 \u0436\u0435\u043C\u0447\u0443\u0436\u0438\u043D\u0430 \u043C\u043E\u0440\u0433\u043D\u0443\u043B\u0430, \u044D\u0442\u043E \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E. \u0415\u0441\u043B\u0438 \u0434\u0432\u0430\u0436\u0434\u044B \u2014 \u043E\u0442\u0434\u0430\u0439 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\xBB.", [[G3, "m_pearl", 8]], 0.44, { p_xp: 1 });
-      Q5("r6", "maren", 75, "\u0427\u0451\u0440\u043D\u044B\u0435 \u043A\u043E\u043B\u043E\u043A\u043E\u043B\u0430", "\xAB\u041C\u0435\u0434\u0443\u0437\u044B \u0437\u0432\u043E\u043D\u044F\u0442 \u043F\u0435\u0440\u0435\u0434 \u043F\u0440\u0438\u043B\u0438\u0432\u043E\u043C. \u041F\u0440\u0438\u043B\u0438\u0432\u0430 \u043D\u0435\u0442, \u0430 \u043E\u043D\u0438 \u0437\u0432\u043E\u043D\u044F\u0442\xBB.", [[K2, "bjelly", 12]], 0.44, { g_dep: 1 }, Mn({ after: "r4" }));
-      Q5("r7", "guild", 75, "\u0417\u0435\u0440\u043A\u0430\u043B\u043E \u0433\u043B\u0443\u0431\u0436\u0435", "\xAB\u0421\u0435\u043C\u044C\u0434\u0435\u0441\u044F\u0442 \u043F\u044F\u0442\u044B\u0439. \u0410\u0444\u043E\u043D\u0435\u0441\u0430 \u0441\u043D\u043E\u0432\u0430 \u0445\u043E\u0447\u0435\u0442 \u0432\u0430\u0441 \u0432\u0438\u0434\u0435\u0442\u044C. \u0412\u0430\u0441 \u043E\u0431\u043E\u0438\u0445\xBB.", [[I, "e_trial"]], 0.52, { m_fate: 1 });
-      Q5("r8", "toll", 76, "\u0412\u043E\u0434\u043E\u0440\u043E\u0441\u043B\u044C, \u043A\u043E\u0442\u043E\u0440\u0430\u044F \u0441\u043B\u044B\u0448\u0438\u0442", "\xAB\u0421\u0440\u0435\u0437\u0430\u0439 \u043C\u043E\u043B\u0447\u0430\xBB.", [[G3, "h_alga", 10]], 0.42, { p_hp3: 5 });
-      Q5("r9", "maren", 77, "\u042D\u0445\u043E \u043D\u0430 \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435", "\xAB\u041E\u043D\u0438 \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u044E\u0442\u0441\u044F. \u041F\u0440\u043E\u0441\u0442\u043E \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u044E\u0442\u0441\u044F. \u041A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C, \u0442\u0440\u0438\u0441\u0442\u0430 \u043B\u0435\u0442. \u041E\u0442\u043F\u0443\u0441\u0442\u0438 \u0438\u0445\xBB.", [[K2, "ghost", 14]], 0.46, { f_dep: 1 }, Mn({ after: "r6" }));
-      Q5("r10", "maren", 78, "\u0421\u043B\u0451\u0437\u044B \u043C\u0440\u0430\u043C\u043E\u0440\u0430", "\xAB\u0421\u0442\u0430\u0442\u0443\u0438 \u043F\u043B\u0430\u0447\u0443\u0442 \u043F\u043E-\u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0435\u043C\u0443. \u0418 \u0431\u044C\u044E\u0442 \u043F\u043E-\u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0435\u043C\u0443\xBB.", [[K2, "marbl", 9], [G3, "m_tear", 6]], 0.5, { p_mp1: 8 }, Mn({ after: "r9" }));
-      Q5("r11", "safir", 79, "\u0412\u0442\u043E\u0440\u043E\u0439 \u0446\u0430\u0440\u044C", "\xAB\u0412 \u0441\u0432\u044F\u0442\u0438\u043B\u0438\u0449\u0435 \u043F\u0440\u043E\u0441\u043D\u0443\u043B\u0441\u044F \u0435\u0449\u0451 \u043E\u0434\u0438\u043D. \u0413\u043E\u0432\u043E\u0440\u0438\u0442, \u0447\u0442\u043E \u043F\u0435\u0440\u0432\u044B\u0439 \u2014 \u0441\u0430\u043C\u043E\u0437\u0432\u0430\u043D\u0435\u0446\xBB.", [[I, "e_tomb"]], 0.52, { p_xp: 1 });
-      Q5("r12", "maren", 80, "\u0414\u043E\u043A\u043B\u0430\u0434 \u043A\u043E\u0440\u043E\u043B\u044E", "\xAB\u041A\u0442\u043E-\u0442\u043E \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043A\u0430\u0437\u0430\u0442\u044C \u0435\u043C\u0443, \u0447\u0442\u043E \u0431\u0435\u0440\u0435\u0433\u0430 \u043D\u0435\u0442. \u0412\u043E\u0437\u044C\u043C\u0438 \u043C\u0435\u0447. \u041D\u0430 \u0441\u043B\u0443\u0447\u0430\u0439, \u0435\u0441\u043B\u0438 \u0440\u0430\u0441\u0441\u0442\u0440\u043E\u0438\u0442\u0441\u044F\xBB.", [[K2, "templ", 8], [I, "throne"]], 0.72, { c_dep: 1 }, Mn({ after: "r10" }));
-      Q5("r13", "toll", 81, "\u041A\u0442\u043E \u0440\u043E\u0435\u0442 \u043F\u043E\u0434 \u0434\u0432\u043E\u0440\u0446\u043E\u043C", "\xAB\u0427\u0435\u0440\u0432\u0438. \u0411\u043E\u043B\u044C\u0448\u0438\u0435. \u0414\u0432\u043E\u0440\u0435\u0446 \u043F\u043E\u043A\u0430 \u0441\u0442\u043E\u0438\u0442. \u201E\u041F\u043E\u043A\u0430\u201C \u2014 \u043A\u043B\u044E\u0447\u0435\u0432\u043E\u0435 \u0441\u043B\u043E\u0432\u043E\xBB.", [[K2, "eel", 8]], 0.46, { p_str: 5 });
-      Q5("r14", "maren", 82, "\u041A\u0430\u043F\u0438\u0442\u0430\u043D\u044B", "\xAB\u0421\u0442\u0440\u0430\u0436\u0430 \u0431\u0435\u0437 \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u0430 \u2014 \u043F\u0440\u043E\u0441\u0442\u043E \u043C\u043E\u043A\u0440\u044B\u0435 \u043B\u044E\u0434\u0438. \u0423\u0431\u0435\u0440\u0438 \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u043E\u0432\xBB.", [[K2, "edrown", 2], [G3, "o_orich", 6]], 0.5, { n_dep: 1 }, Mn({ after: "r12" }));
-      Q5("r15", "maren", 83, "\u041A\u043E\u043B\u043E\u043A\u043E\u043B \u0433\u043B\u0443\u0431\u0438\u043D\u044B", "\xAB\u0415\u0441\u043B\u0438 \u0443\u0441\u043B\u044B\u0448\u0438\u0448\u044C \u0443\u0434\u0430\u0440 \u2014 \u0441\u0447\u0438\u0442\u0430\u0439. \u041D\u0430 \u0434\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u043E\u043C \u0443\u0436\u0435 \u043F\u043E\u0437\u0434\u043D\u043E\xBB.", [[K2, "w_dep", 1]], 0.7, { p_xp: 2 });
-      Q5("r16", "maren", 84, "\u0422\u0430\u043C, \u0433\u0434\u0435 \u043A\u043E\u043D\u0447\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u0440\u0442\u0430", "\xAB\u0417\u0430 \u0434\u0432\u043E\u0440\u0446\u043E\u043C \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u044B \u0441\u0442\u0430\u0432\u0438\u043B\u0438 \u0442\u043E\u0447\u043A\u0443. \u0414\u0430\u043B\u044C\u0448\u0435 \u043F\u0440\u043E\u0441\u0442\u043E \u043D\u0435\u0442 \u0431\u0443\u043C\u0430\u0433\u0438\xBB.", [["talk", "orn"]], 0.35, { p_home: 2 }, Mn({ after: "r14" }));
-      Q5("z1", "orn", 85, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043D\u0430 \u043A\u0440\u0430\u044E", "\xAB\u0427\u0435\u043B\u043E\u0432\u0435\u043A? \u0414\u0430\u0432\u043D\u043E \u043D\u0435 \u0432\u0438\u0434\u0435\u043B. \u0412\u0438\u0434\u0435\u043B \u043C\u043D\u043E\u0433\u043E \u0447\u0435\u0433\u043E, \u0447\u0442\u043E \u043F\u0440\u0438\u0442\u0432\u043E\u0440\u044F\u043B\u043E\u0441\u044C. \u0414\u043E\u043A\u0430\u0436\u0438\xBB.", [[K2, "vwolf", 14]], 0.45, { r_rim: 1 }, Mn({ after: "r16" }));
-      Q5("z2", "iva", 86, "\u0414\u044B\u0440\u043A\u0430 \u0432 \u043A\u0430\u0440\u043C\u0430\u043D\u0435 \u043C\u0438\u0440\u0430", "\xAB\u041E\u0441\u043A\u043E\u043B\u043A\u0438 \u043F\u0430\u0434\u0430\u044E\u0442 \u0432\u0432\u0435\u0440\u0445. \u041B\u043E\u0432\u0438 \u0431\u044B\u0441\u0442\u0440\u0435\u0435\xBB.", [[G3, "m_void", 12]], 0.42, { p_def: 5 });
-      Q5("z3", "orn", 87, "\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438", "\xAB\u0411\u0430\u0448\u043D\u044F \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0440\u0430\u0437\u043D\u043E\u0435. \u0421\u0435\u0433\u043E\u0434\u043D\u044F \u2014 \u0432\u0447\u0435\u0440\u0430. \u0421\u043F\u0440\u043E\u0441\u0438 \u0443 \u0447\u0430\u0441\u043E\u0432\u0449\u0438\u043A\u0430, \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0435 \u0432\u0435\u0436\u043B\u0438\u0432\u043E\xBB.", [[K2, "vimp", 12], [I, "clock"]], 0.64, { h_rim: 1 }, Mn({ after: "z1" }));
-      Q5("z4", "brun", 87, "\u041C\u0435\u043B\u043A\u0438\u0439 \u0448\u0440\u0438\u0444\u0442", "\xAB\u0414\u0435\u043C\u043E\u043D \u043F\u0440\u0438\u0441\u043B\u0430\u043B \u043C\u043D\u0435 \u043D\u043E\u0432\u044B\u0439 \u0434\u043E\u0433\u043E\u0432\u043E\u0440. \u042F \u043D\u0435 \u043F\u043E\u0434\u043F\u0438\u0441\u0430\u043B. \u041A\u0442\u043E-\u0442\u043E \u043F\u043E\u0434\u043F\u0438\u0441\u0430\u043B\xBB.", [[I, "e_demon"]], 0.52, { p_xp: 1 });
-      Q5("z5", "orn", 88, "\u041A\u0442\u043E \u0441\u0443\u0447\u0438\u0442 \u043D\u0438\u0442\u043A\u0438", "\xAB\u041F\u0430\u0443\u043A\u0438 \u0442\u0443\u0442 \u043D\u0435 \u0435\u0434\u044F\u0442 \u043C\u0443\u0445. \u041E\u043D\u0438 \u0435\u0434\u044F\u0442 \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E\u0441\u0442\u0438\xBB.", [[K2, "tspid", 14]], 0.45, { g_rim: 1 }, Mn({ after: "z3" }));
-      Q5("z6", "iva", 89, "\u041C\u043E\u0445 \u0441\u043E \u0437\u0432\u0451\u0437\u0434", "\xAB\u0420\u0430\u0441\u0442\u0451\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u0430\u043C, \u043A\u0443\u0434\u0430 \u0443\u043F\u0430\u043B\u0430 \u0437\u0432\u0435\u0437\u0434\u0430. \u041E\u043D\u0438 \u0442\u0443\u0442 \u0447\u0430\u0441\u0442\u043E\xBB.", [[G3, "h_star", 10]], 0.42, { p_hp3: 6 });
-      Q5("z7", "orn", 90, "\u041E\u0442\u0440\u0451\u043A\u0448\u0438\u0435\u0441\u044F", "\xAB\u0414\u043E\u0448\u043B\u0438 \u0434\u043E \u043A\u0440\u0430\u044F, \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043B\u0438 \u0432\u043D\u0438\u0437 \u0438 \u043E\u0441\u0442\u0430\u043B\u0438\u0441\u044C. \u042F \u0442\u043E\u0436\u0435 \u0442\u0430\u043A \u0434\u0443\u043C\u0430\u043B. \u041F\u043E\u0442\u043E\u043C \u0441\u0432\u0430\u0440\u0438\u043B \u043A\u0430\u0448\u0443\xBB.", [[K2, "monk5", 12]], 0.46, { b_rim: 1 }, Mn({ after: "z5" }));
-      Q5("z8", "safir", 91, "\u0422\u0440\u0435\u0442\u044C\u044F \u043C\u0430\u0442\u043A\u0430", "\xAB\u0423\u043B\u0435\u0439 \u0434\u043E\u0440\u043E\u0441 \u0434\u043E \u0441\u0432\u044F\u0442\u0438\u043B\u0438\u0449\u0430. \u0426\u0430\u0440\u044C \u0436\u0430\u043B\u0443\u0435\u0442\u0441\u044F. \u042F \u0432\u043F\u0435\u0440\u0432\u044B\u0435 \u0435\u0433\u043E \u043F\u043E\u043D\u0438\u043C\u0430\u044E\xBB.", [[I, "e_hive"]], 0.52, { p_xp: 1 });
-      Q5("z9", "iva", 91, "\u0417\u0430\u0432\u043E\u0434\u043D\u044B\u0435", "\xAB\u0418\u0434\u0443\u0442 \u043F\u043E \u043A\u0440\u0443\u0433\u0443. \u0415\u0441\u043B\u0438 \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043E\u0434\u043D\u043E\u0433\u043E, \u0432\u0441\u0442\u0430\u043D\u0443\u0442 \u0432\u0441\u0435. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\xBB.", [[K2, "tick", 10], [G3, "m_cog", 5]], 0.5, { p_str: 5 });
-      Q5("z10", "orn", 92, "\u041A\u0440\u044B\u043B\u044C\u044F \u0432 \u043F\u043E\u043B\u043D\u043E\u0447\u044C", "\xAB\u041F\u043E\u043B\u043D\u043E\u0447\u044C \u0437\u0434\u0435\u0441\u044C \u043A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441. \u0418 \u043A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441 \u043E\u043D\u0438\xBB.", [[K2, "nbat", 14]], 0.45, { f_rim: 1 }, Mn({ after: "z7" }));
-      Q5("z11", "orn", 93, "\u0425\u0440\u0430\u043D\u0438\u0442\u0435\u043B\u0438 \u043D\u0438\u0442\u0438", "\xAB\u041E\u043D\u0438 \u043D\u0438\u043A\u043E\u0433\u043E \u043D\u0435 \u0445\u0440\u0430\u043D\u044F\u0442. \u041E\u043D\u0438 \u0441\u043B\u0435\u0434\u044F\u0442, \u0447\u0442\u043E\u0431\u044B \u043D\u0438\u0442\u044C \u043D\u0435 \u043F\u043E\u0440\u0432\u0430\u043B\u0430\u0441\u044C. \u0420\u0432\u0438\xBB.", [[K2, "seraf", 10]], 0.48, { c_rim: 1 }, Mn({ after: "z10" }));
-      Q5("z12", "iva", 94, "\u0416\u0435\u043B\u0435\u0437\u043E, \u043A\u043E\u0442\u043E\u0440\u043E\u0435 \u0441\u0442\u0430\u0440\u0448\u0435 \u043D\u0435\u0431\u0430", "\xAB\u041A\u0443\u0437\u043D\u0435\u0446 \u0438\u0437 \u041D\u0438\u0440\u043C\u0430\u0442\u0430 \u043F\u0440\u043E\u0441\u0438\u043B \u043A\u0443\u0441\u043E\u043A. \u042F \u0441\u043A\u0430\u0437\u0430\u043B\u0430: \u0434\u043E\u0439\u0434\u0451\u0442 \u043A\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u2014 \u043F\u0435\u0440\u0435\u0434\u0430\u043C\xBB.", [[G3, "o_star", 8]], 0.46, { p_xp: 1 });
-      Q5("z13", "orn", 95, "\u0421\u0442\u0430\u043D\u043E\u043A", "\xAB\u0414\u0430\u043B\u044C\u0448\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u043D\u0430. \u0422\u0430, \u0447\u0442\u043E \u043F\u0440\u044F\u0434\u0451\u0442. \u042F \u0434\u043E\u0448\u0451\u043B \u0434\u043E \u0434\u0432\u0435\u0440\u0438 \u0438 \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u043B. \u0422\u044B \u043D\u0435 \u043F\u043E\u0432\u0435\u0440\u043D\u0451\u0448\u044C\xBB.", [[K2, "vdrake", 8], [I, "loom"]], 0.7, { n_rim: 1 }, Mn({ after: "z11" }));
-      Q5("z14", "orn", 96, "\u0421\u0442\u0430\u0440\u044B\u0435 \u043A\u0440\u044B\u043B\u044C\u044F", "\xAB\u0421\u0442\u0430\u0440\u044B\u0435 \u0434\u0440\u0435\u0439\u043A\u0438 \u0437\u043D\u0430\u044E\u0442 \u0434\u043E\u0440\u043E\u0433\u0443 \u0437\u0430 \u043A\u0440\u0430\u0439. \u041D\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0443\u0442. \u041D\u043E \u043A\u0430\u0440\u0442\u0430 \u0443 \u043D\u0438\u0445 \u043F\u043E\u0434 \u0447\u0435\u0448\u0443\u0451\u0439\xBB.", [[K2, "evdr", 2], [G3, "m_scale", 8]], 0.5, { p_hp3: 8 });
-      Q5("z15", "iva", 97, "\u041E\u0431\u0440\u044B\u0432\u043A\u0438", "\xAB\u0417\u043E\u043B\u043E\u0442\u0430\u044F \u043D\u0438\u0442\u044C. \u0415\u0441\u043B\u0438 \u0443\u0437\u043D\u0430\u0435\u0448\u044C \u0441\u0432\u043E\u044E \u2014 \u043D\u0435 \u0434\u0451\u0440\u0433\u0430\u0439\xBB.", [[G3, "m_thread", 4]], 0.5, { b_rimh: 1 });
-      Q5("z16", "orn", 98, "\u0421\u0442\u0430\u044F \u0431\u0435\u0437 \u0442\u0435\u043D\u0438", "\xAB\u0422\u0435\u043D\u044C \u043E\u0441\u0442\u0430\u043B\u0430\u0441\u044C \u043D\u0430 \u0442\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u0435. \u041E\u043D\u0430 \u0438\u0445 \u0436\u0434\u0451\u0442. \u041F\u0440\u043E\u0432\u043E\u0434\u0438\xBB.", [[K2, "w_rim", 1]], 0.7, { p_xp: 3 });
-      Q5("z17", "guild", 99, "\u041A\u0435\u043C \u0442\u044B \u0441\u0442\u0430\u043B", "\xAB\u0422\u044B \u043F\u043E\u043C\u043D\u0438\u0448\u044C \u043A\u0440\u043E\u043B\u0438\u0447\u044C\u0435 \u043F\u043E\u043B\u0435? \u042F \u043F\u043E\u043C\u043D\u044E. \u0421\u0445\u043E\u0434\u0438 \u0442\u0443\u0434\u0430 \u0435\u0449\u0451 \u0440\u0430\u0437. \u041F\u043E\u0442\u043E\u043C \u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0438 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\xBB.", [[K2, "rabbit", 1], [I, "loom"]], 0.8, { m_fate: 3 }, Mn({ after: "z13" }));
+      Q52("g1", "guild", 30, "\u0422\u0440\u0438\u0434\u0446\u0430\u0442\u044B\u0439", "\xAB\u0422\u0440\u0438\u0434\u0446\u0430\u0442\u044C. \u041F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0442\u0435\u0445, \u043A\u0442\u043E \u0434\u043E\u0448\u0451\u043B, \u0443\u0436\u0435 \u043E\u0442\u043A\u0440\u044B\u043B\u0438 \u0442\u0430\u0432\u0435\u0440\u043D\u044B. \u0422\u044B \u043A\u0443\u0434\u0430?\xBB", [["do", "inst", 3]], 0.5, { p_xp: 1 });
+      Q52("g2", "brun", 31, "\u041D\u0435 \u0442\u0435 \u0431\u0435\u0441\u044B", "\xAB\u0411\u0435\u0441\u043E\u0432 \u0441\u0442\u0430\u043B\u043E \u0431\u043E\u043B\u044C\u0448\u0435, \u0438 \u043E\u043D\u0438 \u0432\u0435\u0436\u043B\u0438\u0432\u044B\u0435. \u042D\u0442\u043E \u043F\u043B\u043E\u0445\u043E\xBB.", [[K2, "imp", 14], [K2, "knight", 6]], 0.42, { p_hp3: 3 });
+      Q52("g3", "brun", 32, "\u041D\u043E\u0447\u043D\u0430\u044F \u0441\u043C\u0435\u043D\u0430", "\xAB\u0413\u043D\u043E\u043B\u043B\u044B \u0441\u043D\u043E\u0432\u0430 \u0432 \u0440\u0443\u0434\u043D\u0438\u043A\u0435. \u0421\u0442\u0443\u0447\u0430\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C, \u0430 \u0443 \u043C\u0435\u043D\u044F \u0433\u043E\u043B\u043E\u0432\u0430\xBB.", [[I, "e_wreck"]], 0.55, { o_rune: 4 });
+      Q52("g4", "agna", 34, "\u0414\u043E\u043B\u0433 \u043F\u0435\u0440\u0435\u0434 \u043C\u043E\u0440\u0435\u043C", "\xAB\u041F\u043E\u043C\u043D\u0438\u0448\u044C \u043C\u0435\u043D\u044F? \u0410 \u043A\u0440\u0430\u0431\u044B \u043F\u043E\u043C\u043D\u044F\u0442\xBB.", [[K2, "ecrab", 2], [G3, "m_shell", 12]], 0.4, { p_def: 3 });
+      Q52("g5", "yurga", 35, "\u0428\u0435\u0440\u0441\u0442\u044C \u043D\u0430 \u0437\u0438\u043C\u0443", "\xAB\u0417\u0438\u043C\u0430 \u0442\u0443\u0442 \u043E\u0434\u043D\u0430, \u0437\u0430\u0442\u043E \u043A\u0440\u0443\u0433\u043B\u044B\u0439 \u0433\u043E\u0434\xBB.", [[G3, "m_yfur", 8], [K2, "eyeti", 1]], 0.45, { p_hp3: 3 });
+      Q52("g6", "safir", 39, "\u0414\u044B\u043C \u043D\u0430 \u0432\u043E\u0441\u0442\u043E\u043A\u0435", "\xAB\u0417\u0430 \u0443\u0449\u0435\u043B\u044C\u0435\u043C \u0433\u043E\u0440\u0438\u0442 \u0437\u0435\u043C\u043B\u044F. \u041C\u044B \u0442\u0443\u0434\u0430 \u043D\u0435 \u0445\u043E\u0434\u0438\u043C. \u0422\u044B, \u043D\u0430\u0432\u0435\u0440\u043D\u043E\u0435, \u043F\u043E\u0439\u0434\u0451\u0448\u044C\xBB.", [[K2, "mummy", 12], ["talk", "gorm"]], 0.5, { p_home: 2 }, Mn({ after: "d7" }));
+      Q52("a1", "gorm", 40, "\u0427\u0435\u0439 \u044D\u0442\u043E \u0434\u044B\u043C", "\xAB\u0416\u0438\u0432\u043E\u0439? \u0425\u043E\u0440\u043E\u0448\u043E. \u0421\u0430\u0434\u0438\u0441\u044C, \u0433\u0434\u0435 \u043D\u0435 \u0433\u043E\u0440\u0438\u0442. \u041D\u0435\u0442, \u043D\u0435 \u0442\u0430\u043C\xBB.", [[K2, "salam", 12]], 0.45, { r_ash: 1 }, Mn());
+      Q52("a2", "gorm", 41, "\u0423\u0433\u043E\u043B\u044C\u043A\u0438 \u043D\u0430 \u043F\u0430\u043C\u044F\u0442\u044C", "\xAB\u0413\u043E\u0440\u043D \u043D\u0430\u0434\u043E \u043A\u043E\u0440\u043C\u0438\u0442\u044C. \u041E\u043D \u0435\u0441\u0442 \u0442\u043E \u0436\u0435, \u0447\u0442\u043E \u0438 \u0432\u0441\u0435 \u0437\u0434\u0435\u0441\u044C: \u0443\u0433\u043E\u043B\u044C \u0438 \u0434\u0443\u0440\u0430\u043A\u043E\u0432\xBB.", [[G3, "m_coal", 14]], 0.4, { p_str: 3 });
+      Q52("a3", "zola", 42, "\u0421\u0435\u0440\u044B\u0435 \u043B\u0430\u043F\u044B", "\xAB\u0412\u043E\u043B\u043A\u0438 \u043A\u0430\u043A \u0432\u043E\u043B\u043A\u0438. \u0422\u043E\u043B\u044C\u043A\u043E \u0435\u0441\u043B\u0438 \u043F\u043E\u0433\u043B\u0430\u0434\u0438\u0442\u044C, \u0440\u0443\u043A\u0430 \u0447\u0451\u0440\u043D\u0430\u044F. \u0415\u0441\u043B\u0438 \u0440\u0443\u043A\u0430 \u043E\u0441\u0442\u0430\u043B\u0430\u0441\u044C\xBB.", [[K2, "ewolf", 14]], 0.42, { p_spd: 3 });
+      Q52("a4", "gorm", 43, "\u041A\u0442\u043E \u043A\u0443\u0451\u0442 \u043F\u043E \u043D\u043E\u0447\u0430\u043C", "\xAB\u041F\u043E\u0434 \u0433\u043E\u0440\u043E\u0439 \u0441\u0442\u0443\u0447\u0438\u0442 \u043C\u043E\u043B\u043E\u0442. \u0410 \u043A\u0443\u0437\u043D\u0435\u0446\u0430 \u043C\u044B \u0441\u0445\u043E\u0440\u043E\u043D\u0438\u043B\u0438. \u0422\u0440\u0438\u0441\u0442\u0430 \u043B\u0435\u0442 \u043A\u0430\u043A\xBB.", [[K2, "cinder", 10], [I, "forge"]], 0.6, { h_ash: 1 }, Mn({ after: "a1" }));
+      Q52("a5", "zola", 44, "\u0427\u0451\u0440\u043D\u0430\u044F \u0441\u0442\u0430\u043B\u044C", "\xAB\u041A\u0443\u043F\u043B\u044E \u0434\u043E\u0440\u043E\u0433\u043E. \u041F\u0440\u043E\u0434\u0430\u043C \u0435\u0449\u0451 \u0434\u043E\u0440\u043E\u0436\u0435. \u0427\u0435\u0441\u0442\u043D\u043E \u0433\u043E\u0432\u043E\u0440\u044E, \u0446\u0435\u043D\u0438\xBB.", [[G3, "o_black", 8]], 0.4, { p_def: 3 });
+      Q52("a6", "gorm", 45, "\u041F\u043E\u043A\u043B\u043E\u043D\u043D\u0438\u043A\u0438 \u043E\u0433\u043D\u044F", "\xAB\u041E\u043D\u0438 \u043C\u043E\u043B\u044F\u0442\u0441\u044F \u0436\u0435\u0440\u043B\u0443. \u0416\u0435\u0440\u043B\u043E \u043F\u043E\u043A\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442. \u041D\u0435 \u0445\u043E\u0447\u0443 \u0434\u043E\u0436\u0434\u0430\u0442\u044C\u0441\u044F\xBB.", [[K2, "ashman", 12], [K2, "ashwit", 6]], 0.48, { g_ash: 1 }, Mn({ after: "a4" }));
+      Q52("a7", "brun", 46, "\u0421\u0442\u0430\u0440\u0430\u044F \u043A\u0440\u043E\u0432\u044C", "\xAB\u0412\u043E\u0440\u0434\u0443\u043A \u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F. \u0418\u043B\u0438 \u0441\u044B\u043D. \u0418\u043B\u0438 \u0432\u043D\u0443\u043A. \u0412\u043E\u043B\u043A\u0438 \u0431\u044B\u0441\u0442\u0440\u043E \u0440\u0430\u0441\u0442\u0443\u0442\xBB.", [[I, "e_den"]], 0.5, { p_hp3: 4 });
+      Q52("a8", "gorm", 47, "\u0426\u0432\u0435\u0442\u044B \u043D\u0430 \u043F\u0435\u043F\u043B\u0435", "\xAB\u041E\u0433\u043D\u0435\u0446\u0432\u0435\u0442 \u043E\u0442 \u043E\u0436\u043E\u0433\u043E\u0432. \u0421\u043E\u0431\u0438\u0440\u0430\u0442\u044C \u0435\u0433\u043E \u043C\u043E\u0436\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u0436\u0438\u0433\u0430\u044F\u0441\u044C. \u0428\u0443\u0442\u043A\u0430 \u043F\u0440\u0438\u0440\u043E\u0434\u044B\xBB.", [[G3, "h_fire", 10]], 0.4, { p_hp3: 4 });
+      Q52("a9", "zola", 48, "\u041A\u0430\u043C\u043D\u0438 \u0441 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043E\u043C", "\xAB\u0411\u0430\u0437\u0430\u043B\u044C\u0442 \u0432\u0441\u0442\u0430\u043B \u0438 \u043F\u043E\u0448\u0451\u043B. \u041C\u044B \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043E\u0431\u0440\u0430\u0434\u043E\u0432\u0430\u043B\u0438\u0441\u044C: \u0434\u0443\u043C\u0430\u043B\u0438, \u0441\u0430\u043C \u0432 \u043A\u0443\u0437\u043D\u044E\xBB.", [[K2, "bgolem", 10], [K2, "ebgolem", 1]], 0.5, { p_xp: 1 });
+      Q52("a10", "gorm", 49, "\u0414\u0435\u0440\u0435\u0432\u044C\u044F, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043F\u043E\u043C\u043D\u044F\u0442", "\xAB\u0422\u0443\u0442 \u0431\u044B\u043B \u043B\u0435\u0441. \u041E\u043D \u0434\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u0437\u043B\u0438\u0442\u0441\u044F\xBB.", [[K2, "btreant", 9]], 0.42, { f_ash: 1 }, Mn({ after: "a6" }));
+      Q52("a11", "gorm", 50, "\u0416\u0435\u0440\u043B\u043E", "\xAB\u041F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0441\u043E\u0442\u043D\u0438! \u0417\u043D\u0430\u0435\u0448\u044C, \u0447\u0442\u043E \u0443 \u043D\u0430\u0441 \u0434\u0430\u0440\u044F\u0442 \u043D\u0430 \u043F\u044F\u0442\u0438\u0434\u0435\u0441\u044F\u0442\u044B\u0439? \u041F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E, \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B\xBB.", [[K2, "esalam", 2], [I, "crater"]], 0.7, { c_ash: 1 }, Mn({ after: "a10" }));
+      Q52("a12", "zola", 51, "\u0412\u0435\u0436\u043B\u0438\u0432\u044B\u0439 \u0438\u0444\u0440\u0438\u0442", "\xAB\u041E\u0434\u0438\u043D \u0438\u0444\u0440\u0438\u0442 \u0432\u0441\u0435\u0433\u0434\u0430 \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u0435\u0442\u0441\u044F. \u041E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0445 \u043C\u043E\u0436\u043D\u043E\xBB.", [[K2, "ifrit", 14]], 0.42, { p_mp1: 6 });
+      Q52("a13", "agna", 51, "\u0412\u0442\u043E\u0440\u043E\u0439 \u0443\u0440\u043E\u0436\u0430\u0439", "\xAB\u0421\u0442\u0435\u0444\u0430\u043D \u043F\u0440\u043E\u0441\u0438\u043B \u043F\u0435\u0440\u0435\u0434\u0430\u0442\u044C: \u0441\u0430\u0434 \u0427\u0430\u0440\u043D\u044D\u043B\u044F \u043E\u043F\u044F\u0442\u044C. \u041E\u043D \u0441\u043A\u0430\u0437\u0430\u043B \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E, \u044F \u0441\u043C\u044F\u0433\u0447\u0438\u043B\u0430\xBB.", [[I, "e_garden"]], 0.5, { p_xp: 1 });
+      Q52("a14", "gorm", 52, "\u041D\u0435 \u043D\u0430\u0448 \u0434\u043E\u0441\u043F\u0435\u0445", "\xAB\u0420\u044B\u0446\u0430\u0440\u0438 \u0432 \u043F\u0435\u043F\u043B\u0435. \u0425\u043E\u0434\u044F\u0442 \u0441\u0442\u0440\u043E\u0435\u043C \u0432\u043E\u043A\u0440\u0443\u0433 \u043F\u0443\u0441\u0442\u043E\u0433\u043E \u043C\u0435\u0441\u0442\u0430. \u0422\u0430\u043C \u0431\u044B\u043B\u0430 \u0438\u0445 \u043A\u0440\u0435\u043F\u043E\u0441\u0442\u044C\xBB.", [[K2, "ashkn", 10], [G3, "m_obsid", 6]], 0.48, { n_ash: 1 }, Mn({ after: "a11" }));
+      Q52("a15", "gorm", 53, "\u0421\u0442\u0430\u0440\u044B\u0439 \u043F\u0435\u043F\u0435\u043B", "\xAB\u041E\u043D \u0441\u0442\u0430\u0440\u0448\u0435 \u0436\u0435\u0440\u043B\u0430. \u041B\u0435\u0442\u0430\u0435\u0442 \u043D\u0438\u0437\u043A\u043E, \u043F\u043E\u0442\u043E\u043C\u0443 \u0447\u0442\u043E \u0441\u0442\u0430\u0440. \u041D\u0435 \u0441\u043C\u043E\u0442\u0440\u0438, \u0447\u0442\u043E \u0441\u0442\u0430\u0440\xBB.", [[K2, "w_ash", 1]], 0.7, { p_xp: 2 });
+      Q52("a16", "gorm", 54, "\u0422\u0440\u043E\u043F\u0430 \u0432 \u0442\u0435\u043C\u043D\u043E\u0442\u0443", "\xAB\u0417\u0430 \u0441\u0435\u0432\u0435\u0440\u043D\u044B\u043C \u0433\u0440\u0435\u0431\u043D\u0435\u043C \u0442\u0435\u043C\u043D\u043E, \u043D\u043E \u043D\u0435 \u043A\u0430\u043A \u043D\u043E\u0447\u044C\u044E. \u0422\u0430\u043C \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F \u0442\u0440\u0430\u0432\u0430. \u041C\u043D\u0435 \u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F \u0442\u0440\u0430\u0432\u0430, \u043A\u043E\u0442\u043E\u0440\u0430\u044F \u0441\u0432\u0435\u0442\u0438\u0442\u0441\u044F\xBB.", [["talk", "liss"]], 0.35, { p_home: 2 }, Mn({ after: "a14" }));
+      Q52("w1", "liss", 55, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0443\u043F\u0438 \u043D\u0430 \u0441\u0432\u0435\u0442", "\xAB\u0422\u0438\u0448\u0435. \u041C\u043E\u0442\u044B\u043B\u044C\u043A\u0438 \u0438\u0434\u0443\u0442 \u043D\u0430 \u0433\u043E\u043B\u043E\u0441. \u0418 \u043D\u0430 \u0441\u0432\u0435\u0442. \u0418 \u043D\u0430 \u0441\u0442\u0440\u0430\u0445. \u0412 \u043E\u0431\u0449\u0435\u043C, \u043F\u0440\u043E\u0441\u0442\u043E \u0431\u0435\u0439\xBB.", [[K2, "moth", 14]], 0.45, { r_glo: 1 }, Mn({ after: "a16" }));
+      Q52("w2", "puch", 56, "\u0413\u0440\u0438\u0431\u043D\u043E\u0439 \u0441\u0435\u0437\u043E\u043D", "\xAB\u0421\u0438\u043D\u0438\u0435 \u0441\u044A\u0435\u0434\u043E\u0431\u043D\u044B. \u0417\u0435\u043B\u0451\u043D\u044B\u0435 \u0442\u043E\u0436\u0435. \u0422\u0435, \u0447\u0442\u043E \u0431\u0435\u0433\u0443\u0442, \u0443\u0436\u0435 \u0441\u043F\u043E\u0440\u043D\u043E\xBB.", [[K2, "gmandr", 12]], 0.42, { p_hp3: 4 });
+      Q52("w3", "liss", 57, "\u041F\u044B\u043B\u044C\u0446\u0430 \u043D\u0430 \u043B\u0430\u0434\u043E\u043D\u044F\u0445", "\xAB\u041F\u044B\u043B\u044C\u0446\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0434\u043E\u0440\u043E\u0433\u0443. \u041D\u0430\u0431\u0435\u0440\u0438, \u043F\u043E\u043A\u0430 \u043E\u043D\u0430 \u043D\u0435 \u0440\u0435\u0448\u0438\u043B\u0430 \u0438\u043D\u0430\u0447\u0435\xBB.", [[G3, "m_dust", 14]], 0.42, { h_glo: 1 }, Mn({ after: "w1" }));
+      Q52("w4", "liss", 58, "\u041A\u043E\u043C\u0443 \u043D\u0430\u0434\u043E\u0435\u043B\u043E \u0434\u0435\u0440\u0436\u0430\u0442\u044C", "\xAB\u041F\u043E\u0434 \u043B\u0435\u0441\u043E\u043C \u043E\u0434\u0438\u043D \u043A\u043E\u0440\u0435\u043D\u044C. \u041E\u043D \u0443\u0441\u0442\u0430\u043B. \u0423\u0433\u043E\u0432\u043E\u0440\u0438. \u0418\u043B\u0438 \u043A\u0430\u043A \u0443\u043C\u0435\u0435\u0448\u044C\xBB.", [[K2, "gslime", 8], [I, "roots"]], 0.62, { b_glo: 1 }, Mn({ after: "w3" }));
+      Q52("w5", "puch", 59, "\u041A\u043E\u0441\u0430\u0440\u0438", "\xAB\u0411\u043E\u0433\u043E\u043C\u043E\u043B\u044B \u043C\u043E\u043B\u044F\u0442\u0441\u044F. \u0417\u043D\u0430\u0435\u0448\u044C \u043E \u0447\u0451\u043C? \u041E \u0442\u0435\u0431\u0435\xBB.", [[K2, "mantl", 12]], 0.44, { p_str: 4 });
+      Q52("w6", "brun", 59, "\u0420\u0435\u0432\u0430\u043D\u0448", "\xAB\u0410\u0440\u0435\u043D\u0430 \u0437\u043E\u0432\u0451\u0442. \u0413\u043E\u0432\u043E\u0440\u044F\u0442, \u0427\u0430\u043A\u0430\u043D \u043E\u0442\u0436\u0438\u043C\u0430\u0435\u0442\u0441\u044F \u0443 \u0432\u0445\u043E\u0434\u0430 \u0442\u0440\u0435\u0442\u0438\u0439 \u0434\u0435\u043D\u044C\xBB.", [[I, "e_arena"]], 0.5, { p_xp: 1 });
+      Q52("w7", "liss", 60, "\u0424\u043E\u043D\u0430\u0440\u0438 \u0441 \u043D\u043E\u0433\u0430\u043C\u0438", "\xAB\u041F\u0430\u0443\u043A\u0438 \u0432\u0435\u0448\u0430\u044E\u0442 \u0444\u043E\u043D\u0430\u0440\u0438. \u041A\u0440\u0430\u0441\u0438\u0432\u043E. \u041F\u043E\u043A\u0430 \u043D\u0435 \u043F\u043E\u0439\u043C\u0451\u0448\u044C \u0437\u0430\u0447\u0435\u043C\xBB.", [[K2, "gspider", 14]], 0.44, { g_glo: 1 }, Mn({ after: "w4" }));
+      Q52("w8", "puch", 61, "\u042F\u043D\u0442\u0430\u0440\u044C \u043A \u0443\u0436\u0438\u043D\u0443", "\xAB\u0421\u043C\u043E\u043B\u0430 \u0437\u0430\u0441\u0442\u044B\u0432\u0430\u0435\u0442, \u0435\u0441\u043B\u0438 \u043D\u0430 \u043D\u0435\u0451 \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C. \u041E\u0442\u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0438 \u0441\u043E\u0431\u0438\u0440\u0430\u0439\xBB.", [[G3, "m_resin", 12]], 0.42, { p_def: 4 });
+      Q52("w9", "liss", 62, "\u0414\u043E\u0436\u0434\u044C \u0432\u0432\u0435\u0440\u0445", "\xAB\u041C\u0435\u0434\u0443\u0437\u044B \u0437\u0430\u0431\u044B\u043B\u0438, \u0447\u0442\u043E \u043C\u043E\u0440\u044F \u0437\u0434\u0435\u0441\u044C \u043D\u0435\u0442. \u041D\u0435 \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0439. \u041F\u0440\u043E\u0441\u0442\u043E \u0441\u043D\u0438\u043C\u0438\xBB.", [[K2, "fjelly", 12]], 0.44, { p_mp1: 6 }, Mn({ after: "w7" }));
+      Q52("w10", "yurga", 62, "\u041B\u0438\u043D\u044C\u043A\u0430", "\xAB\u041F\u0430\u0443\u0447\u0438\u0445\u0430 \u0441\u043C\u0435\u043D\u0438\u043B\u0430 \u0448\u043A\u0443\u0440\u0443. \u0421\u0442\u0430\u0440\u0430\u044F \u0432\u0438\u0441\u0438\u0442 \u043D\u0430 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0435. \u0411\u043E\u043B\u044C\u0448\u0430\u044F\xBB.", [[I, "e_ice"]], 0.5, { p_hp3: 5 });
+      Q52("w11", "liss", 63, "\u0421\u0432\u043E\u0438 \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0432\u043E\u0438\u0445", "\xAB\u0421\u0442\u0440\u0435\u043B\u043A\u0438 \u0431\u044B\u043B\u0438 \u043D\u0430\u0448\u0438\u043C\u0438. \u041F\u043E\u0442\u043E\u043C \u0443\u0441\u043B\u044B\u0448\u0430\u043B\u0438 \u043A\u0440\u044B\u043B\u044C\u044F\xBB.", [[K2, "fay", 10], [K2, "fayk", 6]], 0.5, { f_glo: 1 }, Mn({ after: "w9" }));
+      Q52("w12", "puch", 64, "\u041F\u043E\u044E\u0449\u0438\u0439 \u043A\u0430\u043C\u0435\u043D\u044C", "\xAB\u0425\u0440\u0443\u0441\u0442\u0430\u043B\u044C \u043F\u043E\u0451\u0442 \u043D\u0430 \u043E\u0434\u043D\u043E\u0439 \u043D\u043E\u0442\u0435. \u0421\u043E\u0441\u0435\u0434\u0438 \u0436\u0430\u043B\u0443\u044E\u0442\u0441\u044F\xBB.", [[K2, "cgolem", 9], [G3, "o_crys", 5]], 0.48, { p_xp: 1 });
+      Q52("w13", "liss", 65, "\u0412\u0441\u0435 \u043E\u0433\u043D\u0438 \u043B\u0435\u0442\u044F\u0442 \u0442\u0443\u0434\u0430", "\xAB\u0413\u043D\u0435\u0437\u0434\u043E \u0432 \u0441\u0430\u043C\u043E\u0439 \u0442\u0435\u043C\u043D\u043E\u0442\u0435. \u041C\u0430\u0442\u044C \u043D\u0435 \u0437\u043B\u0430\u044F. \u041F\u0440\u043E\u0441\u0442\u043E \u0445\u043E\u0447\u0435\u0442 \u0432\u0435\u0441\u044C \u0441\u0432\u0435\u0442\xBB.", [[I, "cocoon"]], 0.66, { c_glo: 1 }, Mn({ after: "w11" }));
+      Q52("w14", "puch", 66, "\u0414\u0440\u043E\u0432\u043E\u0441\u0435\u043A \u043F\u043E\u043D\u0435\u0432\u043E\u043B\u0435", "\xAB\u0421\u0432\u0435\u0442\u044F\u0449\u0435\u0435\u0441\u044F \u0434\u0435\u0440\u0435\u0432\u043E \u043D\u0435 \u0433\u043E\u0440\u0438\u0442. \u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E. \u0414\u0432\u0430\u0436\u0434\u044B\xBB.", [[K2, "gtreant", 10]], 0.44, { p_spd: 4 });
+      Q52("w15", "liss", 67, "\u0411\u0440\u0430\u0436\u043D\u0438\u043A\u0438", "\xAB\u0411\u043E\u043B\u044C\u0448\u0438\u0435. \u041F\u0443\u0448\u0438\u0441\u0442\u044B\u0435. \u0413\u043B\u0430\u0434\u0438\u0442\u044C \u043D\u0435\u043B\u044C\u0437\u044F, \u0445\u043E\u0442\u044F \u0445\u043E\u0447\u0435\u0442\u0441\u044F\xBB.", [[K2, "emoth", 2], [G3, "m_chry", 8]], 0.5, { n_glo: 1 }, Mn({ after: "w13" }));
+      Q52("w16", "liss", 68, "\u0425\u043E\u0437\u044F\u0438\u043D \u043F\u043E\u043B\u044F\u043D\u044B", "\xAB\u0414\u0432\u0435 \u0433\u043E\u043B\u043E\u0432\u044B, \u043E\u0434\u0438\u043D \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440. \u041F\u043B\u043E\u0445\u043E\u0439\xBB.", [[K2, "w_glo", 1]], 0.7, { p_xp: 2 });
+      Q52("w17", "brun", 68, "\u042D\u0445\u043E \u0441\u0442\u0430\u0438", "\xAB\u042F \u0434\u0443\u043C\u0430\u043B, \u043C\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0438 \u0441 \u044D\u0442\u0438\u043C. \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u044C\u0435 \u0434\u0443\u043C\u0430\u043B\u043E \u0438\u043D\u0430\u0447\u0435\xBB.", [[I, "e_pack"]], 0.52, { p_hp3: 5 });
+      Q52("w18", "liss", 69, "\u0421\u043E\u043B\u0451\u043D\u044B\u0439 \u0432\u0435\u0442\u0435\u0440", "\xAB\u0427\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0448\u044C? \u0421\u043E\u043B\u044C. \u0410 \u043C\u043E\u0440\u044F \u043D\u0435\u0442. \u0417\u0430\u0442\u043E \u0435\u0441\u0442\u044C \u0433\u043E\u0440\u043E\u0434, \u043D\u0430\u0434 \u043A\u043E\u0442\u043E\u0440\u044B\u043C \u043E\u043D\u043E \u0431\u044B\u043B\u043E\xBB.", [["talk", "maren"]], 0.35, { p_home: 2 }, Mn({ after: "w15" }));
+      Q52("r1", "maren", 70, "\u0413\u043E\u0440\u043E\u0434 \u0431\u0435\u0437 \u0431\u0435\u0440\u0435\u0433\u0430", "\xAB\u041D\u0435 \u0431\u043E\u0439\u0441\u044F, \u0432\u043E\u0434\u0430 \u0443\u0448\u043B\u0430. \u041F\u043E\u0447\u0442\u0438. \u0416\u0438\u0442\u0435\u043B\u0438 \u043E\u0441\u0442\u0430\u043B\u0438\u0441\u044C. \u041F\u043E\u0447\u0442\u0438\xBB.", [[K2, "drown", 14]], 0.45, { r_dep: 1 }, Mn({ after: "w18" }));
+      Q52("r2", "toll", 71, "\u0427\u0443\u0436\u0438\u0435 \u0433\u0435\u0440\u0431\u044B", "\xAB\u041A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u043E\u043D\u0435\u0440 \u043F\u043B\u0430\u0442\u0438\u0442 \u0437\u0430 \u0433\u0435\u0440\u0431. \u041A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u043E\u043D\u0435\u0440 \u2014 \u044D\u0442\u043E \u044F\xBB.", [[G3, "m_rust", 12]], 0.42, { p_def: 4 });
+      Q52("r3", "maren", 72, "\u0413\u0430\u0440\u043F\u0443\u043D \u0432 \u0441\u043F\u0438\u043D\u0443", "\xAB\u041E\u043D\u0438 \u0435\u0449\u0451 \u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442 \u0433\u0430\u0432\u0430\u043D\u044C. \u041E\u0442 \u043A\u043E\u0433\u043E \u2014 \u0437\u0430\u0431\u044B\u043B\u0438\xBB.", [[K2, "drownA", 10], [K2, "dcrab", 6]], 0.48, { h_dep: 1 }, Mn({ after: "r1" }));
+      Q52("r4", "maren", 73, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0435 \u0438\u043C\u044F", "\xAB\u0412 \u0430\u0440\u0445\u0438\u0432\u0435 \u0441\u043F\u0438\u0441\u043E\u043A \u0443\u0442\u043E\u043D\u0443\u0432\u0448\u0438\u0445. \u042F \u043D\u0430\u0448\u043B\u0430 \u0442\u0430\u043C \u0441\u0435\u0431\u044F. \u0412\u044B\u0447\u0435\u0440\u043A\u043D\u0438, \u043F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430\xBB.", [[I, "archive"]], 0.64, { b_dep: 1 }, Mn({ after: "r3" }));
+      Q52("r5", "toll", 74, "\u0416\u0435\u043C\u0447\u0443\u0433 \u0441 \u0433\u043B\u0430\u0437\u0430\u043C\u0438", "\xAB\u0415\u0441\u043B\u0438 \u0436\u0435\u043C\u0447\u0443\u0436\u0438\u043D\u0430 \u043C\u043E\u0440\u0433\u043D\u0443\u043B\u0430, \u044D\u0442\u043E \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E. \u0415\u0441\u043B\u0438 \u0434\u0432\u0430\u0436\u0434\u044B \u2014 \u043E\u0442\u0434\u0430\u0439 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\xBB.", [[G3, "m_pearl", 8]], 0.44, { p_xp: 1 });
+      Q52("r6", "maren", 75, "\u0427\u0451\u0440\u043D\u044B\u0435 \u043A\u043E\u043B\u043E\u043A\u043E\u043B\u0430", "\xAB\u041C\u0435\u0434\u0443\u0437\u044B \u0437\u0432\u043E\u043D\u044F\u0442 \u043F\u0435\u0440\u0435\u0434 \u043F\u0440\u0438\u043B\u0438\u0432\u043E\u043C. \u041F\u0440\u0438\u043B\u0438\u0432\u0430 \u043D\u0435\u0442, \u0430 \u043E\u043D\u0438 \u0437\u0432\u043E\u043D\u044F\u0442\xBB.", [[K2, "bjelly", 12]], 0.44, { g_dep: 1 }, Mn({ after: "r4" }));
+      Q52("r7", "guild", 75, "\u0417\u0435\u0440\u043A\u0430\u043B\u043E \u0433\u043B\u0443\u0431\u0436\u0435", "\xAB\u0421\u0435\u043C\u044C\u0434\u0435\u0441\u044F\u0442 \u043F\u044F\u0442\u044B\u0439. \u0410\u0444\u043E\u043D\u0435\u0441\u0430 \u0441\u043D\u043E\u0432\u0430 \u0445\u043E\u0447\u0435\u0442 \u0432\u0430\u0441 \u0432\u0438\u0434\u0435\u0442\u044C. \u0412\u0430\u0441 \u043E\u0431\u043E\u0438\u0445\xBB.", [[I, "e_trial"]], 0.52, { m_fate: 1 });
+      Q52("r8", "toll", 76, "\u0412\u043E\u0434\u043E\u0440\u043E\u0441\u043B\u044C, \u043A\u043E\u0442\u043E\u0440\u0430\u044F \u0441\u043B\u044B\u0448\u0438\u0442", "\xAB\u0421\u0440\u0435\u0437\u0430\u0439 \u043C\u043E\u043B\u0447\u0430\xBB.", [[G3, "h_alga", 10]], 0.42, { p_hp3: 5 });
+      Q52("r9", "maren", 77, "\u042D\u0445\u043E \u043D\u0430 \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435", "\xAB\u041E\u043D\u0438 \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u044E\u0442\u0441\u044F. \u041F\u0440\u043E\u0441\u0442\u043E \u0437\u0434\u043E\u0440\u043E\u0432\u0430\u044E\u0442\u0441\u044F. \u041A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C, \u0442\u0440\u0438\u0441\u0442\u0430 \u043B\u0435\u0442. \u041E\u0442\u043F\u0443\u0441\u0442\u0438 \u0438\u0445\xBB.", [[K2, "ghost", 14]], 0.46, { f_dep: 1 }, Mn({ after: "r6" }));
+      Q52("r10", "maren", 78, "\u0421\u043B\u0451\u0437\u044B \u043C\u0440\u0430\u043C\u043E\u0440\u0430", "\xAB\u0421\u0442\u0430\u0442\u0443\u0438 \u043F\u043B\u0430\u0447\u0443\u0442 \u043F\u043E-\u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0435\u043C\u0443. \u0418 \u0431\u044C\u044E\u0442 \u043F\u043E-\u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0435\u043C\u0443\xBB.", [[K2, "marbl", 9], [G3, "m_tear", 6]], 0.5, { p_mp1: 8 }, Mn({ after: "r9" }));
+      Q52("r11", "safir", 79, "\u0412\u0442\u043E\u0440\u043E\u0439 \u0446\u0430\u0440\u044C", "\xAB\u0412 \u0441\u0432\u044F\u0442\u0438\u043B\u0438\u0449\u0435 \u043F\u0440\u043E\u0441\u043D\u0443\u043B\u0441\u044F \u0435\u0449\u0451 \u043E\u0434\u0438\u043D. \u0413\u043E\u0432\u043E\u0440\u0438\u0442, \u0447\u0442\u043E \u043F\u0435\u0440\u0432\u044B\u0439 \u2014 \u0441\u0430\u043C\u043E\u0437\u0432\u0430\u043D\u0435\u0446\xBB.", [[I, "e_tomb"]], 0.52, { p_xp: 1 });
+      Q52("r12", "maren", 80, "\u0414\u043E\u043A\u043B\u0430\u0434 \u043A\u043E\u0440\u043E\u043B\u044E", "\xAB\u041A\u0442\u043E-\u0442\u043E \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043A\u0430\u0437\u0430\u0442\u044C \u0435\u043C\u0443, \u0447\u0442\u043E \u0431\u0435\u0440\u0435\u0433\u0430 \u043D\u0435\u0442. \u0412\u043E\u0437\u044C\u043C\u0438 \u043C\u0435\u0447. \u041D\u0430 \u0441\u043B\u0443\u0447\u0430\u0439, \u0435\u0441\u043B\u0438 \u0440\u0430\u0441\u0441\u0442\u0440\u043E\u0438\u0442\u0441\u044F\xBB.", [[K2, "templ", 8], [I, "throne"]], 0.72, { c_dep: 1 }, Mn({ after: "r10" }));
+      Q52("r13", "toll", 81, "\u041A\u0442\u043E \u0440\u043E\u0435\u0442 \u043F\u043E\u0434 \u0434\u0432\u043E\u0440\u0446\u043E\u043C", "\xAB\u0427\u0435\u0440\u0432\u0438. \u0411\u043E\u043B\u044C\u0448\u0438\u0435. \u0414\u0432\u043E\u0440\u0435\u0446 \u043F\u043E\u043A\u0430 \u0441\u0442\u043E\u0438\u0442. \u201E\u041F\u043E\u043A\u0430\u201C \u2014 \u043A\u043B\u044E\u0447\u0435\u0432\u043E\u0435 \u0441\u043B\u043E\u0432\u043E\xBB.", [[K2, "eel", 8]], 0.46, { p_str: 5 });
+      Q52("r14", "maren", 82, "\u041A\u0430\u043F\u0438\u0442\u0430\u043D\u044B", "\xAB\u0421\u0442\u0440\u0430\u0436\u0430 \u0431\u0435\u0437 \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u0430 \u2014 \u043F\u0440\u043E\u0441\u0442\u043E \u043C\u043E\u043A\u0440\u044B\u0435 \u043B\u044E\u0434\u0438. \u0423\u0431\u0435\u0440\u0438 \u043A\u0430\u043F\u0438\u0442\u0430\u043D\u043E\u0432\xBB.", [[K2, "edrown", 2], [G3, "o_orich", 6]], 0.5, { n_dep: 1 }, Mn({ after: "r12" }));
+      Q52("r15", "maren", 83, "\u041A\u043E\u043B\u043E\u043A\u043E\u043B \u0433\u043B\u0443\u0431\u0438\u043D\u044B", "\xAB\u0415\u0441\u043B\u0438 \u0443\u0441\u043B\u044B\u0448\u0438\u0448\u044C \u0443\u0434\u0430\u0440 \u2014 \u0441\u0447\u0438\u0442\u0430\u0439. \u041D\u0430 \u0434\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u043E\u043C \u0443\u0436\u0435 \u043F\u043E\u0437\u0434\u043D\u043E\xBB.", [[K2, "w_dep", 1]], 0.7, { p_xp: 2 });
+      Q52("r16", "maren", 84, "\u0422\u0430\u043C, \u0433\u0434\u0435 \u043A\u043E\u043D\u0447\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u0440\u0442\u0430", "\xAB\u0417\u0430 \u0434\u0432\u043E\u0440\u0446\u043E\u043C \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u044B \u0441\u0442\u0430\u0432\u0438\u043B\u0438 \u0442\u043E\u0447\u043A\u0443. \u0414\u0430\u043B\u044C\u0448\u0435 \u043F\u0440\u043E\u0441\u0442\u043E \u043D\u0435\u0442 \u0431\u0443\u043C\u0430\u0433\u0438\xBB.", [["talk", "orn"]], 0.35, { p_home: 2 }, Mn({ after: "r14" }));
+      Q52("z1", "orn", 85, "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043D\u0430 \u043A\u0440\u0430\u044E", "\xAB\u0427\u0435\u043B\u043E\u0432\u0435\u043A? \u0414\u0430\u0432\u043D\u043E \u043D\u0435 \u0432\u0438\u0434\u0435\u043B. \u0412\u0438\u0434\u0435\u043B \u043C\u043D\u043E\u0433\u043E \u0447\u0435\u0433\u043E, \u0447\u0442\u043E \u043F\u0440\u0438\u0442\u0432\u043E\u0440\u044F\u043B\u043E\u0441\u044C. \u0414\u043E\u043A\u0430\u0436\u0438\xBB.", [[K2, "vwolf", 14]], 0.45, { r_rim: 1 }, Mn({ after: "r16" }));
+      Q52("z2", "iva", 86, "\u0414\u044B\u0440\u043A\u0430 \u0432 \u043A\u0430\u0440\u043C\u0430\u043D\u0435 \u043C\u0438\u0440\u0430", "\xAB\u041E\u0441\u043A\u043E\u043B\u043A\u0438 \u043F\u0430\u0434\u0430\u044E\u0442 \u0432\u0432\u0435\u0440\u0445. \u041B\u043E\u0432\u0438 \u0431\u044B\u0441\u0442\u0440\u0435\u0435\xBB.", [[G3, "m_void", 12]], 0.42, { p_def: 5 });
+      Q52("z3", "orn", 87, "\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438", "\xAB\u0411\u0430\u0448\u043D\u044F \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0440\u0430\u0437\u043D\u043E\u0435. \u0421\u0435\u0433\u043E\u0434\u043D\u044F \u2014 \u0432\u0447\u0435\u0440\u0430. \u0421\u043F\u0440\u043E\u0441\u0438 \u0443 \u0447\u0430\u0441\u043E\u0432\u0449\u0438\u043A\u0430, \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0435 \u0432\u0435\u0436\u043B\u0438\u0432\u043E\xBB.", [[K2, "vimp", 12], [I, "clock"]], 0.64, { h_rim: 1 }, Mn({ after: "z1" }));
+      Q52("z4", "brun", 87, "\u041C\u0435\u043B\u043A\u0438\u0439 \u0448\u0440\u0438\u0444\u0442", "\xAB\u0414\u0435\u043C\u043E\u043D \u043F\u0440\u0438\u0441\u043B\u0430\u043B \u043C\u043D\u0435 \u043D\u043E\u0432\u044B\u0439 \u0434\u043E\u0433\u043E\u0432\u043E\u0440. \u042F \u043D\u0435 \u043F\u043E\u0434\u043F\u0438\u0441\u0430\u043B. \u041A\u0442\u043E-\u0442\u043E \u043F\u043E\u0434\u043F\u0438\u0441\u0430\u043B\xBB.", [[I, "e_demon"]], 0.52, { p_xp: 1 });
+      Q52("z5", "orn", 88, "\u041A\u0442\u043E \u0441\u0443\u0447\u0438\u0442 \u043D\u0438\u0442\u043A\u0438", "\xAB\u041F\u0430\u0443\u043A\u0438 \u0442\u0443\u0442 \u043D\u0435 \u0435\u0434\u044F\u0442 \u043C\u0443\u0445. \u041E\u043D\u0438 \u0435\u0434\u044F\u0442 \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E\u0441\u0442\u0438\xBB.", [[K2, "tspid", 14]], 0.45, { g_rim: 1 }, Mn({ after: "z3" }));
+      Q52("z6", "iva", 89, "\u041C\u043E\u0445 \u0441\u043E \u0437\u0432\u0451\u0437\u0434", "\xAB\u0420\u0430\u0441\u0442\u0451\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u0430\u043C, \u043A\u0443\u0434\u0430 \u0443\u043F\u0430\u043B\u0430 \u0437\u0432\u0435\u0437\u0434\u0430. \u041E\u043D\u0438 \u0442\u0443\u0442 \u0447\u0430\u0441\u0442\u043E\xBB.", [[G3, "h_star", 10]], 0.42, { p_hp3: 6 });
+      Q52("z7", "orn", 90, "\u041E\u0442\u0440\u0451\u043A\u0448\u0438\u0435\u0441\u044F", "\xAB\u0414\u043E\u0448\u043B\u0438 \u0434\u043E \u043A\u0440\u0430\u044F, \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043B\u0438 \u0432\u043D\u0438\u0437 \u0438 \u043E\u0441\u0442\u0430\u043B\u0438\u0441\u044C. \u042F \u0442\u043E\u0436\u0435 \u0442\u0430\u043A \u0434\u0443\u043C\u0430\u043B. \u041F\u043E\u0442\u043E\u043C \u0441\u0432\u0430\u0440\u0438\u043B \u043A\u0430\u0448\u0443\xBB.", [[K2, "monk5", 12]], 0.46, { b_rim: 1 }, Mn({ after: "z5" }));
+      Q52("z8", "safir", 91, "\u0422\u0440\u0435\u0442\u044C\u044F \u043C\u0430\u0442\u043A\u0430", "\xAB\u0423\u043B\u0435\u0439 \u0434\u043E\u0440\u043E\u0441 \u0434\u043E \u0441\u0432\u044F\u0442\u0438\u043B\u0438\u0449\u0430. \u0426\u0430\u0440\u044C \u0436\u0430\u043B\u0443\u0435\u0442\u0441\u044F. \u042F \u0432\u043F\u0435\u0440\u0432\u044B\u0435 \u0435\u0433\u043E \u043F\u043E\u043D\u0438\u043C\u0430\u044E\xBB.", [[I, "e_hive"]], 0.52, { p_xp: 1 });
+      Q52("z9", "iva", 91, "\u0417\u0430\u0432\u043E\u0434\u043D\u044B\u0435", "\xAB\u0418\u0434\u0443\u0442 \u043F\u043E \u043A\u0440\u0443\u0433\u0443. \u0415\u0441\u043B\u0438 \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043E\u0434\u043D\u043E\u0433\u043E, \u0432\u0441\u0442\u0430\u043D\u0443\u0442 \u0432\u0441\u0435. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\xBB.", [[K2, "tick", 10], [G3, "m_cog", 5]], 0.5, { p_str: 5 });
+      Q52("z10", "orn", 92, "\u041A\u0440\u044B\u043B\u044C\u044F \u0432 \u043F\u043E\u043B\u043D\u043E\u0447\u044C", "\xAB\u041F\u043E\u043B\u043D\u043E\u0447\u044C \u0437\u0434\u0435\u0441\u044C \u043A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441. \u0418 \u043A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441 \u043E\u043D\u0438\xBB.", [[K2, "nbat", 14]], 0.45, { f_rim: 1 }, Mn({ after: "z7" }));
+      Q52("z11", "orn", 93, "\u0425\u0440\u0430\u043D\u0438\u0442\u0435\u043B\u0438 \u043D\u0438\u0442\u0438", "\xAB\u041E\u043D\u0438 \u043D\u0438\u043A\u043E\u0433\u043E \u043D\u0435 \u0445\u0440\u0430\u043D\u044F\u0442. \u041E\u043D\u0438 \u0441\u043B\u0435\u0434\u044F\u0442, \u0447\u0442\u043E\u0431\u044B \u043D\u0438\u0442\u044C \u043D\u0435 \u043F\u043E\u0440\u0432\u0430\u043B\u0430\u0441\u044C. \u0420\u0432\u0438\xBB.", [[K2, "seraf", 10]], 0.48, { c_rim: 1 }, Mn({ after: "z10" }));
+      Q52("z12", "iva", 94, "\u0416\u0435\u043B\u0435\u0437\u043E, \u043A\u043E\u0442\u043E\u0440\u043E\u0435 \u0441\u0442\u0430\u0440\u0448\u0435 \u043D\u0435\u0431\u0430", "\xAB\u041A\u0443\u0437\u043D\u0435\u0446 \u0438\u0437 \u041D\u0438\u0440\u043C\u0430\u0442\u0430 \u043F\u0440\u043E\u0441\u0438\u043B \u043A\u0443\u0441\u043E\u043A. \u042F \u0441\u043A\u0430\u0437\u0430\u043B\u0430: \u0434\u043E\u0439\u0434\u0451\u0442 \u043A\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u2014 \u043F\u0435\u0440\u0435\u0434\u0430\u043C\xBB.", [[G3, "o_star", 8]], 0.46, { p_xp: 1 });
+      Q52("z13", "orn", 95, "\u0421\u0442\u0430\u043D\u043E\u043A", "\xAB\u0414\u0430\u043B\u044C\u0448\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u043D\u0430. \u0422\u0430, \u0447\u0442\u043E \u043F\u0440\u044F\u0434\u0451\u0442. \u042F \u0434\u043E\u0448\u0451\u043B \u0434\u043E \u0434\u0432\u0435\u0440\u0438 \u0438 \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u043B. \u0422\u044B \u043D\u0435 \u043F\u043E\u0432\u0435\u0440\u043D\u0451\u0448\u044C\xBB.", [[K2, "vdrake", 8], [I, "loom"]], 0.7, { n_rim: 1 }, Mn({ after: "z11" }));
+      Q52("z14", "orn", 96, "\u0421\u0442\u0430\u0440\u044B\u0435 \u043A\u0440\u044B\u043B\u044C\u044F", "\xAB\u0421\u0442\u0430\u0440\u044B\u0435 \u0434\u0440\u0435\u0439\u043A\u0438 \u0437\u043D\u0430\u044E\u0442 \u0434\u043E\u0440\u043E\u0433\u0443 \u0437\u0430 \u043A\u0440\u0430\u0439. \u041D\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0443\u0442. \u041D\u043E \u043A\u0430\u0440\u0442\u0430 \u0443 \u043D\u0438\u0445 \u043F\u043E\u0434 \u0447\u0435\u0448\u0443\u0451\u0439\xBB.", [[K2, "evdr", 2], [G3, "m_scale", 8]], 0.5, { p_hp3: 8 });
+      Q52("z15", "iva", 97, "\u041E\u0431\u0440\u044B\u0432\u043A\u0438", "\xAB\u0417\u043E\u043B\u043E\u0442\u0430\u044F \u043D\u0438\u0442\u044C. \u0415\u0441\u043B\u0438 \u0443\u0437\u043D\u0430\u0435\u0448\u044C \u0441\u0432\u043E\u044E \u2014 \u043D\u0435 \u0434\u0451\u0440\u0433\u0430\u0439\xBB.", [[G3, "m_thread", 4]], 0.5, { b_rimh: 1 });
+      Q52("z16", "orn", 98, "\u0421\u0442\u0430\u044F \u0431\u0435\u0437 \u0442\u0435\u043D\u0438", "\xAB\u0422\u0435\u043D\u044C \u043E\u0441\u0442\u0430\u043B\u0430\u0441\u044C \u043D\u0430 \u0442\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u0435. \u041E\u043D\u0430 \u0438\u0445 \u0436\u0434\u0451\u0442. \u041F\u0440\u043E\u0432\u043E\u0434\u0438\xBB.", [[K2, "w_rim", 1]], 0.7, { p_xp: 3 });
+      Q52("z17", "guild", 99, "\u041A\u0435\u043C \u0442\u044B \u0441\u0442\u0430\u043B", "\xAB\u0422\u044B \u043F\u043E\u043C\u043D\u0438\u0448\u044C \u043A\u0440\u043E\u043B\u0438\u0447\u044C\u0435 \u043F\u043E\u043B\u0435? \u042F \u043F\u043E\u043C\u043D\u044E. \u0421\u0445\u043E\u0434\u0438 \u0442\u0443\u0434\u0430 \u0435\u0449\u0451 \u0440\u0430\u0437. \u041F\u043E\u0442\u043E\u043C \u0432\u0435\u0440\u043D\u0438\u0441\u044C \u0438 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\xBB.", [[K2, "rabbit", 1], [I, "loom"]], 0.8, { m_fate: 3 }, Mn({ after: "z13" }));
       echoDrop = (lv) => {
         const o = [];
         for (const S10 of S5) for (const [p, i] of [["r_", 0], ["h_", 0], ["b_", 1], ["g_", 1], ["f_", 2], ["c_", 2], ["n_", 3]]) {
@@ -67458,7 +68351,7 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
     let armor = 0;
     const st4 = {};
     for (const k of STATS2) st4[k] = c.stats[k] || 0;
-    const add4 = (o) => {
+    const add5 = (o) => {
       for (const k in o || {}) {
         if (STATS2.includes(k) && Math.abs(o[k]) >= 1) st4[k] += o[k];
         else if (k === "def" && Math.abs(o[k]) >= 1) armor += o[k];
@@ -67470,41 +68363,41 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
       if (!it || it.cos) continue;
       const o = Object.assign({}, it.st);
       if (o.def >= 1) o.def *= upK(c.eq[s].u || 0);
-      add4(o);
+      add5(o);
     }
     const K7 = c.cls && CLASSES[c.cls], U7 = c.sub && SUBS[c.sub];
     if (K7) {
-      add4(K7.b);
-      add4(K7.minus);
+      add5(K7.b);
+      add5(K7.minus);
     }
     if (U7) {
-      add4(U7.b);
-      add4(U7.minus);
+      add5(U7.b);
+      add5(U7.minus);
     }
     const we = c.eq.weapon, wi = eqItem(we), w = wi ? wi.w : "fist";
     let W9 = WT2[w];
     const P14 = c.cls && PATHS[c.cls];
     if (P14) {
-      add4(treeBonus(c));
+      add5(treeBonus(c));
       const n = stepOf(c.lvl) + 1;
       st4[P14.main[0]] += n * 4;
       st4[P14.main[1]] += n * 2;
     }
-    add4(msBonus(c.ms && c.ms[w] ? c.ms[w].l : 0));
-    add4(tpBonus(c));
+    add5(msBonus(c.ms && c.ms[w] ? c.ms[w].l : 0));
+    add5(tpBonus(c));
     if (c.seal && SEALS[c.seal.id]) {
       const k = sealK(c.seal.r), o = {};
       for (const q in SEALS[c.seal.id].b) o[q] = SEALS[c.seal.id].b[q] * k;
-      add4(o);
+      add5(o);
     }
     if (c.pat && PATRONS[c.pat.id]) {
       const k = favRank(c.pat.v), o = {};
       for (const q in PATRONS[c.pat.id].b) o[q] = PATRONS[c.pat.id].b[q] * k;
-      add4(o);
+      add5(o);
     }
-    if (c.free) add4(FREEB);
-    if (w === "fist") add4(schoolBonus(c));
-    add4(starBonus(c));
+    if (c.free) add5(FREEB);
+    if (w === "fist") add5(schoolBonus(c));
+    add5(starBonus(c));
     const RK = 100 + Math.max(0, c.lvl - 40) * 7;
     if (b.aspd || b.reach && w === "spear") W9 = Object.assign({}, W9, { sp: (W9.sp || 1) * (1 + Math.min(0.45, b.aspd || 0)), r: W9.r + (w === "spear" ? b.reach || 0 : 0) });
     const atk = wi ? wi.atk * upK(we.u || 0) : 2, stat2 = st4[W9.st] * (W9.st2 ? 0.82 : 1) + (W9.st2 ? st4[W9.st2] * 0.3 : 0);
@@ -67608,13 +68501,13 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
     if (!it) return g;
     for (const p of it.geo()) {
       p.geo.userData.keep = 1;
-      const gl2 = p.mat === "glow" && mode >= 0, mt2 = gl2 ? fxMat(mode, col2, o) : o.tint ? tinted(p.mat, o.tint) : getMatQ(p.mat), q = new Mesh(p.geo, mt2);
+      const gl4 = p.mat === "glow" && mode >= 0, mt2 = gl4 ? fxMat(mode, col2, o) : o.tint ? tinted(p.mat, o.tint) : getMatQ(p.mat), q = new Mesh(p.geo, mt2);
       q.userData.mat = p.mat;
       q.matrixAutoUpdate = false;
       q.matrix.copy(p.geo.userData.dq);
-      q.castShadow = !gl2 && !o.ns;
+      q.castShadow = !gl4 && !o.ns;
       q.frustumCulled = false;
-      if (gl2) {
+      if (gl4) {
         g.userData.fm.push(mt2);
         q.renderOrder = 5;
       } else mt2.userData.keep = 1;
@@ -68100,8 +68993,8 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
     updateNetFx: () => updateNetFx,
     zap: () => zap
   });
-  function fx2(life, upd, end2, o) {
-    const f = { t: 0, life, upd, end: end2, o, tn: TINT.c, st: FXS.c };
+  function fx2(life, upd, end3, o) {
+    const f = { t: 0, life, upd, end: end3, o, tn: TINT.c, st: FXS.c };
     LV.push(f);
     return f;
   }
@@ -68423,7 +69316,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
   function projMesh(look3, col2, r = 0.5) {
     const g = new Group();
     g.userData.fm = [];
-    const P14 = PM2[look3] || look3 === "food" && [FOOD[Math.floor(rnd(3))], 1.6];
+    const P14 = PM3[look3] || look3 === "food" && [FOOD[Math.floor(rnd(3))], 1.6];
     if (P14 && fxHas(P14[0])) {
       const m2 = fxObj(P14[0], -1, col2);
       m2.scale.setScalar(P14[1] * (look3 === "moon" ? Math.max(0.6, r) : look3 === "shield" ? 1 : 1));
@@ -68685,7 +69578,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
     const pts2 = [a.clone()], n = 7;
     for (let i = 1; i < n; i++) pts2.push(a.clone().lerp(b, i / n).add(V11(rnd(-0.25, 0.25), rnd(-0.25, 0.25), rnd(-0.25, 0.25))));
     pts2.push(b.clone());
-    const g = new TubeGeometry(new CatmullRomCurve3(pts2, false, "catmullrom", 0), 18, 0.035, 5), m2 = new Mesh(g, add3(col2, 1));
+    const g = new TubeGeometry(new CatmullRomCurve3(pts2, false, "catmullrom", 0), 18, 0.035, 5), m2 = new Mesh(g, add4(col2, 1));
     put4(m2, 0.22, (k) => {
       m2.material.opacity = 1 - k;
     });
@@ -69591,7 +70484,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
     }
     sfx("click", { pos: p, vol: 0.8 });
   }
-  var TWO5, V11, rgb, gy, add3, sol, LV, L32, l3, onClear, put4, free2, later2, dvs, dfs, FXK, shk, ERU, ICM, iceMat, UVS, plane, pipe, PM2, FOOD, TUMBLE, AQ, animP, TRAIL, STY, coreMat, near4, inArc, hand, S4, SKN, F0, XTY, LAY, mute, WR, lay3, slashFx0, boomFx0, auraFx0, coneFx0, healFx0, streak0, poof0, rune0, f0, poof, d3, aimAt, portalShader;
+  var TWO5, V11, rgb, gy, add4, sol, LV, L32, l3, onClear, put4, free3, later2, dvs, dfs, FXK, shk, ERU, ICM, iceMat, UVS, plane, pipe, PM3, FOOD, TUMBLE, AQ, animP, TRAIL, STY, coreMat, near4, inArc, hand, S4, SKN, F0, XTY, LAY, mute, WR, lay3, slashFx0, boomFx0, auraFx0, coneFx0, healFx0, streak0, poof0, rune0, f0, poof, d3, aimAt, portalShader;
   var init_fx = __esm({
     "src/net/fx.js"() {
       init_three_module();
@@ -69610,7 +70503,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
       V11 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
       rgb = (c) => new Color(c).toArray();
       gy = (x, z, y = 0) => G2.world ? G2.world.groundAt(x, z, y + 1.5) : 0;
-      add3 = (c, o = 1) => new MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
+      add4 = (c, o = 1) => new MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
       sol = (c) => new MeshBasicMaterial({ color: c });
       LV = [];
       L32 = {};
@@ -69625,16 +70518,16 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
         return 0;
       };
       onClear = [];
-      put4 = (o, life, upd, end2) => {
+      put4 = (o, life, upd, end3) => {
         scene.add(o);
         const f = fx2(life, upd, (q) => {
           scene.remove(o);
-          free2(o);
-          end2 && end2(q);
+          free3(o);
+          end3 && end3(q);
         }, o);
         return f;
       };
-      free2 = (o) => o.traverse((q) => {
+      free3 = (o) => o.traverse((q) => {
         if (q.geometry && !q.geometry.userData.keep) q.geometry.dispose();
         if (q.material && !q.material.userData.keep) for (const m2 of [].concat(q.material)) m2.dispose();
       });
@@ -69667,7 +70560,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
         }
         return g;
       };
-      PM2 = { arrow: ["arrow", 1.15], spear: ["spear", 1], knife: ["knife", 1.15], coin: ["coin", 1.3], card: ["card", 1.4], bone: ["bone", 1.5], page: ["page", 1.5], bomb: ["bomb", 1.2], chain: ["hook", 1.35], glove: ["glove", 1.6], shield: ["shield", 1], moon: ["moon", 1], note: ["note", 1], pebble: ["pebble", 0.34], stone: ["stone", 0.9] };
+      PM3 = { arrow: ["arrow", 1.15], spear: ["spear", 1], knife: ["knife", 1.15], coin: ["coin", 1.3], card: ["card", 1.4], bone: ["bone", 1.5], page: ["page", 1.5], bomb: ["bomb", 1.2], chain: ["hook", 1.35], glove: ["glove", 1.6], shield: ["shield", 1], moon: ["moon", 1], note: ["note", 1], pebble: ["pebble", 0.34], stone: ["stone", 0.9] };
       FOOD = ["pie", "pot", "fish"];
       TUMBLE = { coin: 1, card: 1, bone: 1, page: 0.6, bomb: 0.7, food: 1, shield: 0, rock: 0.7, meteor: 0.7, pebble: 1, stone: 0.8 };
       AQ = null;
@@ -69760,7 +70653,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
           setK(w, k * k, dt);
         }, () => freeFx(w));
         burst([p.x, p.y + 0.9, p.z], c, 30, 3.4, 0.12, 0.7);
-        const m2 = new Mesh(new TorusGeometry(0.7, 0.05, 8, 36), add3(c, 0.9));
+        const m2 = new Mesh(new TorusGeometry(0.7, 0.05, 8, 36), add4(c, 0.9));
         m2.position.set(p.x, p.y + 1, p.z);
         m2.lookAt(camera.position);
         put4(m2, 0.35, (k) => {
@@ -70944,16 +71837,16 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
               }
             }
           }
-          function parseArcCommand(path, rx, ry, x_axis_rotation, large_arc_flag, sweep_flag, start, end2) {
+          function parseArcCommand(path, rx, ry, x_axis_rotation, large_arc_flag, sweep_flag, start, end3) {
             if (rx == 0 || ry == 0) {
-              path.lineTo(end2.x, end2.y);
+              path.lineTo(end3.x, end3.y);
               return;
             }
             x_axis_rotation = x_axis_rotation * Math.PI / 180;
             rx = Math.abs(rx);
             ry = Math.abs(ry);
-            const dx2 = (start.x - end2.x) / 2;
-            const dy2 = (start.y - end2.y) / 2;
+            const dx2 = (start.x - end3.x) / 2;
+            const dy2 = (start.y - end3.y) / 2;
             const x1p = Math.cos(x_axis_rotation) * dx2 + Math.sin(x_axis_rotation) * dy2;
             const y1p = -Math.sin(x_axis_rotation) * dx2 + Math.cos(x_axis_rotation) * dy2;
             let rxs = rx * rx;
@@ -70974,8 +71867,8 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
             if (large_arc_flag === sweep_flag) q = -q;
             const cxp = q * rx * y1p / ry;
             const cyp = -q * ry * x1p / rx;
-            const cx = Math.cos(x_axis_rotation) * cxp - Math.sin(x_axis_rotation) * cyp + (start.x + end2.x) / 2;
-            const cy = Math.sin(x_axis_rotation) * cxp + Math.cos(x_axis_rotation) * cyp + (start.y + end2.y) / 2;
+            const cx = Math.cos(x_axis_rotation) * cxp - Math.sin(x_axis_rotation) * cyp + (start.x + end3.x) / 2;
+            const cy = Math.sin(x_axis_rotation) * cxp + Math.cos(x_axis_rotation) * cyp + (start.y + end3.y) / 2;
             const theta = svgAngle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
             const delta = svgAngle((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry) % (Math.PI * 2);
             path.currentPath.absellipse(cx, cy, rx, ry, theta, theta + delta, sweep_flag === 0, x_axis_rotation);
@@ -73515,7 +74408,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     dust(V13(p.x, y, p.z), 8, r * 0.6, 2);
     sfx("rock_break", { pos: p, vol: 0.5, gap: 50 });
   }
-  function toss(model2, a, b, T7, h, r, end2, spin2 = 9) {
+  function toss(model2, a, b, T7, h, r, end3, spin2 = 9) {
     const g = rk(model2), w = new Group();
     w.add(g);
     w.position.copy(a);
@@ -73530,7 +74423,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
       if (Math.random() < 0.5) addPart({ x: w.position.x, y: w.position.y, z: w.position.z, s: rnd(0.06, 0.16), c: [0.75, 0.68, 0.58], a: 0.5, life: 0.4 });
       if (k >= 1) {
         del0(w);
-        end2 && end2(b);
+        end3 && end3(b);
         return true;
       }
     });
@@ -76646,14 +77539,14 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     if (!shp.on) {
       shp.on = 1;
       scene.add(sys3());
-      fx2(1e9, (k, dt) => tick3(dt), () => {
+      fx2(1e9, (k, dt) => tick4(dt), () => {
         shp.on = 0;
         SL.length = 0;
         scene.remove(SM);
       }, SM);
     }
   }
-  function tick3(dt) {
+  function tick4(dt) {
     const g = SM.geometry, A10 = g.attributes.ip.array, C9 = g.attributes.ic.array, Q13 = g.attributes.iq.array;
     let n = 0;
     for (let i = SL.length - 1; i >= 0; i--) {
@@ -77002,12 +77895,12 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
         for (let i = 0; i < 3; i++) ring5(r2 * (0.5 + i * 0.25), 2 + i);
       }
       ring5(ri2(24, 60), 5);
-      const gl2 = GLY[id];
-      if (gl2 && GL2[gl2]) {
+      const gl4 = GLY[id];
+      if (gl4 && GL2[gl4]) {
         x.save();
         x.scale(4, 4);
         x.translate(-12, -12);
-        const q = [...GL2[gl2].matchAll(/ d="([^"]+)"/g)];
+        const q = [...GL2[gl4].matchAll(/ d="([^"]+)"/g)];
         x.globalAlpha = 0.9;
         if (q[0]) x.fill(new Path2D(q[0][1]));
         x.restore();
@@ -77616,17 +78509,17 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     styleOf: () => styleOf2
   });
   function styleOf2(id) {
-    let q = seen.get(id);
+    let q = seen2.get(id);
     if (!q) {
       const s = SKILLS[id] || {}, c = String(s.c || "").slice(1).toLowerCase();
       let el3 = EL3[id] || (id.startsWith("ad_") ? ADC[c] || MK[id.slice(3).replace(/_\d+$/, "")] : 0) || "ki";
       const top = /_6$/.test(id) || s.ult, pw3 = top ? 3 : s.big || s.cd >= 16 || /_5$/.test(id) || /^c_/.test(id) ? 2 : 1;
       q = { el: el3, pw: pw3, sd: num(id), id };
-      seen.set(id, q);
+      seen2.set(id, q);
     }
     return Object.assign({}, q);
   }
-  var G4, EL3, ADC, MK, hueSty, mobEl, num, seen, WE, AE, baseSty, mobSty;
+  var G4, EL3, ADC, MK, hueSty, mobEl, num, seen2, WE, AE, baseSty, mobSty;
   var init_elem = __esm({
     "src/net/elem.js"() {
       init_data2();
@@ -77805,7 +78698,7 @@ song c_talk talker_3 talker_4 talker_6`;
         for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
         return (h >>> 0) % 1e5 / 997;
       };
-      seen = /* @__PURE__ */ new Map();
+      seen2 = /* @__PURE__ */ new Map();
       WE = { fist: "ki", sword: "light", great: "gear", katana: "wind", daggers: "dark", spear: "bolt", hammer: "rock", bow: "leaf", staff: "arc", tome: "arc", scythe: "soul", rapier: "light", axes: "blood", fans: "wind", chakram: "gear", hsw: "ice", hsh: "gear", story: "ki" };
       AE = { fist: { air: "light", ch: "ki", rip: "ki" }, sword: { air: "light", ch: "ice" }, great: { air: "rock", ch: "fire" }, katana: { air: "wind", ch: "leaf" }, daggers: { air: "dark", ch: "acid" }, spear: { air: "bolt", ch: "wind" }, hammer: { air: "rock", ch: "rock" }, scythe: { air: "soul", ch: "dark" }, rapier: { air: "light", ch: "arc" }, axes: { air: "blood", ch: "fire" }, fans: { air: "wind", ch: "leaf" }, story: { hado: "water", rage: "fire", roar: "song", heavy: "rock", club: "ki", second: "light" } };
       baseSty = (w, act2) => ({ el: AE[w] && AE[w][act2] || WE[w] || "ki", pw: act2 === "ch" || act2 === "air" || w === "story" ? 1 : 0, sd: num(w + act2), id: w + act2 });
@@ -78859,17 +79752,17 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     P5.grab = Math.max(0, P5.grab - dt);
     if (took("atk")) {
       if (p.emo) n.stopEmote();
-      if (!P5.q || P5.q.k === "atk" || P5.q.k === "sk" && P5.cds[P5.q.id]) want2("atk", 0.5);
+      if (!P5.q || P5.q.k === "atk" || P5.q.k === "sk" && P5.cds[P5.q.id]) want3("atk", 0.5);
     }
-    if (took("dodge")) want2("dodge", 0.4);
+    if (took("dodge")) want3("dodge", 0.4);
     const B13 = n.bar();
     KSK.forEach((k, i) => {
-      if (took(k) && B13[i]) want2("sk", 0.7, { id: B13[i] });
+      if (took(k) && B13[i]) want3("sk", 0.7, { id: B13[i] });
     });
     if (took("block")) {
     }
-    if (SET.autoAtk && IN.held.atk && !P5.q && !P5.atk) want2("atk", 0.2);
-    const free3 = p.onGround && !p.air && !n.locked(), moving = ax.mag > 0.3 && free3 && !fight.busy(p);
+    if (SET.autoAtk && IN.held.atk && !P5.q && !P5.atk) want3("atk", 0.2);
+    const free4 = p.onGround && !p.air && !n.locked(), moving = ax.mag > 0.3 && free4 && !fight.busy(p);
     if (IN.sprintTap && ax.mag < 0.15) IN.sprintTap = false;
     const wantS = !!((IN.held.sprint || IN.sprintTap) && moving && !P5.tired);
     if (wantS && !P5.sprint) sfx("dash", { vol: 0.35 });
@@ -79522,7 +80415,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     if (m2.cd) P5.cds[m2.s] = { t: m2.cd, m: Math.max(m2.cd, 1) };
     else delete P5.cds[m2.s];
   }
-  var V17, P5, FP, N5, combatT, moveDir2, dist, yawTo, KSK, PEACE, want2, fight, target, nearThreat, slT, ring4, meWho, bfx, sw3, GEMC, trailCol, WC, dashDust, extraSpd, combo, SHC, SHV, CAST2, canBack;
+  var V17, P5, FP, N5, combatT, moveDir2, dist, yawTo, KSK, PEACE, want3, fight, target, nearThreat, slT, ring4, meWho, bfx, sw3, GEMC, trailCol, WC, dashDust, extraSpd, combo, SHC, SHV, CAST2, canBack;
   var init_fight = __esm({
     "src/net/fight.js"() {
       init_three_module();
@@ -79562,7 +80455,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       yawTo = (p, t) => Math.atan2(t.pos.x - p.pos.x, t.pos.z - p.pos.z);
       KSK = ["skill", "sk2", "sk3", "sk4", "sk5", "sk6"];
       PEACE = ["buff", "heal", "guard", "stealth", "mirror"];
-      want2 = (k, t = 0.45, o) => {
+      want3 = (k, t = 0.45, o) => {
         P5.q = Object.assign({ k, t }, o);
       };
       fight = {
@@ -80010,7 +80903,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
           cam3.fovK = 0.6;
           floatText2("\u0417\u0430\u0445\u0432\u0430\u0442!", who.a.headPos(), "#a8e8ff", true);
         }
-        let w = 1.6, sw4 = 0, tick5 = 0, spun = 0;
+        let w = 1.6, sw4 = 0, tick6 = 0, spun = 0;
         const y0 = who.yaw;
         let y = y0;
         run((t, dt) => {
@@ -80034,9 +80927,9 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
               sw4 -= TWO6;
               S10("whoosh_heavy", who.pos, 0.7, { rate: 0.9 + w * 0.02 });
             }
-            tick5 -= dt;
-            if (tick5 <= 0) {
-              tick5 = s.dt;
+            tick6 -= dt;
+            if (tick6 <= 0) {
+              tick6 = s.dt;
               const q = who.pos, L9 = x.near(x.foes(), q.x, q.z, s.r).filter((e) => e !== m2);
               if (L9.length) {
                 say2(x, L9, 0.9);
@@ -80211,7 +81104,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
     CH.w = Math.max(0.3, (s.p.T || 0.6) * 0.92);
   }
-  var X6, F8, LF5, RF5, LD5, RD5, B11, hT5, mv5, FB6, N6, WD4, rgb5, body, put8, EY, eyeTex, MG, mirMat, fightBusy, CH;
+  var X6, F8, LF5, RF6, LD5, RD5, B11, hT5, mv5, FB6, N6, WD4, rgb5, body, put8, EY, eyeTex, MG, mirMat, fightBusy, CH;
   var init_genfx = __esm({
     "src/net/genfx.js"() {
       init_three_module();
@@ -80230,7 +81123,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       init_adlist();
       init_data2();
       init_fight();
-      ({ X: X6, F: F8, LF: LF5, RF: RF5, LD: LD5, RD: RD5, B: B11, hT: hT5, mv: mv5, FB: FB6 } = KIT);
+      ({ X: X6, F: F8, LF: LF5, RF: RF6, LD: LD5, RD: RD5, B: B11, hT: hT5, mv: mv5, FB: FB6 } = KIT);
       N6 = () => G2.net;
       WD4 = { FL: F8(0.1, 0, 0.19, 16), FR: F8(-0.1, 0, 0.19, 22) };
       Object.assign(MOT, {
@@ -80879,7 +81772,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
   }
   function weaponModel(w, it, u = 0) {
-    const lk = it && it.look || {}, t = it ? Math.min(6, it.t ?? 0) : 0, m2 = matcap(lk.m || "#8a92a0"), tr = matcap(t > 3 ? "#ffe2a0" : t > 1 ? GOLD : "#7a6a54"), gr2 = leather(t > 3 ? "#2a2038" : "#4a2a1a"), gem = lk.g ? gl(lk.g) : null, wd = leather(t > 3 ? "#3a2a4a" : "#6a4a2e"), A10 = new Group(), B13 = new Group(), Cy = (r1, r2, h, n = 10) => new CylinderGeometry(r1, r2, h, n), Oc = (r) => new OctahedronGeometry(r);
+    const lk = it && it.look || {}, t = it ? Math.min(6, it.t ?? 0) : 0, m2 = matcap(lk.m || "#8a92a0"), tr = matcap(t > 3 ? "#ffe2a0" : t > 1 ? GOLD : "#7a6a54"), gr2 = leather(t > 3 ? "#2a2038" : "#4a2a1a"), gem = lk.g ? gl3(lk.g) : null, wd = leather(t > 3 ? "#3a2a4a" : "#6a4a2e"), A10 = new Group(), B13 = new Group(), Cy = (r1, r2, h, n = 10) => new CylinderGeometry(r1, r2, h, n), Oc = (r) => new OctahedronGeometry(r);
     let two2 = null;
     const L0 = 1 + t * 0.025;
     if (w === "fist") {
@@ -80957,7 +81850,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       const P14 = [[0, -0.64, -0.17], [0, -0.5, -0.03], [0, -0.2, 0.045], [0, 0, 0.015], [0, 0.2, 0.045], [0, 0.5, -0.03], [0, 0.64, -0.17]].map((p) => V18(...p)), c = new CatmullRomCurve3(P14);
       mesh2(A10, new TubeGeometry(c, 40, 0.015, 8), t > 2 ? m2 : wd);
       mesh2(A10, Cy(0.02, 0.02, 0.14), gr2, [0, 0, 0.016]);
-      const st4 = mesh2(A10, Cy(22e-4, 22e-4, 1.28, 4), gl("#f0f0ff"), [0, 0, -0.17]);
+      const st4 = mesh2(A10, Cy(22e-4, 22e-4, 1.28, 4), gl3("#f0f0ff"), [0, 0, -0.17]);
       st4.castShadow = false;
       for (const s of [1, -1]) {
         mesh2(A10, new ConeGeometry(0.022, 0.07, 6), tr, [0, s * 0.64, -0.17], [s > 0 ? -0.6 : Math.PI + 0.6, 0, 0]);
@@ -80969,14 +81862,14 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       const y = 0.84;
       if (t < 2) {
         mesh2(A10, new TorusGeometry(0.075, 0.014, 8, 22, 4.6), t ? tr : wd, [0, y + 0.06, 0], [0, 0, 2.4]);
-        mesh2(A10, new SphereGeometry(0.042, 16, 12), gl(t ? "#8ad0ff" : "#c8e8b0"), [0, y + 0.07, 0]);
+        mesh2(A10, new SphereGeometry(0.042, 16, 12), gl3(t ? "#8ad0ff" : "#c8e8b0"), [0, y + 0.07, 0]);
       } else {
         for (let i = 0; i < 4; i++) {
           const a = i / 4 * TWO10;
           mesh2(A10, bl(0.24, 0.035, 0.012, 0.16, 0.04), m2, [Math.cos(a) * 0.03, y, Math.sin(a) * 0.03], [Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5]);
         }
-        mesh2(A10, new IcosahedronGeometry(0.056, 1), gem || gl("#8ad0ff"), [0, y + 0.16, 0]);
-        mesh2(A10, new SphereGeometry(0.095, 16, 12), gl(lk.g || "#8ad0ff", 0.22), [0, y + 0.16, 0]).castShadow = false;
+        mesh2(A10, new IcosahedronGeometry(0.056, 1), gem || gl3("#8ad0ff"), [0, y + 0.16, 0]);
+        mesh2(A10, new SphereGeometry(0.095, 16, 12), gl3(lk.g || "#8ad0ff", 0.22), [0, y + 0.16, 0]).castShadow = false;
         mesh2(A10, new TorusGeometry(0.05, 0.01, 8, 20), tr, [0, y - 0.01, 0], [Math.PI / 2, 0, 0]);
       }
     } else if (w === "tome") {
@@ -80990,8 +81883,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         p.rotation.z = s * 0.22;
         g.add(p);
       }
-      if (gem || t > 1) mesh2(g, Oc(0.03), gem || gl("#c8a0ff"), [0, 0.16, 0]);
-      mesh2(g, new RingGeometry(0.07, 0.078, 32), gl(lk.g || "#c8a0ff", 0.5), [0, 0.1, 0], [-Math.PI / 2, 0, 0]).castShadow = false;
+      if (gem || t > 1) mesh2(g, Oc(0.03), gem || gl3("#c8a0ff"), [0, 0.16, 0]);
+      mesh2(g, new RingGeometry(0.07, 0.078, 32), gl3(lk.g || "#c8a0ff", 0.5), [0, 0.1, 0], [-Math.PI / 2, 0, 0]).castShadow = false;
       g.rotation.set(-0.5, 0, 0);
       g.position.set(0, 0.06, 0.1);
       A10.add(g);
@@ -81133,7 +82026,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     SPECS[id] = makeSpec(L9, eq2, o);
     return id;
   }
-  var TWO10, V18, hx2, mix3, BASES, HAIRS2, TOPS, BOTS, SHOES, GLOV, ACCS, BEARD, SCARS, STANCES2, OUTER, HAIRC, EYEC, SKINC, CLOTHC, R, ri, MH, FH, opt, PAL2, cl2, im, img, over, HIDABLE, hidden, v0of, toon2, fz, mesh2, bl, gl, SH, specKey;
+  var TWO10, V18, hx2, mix3, BASES, HAIRS2, TOPS, BOTS, SHOES, GLOV, ACCS, BEARD, SCARS, STANCES2, OUTER, HAIRC, EYEC, SKINC, CLOTHC, R, ri, MH, FH, opt, PAL2, cl2, im, img, over, HIDABLE, hidden, v0of, toon2, fz, mesh2, bl, gl3, SH, specKey;
   var init_look = __esm({
     "src/net/look.js"() {
       init_core();
@@ -81249,7 +82142,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         s.closePath();
         return new ExtrudeGeometry(s, { depth: t * 0.2, bevelEnabled: true, bevelThickness: t * 0.4, bevelSize: w * 0.18, bevelOffset: -w * 0.18, bevelSegments: 2 }).translate(0, 0, -t * 0.1);
       };
-      gl = (c, o = 1) => new MeshBasicMaterial({ color: c, transparent: o < 1, opacity: o, depthWrite: o >= 1, blending: o < 1 ? AdditiveBlending : NormalBlending });
+      gl3 = (c, o = 1) => new MeshBasicMaterial({ color: c, transparent: o < 1, opacity: o, depthWrite: o >= 1, blending: o < 1 ? AdditiveBlending : NormalBlending });
       SH = { sword: ["hips", [0.165, -0.01, -0.03], [-0.55, 0, Math.PI - 0.12]], great: ["back", [-0.13, 0.2, -0.19], [0, 0, 2.55]], katana: ["hips", [0.16, 0.02, 0.02], [-0.95, 0, Math.PI - 0.1]], daggers: ["hips", [0.13, 0, -0.1], [-0.2, 0, Math.PI - 0.5]], spear: ["back", [0.05, -0.1, -0.18], [0, 0, 0.5]], hammer: ["back", [0.1, -0.32, -0.19], [0, 0, 0.42]], bow: ["back", [0.02, 0, -0.17], [0, Math.PI / 2, 0, 0.5]], staff: ["back", [0.04, -0.12, -0.18], [0, 0, 0.5]], tome: ["hips", [-0.17, -0.06, 0.02], [0, 0, 1.57]], scythe: ["back", [-0.02, -0.3, -0.2], [0, Math.PI, 0.62]], rapier: ["hips", [0.165, 0, 0], [-0.85, 0, Math.PI - 0.12]], axes: ["hips", [0.16, -0.02, -0.02], [-0.1, Math.PI / 2, Math.PI - 0.15]], fans: ["hips", [0.12, 0.06, -0.12], [-0.15, 0, Math.PI - 0.4]], chakram: ["hips", [0.17, -0.04, -0.03], [0, Math.PI / 2, Math.PI]] };
       specKey = (L9, eq2, o) => {
         const v3 = {};
@@ -81609,6 +82502,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   init_combat();
 
   // src/furniture.js
+  init_polish();
+  init_wear();
   init_three_module();
   init_BufferGeometryUtils();
   init_core();
@@ -81758,7 +82653,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     g.position.set(x, y, z);
     g.rotation.y = yaw;
     W9.group.add(g);
-    const add4 = (geo2, m2, p2, r) => {
+    const add5 = (geo2, m2, p2, r) => {
       const q = new Mesh(geo2, m2);
       q.position.set(...p2);
       if (r) q.rotation.set(...r);
@@ -81775,7 +82670,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       q.computeVertexNormals();
       return q;
     };
-    add4(soft(w, 0.22, l, 0.25), paintMat("mattress", 64, 64, (c, a, b) => {
+    add5(soft(w, 0.22, l, 0.25), paintMat("mattress", 64, 64, (c, a, b) => {
       c.fillStyle = "#eef0f4";
       c.fillRect(0, 0, a, b);
       c.strokeStyle = "#d3d8e2";
@@ -81794,7 +82689,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       p.setY(i, Y5 + (Y5 > 0 ? 0.012 * Math.sin(X7 * 11 + Z3 * 5) + 0.014 * Math.sin(Z3 * 9 - X7 * 4) : 0) - e * 0.16);
     }
     bl2.computeVertexNormals();
-    add4(bl2, paintMat("blanket" + (o.c || ""), 512, 512, (c, a, b) => {
+    add5(bl2, paintMat("blanket" + (o.c || ""), 512, 512, (c, a, b) => {
       c.fillStyle = o.c || "#3f5fa8";
       c.fillRect(0, 0, a, b);
       for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
@@ -81818,7 +82713,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         c.fillRect(Math.random() * a, Math.random() * b, 2, 6);
       }
     }), [0, 0.49, l * 0.15]);
-    add4(soft(w * 0.68, 0.16, 0.38, 0.8, 12), paintMat("pillow", 64, 64, (c, a, b) => {
+    add5(soft(w * 0.68, 0.16, 0.38, 0.8, 12), paintMat("pillow", 64, 64, (c, a, b) => {
       c.fillStyle = "#fbfbfd";
       c.fillRect(0, 0, a, b);
       c.fillStyle = "#c8d4ee";
@@ -82033,6 +82928,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     W9.upd.push((dt) => {
       rot2.rotation.z -= dt * 0.62;
     });
+    (W9.fz || (W9.fz = [])).push(rot2);
     W9.col(x, z, 4.35, 0, { circle: 1, y0: y - 2, y1: y + 14 });
     return rot2;
   }
@@ -82069,7 +82965,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     g.position.set(x, y, z);
     g.rotation.y = yaw;
     W9.group.add(g);
-    const wd = getMatNoVC("planks", "#7a5638"), add4 = (q, m2, p, r) => {
+    const wd = getMatNoVC("planks", "#7a5638"), add5 = (q, m2, p, r) => {
       const k = new Mesh(q, m2);
       k.position.set(...p);
       if (r) k.rotation.set(...r);
@@ -82106,12 +83002,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         c.fill();
       }
     });
-    add4(new CylinderGeometry(0.72, 0.72, 0.2, 36).rotateX(Math.PI / 2), straw(), [0, 1.22, 0], [-0.12, 0, 0]);
-    add4(new CircleGeometry(0.7, 36), face2, [0, 1.235, 0.108], [-0.12, 0, 0]);
-    add4(new TorusGeometry(0.71, 0.045, 8, 36), burlap(), [0, 1.23, 0.06], [-0.12, 0, 0]);
-    for (const s of [-1, 1]) add4(new BoxGeometry(0.09, 2.2, 0.09), wd, [s * 0.5, 1.05, -0.12], [-0.12, 0, s * 0.1]);
-    add4(new BoxGeometry(0.09, 2.1, 0.09), wd, [0, 1, -0.62], [0.38, 0, 0]);
-    add4(new BoxGeometry(1.2, 0.09, 0.09), wd, [0, 0.42, 0], [0, 0, 0]);
+    add5(new CylinderGeometry(0.72, 0.72, 0.2, 36).rotateX(Math.PI / 2), straw(), [0, 1.22, 0], [-0.12, 0, 0]);
+    add5(new CircleGeometry(0.7, 36), face2, [0, 1.235, 0.108], [-0.12, 0, 0]);
+    add5(new TorusGeometry(0.71, 0.045, 8, 36), burlap(), [0, 1.23, 0.06], [-0.12, 0, 0]);
+    for (const s of [-1, 1]) add5(new BoxGeometry(0.09, 2.2, 0.09), wd, [s * 0.5, 1.05, -0.12], [-0.12, 0, s * 0.1]);
+    add5(new BoxGeometry(0.09, 2.1, 0.09), wd, [0, 1, -0.62], [0.38, 0, 0]);
+    add5(new BoxGeometry(1.2, 0.09, 0.09), wd, [0, 0.42, 0], [0, 0, 0]);
     for (const [ax, ay2, rx, ry] of [[0.1, 1.3, 0.1, 0.2], [-0.18, 1.12, -0.08, -0.15], [0.04, 1.5, 0.16, -0.06]]) {
       const a = new Group();
       a.position.set(ax, ay2, 0.1);
@@ -82126,12 +83022,13 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         a.add(f);
       }
     }
+    (W9.fz || (W9.fz = [])).push(g);
     W9.col(x, z, 0.7, 0.35, { yaw, y0: y, y1: y + 2, noCam: 1 });
     return g;
   }
   function dummyModel() {
     const g = new Group(), wd = getMatNoVC("planks", "#7a5638"), st4 = straw(), bu = burlap(), rope = new MeshLambertMaterial({ color: "#c8b078" }), ir = new MeshPhongMaterial({ color: "#9aa4b4", shininess: 70, specular: "#ffffff" });
-    const add4 = (p0, q, m2, p, r, s) => {
+    const add5 = (p0, q, m2, p, r, s) => {
       const k = new Mesh(q, m2);
       k.position.set(...p);
       if (r) k.rotation.set(...r);
@@ -82140,27 +83037,27 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       p0.add(k);
       return k;
     };
-    add4(g, new CylinderGeometry(0.42, 0.5, 0.12, 8), wd, [0, 0.06, 0]);
-    for (let i = 0; i < 4; i++) add4(g, new BoxGeometry(0.08, 0.5, 0.08), wd, [Math.cos(i * 1.571) * 0.22, 0.26, Math.sin(i * 1.571) * 0.22], [Math.sin(i * 1.571) * -0.6, 0, Math.cos(i * 1.571) * 0.6]);
+    add5(g, new CylinderGeometry(0.42, 0.5, 0.12, 8), wd, [0, 0.06, 0]);
+    for (let i = 0; i < 4; i++) add5(g, new BoxGeometry(0.08, 0.5, 0.08), wd, [Math.cos(i * 1.571) * 0.22, 0.26, Math.sin(i * 1.571) * 0.22], [Math.sin(i * 1.571) * -0.6, 0, Math.cos(i * 1.571) * 0.6]);
     const b = new Group();
     b.position.y = 0.12;
     g.add(b);
     g.userData.body = b;
-    add4(b, new CylinderGeometry(0.06, 0.07, 1.7, 8), wd, [0, 0.85, 0]);
+    add5(b, new CylinderGeometry(0.06, 0.07, 1.7, 8), wd, [0, 0.85, 0]);
     const pr2 = [[0.02, 0.52], [0.2, 0.56], [0.25, 0.72], [0.22, 0.92], [0.3, 1.16], [0.29, 1.32], [0.12, 1.42], [0.05, 1.44]].map((p) => new Vector2(...p));
-    add4(b, new LatheGeometry(pr2, 20), bu, [0, 0, 0], null, [1.05, 1, 0.78]);
-    add4(b, new CylinderGeometry(0.24, 0.34, 0.3, 14, 1, true), st4, [0, 0.46, 0], null, [1, 1, 0.8]);
-    for (const [y, r] of [[0.72, 0.262], [0.94, 0.236], [1.18, 0.315]]) add4(b, new TorusGeometry(r, 0.016, 6, 24).rotateX(Math.PI / 2), rope, [0, y, 0], null, [1.05, 1, 0.8]);
-    add4(b, new CylinderGeometry(0.045, 0.045, 1.3, 8).rotateZ(Math.PI / 2), wd, [0, 1.24, 0]);
+    add5(b, new LatheGeometry(pr2, 20), bu, [0, 0, 0], null, [1.05, 1, 0.78]);
+    add5(b, new CylinderGeometry(0.24, 0.34, 0.3, 14, 1, true), st4, [0, 0.46, 0], null, [1, 1, 0.8]);
+    for (const [y, r] of [[0.72, 0.262], [0.94, 0.236], [1.18, 0.315]]) add5(b, new TorusGeometry(r, 0.016, 6, 24).rotateX(Math.PI / 2), rope, [0, y, 0], null, [1.05, 1, 0.8]);
+    add5(b, new CylinderGeometry(0.045, 0.045, 1.3, 8).rotateZ(Math.PI / 2), wd, [0, 1.24, 0]);
     for (const s of [-1, 1]) {
-      add4(b, new CylinderGeometry(0.075, 0.09, 0.34, 10).rotateZ(Math.PI / 2), bu, [s * 0.4, 1.24, 0]);
-      add4(b, new CylinderGeometry(0.05, 0.13, 0.2, 10).rotateZ(s * Math.PI / 2), st4, [s * 0.62, 1.24, 0]);
+      add5(b, new CylinderGeometry(0.075, 0.09, 0.34, 10).rotateZ(Math.PI / 2), bu, [s * 0.4, 1.24, 0]);
+      add5(b, new CylinderGeometry(0.05, 0.13, 0.2, 10).rotateZ(s * Math.PI / 2), st4, [s * 0.62, 1.24, 0]);
     }
-    add4(b, new SphereGeometry(0.17, 18, 14), bu, [0, 1.6, 0], null, [0.95, 1.08, 0.95]);
-    add4(b, new TorusGeometry(0.09, 0.018, 6, 18).rotateX(Math.PI / 2), rope, [0, 1.44, 0]);
-    add4(b, new SphereGeometry(0.185, 20, 12, 0, 6.283, 0, 1.45), ir, [0, 1.625, 0]);
-    add4(b, new TorusGeometry(0.186, 0.014, 6, 26).rotateX(Math.PI / 2), ir, [0, 1.645, 0]);
-    add4(b, new BoxGeometry(0.03, 0.17, 0.02), ir, [0, 1.58, 0.175]);
+    add5(b, new SphereGeometry(0.17, 18, 14), bu, [0, 1.6, 0], null, [0.95, 1.08, 0.95]);
+    add5(b, new TorusGeometry(0.09, 0.018, 6, 18).rotateX(Math.PI / 2), rope, [0, 1.44, 0]);
+    add5(b, new SphereGeometry(0.185, 20, 12, 0, 6.283, 0, 1.45), ir, [0, 1.625, 0]);
+    add5(b, new TorusGeometry(0.186, 0.014, 6, 26).rotateX(Math.PI / 2), ir, [0, 1.645, 0]);
+    add5(b, new BoxGeometry(0.03, 0.17, 0.02), ir, [0, 1.58, 0.175]);
     const f = paintMat("dummyface", 128, 64, (c) => {
       c.clearRect(0, 0, 128, 64);
       c.strokeStyle = "#2a180c";
@@ -82190,7 +83087,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     const sh = new Group();
     sh.position.set(0, 1.02, 0.22);
     b.add(sh);
-    add4(sh, new CircleGeometry(0.15, 24), paintMat("dummytgt", 128, 128, (c) => {
+    add5(sh, new CircleGeometry(0.15, 24), paintMat("dummytgt", 128, 128, (c) => {
       for (const [r, q] of [[64, "#f4efe0"], [46, "#d23a30"], [28, "#f4efe0"], [12, "#d23a30"]]) {
         c.fillStyle = q;
         c.beginPath();
@@ -82198,7 +83095,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         c.fill();
       }
     }), [0, 0, 0.012]);
-    add4(sh, new TorusGeometry(0.15, 0.012, 6, 24), rope, [0, 0, 0.01]);
+    add5(sh, new TorusGeometry(0.15, 0.012, 6, 24), rope, [0, 0, 0.01]);
+    if (!WREC.on) {
+      polish(g);
+      fuse2(b);
+      fuse2(g, [b]);
+    }
     return g;
   }
   function trainingYard(W9, x0, z0, x1, z1) {
@@ -82276,9 +83178,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   // src/train.js
   init_audio();
   init_ui();
+  init_warm();
+  var STOCK = [];
   var Dummy = class extends Foe {
     constructor(x, z, yaw) {
-      super(dummyModel(), x, z, { kind: "dummy", rad: 0.34, h: 1.75, hpMax: 9999, calm: 1, label: "\u041C\u0430\u043D\u0435\u043A\u0435\u043D", kbRes: 0, poiseMax: 1e9, grabR: 0.7, dieSfx: "wood_hit" });
+      super(STOCK.pop() || dummyModel(), x, z, { kind: "dummy", rad: 0.34, h: 1.75, hpMax: 9999, calm: 1, label: "\u041C\u0430\u043D\u0435\u043A\u0435\u043D", kbRes: 0, poiseMax: 1e9, grabR: 0.7, dieSfx: "wood_hit" });
       this.home = [x, z, yaw];
       this.y0 = this.pos.y;
       this.yaw = yaw;
@@ -82336,6 +83240,15 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   };
   var L2 = [];
   var W0 = null;
+  function preTrain() {
+    const W9 = G2.world;
+    if (!W9 || !W9.dummies || STOCK.length || L2.length) return;
+    for (let i = 0; i < 3; i++) {
+      const m2 = dummyModel();
+      STOCK.push(m2);
+      add2(m2);
+    }
+  }
   function updateTrain() {
     const W9 = G2.world, p = G2.player;
     const ok3 = W9 && W9.dummies && p && (G2.state === "play" || G2.state === "title") && !G2.instance;
@@ -82344,9 +83257,9 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       for (const d of L2) if (!d.gone) d.dispose();
       L2 = [];
     }
-    if (near8 && !L2.length && (!G2.mobs.length || G2.mobs.every((m2) => m2.pos.distanceTo(p.pos) > 30))) {
+    if (near8 && L2.length < W9.dummies.length && G2.frame % 7 === 0 && (L2.length || !G2.mobs.length || G2.mobs.every((m2) => m2.pos.distanceTo(p.pos) > 30))) {
       W0 = W9;
-      L2 = W9.dummies.map((d) => new Dummy(...d));
+      L2.push(new Dummy(...W9.dummies[L2.length]));
     }
     const inR = !!(near8 && G2.region && G2.region.name === "train" && !G2.cut && L2.length);
     if (inR !== !!G2.training) {
@@ -82479,21 +83392,21 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       if (this.scr || G2.cut || this.down) return;
       if (G2.t - (this.hitT || -9) > 5) this.hp = Math.min(this.maxhp, this.hp + dt * this.maxhp * 0.04);
       const m2 = this.tg = this.target(), p = G2.player;
-      const want3 = !!(m2 && p && !p.dead && Math.hypot(a.pos.x - p.pos.x, a.pos.z - p.pos.z) < 20);
-      if (want3 !== !!this.fight) {
-        this.fight = want3;
-        a.fighting = want3;
-        a.play(want3 ? this.base : "idle", { fade: 0.25 });
+      const want4 = !!(m2 && p && !p.dead && Math.hypot(a.pos.x - p.pos.x, a.pos.z - p.pos.z) < 20);
+      if (want4 !== !!this.fight) {
+        this.fight = want4;
+        a.fighting = want4;
+        a.play(want4 ? this.base : "idle", { fade: 0.25 });
         this.gd = 0;
         this.atk = null;
-        if (want3) a.look = null;
+        if (want4) a.look = null;
       }
-      const fe = G2.t - (this.hitT ?? -9) < 0.5 ? "pain" : this.atk ? "rage" : want3 ? "det" : "n";
+      const fe = G2.t - (this.hitT ?? -9) < 0.5 ? "pain" : this.atk ? "rage" : want4 ? "det" : "n";
       if (fe !== this.fe) {
         this.fe = fe;
         a.setExpr(fe, fe === "pain");
       }
-      if (!want3) return;
+      if (!want4) return;
       if (this.gd && this.block <= 0) {
         this.gd = 0;
         a.play(this.base, { fade: 0.15 });
@@ -82669,7 +83582,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
   };
   function tankZone(x, z, R3, sec) {
-    const y = G2.world.groundAt(x, z, 9), g = new Group(), add4 = (m2, k) => {
+    const y = G2.world.groundAt(x, z, 9), g = new Group(), add5 = (m2, k) => {
       const q = new Mesh(m2, new MeshBasicMaterial({ color: k.c || "#5ab8ff", transparent: true, opacity: k.o, side: DoubleSide, blending: AdditiveBlending, depthWrite: false }));
       g.add(q);
       return q;
@@ -82683,12 +83596,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     gr2.addColorStop(1, "#fff");
     x2.fillStyle = gr2;
     x2.fillRect(0, 0, 8, 128);
-    const wall = add4(new CylinderGeometry(R3, R3, 5.5, 64, 1, true).translate(0, 2.75, 0), { o: 0.55 });
+    const wall = add5(new CylinderGeometry(R3, R3, 5.5, 64, 1, true).translate(0, 2.75, 0), { o: 0.55 });
     wall.material.map = new CanvasTexture(c);
-    const rings = [[0.985, 1, 0.95], [0.93, 0.945, 0.6], [0.6, 0.612, 0.5], [0.3, 0.315, 0.5]].map((q) => add4(new RingGeometry(R3 * q[0], R3 * q[1], 72).rotateX(-Math.PI / 2), { o: q[2], c: "#9fe0ff" })), star2 = new Group();
+    const rings = [[0.985, 1, 0.95], [0.93, 0.945, 0.6], [0.6, 0.612, 0.5], [0.3, 0.315, 0.5]].map((q) => add5(new RingGeometry(R3 * q[0], R3 * q[1], 72).rotateX(-Math.PI / 2), { o: q[2], c: "#9fe0ff" })), star2 = new Group();
     for (let i = 0; i < 2; i++) for (let k = 0; k < 3; k++) {
       const a0 = k * 2.094 + i * 1.047, a1 = a0 + 2.094, p0 = [Math.cos(a0) * R3 * 0.93, Math.sin(a0) * R3 * 0.93], p12 = [Math.cos(a1) * R3 * 0.93, Math.sin(a1) * R3 * 0.93], L9 = Math.hypot(p12[0] - p0[0], p12[1] - p0[1]);
-      const b = add4(new PlaneGeometry(L9, 0.14).rotateX(-Math.PI / 2), { o: 0.6, c: "#7fd0ff" });
+      const b = add5(new PlaneGeometry(L9, 0.14).rotateX(-Math.PI / 2), { o: 0.6, c: "#7fd0ff" });
       b.position.set((p0[0] + p12[0]) / 2, 0, (p0[1] + p12[1]) / 2);
       b.rotation.y = -Math.atan2(p12[1] - p0[1], p12[0] - p0[0]);
       star2.add(b);
@@ -82730,6 +83643,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   init_foes();
   init_game();
   init_cam2();
+  init_super();
+  init_form();
   init_core();
 
   // src/items.js
@@ -82849,12 +83764,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     G2.lootToast && G2.lootToast(d[0], n);
   };
   var HERO2 = { minos: 1 };
-  function syncEquip(a, want3) {
+  function syncEquip(a, want4) {
     if (!HERO2[a.id]) return;
-    want3 = want3 || eq();
+    want4 = want4 || eq();
     const vrm = a.vrm, U7 = vrm.userData = vrm.userData || {}, on3 = U7.eq = U7.eq || {};
     let ch = 0;
-    for (const s in SLOTS) if ((on3[s] && on3[s].id) !== want3[s]) {
+    for (const s in SLOTS) if ((on3[s] && on3[s].id) !== want4[s]) {
       ch = 1;
       break;
     }
@@ -82867,7 +83782,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     hb.scale.setScalar(1);
     sc3.updateMatrixWorld(true);
     for (const s in SLOTS) {
-      const w = want3[s];
+      const w = want4[s];
       if ((on3[s] && on3[s].id) === w) continue;
       if (on3[s]) {
         takeOff(vrm, on3[s]);
@@ -82903,14 +83818,14 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     vrm.scene.traverse((o) => before.add(o));
     if (it.g) dress(vrm, base2, it.g);
     for (const [k, o] of it.hw || []) headwear(vrm, k, o);
-    const add4 = [];
+    const add5 = [];
     vrm.scene.traverse((o) => {
       if (!before.has(o)) {
         o.userData.eqi = id;
-        if (before.has(o.parent)) add4.push(o);
+        if (before.has(o.parent)) add5.push(o);
       }
     });
-    return { id, add: add4, joints: M12 ? [...vrm.springBoneManager.joints].filter((j) => !j0.has(j)) : [] };
+    return { id, add: add5, joints: M12 ? [...vrm.springBoneManager.joints].filter((j) => !j0.has(j)) : [] };
   }
   function takeOff(vrm, e) {
     for (const j of e.joints) vrm.springBoneManager.deleteJoint(j);
@@ -85166,7 +86081,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     W9.sets = {};
     const set2 = (n, f) => {
       REC.set = n;
-      const B13 = new Batch(200), g = new Group(), cs4 = [], jobs = [];
+      const B13 = new Batch(200), g = new Group(), cs4 = [], jobs3 = [];
       const A10 = { add: (...a) => B13.add(...a), col: (x, z, r, o = {}) => {
         const c = W9.cols.add(Object.assign({ x, z, hx: r, hz: 0, circle: 1, y0: -1, y1: 2 }, o));
         c.on = false;
@@ -85485,7 +86400,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
     {
       W9.heap = new Group();
-      const add4 = (g, c, x, y, z, r, s = 1) => {
+      const add5 = (g, c, x, y, z, r, s = 1) => {
         const m2 = new Mesh(g, new MeshLambertMaterial({ color: c }));
         m2.position.set(x, y, z);
         m2.rotation.set(...r);
@@ -85496,7 +86411,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       for (let i = 0; i < 46; i++) {
         const a = hh3(i, 1) * TWO3, r = Math.sqrt(hh3(i, 2)) * 1.7, y = (1 - r / 1.9) * 1.7 * hh3(i, 3);
         const t = i % 4;
-        add4(t === 0 ? new BoxGeometry(0.7, 0.06, 0.5) : t === 1 ? new CylinderGeometry(0.07, 0.07, 1.3, 8) : t === 2 ? GEO.rock(0.3, i, 0) : new TorusGeometry(0.26, 0.05, 6, 14), ["#7a5a40", "#6a6a64", "#5a5a50", "#8a6a48", "#4a5a4a"][i % 5], Math.cos(a) * r, y + 0.1, Math.sin(a) * r * 0.8, [hh3(i, 4) * 3, hh3(i, 5) * 6, hh3(i, 6) * 3]);
+        add5(t === 0 ? new BoxGeometry(0.7, 0.06, 0.5) : t === 1 ? new CylinderGeometry(0.07, 0.07, 1.3, 8) : t === 2 ? GEO.rock(0.3, i, 0) : new TorusGeometry(0.26, 0.05, 6, 14), ["#7a5a40", "#6a6a64", "#5a5a50", "#8a6a48", "#4a5a4a"][i % 5], Math.cos(a) * r, y + 0.1, Math.sin(a) * r * 0.8, [hh3(i, 4) * 3, hh3(i, 5) * 6, hh3(i, 6) * 3]);
       }
       W9.heap.position.set(RX2 + 0, 0, -105.4);
       W9.group.add(W9.heap);
@@ -85643,7 +86558,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
     W9.gates = [-5.2, 0, 5.2].map((x, i) => {
       const g = new Group(), st4 = (c) => new MeshLambertMaterial({ color: c });
-      const add4 = (geo2, c, X7, y, z2, r = [0, 0, 0]) => {
+      const add5 = (geo2, c, X7, y, z2, r = [0, 0, 0]) => {
         const m2 = new Mesh(geo2, typeof c === "string" ? st4(c) : c);
         m2.position.set(X7, y, z2);
         m2.rotation.set(...r);
@@ -85652,15 +86567,15 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         return m2;
       };
       for (const s of [-1, 1]) {
-        add4(GEO.box(0.55, 2.9, 0.9), "#c8c0b4", s * 1.25, 0, 0);
-        add4(GEO.box(0.75, 0.3, 1.1), "#e0d8cc", s * 1.25, 2.85, 0);
-        add4(GEO.box(0.3, 0.9, 3.2), "#a8a298", s * 1.2, -0.35, 1.7);
+        add5(GEO.box(0.55, 2.9, 0.9), "#c8c0b4", s * 1.25, 0, 0);
+        add5(GEO.box(0.75, 0.3, 1.1), "#e0d8cc", s * 1.25, 2.85, 0);
+        add5(GEO.box(0.3, 0.9, 3.2), "#a8a298", s * 1.2, -0.35, 1.7);
       }
-      add4(GEO.box(3.4, 0.6, 1.1), "#d4ccc0", 0, 3.1, 0);
-      add4(GEO.box(2.2, 0.35, 0.9), "#c0b8ac", 0, 3.7, 0);
-      add4(new OctahedronGeometry(0.24), new MeshBasicMaterial({ color: ["#7fd8ff", "#b88aff", "#ffd070"][i] }), 0, 3.4, 0.62);
-      add4(GEO.box(2, 2.9, 0.1), "#05060a", 0, 0, -0.5);
-      for (let k = 0; k < 7; k++) add4(GEO.box(1.9, 0.1, 0.45), "#8a857c", 0, -0.05 - k * 0.16, 0.25 - k * 0.12);
+      add5(GEO.box(3.4, 0.6, 1.1), "#d4ccc0", 0, 3.1, 0);
+      add5(GEO.box(2.2, 0.35, 0.9), "#c0b8ac", 0, 3.7, 0);
+      add5(new OctahedronGeometry(0.24), new MeshBasicMaterial({ color: ["#7fd8ff", "#b88aff", "#ffd070"][i] }), 0, 3.4, 0.62);
+      add5(GEO.box(2, 2.9, 0.1), "#05060a", 0, 0, -0.5);
+      for (let k = 0; k < 7; k++) add5(GEO.box(1.9, 0.1, 0.45), "#8a857c", 0, -0.05 - k * 0.16, 0.25 - k * 0.12);
       const d = new Group();
       for (const s of [-1, 1]) {
         const m2 = new Mesh(GEO.box(1, 2.86, 0.16), new MeshPhongMaterial({ color: "#7a828e", specular: "#ffffff", shininess: 50 }));
@@ -86093,11 +87008,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
           over3 && over3.classList.add("ov");
         }
       };
-      const end2 = (q) => {
+      const end3 = (q) => {
         if (q.pointerId !== v3.pointerId) return;
         removeEventListener("pointermove", move);
-        removeEventListener("pointerup", end2);
-        removeEventListener("pointercancel", end2);
+        removeEventListener("pointerup", end3);
+        removeEventListener("pointercancel", end3);
         if (!gh) {
           if (q.type === "pointerup") tap(d);
           return;
@@ -86109,8 +87024,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         render();
       };
       addEventListener("pointermove", move);
-      addEventListener("pointerup", end2);
-      addEventListener("pointercancel", end2);
+      addEventListener("pointerup", end3);
+      addEventListener("pointercancel", end3);
     }
     const key = (v3) => {
       if (!el3.isConnected || !el3.querySelector(".skm")) return removeEventListener("keydown", key);
@@ -86462,16 +87377,16 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   var wolfClips = () => SRC2.animations;
   function model(k) {
     const o = clone(SRC2.scene), K7 = KIND[k];
-    const add4 = [];
+    const add5 = [];
     o.traverse((m2) => {
       if (!m2.isMesh) return;
       m2.frustumCulled = false;
       m2.castShadow = true;
       const n = m2.material.name, vc = !!m2.geometry.attributes.color;
       m2.material = n === "Main" ? mat2(K7.a, 0, vc) : n === "Main_Light" ? mat2(K7.b, 0, vc) : n === "Nose" ? mat2("#141218") : new MeshBasicMaterial({ color: K7.eye });
-      if (n.startsWith("Main")) add4.push(m2);
+      if (n.startsWith("Main")) add5.push(m2);
     });
-    for (const m2 of add4) {
+    for (const m2 of add5) {
       const sg = smoothGeo(m2.geometry), q = new SkinnedMesh(sg, new MeshBasicMaterial({ color: k === "shadow" ? "#6a3ab0" : new Color(K7.a).multiplyScalar(0.2), side: BackSide }));
       q.material.onBeforeCompile = (s) => {
         s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n transformed += normalize(normal) * " + (sg.userData.sz * (k === "shadow" ? 0.01 : 32e-4)).toFixed(6) + ";");
@@ -87506,7 +88421,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       hue(B13, K7);
       const body3 = B13.node(g, 0, 0.96, 0);
       B13.put(body3, "dr.body");
-      const NK = [], TL3 = [];
+      const NK = [], TL4 = [];
       let p = B13.node(body3, 0, 0.22, 0.74);
       p.rotation.x = 0.85;
       for (let i = 0; i < 3; i++) {
@@ -87523,7 +88438,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       p.rotation.x = -1.75;
       for (let i = 0; i < 6; i++) {
         B13.put(p, i < 5 ? "dr.tail" : "dr.tip").scale.setScalar(1.05 - i * 0.13);
-        TL3.push(p);
+        TL4.push(p);
         p = B13.node(p, 0, 0.4 - i * 0.035, 0);
       }
       const F12 = [1, -1].map((s) => {
@@ -87554,7 +88469,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         NK.forEach((q, i) => L6(q, nb[i] + Math.sin(m2.at * 1.4 - i * 0.7) * 0.05 + (at2 ? w.o ? 0.34 : -0.3 * w.k : cast2 ? w.o ? 0.22 : -0.34 * w.k : 0), Math.sin(m2.at * 0.6 - i * 0.5) * 0.1 * (w ? 0.2 : 1) + (cast2 && w.o ? Math.sin(w.o * 6.28) * 0.18 : 0), 0, 0.3));
         L6(hd, -0.1 + (w ? w.o ? 0.06 : 0.34 * w.k : Math.sin(m2.at * 1.1) * 0.06), 0, Math.sin(m2.at * 0.8) * 0.05);
         jw.rotation.x = lerp2(jw.rotation.x, w ? cast2 ? 0.62 : w.o ? w.o < 0.4 ? 0.55 : 0.05 : 0.5 * w.k : 0.05 + Math.max(0, Math.sin(m2.at * 1.5)) * 0.05, 0.4);
-        TL3.forEach((q, i) => L6(q, (i ? 0.16 : -1.75) + Math.sin(m2.at * 1.6 - i * 0.55) * 0.05 - up * 0.1, Math.sin(m2.at * (mv6 ? 4 : 1.2) - i * 0.7) * (0.1 + mv6 * 0.06), Math.sin(m2.at * 1 - i * 0.6) * 0.06, 0.25));
+        TL4.forEach((q, i) => L6(q, (i ? 0.16 : -1.75) + Math.sin(m2.at * 1.6 - i * 0.55) * 0.05 - up * 0.1, Math.sin(m2.at * (mv6 ? 4 : 1.2) - i * 0.7) * (0.1 + mv6 * 0.06), Math.sin(m2.at * 1 - i * 0.6) * 0.06, 0.25));
         for (const [n, s] of W9) {
           const fl2 = up > 0.05, f = fl2 ? Math.sin(m2.at * 17) * 0.75 : 0;
           n.rotation.z = lerp2(n.rotation.z, s * (fl2 ? 0.3 + f : cast2 || sl ? 0.42 : 0.92 + Math.sin(m2.at * 1.4) * 0.04), fl2 ? 0.6 : 0.12);
@@ -87955,12 +88870,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         P7(l, sph2(8), dk, [0, -0.24, 0.03], null, [0.05, 0.03, 0.08]);
         LGS.push([l, s]);
       }
-      const TL3 = [];
+      const TL4 = [];
       let par = grp2(B13, [0, -0.14, -0.12], [-2.2, 0, 0]);
       for (let i = 0; i < 5; i++) {
         P7(par, new CapsuleGeometry(0.022 - i * 2e-3, 0.08, 3, 6).translate(0, 0.05, 0), sk);
         if (i === 4) P7(par, new ConeGeometry(0.045, 0.1, 4), dk, [0, 0.13, 0], null, [1, 1, 0.4]);
-        TL3.push(par);
+        TL4.push(par);
         if (i < 4) par = grp2(par, [0, 0.1, 0]);
       }
       return { g, upd(dt, m2) {
@@ -87969,7 +88884,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         for (const [q, s] of W9) q.rotation.y = s * (0.35 + Math.sin(t * 13) * 0.55);
         for (const [a, s] of A10) L7(a, w ? w.o ? -1.3 : -2.7 * w.k : -0.35 + Math.sin(t * 2 + s) * 0.2, 0, s * (w ? 0.1 : 0.5), 0.4);
         for (const [l, s] of LGS) L7(l, m2.sp > 0.3 ? 0.55 : 0.15 + Math.sin(t * 2 + s) * 0.1, 0, s * 0.1);
-        TL3.forEach((q, i) => {
+        TL4.forEach((q, i) => {
           q.rotation.z = Math.sin(t * 3 - i * 0.7) * 0.3;
           if (i) q.rotation.x = 0.35;
         });
@@ -89034,7 +89949,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     const a = C9.R[e[0]], b = C9.R[e[1]];
     return { a, b, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), L: Math.hypot(b[0] - a[0], b[1] - a[1]), r: e[2], h: e[3] };
   });
-  async function build4(name) {
+  async function build5(name) {
     const C9 = CAVES[name], W9 = mk2(name, { env: "cave", height: () => 0, chunk: 40 }), LP2 = lampsOf(C9), M12 = await loadArk("models/cave_" + name.slice(2) + ".ark"), th3 = C9.th, TN4 = tunnels(C9);
     for (const it of M12.values()) {
       const o = kitObj(it);
@@ -89534,7 +90449,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
     return AM;
   };
-  var CBUILD = Object.fromEntries(Object.keys(CAVES).map((k) => [k, () => build4(k)]));
+  var CBUILD = Object.fromEntries(Object.keys(CAVES).map((k) => [k, () => build5(k)]));
 
   // src/net/maps.js
   init_cdata();
@@ -89657,17 +90572,17 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     const lx = (x - c.x) * c.cos - (z - c.z) * c.sin, lz = (x - c.x) * c.sin + (z - c.z) * c.cos;
     return c.circle ? Math.hypot(lx, lz) < c.hx + r : Math.abs(lx) < c.hx + r && Math.abs(lz) < c.hz + r;
   });
-  var TW = null;
+  var TW2 = null;
   function townGreen(W9) {
-    TW = W9;
+    TW2 = W9;
     const P14 = Object.values(W9.pts), K7 = [3, 4, 5, 6];
     let n = 0, b = 0;
     for (let x = TOWN.x0 + 2; x < TOWN.x1 - 2; x += 1.05) for (let z = TOWN.z0 + 2; z < TOWN.z1 - 2; z += 1.05) {
       const s = Math.round(x * 131 + z * 977), jx = x + (hsh(s, 1, 71) - 0.5) * 0.9, jz = z + (hsh(s, 2, 71) - 0.5) * 0.9, d = paved(jx, jz);
       if (d < 0.3) continue;
       if (nearCol(W9, jx, jz, 0.16)) continue;
-      const wall = nearCol(W9, jx, jz, 0.75), edge3 = d < 0.95, r = hsh(s, 3, 71), patch = fbm(jx / 5, jz / 5, 2, 44);
-      if (!(wall ? r < 0.34 : edge3 ? r < 0.1 + (patch > 0.55 ? 0.3 : 0) : r < (patch > 0.6 ? 0.22 : 0.025))) continue;
+      const wall = nearCol(W9, jx, jz, 0.75), edge3 = d < 0.95, r = hsh(s, 3, 71), patch2 = fbm(jx / 5, jz / 5, 2, 44);
+      if (!(wall ? r < 0.34 : edge3 ? r < 0.1 + (patch2 > 0.55 ? 0.3 : 0) : r < (patch2 > 0.6 ? 0.22 : 0.025))) continue;
       if (P14.some((q) => Math.hypot(q.x - jx, q.z - jz) < 2.4)) continue;
       if (wall && hsh(s, 4, 71) < 0.1 && !nearCol(W9, jx, jz, 0.34)) {
         bush(W9, jx, jz, 0.42 + hsh(s, 5, 71) * 0.28, s & 1023);
@@ -89684,8 +90599,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     if (tx === 0 && tz === 0) {
       if (x > 24 && x < 50 && z > 22 && z < 48) return 0.35;
       const d = paved(x, z);
-      if (d < 0.12 || !TW || nearCol(TW, x, z, 0.04)) return 0;
-      return clamp2(0.56 + (fbm(x / 7, z / 7, 3, 13) - 0.3) * 1.7, 0.14, 0.95) * (nearCol(TW, x, z, 0.7) ? 1 : 0.8) * clamp2(0.5 + d * 0.8, 0, 1);
+      if (d < 0.12 || !TW2 || nearCol(TW2, x, z, 0.04)) return 0;
+      return clamp2(0.56 + (fbm(x / 7, z / 7, 3, 13) - 0.3) * 1.7, 0.14, 0.95) * (nearCol(TW2, x, z, 0.7) ? 1 : 0.8) * clamp2(0.5 + d * 0.8, 0, 1);
     }
     if (swampD(x, z) < SWAMP.r + 1) return 0;
     if (inCave(x, z) || roadDist(x, z) < 3.2 || x > 52 && x < 68 && Math.abs(z - MINE.z0) < 4) return 0;
@@ -90652,14 +91567,72 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     W9.pt("mineSpawn", ...mineW(0, -26), Math.PI / 2);
     W9.height = H0;
   }
+  var MT2 = null;
+  var MP = 24.5;
+  var MH2 = 6;
+  function mtnTex() {
+    if (MT2) return MT2;
+    const w = TOUCH2 ? 1024 : 2048, h = w / 4, R3 = new Float32Array(w * h), fr = (v3) => v3 - Math.floor(v3);
+    const mh4 = (x, y) => {
+      x = fr(x * 123.34);
+      y = fr(y * 456.21);
+      const d = x * (x + 45.32) + y * (y + 45.32);
+      x += d;
+      y += d;
+      return fr(x * y);
+    };
+    const mn = (x, y) => {
+      const a = Math.floor(x), b = Math.floor(y);
+      let f = x - a, g = y - b;
+      f = f * f * (3 - 2 * f);
+      g = g * g * (3 - 2 * g);
+      const p = mh4(a, b), q = mh4(a + 1, b), r = mh4(a, b + 1), s = mh4(a + 1, b + 1);
+      return p + (q - p) * f + (r + (s - r) * f - p - (q - p) * f) * g;
+    };
+    const rg = (x, y) => {
+      let a = 0.5, s = 0;
+      for (let k = 0; k < 4; k++) {
+        s += a * (1 - Math.abs(mn(x, y) * 2 - 1));
+        x = x * 2.07 + 7.3;
+        y = y * 2.07 + 7.3;
+        a *= 0.5;
+      }
+      return s;
+    };
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const x = (i + 0.5) / w * MP, y = (j + 0.5) / h * MH2 - 0.5, k = clamp2((x - MP + 2) / 2, 0, 1);
+      let r = rg(x, y);
+      if (k > 0) r += (rg(x - MP, y) - r) * k * k * (3 - 2 * k);
+      R3[j * w + i] = r;
+    }
+    const D10 = new Uint8Array(w * h * 4), dx = 0.05 * w / MP, dy = 0.05 * h / MH2, at2 = (x, y) => {
+      const a = Math.floor(x), f = x - a, j = Math.min(h - 1, y) * w;
+      return R3[j + a % w] * (1 - f) + R3[j + (a + 1) % w] * f;
+    }, ay2 = (i, y) => {
+      const b = Math.min(h - 2, Math.floor(y)), f = Math.min(1, y - b);
+      return R3[b * w + i] * (1 - f) + R3[(b + 1) * w + i] * f;
+    };
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const k = (j * w + i) * 4, r = R3[j * w + i];
+      D10[k] = clamp2(r, 0, 1) * 255;
+      D10[k + 1] = clamp2((at2(i + dx, j) - r) * 1.6 + 0.5, 0, 1) * 255;
+      D10[k + 2] = clamp2((ay2(i, j + dy) - r) * 1.6 + 0.5, 0, 1) * 255;
+      D10[k + 3] = 255;
+    }
+    MT2 = new DataTexture(D10, w, h);
+    MT2.wrapS = RepeatWrapping;
+    MT2.minFilter = MT2.magFilter = LinearFilter;
+    MT2.needsUpdate = true;
+    return MT2;
+  }
   function mtnMat(i) {
     const m2 = new MeshBasicMaterial({ vertexColors: true, fog: false });
     m2.onBeforeCompile = (sh) => {
       sh.vertexShader = "varying vec3 vMp, vMn;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvMp = position; vMn = normal;");
-      sh.fragmentShader = `varying vec3 vMp, vMn; float mh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); } float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mh(i), mh(i+vec2(1.,0.)), f.x), mix(mh(i+vec2(0.,1.)), mh(i+vec2(1.)), f.x), f.y); }
-      float rg(vec2 p){ float a = .5, s = 0.; for (int k = 0; k < 4; k++) { s += a * (1. - abs(mn(p) * 2. - 1.)); p = p * 2.07 + 7.3; a *= .5; } return s; }
+      sh.uniforms.tMt = { value: mtnTex() };
+      sh.fragmentShader = `varying vec3 vMp, vMn; uniform sampler2D tMt;
 ` + sh.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-      { vec3 N = normalize(vMn); float an = atan(vMp.z, vMp.x) * ${i ? "600." : "470."}, h = vMp.y; vec2 q = vec2(an * .026 + h * .008, h * .013); float r = rg(q), e = .35, rx = rg(q + vec2(.05, 0.)) - r, ry = rg(q + vec2(0., .05)) - r;
+      { vec3 N = normalize(vMn); float at = atan(vMp.z, vMp.x), an = at * ${i ? "600." : "470."}, h = vMp.y; vec3 qr = textureLod(tMt, vec2(at * ${((i ? 4 : 3) / Math.PI / 2).toFixed(6)} + h * ${(8e-3 / MP).toFixed(7)}, (h * .013 + .5) * ${(1 / MH2).toFixed(6)}), 0.).rgb; float r = qr.x, rx = (qr.y - .502) * .625, ry = (qr.z - .502) * .625;
         vec3 T = normalize(vec3(-N.z, 0., N.x) + 1e-4), n2 = normalize(N - T * rx * 11. - vec3(0., 1., 0.) * ry * 5.); float li = dot(n2, normalize(vec3(-.55, .62, .35))) * .5 + .5; float lt = smoothstep(.42, .60, li);
         float sn = smoothstep(-.03, .05, (h - ${i ? "168." : "104."}) / 95. + (r - .62) * 1.7 + (n2.y - .5) * .5), st = smoothstep(.2, .8, abs(fract(h * .05 + r * 1.9 + an * .004) * 2. - 1.)) * .05;
         vec3 rock = mix(vec3(.66, .70, .86), vec3(1.06, 1.02, .98), lt) * (.94 + st), snow = mix(vec3(.92, 1.02, 1.24), vec3(1.42, 1.40, 1.36), lt), c = mix(rock, snow, sn); float wd = (1. - smoothstep(8., 62., h + (r - .5) * 60.)); c = mix(c, vec3(.60, .76, .70) * (.86 + .28 * lt), wd * .55);
@@ -91050,11 +92023,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   };
   async function flora(W9, f, path = "models/land2.ark") {
     const S10 = new Scatter(W9, { path, cell: 46, d: [34, 84] });
-    const add4 = (k, x, z, s = 1, ry = 0, o = {}) => {
+    const add5 = (k, x, z, s = 1, ry = 0, o = {}) => {
       S10.add(k, x, o.y ?? W9.height(x, z) - (o.dy ?? 0.06), z, ry, s, o.t || null, o.tilt || 0);
       if (o.c) W9.col(x, z, o.c * s, 0, { circle: 1, y0: W9.height(x, z) - 2, y1: W9.height(x, z) + (o.h || 4) * s });
     };
-    f(add4);
+    f(add5);
     await S10.ready();
     S10.all({ x: 0, z: 0 });
     W9.upd.push(() => S10.update(G2.player ? G2.player.pos : { x: 0, z: 0 }));
@@ -91145,29 +92118,29 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         foam.material.uniforms.t.value += dt;
       });
     }
-    await flora(W9, (add4) => {
-      add4("lighthouse", -106, 56, 1.15, 2.2, { c: 3.1, h: 14 });
-      add4("wreck", 66, shore(66) - 4, 1.5, 0.7, { dy: 0.2 });
-      add4("wreck", 104, shore(104) + 3, 1.25, 2.3, { dy: 0.1 });
+    await flora(W9, (add5) => {
+      add5("lighthouse", -106, 56, 1.15, 2.2, { c: 3.1, h: 14 });
+      add5("wreck", 66, shore(66) - 4, 1.5, 0.7, { dy: 0.2 });
+      add5("wreck", 104, shore(104) + 3, 1.25, 2.3, { dy: 0.1 });
       W9.col(66, shore(66) - 4, 4.4, 8.6, { yaw: 0.7, y0: -4, y1: 8 });
       W9.col(104, shore(104) + 3, 3.6, 7.2, { yaw: 2.3, y0: -4, y1: 8 });
-      for (const [x, o, a] of [[-58, -1, 0.4], [-40, 2, 1.9], [-28, -2, 2.8], [12, -1, 0.9], [48, -4, 2.2], [-72, 1, 0.2]]) add4("boat", x, shore(x) + o, 1.1, a, { c: 1, h: 1 });
+      for (const [x, o, a] of [[-58, -1, 0.4], [-40, 2, 1.9], [-28, -2, 2.8], [12, -1, 0.9], [48, -4, 2.2], [-72, 1, 0.2]]) add5("boat", x, shore(x) + o, 1.1, a, { c: 1, h: 1 });
       for (const x of [-62, -36]) {
         const z = shore(x) + 5;
-        for (const k of [0, 1]) add4("pier", x, z + k * 7.6 - 3, 1, 0, { y: 0.15 });
+        for (const k of [0, 1]) add5("pier", x, z + k * 7.6 - 3, 1, 0, { y: 0.15 });
         W9.cols.add({ x, z: z + 0.8, hx: 1.2, hz: 7.8, y0: -3, y1: 0.84, walk: 1 });
       }
-      for (const [x, z, a] of [[-66, 46, 0.5], [-34, 44, -0.4], [-24, 40, 1]]) add4("net", x, z, 1, a, { c: 0.5, h: 2 });
+      for (const [x, z, a] of [[-66, 46, 0.5], [-34, 44, -0.4], [-24, 40, 1]]) add5("net", x, z, 1, a, { c: 0.5, h: 2 });
       let n2 = 0;
       for (let i = 0; i < 900 && n2 < 74; i++) {
         const x = -122 + hh5(i, 1) * 244, d = 9 + hh5(i, 2) * 26, z = shore(x) - d;
         if (pd2(x, z) < 4 || Math.hypot(x + 50, z - 34) < 14) continue;
         n2++;
-        add4("palm" + i % 2, x, z, 0.85 + hh5(i, 3) * 0.5, hh5(i, 4) * 6.28, { c: 0.28, h: 6, dy: 0.2 });
+        add5("palm" + i % 2, x, z, 0.85 + hh5(i, 3) * 0.5, hh5(i, 4) * 6.28, { c: 0.28, h: 6, dy: 0.2 });
       }
       for (let i = 0; i < 60; i++) {
         const x = -118 + hh5(i, 11) * 236;
-        add4("shell", x, shore(x) - 1.5 - hh5(i, 12) * 11, 0.8 + hh5(i, 13) * 0.6, hh5(i, 14) * 6, { dy: 0.02 });
+        add5("shell", x, shore(x) - 1.5 - hh5(i, 12) * 11, 0.8 + hh5(i, 13) * 0.6, hh5(i, 14) * 6, { dy: 0.02 });
       }
     });
     let q = 500;
@@ -91277,11 +92250,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       }
     }
   };
-  var FR2 = [[0, 116], [0, 96], [6, 70], [2, 44], [-6, 18], [4, -10], [14, -40], [2, -72], [0, -104]];
+  var FR3 = [[0, 116], [0, 96], [6, 70], [2, 44], [-6, 18], [4, -10], [14, -40], [2, -72], [0, -104]];
   var FR22 = [[2, 44], [34, 46], [66, 34], [92, 10], [84, -30], [48, -46], [14, -40]];
-  var FR3 = [[-6, 18], [-26, 0], [-60, -22], [-92, -46], [-88, -84], [-44, -92], [0, -84]];
+  var FR32 = [[-6, 18], [-26, 0], [-60, -22], [-92, -46], [-88, -84], [-44, -92], [0, -84]];
   var LK2 = [-50, 26, 29];
-  var fpd = (x, z) => Math.min(pathD(FR2, x, z), pathD(FR22, x, z), pathD(FR3, x, z));
+  var fpd = (x, z) => Math.min(pathD(FR3, x, z), pathD(FR22, x, z), pathD(FR32, x, z));
   var frostH = (x, z) => {
     let h = (fbm2(x / 40, z / 40, 4, 71) - 0.42) * 26 + (fbm2(x / 8, z / 8, 2, 17) - 0.5) * 0.9;
     h += clamp2((40 - z) / 160, 0, 1) * 7;
@@ -91343,11 +92316,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       W9.group.add(m2);
       W9.cols.add({ x: LK2[0], z: LK2[1], hx: LK2[2] + 1.4, hz: 0, circle: 1, y0: -3, y1: 0.05, walk: 1 });
     }
-    await flora(W9, (add4) => {
-      for (const [x, z, a] of [[-14, 100, 0.9], [13, 102, -0.8], [-10, 88, 1.4], [15, 90, -1.7]]) add4("yurt", x, z, 1.15, a, { c: 2.35, h: 3.4 });
-      add4("totem", -5.5, 82, 1.1, 0, { c: 0.5, h: 4 });
-      add4("totem", 6.5, 82, 1.1, 0, { c: 0.5, h: 4 });
-      add4("icearch", 0, -86, 1.6, 0, { dy: 0.3 });
+    await flora(W9, (add5) => {
+      for (const [x, z, a] of [[-14, 100, 0.9], [13, 102, -0.8], [-10, 88, 1.4], [15, 90, -1.7]]) add5("yurt", x, z, 1.15, a, { c: 2.35, h: 3.4 });
+      add5("totem", -5.5, 82, 1.1, 0, { c: 0.5, h: 4 });
+      add5("totem", 6.5, 82, 1.1, 0, { c: 0.5, h: 4 });
+      add5("icearch", 0, -86, 1.6, 0, { dy: 0.3 });
       for (const s of [-1, 1]) W9.col(s * 6.6, -86, 1.4, 0, { circle: 1, y0: 0, y1: 20 });
       let n = 0;
       for (let i = 0; i < 2600 && n < 250; i++) {
@@ -91356,19 +92329,19 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         const g = fbm2(x / 24, z / 24, 3, 90) + (x > 16 && z > -10 ? 0.16 : 0) - (z < -40 ? 0.1 : 0);
         if (g < 0.5) continue;
         n++;
-        add4("spine" + i % 3, x, z, 0.8 + hh5(i, 3) * 0.7, hh5(i, 4) * 6.28, { c: 0.34, h: 6, dy: 0.15, t: i % 3 ? "#4a6a5c" : "#5c8074" });
+        add5("spine" + i % 3, x, z, 0.8 + hh5(i, 3) * 0.7, hh5(i, 4) * 6.28, { c: 0.34, h: 6, dy: 0.15, t: i % 3 ? "#4a6a5c" : "#5c8074" });
       }
       for (let i = 0, k = 0; i < 600 && k < 70; i++) {
         const x = -118 + hh5(i, 11) * 236, z = -116 + hh5(i, 12) * 210, far = Math.hypot(x - 62, z + 34) < 34 || z < -66;
         if (fpd(x, z) < 5 || !far && hh5(i, 13) < 0.8 || Math.hypot(x - LK2[0], z - LK2[1]) < LK2[2] - 2) continue;
         k++;
-        add4("icec" + i % 2, x, z, 0.7 + hh5(i, 14) * 1.1, hh5(i, 15) * 6, { c: 0.8, h: 2 });
+        add5("icec" + i % 2, x, z, 0.7 + hh5(i, 14) * 1.1, hh5(i, 15) * 6, { c: 0.8, h: 2 });
       }
       for (let i = 0; i < 90; i++) {
         const x = -118 + hh5(i, 21) * 236, z = -114 + hh5(i, 22) * 220;
         if (fpd(x, z) < 4.5 || Math.hypot(x - LK2[0], z - LK2[1]) < LK2[2] + 1) continue;
         const s = 0.6 + hh5(i, 23) * 1.7;
-        add4("srock" + i % 3, x, z, s, hh5(i, 24) * 6, s > 0.8 ? { c: 0.8, h: 1 } : {});
+        add5("srock" + i % 3, x, z, s, hh5(i, 24) * 6, s > 0.8 ? { c: 0.8, h: 1 } : {});
       }
     });
     for (const [x, z] of [[0, 97], [-60, 60], [34, 52]]) {
@@ -91399,7 +92372,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       if (!p) return;
       for (let i = 0; i < 3; i++) if (Math.random() < dt * 34) addPart({ x: p.pos.x + rnd(-15, 15), y: p.pos.y + rnd(3, 10), z: p.pos.z + rnd(-15, 15), vx: rnd(0.4, 1.4), vy: rnd(-1.8, -1), vz: rnd(-0.4, 0.4), s: rnd(0.03, 0.075), c: [1, 1, 1], a: 0.85, life: 5 });
     });
-    paint3(W9, "#dfe8f4", [...[FR2, FR22, FR3].map((p) => ["p", "#b4b8c4", 4, p]), ["c", "#9ed4ec", LK2[0], LK2[1], LK2[2]], ...[[70, 40, 26], [40, 60, 14], [94, 58, 16], [-90, 70, 16], [-100, -10, 14]].map((q) => ["c", "#5a8a74", ...q]), ["c", "#a8dcff", 62, -34, 16], ["c", "#a8dcff", 0, -100, 14]]);
+    paint3(W9, "#dfe8f4", [...[FR3, FR22, FR32].map((p) => ["p", "#b4b8c4", 4, p]), ["c", "#9ed4ec", LK2[0], LK2[1], LK2[2]], ...[[70, 40, 26], [40, 60, 14], [94, 58, 16], [-90, 70, 16], [-100, -10, 14]].map((q) => ["c", "#5a8a74", ...q]), ["c", "#a8dcff", 62, -34, 16], ["c", "#a8dcff", 0, -100, 14]]);
     await W9.finish();
     return W9;
   }
@@ -91431,32 +92404,32 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     });
     const pond = water(W9, OA[0], OA[1], 30, 30, -0.35, "#2aa0a8");
     pond.material.opacity = 0.85;
-    await flora(W9, (add4) => {
-      for (const [x, z, a] of [[-13, 102, 1.2], [12, 104, -1.1], [-12, 90, 1.6], [14, 91, -1.5]]) add4("tentd", x, z, 1.3, a, {});
+    await flora(W9, (add5) => {
+      for (const [x, z, a] of [[-13, 102, 1.2], [12, 104, -1.1], [-12, 90, 1.6], [14, 91, -1.5]]) add5("tentd", x, z, 1.3, a, {});
       for (const [x, z] of [[-13, 102], [12, 104], [-12, 90], [14, 91]]) for (const s of [-1, 1]) W9.col(x + s * 1.6, z, 0.3, 0, { circle: 1, y0: 0, y1: 4 });
       for (let i = 0; i < 9; i++) for (const s of [-1, 1]) {
         const z = -6 - i * 8.8, k = hh5(i, s + 5) < 0.36 ? "pillar2" : "pillar1";
-        add4(k, 2 + s * 8.6, z, 1.15, hh5(i, s) * 6, { c: 0.95, h: 5 });
+        add5(k, 2 + s * 8.6, z, 1.15, hh5(i, s) * 6, { c: 0.95, h: 5 });
       }
-      add4("obelisk", -9, 4, 1.2, 0, { c: 1.4, h: 9 });
-      add4("obelisk", 13, 4, 1.2, 0, { c: 1.4, h: 9 });
-      add4("gatesand", 0, -106, 1.7, 0, { dy: 0.3 });
+      add5("obelisk", -9, 4, 1.2, 0, { c: 1.4, h: 9 });
+      add5("obelisk", 13, 4, 1.2, 0, { c: 1.4, h: 9 });
+      add5("gatesand", 0, -106, 1.7, 0, { dy: 0.3 });
       for (const s of [-1, 1]) W9.col(s * 5.95, -106, 2.4, 2.6, { y0: 0, y1: 14 });
-      add4("ribs", 72, 30, 1.7, 0.6, { dy: 0.4 });
-      add4("ribs", 104, 58, 1.2, 2.4, { dy: 0.4 });
-      for (const [x, z, a] of [[88, -58, 0.4], [70, -34, 2], [84, -36, 4]]) add4("tentd", x, z, 1.2, a, {});
+      add5("ribs", 72, 30, 1.7, 0.6, { dy: 0.4 });
+      add5("ribs", 104, 58, 1.2, 2.4, { dy: 0.4 });
+      for (const [x, z, a] of [[88, -58, 0.4], [70, -34, 2], [84, -36, 4]]) add5("tentd", x, z, 1.2, a, {});
       let n = 0;
       for (let i = 0; i < 260 && n < 34; i++) {
         const a = hh5(i, 1) * TWO15, r = 14 + hh5(i, 2) * 12, x = OA[0] + Math.cos(a) * r, z = OA[1] + Math.sin(a) * r;
         if (spd(x, z) < 3) continue;
         n++;
-        add4("palm" + i % 2, x, z, 0.9 + hh5(i, 3) * 0.5, hh5(i, 4) * 6, { c: 0.28, h: 6, dy: 0.2 });
+        add5("palm" + i % 2, x, z, 0.9 + hh5(i, 3) * 0.5, hh5(i, 4) * 6, { c: 0.28, h: 6, dy: 0.2 });
       }
       for (let i = 0, k = 0; i < 900 && k < 110; i++) {
         const x = -120 + hh5(i, 11) * 240, z = -116 + hh5(i, 12) * 226;
         if (spd(x, z) < 5 || oa(x, z) < 28 || Math.hypot(x, z - 98) < 22 || Math.abs(x - 2) < 14 && z < 6) continue;
         k++;
-        add4(i % 5 === 0 ? "barrel" : "cact" + i % 3, x, z, 0.8 + hh5(i, 13) * 0.6, hh5(i, 14) * 6, { c: 0.36, h: 3 });
+        add5(i % 5 === 0 ? "barrel" : "cact" + i % 3, x, z, 0.8 + hh5(i, 13) * 0.6, hh5(i, 14) * 6, { c: 0.36, h: 3 });
       }
     });
     for (let i = 0; i < 90; i++) {
@@ -91544,7 +92517,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     return y + 0.28 - Math.min(deep, -d * 0.8);
   };
   function liquid(W9, L9, y, kind, o = {}) {
-    const P14 = [], I3 = [], add4 = (x, z, r) => {
+    const P14 = [], I3 = [], add5 = (x, z, r) => {
       const b = P14.length / 3;
       P14.push(x, 0, z);
       for (let i = 0; i <= 26; i++) {
@@ -91553,10 +92526,10 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         if (i) I3.push(b, b + i + 1, b + i);
       }
     };
-    for (const q of L9) if (q.length === 3) add4(q[0], q[1], q[2] + 3.4);
+    for (const q of L9) if (q.length === 3) add5(q[0], q[1], q[2] + 3.4);
     else {
       const n = Math.ceil(Math.hypot(q[2] - q[0], q[3] - q[1]) / 3);
-      for (let i = 0; i <= n; i++) add4(lerp2(q[0], q[2], i / n), lerp2(q[1], q[3], i / n), q[4] + 3.2);
+      for (let i = 0; i <= n; i++) add5(lerp2(q[0], q[2], i / n), lerp2(q[1], q[3], i / n), q[4] + 3.2);
     }
     const g = new BufferGeometry();
     g.setAttribute("position", new Float32BufferAttribute(P14, 3));
@@ -91652,43 +92625,43 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     W9.constrain = [];
     stay2(W9, [-124, -124, 124, 124]);
     liquid(W9, LAVA, ay, "lava");
-    await flora2(W9, (add4) => {
-      add4("forgegate", -103, 0, 1.25, Math.PI / 2, { dy: 0.3 });
+    await flora2(W9, (add5) => {
+      add5("forgegate", -103, 0, 1.25, Math.PI / 2, { dy: 0.3 });
       for (const s of [-1, 1]) W9.col(-103, s * 5.6, 2.2, 1.6, { yaw: Math.PI / 2, y0: 0, y1: 10 });
-      add4("basalt1", 92.6, -74, 1.5, 0.4, { c: 2.2, h: 5 });
-      add4("basalt0", 101, -69, 1.7, 2, { c: 1.8, h: 4 });
-      add4("basalt1", 86, -72, 1.2, 1.7, { c: 2, h: 5 });
-      for (const [x, z] of [[-6, 88], [6, 88], [-5, 74], [3.4, 74], [-94, 7], [-94, -7], [84, -58], [98, -60]]) add4("brazier", x, z, 1, hh6(x, z) * 6, { c: 0.7, h: 2, dy: 0 });
+      add5("basalt1", 92.6, -74, 1.5, 0.4, { c: 2.2, h: 5 });
+      add5("basalt0", 101, -69, 1.7, 2, { c: 1.8, h: 4 });
+      add5("basalt1", 86, -72, 1.2, 1.7, { c: 2, h: 5 });
+      for (const [x, z] of [[-6, 88], [6, 88], [-5, 74], [3.4, 74], [-94, 7], [-94, -7], [84, -58], [98, -60]]) add5("brazier", x, z, 1, hh6(x, z) * 6, { c: 0.7, h: 2, dy: 0 });
       strew(74, 2200, 401, BX, (x, z, i) => {
         const d = apd(x, z), l = lqD(LAVA, x, z);
         if (d < 5 || l < 4 || Math.hypot(x, z - 98) < 23 || slope(H5, x, z) > 0.9 || fbm3(x / 26, z / 26, 2, 90) < 0.45) return 0;
-        add4("burnt" + i % 3, x, z, 0.9 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { c: 0.4, h: 5, dy: 0.1 });
+        add5("burnt" + i % 3, x, z, 0.9 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { c: 0.4, h: 5, dy: 0.1 });
         return 1;
       });
       strew(60, 1600, 411, BX, (x, z, i) => {
         const d = apd(x, z), l = lqD(LAVA, x, z) + wob(x, z);
         if (d < 5.5 || l < 1.4 || l > 13 && hh6(i, 9) < 0.7 || Math.hypot(x, z - 98) < 23) return 0;
         const s = 0.6 + hh6(i, 5) * 0.8;
-        add4("basalt" + i % 3, x, z, s, hh6(i, 6) * TWO16, { c: 1.5, h: 3, dy: 0.2 });
+        add5("basalt" + i % 3, x, z, s, hh6(i, 6) * TWO16, { c: 1.5, h: 3, dy: 0.2 });
         return 1;
       });
       strew(34, 1200, 421, BX, (x, z, i) => {
         if (apd(x, z) < 5 || lqD(LAVA, x, z) < 4 || Math.hypot(x, z - 98) < 23 || z > -10 && x < 40 && hh6(i, 8) < 0.6) return 0;
-        add4("obsid" + i % 2, x, z, 0.7 + hh6(i, 7) * 0.8, hh6(i, 8) * TWO16, { c: 0.9, h: 3, dy: 0.15 });
+        add5("obsid" + i % 2, x, z, 0.7 + hh6(i, 7) * 0.8, hh6(i, 8) * TWO16, { c: 0.9, h: 3, dy: 0.15 });
         return 1;
       });
       strew(26, 900, 431, BX, (x, z, i) => {
         if (apd(x, z) < 4.5 || lqD(LAVA, x, z) < 4 || slope(H5, x, z) > 0.5 || Math.hypot(x, z - 98) < 22) return 0;
-        add4("vent", x, z, 0.7 + hh6(i, 7) * 0.5, hh6(i, 8) * TWO16, { c: 1.3, h: 1.5, dy: 0.1 });
+        add5("vent", x, z, 0.7 + hh6(i, 7) * 0.5, hh6(i, 8) * TWO16, { c: 1.3, h: 1.5, dy: 0.1 });
         (W9.vents = W9.vents || []).push([x, H5(x, z) + 1.2, z]);
         return 1;
       });
     }, L33);
-    await flora2(W9, (add4) => {
+    await flora2(W9, (add5) => {
       strew(90, 1500, 441, BX, (x, z, i) => {
         if (apd(x, z) < 4 || lqD(LAVA, x, z) < 2) return 0;
         const s = 0.5 + hh6(i, 3) * 1.5;
-        add4("srock" + i % 3, x, z, s, hh6(i, 4) * TWO16, { t: "#5a4a50", ...s > 0.9 ? { c: 0.8, h: 1 } : {} });
+        add5("srock" + i % 3, x, z, s, hh6(i, 4) * TWO16, { t: "#5a4a50", ...s > 0.9 ? { c: 0.8, h: 1 } : {} });
         return 1;
       });
     });
@@ -91748,16 +92721,16 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     W9.constrain = [];
     stay2(W9, [-124, -124, 124, 124]);
     liquid(W9, POOL, gy0, "glow");
-    await flora2(W9, (add4) => {
-      add4("rootgate", -104, -10, 1.5, Math.PI / 2, { dy: 0.3 });
+    await flora2(W9, (add5) => {
+      add5("rootgate", -104, -10, 1.5, Math.PI / 2, { dy: 0.3 });
       for (const s of [-1, 1]) W9.col(-104, -10 + s * 6.4, 1.6, 0, { circle: 1, y0: 0, y1: 9 });
-      add4("rootgate", 107, -20, 1.3, -Math.PI / 2, { dy: 0.3, t: "#c8b0e8" });
+      add5("rootgate", 107, -20, 1.3, -Math.PI / 2, { dy: 0.3, t: "#c8b0e8" });
       for (const s of [-1, 1]) W9.col(107, -20 + s * 5.6, 1.5, 0, { circle: 1, y0: 0, y1: 9 });
       strew(96, 2600, 501, BX, (x, z, i) => {
         const d = gpd(x, z), l = lqD(POOL, x, z);
         if (d < 5.5 || l < 3 || Math.hypot(x, z - 98) < 22 || slope(H5, x, z) > 0.9 || Math.hypot(x - 78, z) < 15) return 0;
         const k = i % 4, s = 0.8 + hh6(i, 3) * 0.7;
-        add4("mush" + k, x, z, s, hh6(i, 4) * TWO16, { c: [0.75, 0.5, 1, 0.35][k], h: 5, dy: 0.15 });
+        add5("mush" + k, x, z, s, hh6(i, 4) * TWO16, { c: [0.75, 0.5, 1, 0.35][k], h: 5, dy: 0.15 });
         return 1;
       });
       strew(210, 3e3, 511, BX, (x, z, i) => {
@@ -91765,29 +92738,29 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         if (d < 2.8 || lqD(POOL, x, z) + wob(x, z) < 0.8 || Math.hypot(x, z - 98) < 17 || slope(H5, x, z) > 1.1) return 0;
         const g = fbm3(x / 18, z / 18, 2, 95);
         if (g < 0.42) return 0;
-        add4(i % 3 ? "cfern" + i % 2 : "bulbs", x, z, 0.8 + hh6(i, 5) * 0.8, hh6(i, 6) * TWO16, { dy: 0.04 });
+        add5(i % 3 ? "cfern" + i % 2 : "bulbs", x, z, 0.8 + hh6(i, 5) * 0.8, hh6(i, 6) * TWO16, { dy: 0.04 });
         return 1;
       });
       strew(56, 1600, 521, BX, (x, z, i) => {
         const d = gpd(x, z), far = Math.hypot(x - 82, z - 0) < 30 || lqD(POOL, x, z) < 7;
         if (d < 3.6 || lqD(POOL, x, z) + wob(x, z) < 0.8 || !far && hh6(i, 7) < 0.82) return 0;
-        add4("crystg", x, z, 0.8 + hh6(i, 8) * 1.3, hh6(i, 9) * TWO16, { c: 0.8, h: 2, dy: 0.1 });
+        add5("crystg", x, z, 0.8 + hh6(i, 8) * 1.3, hh6(i, 9) * TWO16, { c: 0.8, h: 2, dy: 0.1 });
         return 1;
       });
     }, L33);
-    await flora2(W9, (add4) => {
+    await flora2(W9, (add5) => {
       strew(120, 2600, 531, BX, (x, z, i) => {
         if (gpd(x, z) < 7 || lqD(POOL, x, z) < 4 || Math.hypot(x, z - 98) < 25 || slope(H5, x, z) > 1) return 0;
         if (fbm3(x / 26, z / 26, 3, 97) < 0.44) return 0;
-        add4("dark" + i % 3, x, z, 1.05 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { c: 0.5, h: 7, dy: 0.2, t: ["#8a9aff", "#6ac8f8", "#b08aff", "#6ae8d8"][i % 4] });
+        add5("dark" + i % 3, x, z, 1.05 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { c: 0.5, h: 7, dy: 0.2, t: ["#8a9aff", "#6ac8f8", "#b08aff", "#6ae8d8"][i % 4] });
         return 1;
       });
     }, "models/nature.ark");
-    await flora2(W9, (add4) => {
+    await flora2(W9, (add5) => {
       strew(60, 900, 541, BX, (x, z, i) => {
         if (gpd(x, z) < 3.6 || lqD(POOL, x, z) < 1) return 0;
         const s = 0.5 + hh6(i, 5) * 1.2;
-        add4("srock" + i % 3, x, z, s, hh6(i, 6) * 6, { t: "#6a7aa8", ...s > 0.9 ? { c: 0.8, h: 1 } : {} });
+        add5("srock" + i % 3, x, z, s, hh6(i, 6) * 6, { t: "#6a7aa8", ...s > 0.9 ? { c: 0.8, h: 1 } : {} });
         return 1;
       });
     });
@@ -91858,24 +92831,24 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     sea.renderOrder = 4;
     W9.constrain = [];
     stay2(W9, [-124, -124, 124, 124]);
-    await flora2(W9, (add4) => {
+    await flora2(W9, (add5) => {
       for (let i = 0; i < 12; i++) for (const s of [-1, 1]) {
         const z = 80 - i * 11.4, k = hh6(i, s + 5) < 0.5 ? 0 : hh6(i, s + 9) < 0.6 ? 1 : 2;
         if (Math.abs(z - 40) < 5 || Math.abs(z - 26) < 5 && s > 0 || Math.abs(z + 50) < 6) continue;
-        add4("column" + k, s * 8.2, z, 1.15, hh6(i, s) * 6, { c: 1.05, h: 7 });
+        add5("column" + k, s * 8.2, z, 1.15, hh6(i, s) * 6, { c: 1.05, h: 7 });
       }
       for (const [z, s] of [[62, 1.1], [4, 1.25], [-66, 1.45]]) {
-        add4("drownarch", 0, z, s, 0, {});
+        add5("drownarch", 0, z, s, 0, {});
         for (const q of [-1, 1]) W9.col(q * 4.1 * s, z, 1.1 * s, 0, { circle: 1, y0: 0, y1: 10 });
       }
-      for (let i = 0; i < 10; i++) for (const s of [-1, 1]) add4("deeplamp", s * 6.1, 74 - i * 14, 1.1, s > 0 ? Math.PI : 0, { c: 0.3, h: 3 });
-      for (const [x, z, a] of [[-6.4, -80, 0.5], [6.4, -80, -0.5], [-14, -100, 1.2], [14, -100, -1.2], [-46, -80, 0.6], [-60, -92, 2.1], [-72, -78, 4], [-54, -104, 1], [-84, -98, 2.6], [-20, 50, 1.4], [30, -56, 5]]) add4("weeper", x, z, 1.15, a, { c: 1.1, h: 5 });
-      for (const [x, z, a] of [[-50, -70, 0.5], [-76, -94, 2], [24, 40, 3.4], [-30, 30, 1.2], [60, 14, 4], [-64, -104, 5]]) add4("statuef", x, z, 1.1, a, { c: 1.4, h: 1.6 });
+      for (let i = 0; i < 10; i++) for (const s of [-1, 1]) add5("deeplamp", s * 6.1, 74 - i * 14, 1.1, s > 0 ? Math.PI : 0, { c: 0.3, h: 3 });
+      for (const [x, z, a] of [[-6.4, -80, 0.5], [6.4, -80, -0.5], [-14, -100, 1.2], [14, -100, -1.2], [-46, -80, 0.6], [-60, -92, 2.1], [-72, -78, 4], [-54, -104, 1], [-84, -98, 2.6], [-20, 50, 1.4], [30, -56, 5]]) add5("weeper", x, z, 1.15, a, { c: 1.1, h: 5 });
+      for (const [x, z, a] of [[-50, -70, 0.5], [-76, -94, 2], [24, 40, 3.4], [-30, 30, 1.2], [60, 14, 4], [-64, -104, 5]]) add5("statuef", x, z, 1.1, a, { c: 1.4, h: 1.6 });
       for (const x of [-15, 0, 15]) {
-        add4("drownarch", x, -114, x ? 1.35 : 1.7, 0, { dy: 0 });
+        add5("drownarch", x, -114, x ? 1.35 : 1.7, 0, { dy: 0 });
         for (const q of [-1, 1]) W9.col(x + q * 4.1 * (x ? 1.35 : 1.7), -114, 1.6, 0, { circle: 1, y0: 0, y1: 12 });
       }
-      for (const s of [-1, 1]) for (let i = 0; i < 4; i++) add4("column0", s * 19, -84 - i * 8, 1.35, 0, { c: 1.2, h: 8 });
+      for (const s of [-1, 1]) for (let i = 0; i < 4; i++) add5("column0", s * 19, -84 - i * 8, 1.35, 0, { c: 1.2, h: 8 });
       strew(66, 3e3, 601, BX, (x, z, i) => {
         const gx = Math.round(x / 13) * 13, gz = Math.round(z / 13) * 13;
         if (upd_(gx, gz) < 6.5 || Math.hypot(gx, gz - 98) < 26 || Math.abs(gx) < 26 && gz < -62 || Math.hypot(gx + 98, gz + 24) < 13 || slope(H5, gx, gz) > 0.7) return 0;
@@ -91884,12 +92857,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         if (W9._rw.has(key)) return 0;
         W9._rw.add(key);
         const a = hh6(gx, gz) < 0.5 ? 0 : Math.PI / 2, s = 0.95 + hh6(gx, gz, 2) * 0.35, y = H5(gx, gz);
-        add4("ruinwall", gx, gz, s, a, { dy: 0.3 });
+        add5("ruinwall", gx, gz, s, a, { dy: 0.3 });
         W9.col(gx, gz, 4.8 * s, 0.55 * s, { yaw: a, y0: y - 1, y1: y + 3.6 });
         if (hh6(gx, gz, 3) < 0.55) {
           const b = a + Math.PI / 2, ox = Math.cos(a) * 4.7 * s, oz = -Math.sin(a) * 4.7 * s, x2 = gx + ox + Math.sin(a) * 4.2 * s, z2 = gz + oz + Math.cos(a) * 4.2 * s;
           if (upd_(x2, z2) > 5) {
-            add4("ruinwall", x2, z2, s * 0.9, b, { dy: 0.5 });
+            add5("ruinwall", x2, z2, s * 0.9, b, { dy: 0.5 });
             W9.col(x2, z2, 4.4 * s, 0.55 * s, { yaw: b, y0: y - 1, y1: y + 3.4 });
           }
         }
@@ -91897,27 +92870,27 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       });
       strew(30, 900, 611, BX, (x, z, i) => {
         if (upd_(x, z) < 4.5 || Math.hypot(x, z - 98) < 22 || Math.abs(x) < 24 && z < -60) return 0;
-        add4("column" + (1 + i % 2), x, z, 0.8 + hh6(i, 3) * 0.5, hh6(i, 4) * TWO16, { c: 1, h: 3 });
+        add5("column" + (1 + i % 2), x, z, 0.8 + hh6(i, 3) * 0.5, hh6(i, 4) * TWO16, { c: 1, h: 3 });
         return 1;
       });
     }, L33);
-    await flora2(W9, (add4) => {
-      add4("wreck", 44, 60, 1.5, 1.1, { dy: 0.4 });
+    await flora2(W9, (add5) => {
+      add5("wreck", 44, 60, 1.5, 1.1, { dy: 0.4 });
       W9.col(44, 60, 4.4, 8.4, { yaw: 1.1, y0: -4, y1: 8 });
-      add4("wreck", 88, 56, 1.2, 2.7, { dy: 0.3 });
+      add5("wreck", 88, 56, 1.2, 2.7, { dy: 0.3 });
       W9.col(88, 56, 3.6, 7, { yaw: 2.7, y0: -4, y1: 8 });
-      for (const [x, z, a] of [[-24, 74, 0.4], [26, 70, 2], [-30, 58, 1.2]]) add4("boat", x, z, 1.1, a, { c: 1, h: 1 });
+      for (const [x, z, a] of [[-24, 74, 0.4], [26, 70, 2], [-30, 58, 1.2]]) add5("boat", x, z, 1.1, a, { c: 1, h: 1 });
       strew(70, 900, 621, BX, (x, z, i) => {
         if (upd_(x, z) < 3) return 0;
-        add4(i % 3 ? "srock" + i % 3 : "shell", x, z, 0.5 + hh6(i, 5) * 1.1, hh6(i, 6) * 6, { t: i % 3 ? "#7a98a0" : null });
+        add5(i % 3 ? "srock" + i % 3 : "shell", x, z, 0.5 + hh6(i, 5) * 1.1, hh6(i, 6) * 6, { t: i % 3 ? "#7a98a0" : null });
         return 1;
       });
     });
-    await flora2(W9, (add4) => {
+    await flora2(W9, (add5) => {
       strew(120, 1800, 631, BX, (x, z, i) => {
         const w = wet(x, z);
         if (upd_(x, z) < 2.6 || w > 9 && hh6(i, 2) < 0.6 || Math.hypot(x, z - 98) < 18) return 0;
-        add4("cfern" + i % 2, x, z, 0.6 + hh6(i, 5) * 0.7, hh6(i, 6) * TWO16, { dy: 0.05, t: ["#4a9a88", "#c87a8a", "#5a88b0"][i % 3] });
+        add5("cfern" + i % 2, x, z, 0.6 + hh6(i, 5) * 0.7, hh6(i, 6) * TWO16, { dy: 0.05, t: ["#4a9a88", "#c87a8a", "#5a88b0"][i % 3] });
         return 1;
       });
     }, L33);
@@ -91995,30 +92968,30 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       g.frustumCulled = false;
       W9.group.add(g);
     }
-    await flora2(W9, (add4) => {
-      add4("fategate", 0, -110, 1.25, 0, { dy: 0.2 });
+    await flora2(W9, (add5) => {
+      add5("fategate", 0, -110, 1.25, 0, { dy: 0.2 });
       for (const s of [-1, 1]) W9.col(s * 6.4, -110, 1.8, 2.4, { y0: 0, y1: 12 });
-      for (let i = 0; i < 5; i++) for (const s of [-1, 1]) add4("monol0", s * 7, -76 - i * 7, 1.05, Math.PI / 2, { c: 0.9, h: 6 });
-      add4("bgear", -101, -18, 1.35, Math.PI / 2, { dy: 1 });
+      for (let i = 0; i < 5; i++) for (const s of [-1, 1]) add5("monol0", s * 7, -76 - i * 7, 1.05, Math.PI / 2, { c: 0.9, h: 6 });
+      add5("bgear", -101, -18, 1.35, Math.PI / 2, { dy: 1 });
       W9.col(-101, -18, 1.2, 6.4, { y0: -4, y1: 9 });
-      add4("bgear", -96, -32, 0.8, 0.7, { dy: 1.4 });
-      add4("bgear", -99, -2, 0.7, 2.2, { dy: 1.6 });
-      for (const [x, z] of [[-84, -12], [-84, -24]]) add4("spindle", x, z, 1.2, 0, { c: 0.8, h: 3 });
-      for (const [x, z] of [[-5, 84], [5, 84], [-7, 60], [1, 56]]) add4("spindle", x, z, 1, 0, { c: 0.8, h: 3 });
+      add5("bgear", -96, -32, 0.8, 0.7, { dy: 1.4 });
+      add5("bgear", -99, -2, 0.7, 2.2, { dy: 1.6 });
+      for (const [x, z] of [[-84, -12], [-84, -24]]) add5("spindle", x, z, 1.2, 0, { c: 0.8, h: 3 });
+      for (const [x, z] of [[-5, 84], [5, 84], [-7, 60], [1, 56]]) add5("spindle", x, z, 1, 0, { c: 0.8, h: 3 });
       strew(50, 1500, 701, BX, (x, z, i) => {
         if (epd(x, z) < 5.5 || lqD(GAP, x, z) < 3 || lip(x, z) < 6 || Math.hypot(x, z - 98) < 22) return 0;
         const k = i % 2;
-        add4("monol" + k, x, z, 0.8 + hh6(i, 3) * 0.6, hh6(i, 4) * TWO16, { c: 0.9, h: 5, tilt: (hh6(i, 5) - 0.5) * 0.3, dy: 0.2 });
+        add5("monol" + k, x, z, 0.8 + hh6(i, 3) * 0.6, hh6(i, 4) * TWO16, { c: 0.9, h: 5, tilt: (hh6(i, 5) - 0.5) * 0.3, dy: 0.2 });
         return 1;
       });
       strew(70, 1500, 711, BX, (x, z, i) => {
         if (epd(x, z) < 4 || lqD(GAP, x, z) + wob(x, z) < 1 || lip(x, z) < 3 || Math.hypot(x, z - 98) < 18) return 0;
-        add4("crystg", x, z, 0.7 + hh6(i, 3) * 1.1, hh6(i, 4) * TWO16, { c: 0.7, h: 2, t: i % 2 ? "#c8a8ff" : "#ffe0a0", dy: 0.1 });
+        add5("crystg", x, z, 0.7 + hh6(i, 3) * 1.1, hh6(i, 4) * TWO16, { c: 0.7, h: 2, t: i % 2 ? "#c8a8ff" : "#ffe0a0", dy: 0.1 });
         return 1;
       });
       strew(110, 1800, 721, BX, (x, z, i) => {
         if (epd(x, z) < 3 || lqD(GAP, x, z) + wob(x, z) < 1 || lip(x, z) < 3 || Math.hypot(x, z - 98) < 17) return 0;
-        add4(i % 4 ? "cfern" + i % 2 : "bulbs", x, z, 0.6 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { t: ["#a890e8", "#e8c890", "#8ab0e8"][i % 3], dy: 0.04 });
+        add5(i % 4 ? "cfern" + i % 2 : "bulbs", x, z, 0.6 + hh6(i, 3) * 0.7, hh6(i, 4) * TWO16, { t: ["#a890e8", "#e8c890", "#8ab0e8"][i % 3], dy: 0.04 });
         return 1;
       });
     }, L33);
@@ -93014,6 +93987,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
 
   // src/net/client.js
   init_cam2();
+  init_warm();
   init_three_module();
   init_core();
   init_basefx();
@@ -93393,7 +94367,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     const light = new MeshBasicMaterial({ color: econ ? "#ffb040" : "#5ae0ff" });
     const A0 = 1, A12 = Math.PI * 2 - 1;
     const R3 = 0.72, H5 = 2.25;
-    const add4 = (geo2, m2, p = [0, 0, 0], r = [0, 0, 0]) => {
+    const add5 = (geo2, m2, p = [0, 0, 0], r = [0, 0, 0]) => {
       const o = new Mesh(geo2, m2);
       o.position.set(...p);
       o.rotation.set(...r);
@@ -93402,31 +94376,31 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       g.add(o);
       return o;
     };
-    add4(new CylinderGeometry(0.9, 0.96, 0.22, 40), dark3, [0, 0.11, 0]);
-    add4(new CylinderGeometry(0.82, 0.82, 0.04, 40), metal, [0, 0.24, 0]);
-    add4(new CylinderGeometry(R3, R3, H5, 40, 1, true, A0, A12 - A0), metal, [0, 0.25 + H5 / 2, 0]).material.side = DoubleSide;
-    const inner = add4(new CylinderGeometry(R3 - 0.05, R3 - 0.05, H5 - 0.1, 32, 1, true, A0, A12 - A0), pad, [0, 0.3 + H5 / 2, 0]);
+    add5(new CylinderGeometry(0.9, 0.96, 0.22, 40), dark3, [0, 0.11, 0]);
+    add5(new CylinderGeometry(0.82, 0.82, 0.04, 40), metal, [0, 0.24, 0]);
+    add5(new CylinderGeometry(R3, R3, H5, 40, 1, true, A0, A12 - A0), metal, [0, 0.25 + H5 / 2, 0]).material.side = DoubleSide;
+    const inner = add5(new CylinderGeometry(R3 - 0.05, R3 - 0.05, H5 - 0.1, 32, 1, true, A0, A12 - A0), pad, [0, 0.3 + H5 / 2, 0]);
     inner.material = pad.clone();
     inner.material.side = BackSide;
-    add4(new SphereGeometry(R3, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), metal, [0, 0.25 + H5, 0]);
+    add5(new SphereGeometry(R3, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), metal, [0, 0.25 + H5, 0]);
     for (const y of [0.75, 1.45, 2.15]) {
-      const rib = add4(new TorusGeometry(R3 + 0.015, 0.025, 6, 40, A12 - A0), dark3, [0, y, 0], [Math.PI / 2, 0, A0 + Math.PI / 2]);
+      const rib = add5(new TorusGeometry(R3 + 0.015, 0.025, 6, 40, A12 - A0), dark3, [0, y, 0], [Math.PI / 2, 0, A0 + Math.PI / 2]);
     }
-    add4(new BoxGeometry(0.55, 1.3, 0.1), pad, [0, 1.15, -R3 + 0.12]);
-    add4(new BoxGeometry(0.32, 0.24, 0.14), pad, [0, 1.95, -R3 + 0.15]);
-    for (const s of [-1, 1]) add4(new BoxGeometry(0.1, 0.5, 0.32), pad, [s * (R3 - 0.14), 1.1, -0.25], [0, s * 0.5, 0]);
-    add4(new BoxGeometry(0.06, 0.3, 0.22), dark3, [-R3 + 0.1, 1.25, 0.05], [0, 0.35, 0]);
-    const btn = add4(new CylinderGeometry(0.035, 0.035, 0.03, 14), new MeshBasicMaterial({ color: econ ? "#ff6a3a" : "#4aff9a" }), [-R3 + 0.14, 1.3, 0.07], [0, 0, Math.PI / 2]);
-    for (let i = 0; i < 3; i++) add4(new BoxGeometry(0.012, 0.02, 0.04), light, [-R3 + 0.135, 1.18, -0.03 + i * 0.06]);
-    add4(new BoxGeometry(0.06, 0.42, 0.3), dark3, [R3 + 0.02, 1.5, -0.25], [0, 0.4, 0]);
-    add4(new BoxGeometry(0.02, 0.34, 0.24), new MeshBasicMaterial({ color: econ ? "#d89040" : "#3ab8ff" }), [R3 + 0.055, 1.5, -0.23], [0, 0.4, 0]);
+    add5(new BoxGeometry(0.55, 1.3, 0.1), pad, [0, 1.15, -R3 + 0.12]);
+    add5(new BoxGeometry(0.32, 0.24, 0.14), pad, [0, 1.95, -R3 + 0.15]);
+    for (const s of [-1, 1]) add5(new BoxGeometry(0.1, 0.5, 0.32), pad, [s * (R3 - 0.14), 1.1, -0.25], [0, s * 0.5, 0]);
+    add5(new BoxGeometry(0.06, 0.3, 0.22), dark3, [-R3 + 0.1, 1.25, 0.05], [0, 0.35, 0]);
+    const btn = add5(new CylinderGeometry(0.035, 0.035, 0.03, 14), new MeshBasicMaterial({ color: econ ? "#ff6a3a" : "#4aff9a" }), [-R3 + 0.14, 1.3, 0.07], [0, 0, Math.PI / 2]);
+    for (let i = 0; i < 3; i++) add5(new BoxGeometry(0.012, 0.02, 0.04), light, [-R3 + 0.135, 1.18, -0.03 + i * 0.06]);
+    add5(new BoxGeometry(0.06, 0.42, 0.3), dark3, [R3 + 0.02, 1.5, -0.25], [0, 0.4, 0]);
+    add5(new BoxGeometry(0.02, 0.34, 0.24), new MeshBasicMaterial({ color: econ ? "#d89040" : "#3ab8ff" }), [R3 + 0.055, 1.5, -0.23], [0, 0.4, 0]);
     for (let i = 0; i < 3; i++) {
       const c = new CatmullRomCurve3([new Vector3((i - 1) * 0.2, 2.3, -0.6), new Vector3((i - 1) * 0.25, 2.1, -0.95), new Vector3((i - 1) * 0.3, 0.6, -1.05), new Vector3((i - 1) * 0.35, 0.02, -1.25)]);
-      add4(new TubeGeometry(c, 16, 0.035, 6), dark3);
+      add5(new TubeGeometry(c, 16, 0.035, 6), dark3);
     }
-    add4(new TorusGeometry(0.9, 0.012, 6, 60), light, [0, 0.22, 0], [Math.PI / 2, 0, 0]);
-    for (const a of [A0, A12]) add4(new BoxGeometry(0.025, 1.7, 0.025), light, [Math.sin(a) * (R3 + 0.01), 1.25, Math.cos(a) * (R3 + 0.01)]);
-    if (econ) for (let i = 0; i < 6; i++) add4(new BoxGeometry(0.12, 0.04, 0.02), new MeshLambertMaterial({ color: i % 2 ? "#e8c030" : "#222" }), [0.4, 0.14, 0.78 - i * 0.02], [0, 0.3, 0.6]);
+    add5(new TorusGeometry(0.9, 0.012, 6, 60), light, [0, 0.22, 0], [Math.PI / 2, 0, 0]);
+    for (const a of [A0, A12]) add5(new BoxGeometry(0.025, 1.7, 0.025), light, [Math.sin(a) * (R3 + 0.01), 1.25, Math.cos(a) * (R3 + 0.01)]);
+    if (econ) for (let i = 0; i < 6; i++) add5(new BoxGeometry(0.12, 0.04, 0.02), new MeshLambertMaterial({ color: i % 2 ? "#e8c030" : "#222" }), [0.4, 0.14, 0.78 - i * 0.02], [0, 0.3, 0.6]);
     const hinge = new Group();
     hinge.position.set(Math.sin(A0) * R3, 0, Math.cos(A0) * R3);
     g.add(hinge);
@@ -94087,7 +95061,10 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         music(null);
         const m2 = spawnPlayer("minosR", 0, 7.5, Math.PI);
         const W9 = G2.world;
-        for (const o of W9.meshes) if (o.material.userData.key !== "super") o.visible = false;
+        for (const o of W9.meshes) if (o.material.userData.key !== "super") {
+          o.visible = false;
+          o.on = 0;
+        }
         uVis.value.fill(0);
         W9.grass.group.visible = false;
         shot([0, 1.7, 11], [0, 1.2, 7.5], 0);
@@ -94095,12 +95072,18 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         await wait(0.5);
         const order = [["paving", "cobble", "flag"], ["wallstone", "sandstone"], ["plaster", "brick"], ["roof", "roof2", "slate"], ["planks", "glass", "glow", "marble", "tiles", "carpet", "cloth", "leaf", "bark"]];
         for (const grp3 of order) {
-          for (const o of W9.meshes) if (grp3.includes(o.material.userData.key)) o.visible = true;
+          for (const o of W9.meshes) if (grp3.includes(o.material.userData.key)) {
+            o.visible = true;
+            o.on = 1;
+          }
           for (const k of grp3) if (inSuper(k)) uVis.value[LAYERS.indexOf(k)] = 1;
           sfx("magic", { vol: 0.3, rate: 1.2 });
           await wait(0.5);
         }
-        for (const o of W9.meshes) o.visible = true;
+        for (const o of W9.meshes) {
+          o.visible = true;
+          o.on = 1;
+        }
         uVis.value.fill(1);
         setEnv("day");
         const cr = newbies(cz, 0, 7.5);
@@ -95151,9 +96134,9 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         G2.ambient = null;
         for (const r of rocks) r.o.visible = false;
         for (const g of gp2) {
-          const gl2 = new Mob("golem", g[0], g[1]);
-          gl2.yaw = Math.atan2(m2.pos.x - g[0], m2.pos.z - g[1]);
-          gl2.state = "sleep";
+          const gl4 = new Mob("golem", g[0], g[1]);
+          gl4.yaw = Math.atan2(m2.pos.x - g[0], m2.pos.z - g[1]);
+          gl4.state = "sleep";
           burst([g[0], 0.8, g[1]], "#8a8496", 14, 2);
         }
         sfx("rock_break", { vol: 0.9 });
@@ -95474,7 +96457,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       w.innerHTML = `<div class="w"><div class="t">${title}</div><div class="l">${label}</div><div class="big" id="cnt">1</div></div>`;
       const t0 = G2.t;
       let last2 = 0;
-      const tick5 = () => {
+      const tick6 = () => {
         const k = clamp2((G2.t - t0) / dur, 0, 1), n = Math.max(1, Math.round(to2 * k * k * (0.4 + 0.6 * k)));
         if (n !== last2) {
           last2 = n;
@@ -95484,7 +96467,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         }
         return k >= 1;
       };
-      until(tick5).then(() => wait(0.5)).then(() => {
+      until(tick6).then(() => wait(0.5)).then(() => {
         w.classList.add("hide");
         res();
       }).catch(() => {
@@ -95970,9 +96953,9 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     }
     return SPH;
   };
-  var MP = [];
+  var MP2 = [];
   function mesh3(geo2, mat4, ro = 0) {
-    const m2 = MP.pop() || new Mesh();
+    const m2 = MP2.pop() || new Mesh();
     m2.geometry = geo2;
     m2.material = mat4;
     m2.renderOrder = ro;
@@ -95989,7 +96972,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     if (m2.parent) m2.parent.remove(m2);
     const L9 = FREE2[m2.material.userData.kd];
     if (L9.length < 40) L9.push(m2.material);
-    if (MP.length < 160) MP.push(m2);
+    if (MP2.length < 160) MP2.push(m2);
   };
   function live5(objs, T7, f, cost = 0) {
     const L9 = [].concat(objs);
@@ -95997,19 +96980,19 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     LOADN.n += cost;
     LOADN.m += L9.length;
     let done2 = 0;
-    const end2 = () => {
+    const end3 = () => {
       if (done2) return;
       done2 = 1;
       LOADN.n -= cost;
       LOADN.m -= L9.length;
       for (const o of L9) back(o);
     };
-    const r = fx2(T7, f, end2);
-    r.clean = end2;
+    const r = fx2(T7, f, end3);
+    r.clean = end3;
     try {
       if (f(0, 0, r) === true) r.t = 1e6;
     } catch (e) {
-      end2();
+      end3();
       console.warn("\u0441\u043B\u043E\u0438", e.stack);
     }
     return r;
@@ -96204,7 +97187,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   }
   var S9 = () => FXS.c || null;
   var el0 = () => S9() ? S9().el : null;
-  var TW2 = V23();
+  var TW3 = V23();
   function coreAt(el3, P14, R3, o = {}) {
     const L9 = part("co_" + el3, P14, { em: o.em ?? 1.1, sd: o.sd });
     for (const b of L9) {
@@ -96456,9 +97439,9 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   }
   function aura(w, c, T7, o = {}) {
     if (!K5) return;
-    const el3 = o.el || el0() || "ki", P14 = pal(el3, c), v3 = MV[el3], n = (S9() ? S9().sd | 0 : 0) % 3, at2 = () => w.gone || !w.pos ? null : TW2.set(w.pos.x, w.pos.y + 0.05, w.pos.z);
-    if (!at2() || farK(TW2) < 0.5) return;
-    const p0 = TW2.clone();
+    const el3 = o.el || el0() || "ki", P14 = pal(el3, c), v3 = MV[el3], n = (S9() ? S9().sd | 0 : 0) % 3, at2 = () => w.gone || !w.pos ? null : TW3.set(w.pos.x, w.pos.y + 0.05, w.pos.z);
+    if (!at2() || farK(TW3) < 0.5) return;
+    const p0 = TW3.clone();
     swarm("swarm", "mi_" + el3 + n, 64, p0, { P: P14, sh: 2, R: V23(0.72, 1.9, 7), rm: 6, orb: 2.2, lv: V23(0, v3[2] > 6 ? 0.1 : 0.55, 0), jt: 0.05, ph: [0, 1e-3, 0, 1.5], life: T7, sz: 0.075 * v3[6], spn: 5, gv: 0, em: 1.5, fol: at2 });
     swarm("spark", "quad", 60, p0, { P: P14, sh: 1, R: V23(0.6, 0.2, 0), rm: 6, orb: 3, lv: V23(0, 1.5, 0), ph: [0, 1e-3, 0, 0.9], life: T7, sz: 0.011, fol: at2, ln: 0.06 });
     const L9 = part("ri_" + el3, P14, { em: 1 }), L22 = tier2() > 1 ? part("ri_" + el3, P14, { em: 1, sd: 7 }) : [], all = [...L9, ...L22];
@@ -96670,13 +97653,13 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       return;
     }
     if (!tier2()) return;
-    const P14 = pal(el3), r = (m2.K.rad || 0.6) * 1.3 + 0.35, h = m2.h || 2, sd3 = (m2.id || 1) * 1.7, n = (sd3 | 0) % 3, at2 = () => m2.gone || m2.dead ? null : TW2.set(m2.pos.x, m2.pos.y + 0.05, m2.pos.z);
+    const P14 = pal(el3), r = (m2.K.rad || 0.6) * 1.3 + 0.35, h = m2.h || 2, sd3 = (m2.id || 1) * 1.7, n = (sd3 | 0) % 3, at2 = () => m2.gone || m2.dead ? null : TW3.set(m2.pos.x, m2.pos.y + 0.05, m2.pos.z);
     if (!at2()) return;
-    swarm("swarm", "sh_" + el3 + n, big ? 14 : 5, TW2.clone(), { raw: 1, P: P14, sh: 1, R: V23(r * 1.15, h * 0.9, 0), B: new Matrix3().identity(), rm: 6, orb: 0.7, lv: V23(0, 0.16, 0), ph: [0, 1e-3, 0, 3.2], life: 1e6, sz: big ? 0.22 : 0.15, spn: 1.6, gv: 0, em: 1.3, fol: () => {
+    swarm("swarm", "sh_" + el3 + n, big ? 14 : 5, TW3.clone(), { raw: 1, P: P14, sh: 1, R: V23(r * 1.15, h * 0.9, 0), B: new Matrix3().identity(), rm: 6, orb: 0.7, lv: V23(0, 0.16, 0), ph: [0, 1e-3, 0, 3.2], life: 1e6, sz: big ? 0.22 : 0.15, spn: 1.6, gv: 0, em: 1.3, fol: () => {
       const p = at2();
       return p && p.setY(p.y + h * 0.45);
     } });
-    swarm("spark", "quad", big ? 34 : 12, TW2.clone(), { raw: 1, P: P14, sh: 3, R: V23(r, 0.2, 0), rm: 6, orb: 0.5, lv: V23(0, 0.9, 0), ph: [0, 1e-3, 0, 1.6], life: 1e6, sz: 0.012, ln: 0.07, fol: at2 });
+    swarm("spark", "quad", big ? 34 : 12, TW3.clone(), { raw: 1, P: P14, sh: 3, R: V23(r, 0.2, 0), rm: 6, orb: 0.5, lv: V23(0, 0.9, 0), ph: [0, 1e-3, 0, 1.6], life: 1e6, sz: 0.012, ln: 0.07, fol: at2 });
     if (big) {
       const L9 = part("ri_" + el3, P14, { em: 0.8, sd: sd3 });
       live5(L9, 1e6, (k, dt, f) => {
@@ -96821,7 +97804,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     const s = typeof id === "object" ? id : SKILLS[id];
     if (!s || !st4 || !K5) return;
     const w = s.wind || (s.ty === "leap" ? 0.5 + (s.h || 2.5) * 0.03 : s.ty === "rain" ? 0.4 : 0.24), top = st4.pw === 3;
-    if (WT3[s.ty] && lim("g", 1)) charge(top ? () => who.gone || who.dead ? null : TW2.set(who.pos.x, who.pos.y + 1.15, who.pos.z).clone() : () => {
+    if (WT3[s.ty] && lim("g", 1)) charge(top ? () => who.gone || who.dead ? null : TW3.set(who.pos.x, who.pos.y + 1.15, who.pos.z).clone() : () => {
       if (who.gone || who.dead) return null;
       const p = who.pos;
       return V23(p.x + sin4(who.yaw) * 0.5, p.y + 1.15, p.z + cos4(who.yaw) * 0.5);
@@ -96850,23 +97833,23 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   var GEO4 = null;
   var MS = null;
   var MW = null;
-  var MH2 = null;
+  var MH3 = null;
   var MF2 = null;
   function make2() {
     if (!GEO4) {
       GEO4 = new CylinderGeometry(1, 1, 1, 5, 1, true);
       MS = new MeshBasicMaterial({ color: "#f4eedc" });
       MW = new MeshLambertMaterial({ color: "#8a5a34" });
-      MH2 = new MeshPhongMaterial({ color: "#d8dee8", shininess: 80 });
+      MH3 = new MeshPhongMaterial({ color: "#d8dee8", shininess: 80 });
       MF2 = new MeshLambertMaterial({ color: "#e8e0d0", side: DoubleSide });
-      for (const m2 of [MS, MW, MH2, MF2]) m2.userData.keep = 1;
+      for (const m2 of [MS, MW, MH3, MF2]) m2.userData.keep = 1;
       GEO4.userData.keep = 1;
     }
     const g = new Group(), s1 = new Mesh(GEO4, MS), s2 = new Mesh(GEO4, MS), a = new Group(), sh = new Mesh(GEO4, MW);
     sh.scale.set(55e-4, 0.74, 55e-4);
     sh.position.y = 0.37;
     a.add(sh);
-    const hd = new Mesh(new ConeGeometry(0.014, 0.06, 4), MH2);
+    const hd = new Mesh(new ConeGeometry(0.014, 0.06, 4), MH3);
     hd.position.y = 0.765;
     a.add(hd);
     for (let i = 0; i < 3; i++) {
@@ -97262,10 +98245,10 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       this.rf = null;
       this.disc = null;
     }
-    add(g, x, z, y0, tick5) {
+    add(g, x, z, y0, tick6) {
       g.position.set(x, y0, z);
       scene.add(g);
-      const o = { g, tick: tick5 };
+      const o = { g, tick: tick6 };
       this.L.push(o);
       return o;
     }
@@ -97348,9 +98331,9 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       P14.scale.set(0.86, 1.2, 1);
       P14.position.y = 2.35;
       g.add(P14);
-      const gl2 = glowSp("#a050ff", 7, 0.55);
-      gl2.position.y = 2.4;
-      g.add(gl2);
+      const gl4 = glowSp("#a050ff", 7, 0.55);
+      gl4.position.y = 2.4;
+      g.add(gl4);
       const y = gy(R3.x, R3.z, 30), d = groundDisc(R3.x, R3.z, 6.5, crackTex(), "#a050ff", gy, y, { f: 1.2 });
       d.material.uniforms.k.value = 1;
       d.material.uniforms.o.value = 0.9;
@@ -98415,6 +99398,8 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
           if (tk !== this.ztk) return;
         } else console.error(e);
       }
+      if (tk !== this.ztk) return;
+      await flush();
       if (tk !== this.ztk) return;
       G2.state = "play";
       G2.cut = false;
@@ -99770,7 +100755,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   var goalText = (g) => g[0] === "kill" ? "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C: " + MOBS2[g[1]].n : g[0] === "get" ? "\u041F\u0440\u0438\u043D\u0435\u0441\u0442\u0438: " + ITEMS3[g[1]].n : g[0] === "go" ? "\u0414\u043E\u0439\u0442\u0438 \u0434\u043E \u043C\u0435\u0441\u0442\u0430" : g[0] === "talk" ? "\u041F\u043E\u0433\u043E\u0432\u043E\u0440\u0438\u0442\u044C: " + Net.prototype.npcName(g[1]) : g[0] === "inst" ? "\u041F\u0440\u043E\u0439\u0442\u0438: " + INST2[g[1]].n : DOT[g[1]] || g[1];
   var _a3 = V26();
   var _b2 = V26();
-  var _q6 = new Quaternion();
+  var _q5 = new Quaternion();
   var _q24 = new Quaternion();
   var UP3 = V26(0, 1, 0);
   function aimSpear(a) {
@@ -99791,9 +100776,9 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     _b2.normalize().multiplyScalar(k).addScaledVector(f, 1 - k + 0.15).normalize();
     if (_b2.dot(f) < -0.35) _b2.lerp(f, 0.2).normalize();
     const m2 = a.nw.hand[0].children[0] || g;
-    _q6.setFromUnitVectors(UP3, _b2);
+    _q5.setFromUnitVectors(UP3, _b2);
     m2.parent.getWorldQuaternion(_q24).invert();
-    m2.quaternion.slerp(_q24.multiply(_q6), 0.8);
+    m2.quaternion.slerp(_q24.multiply(_q5), 0.8);
   }
   var tn = (c, o) => new MeshToonMaterial(Object.assign({ color: c }, o));
   var NODEG = {};
@@ -99876,17 +100861,17 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     f.onBeforeRender = () => {
       f.material.uniforms.t.value = G2.t;
     };
-    const gl2 = glowSp(c, 4.6, 0.35);
-    gl2.position.y = 1.95;
-    g.add(f, gl2);
+    const gl4 = glowSp(c, 4.6, 0.35);
+    gl4.position.y = 1.95;
+    g.add(f, gl4);
     return g;
   }
   function gateMesh() {
     const g = new Group(), m2 = new Mesh(new OctahedronGeometry(0.3), new MeshPhongMaterial({ color: "#ffd070", emissive: "#c87a20", specular: "#fff", shininess: 90, flatShading: true }));
     m2.scale.y = 1.5;
     m2.position.y = 3;
-    const gl2 = glowSp("#ffc060", 1.8, 0.55);
-    m2.add(gl2);
+    const gl4 = glowSp("#ffc060", 1.8, 0.55);
+    m2.add(gl4);
     m2.onBeforeRender = () => {
       m2.rotation.y = G2.t * 1.4;
       m2.position.y = 3 + Math.sin(G2.t * 2) * 0.15;
@@ -100303,8 +101288,8 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       const T7 = o.t || "tree", st4 = stepOf(c.lvl), nx = STEP[st4 + 1], U7 = c.sub && SUBS2[c.sub];
       let h = `<div class="rw" style="margin-bottom:.5em"><div class="sks" style="width:calc(var(--u)*6.4);flex:none;border-color:${P14.res.c}">${skillIcon(P14.sk[0])}</div><div class="f"><h2 style="margin:0">${K7.n}${U7 ? " / " + U7.n : ""}</h2><em>${STEP[st4][1]}${nx ? " \xB7 \xAB" + nx[1] + "\xBB \u0441 " + nx[0] + " \u0443\u0440\u043E\u0432\u043D\u044F" : ""} \xB7 \u0433\u043B\u0430\u0432\u043D\u043E\u0435: ${STATN3[P14.main[0]].toLowerCase()} \u0438 ${STATN3[P14.main[1]].toLowerCase()}</em></div></div><div class="crd"><b style="color:${P14.res.c}">${P14.res.n}</b> ${dim("0\u2013" + n.rsm)}<p style="margin:.2em 0">\u041A\u043E\u043F\u044F\u0442 ${this.gains(P14)}. \u041F\u043E\u043B\u043D\u0430\u044F \u0448\u043A\u0430\u043B\u0430: ${Object.entries(P14.res.b).map(([k, v3]) => `${RBN[k]} +${Math.round(v3 * 100)}%`).join(", ")}.</p></div>` + this.tab("t", [["tree", "\u0414\u0435\u0440\u0435\u0432\u043E"], ["sk", "\u041D\u0430\u0432\u044B\u043A\u0438 \u043F\u0443\u0442\u0438"], ...c.lvl >= 40 ? [["star", "\u0421\u043E\u0437\u0432\u0435\u0437\u0434\u0438\u0435"]] : [], ["re", "\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0443\u0442\u044C"]]);
       if (T7 === "tree") {
-        const Tr = treeOf(c), free3 = treePts(c) - treeUsed(c);
-        h += `<div class="rw" style="margin-bottom:.5em"><b class="f">\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432 \u0434\u0435\u0440\u0435\u0432\u0430: ${free3}</b>${treeUsed(c) ? `<button class="bt g s" data-a="treset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0437\u0430 ${coins(100 + treeUsed(c) * 60)}</button>` : ""}</div><div class="tree" style="--n:${Tr.length}">${Tr.map((B13, b) => `<div class="br"><b>${B13.n}</b><em>${B13.d}</em>${B13.nodes.map((nd, i) => {
+        const Tr = treeOf(c), free4 = treePts(c) - treeUsed(c);
+        h += `<div class="rw" style="margin-bottom:.5em"><b class="f">\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432 \u0434\u0435\u0440\u0435\u0432\u0430: ${free4}</b>${treeUsed(c) ? `<button class="bt g s" data-a="treset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0437\u0430 ${coins(100 + treeUsed(c) * 60)}</button>` : ""}</div><div class="tree" style="--n:${Tr.length}">${Tr.map((B13, b) => `<div class="br"><b>${B13.n}</b><em>${B13.d}</em>${B13.nodes.map((nd, i) => {
           const r = (c.tr || {})[b + ":" + i] || 0, can = canNode(c, b, i), top = i === 4, open3 = inBranch(c, b) >= NEED[i];
           return `<div class="nd ${r ? "has" : ""} ${r >= nd[1] ? "mx" : ""} ${can ? "can" : ""} ${top ? "top" : ""}" ${can ? `data-a="node|${b}|${i}"` : ""} style="--c:${P14.res.c}">${svg2(top ? "star" : bIcon(nd), r ? P14.res.c : "#8a8a9a")}<div><b>${nd[0]}</b><small>${nd[1] > 1 ? r + "/" + nd[1] : r ? "\u043E\u0442\u043A\u0440\u044B\u0442\u043E" : ""}</small><p>${esc2(nodeText(nd, r && !nd[3] ? r : 1))}</p>${open3 ? "" : `<p class="no1">\u043D\u0443\u0436\u043D\u043E ${NEED[i]} \u043E\u0447\u043A. \u0432 \u0432\u0435\u0442\u043A\u0435</p>`}</div></div>`;
         }).join("")}</div>`).join("")}</div><p>\u041E\u0447\u043A\u043E \u0434\u0435\u0440\u0435\u0432\u0430 \u0434\u0430\u0451\u0442 \u043A\u0430\u0436\u0434\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0441 \u043E\u0434\u0438\u043D\u043D\u0430\u0434\u0446\u0430\u0442\u043E\u0433\u043E \u043F\u043E \u0441\u043E\u0440\u043E\u043A\u043E\u0432\u043E\u0439, \u0434\u0430\u043B\u044C\u0448\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u0442\u0440\u0435\u0442\u0438\u0439${c.sub ? "" : "; \u0432\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u0442\u044C \u043D\u0430 \u0434\u0432\u0430\u0434\u0446\u0430\u0442\u043E\u043C \u043E\u0442\u043A\u0440\u043E\u0435\u0442 \u0447\u0435\u0442\u0432\u0451\u0440\u0442\u0443\u044E \u0432\u0435\u0442\u043A\u0443"}.</p>`;
@@ -100358,8 +101343,8 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       const n = this.n, c = n.meC, o = this.o, L9 = o.L = o.L || [], K7 = c.dish || [];
       const M12 = c.inv.filter((e) => cookable(e.i));
       return `<h2>\u041A\u043E\u0442\u0451\u043B \u041C\u0430\u0440\u0442\u044B</h2><p>\u0420\u0435\u0446\u0435\u043F\u0442\u043E\u0432 \u043D\u0435\u0442. \u0415\u0441\u0442\u044C \u043A\u043E\u0442\u0451\u043B, \u0442\u0440\u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0449\u0438\u0445 \u0438 \u043B\u044E\u0431\u043E\u043F\u044B\u0442\u0441\u0442\u0432\u043E. \u0423\u0434\u0430\u0447\u043D\u043E\u0435 \u0431\u043B\u044E\u0434\u043E \u0437\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u0441\u044F.</p><div class="rw" style="justify-content:center;gap:.8em;margin:.4em 0 .8em">${[0, 1, 2].map((i) => `<div class="cel ${L9[i] ? "" : "e"}" style="width:calc(var(--u)*7)" data-a="dx|${i}">${L9[i] ? itemIcon2(L9[i]) + `<small>${ITEMS4[L9[i]].n.split(" ")[0]}</small>` : ""}</div>`).join("<b>+</b>")}<button class="bt" data-a="dgo" ${L9.length === 3 ? "" : "disabled"}>\u0412 \u043A\u043E\u0442\u0451\u043B</button></div><div class="cells">${M12.map((e) => {
-        const left = e.n - L9.filter((x) => x === e.i).length;
-        return `<div class="cel" style="--rc:${this.RC[ITEMS4[e.i].r || 0]};${left > 0 ? "" : "opacity:.35"}" ${left > 0 ? `data-a="da|${e.i}"` : ""}>${itemIcon2(e.i)}<i>${left}</i><small>${ITEMS4[e.i].n.split(" ").slice(0, 2).join(" ")}</small></div>`;
+        const left2 = e.n - L9.filter((x) => x === e.i).length;
+        return `<div class="cel" style="--rc:${this.RC[ITEMS4[e.i].r || 0]};${left2 > 0 ? "" : "opacity:.35"}" ${left2 > 0 ? `data-a="da|${e.i}"` : ""}>${itemIcon2(e.i)}<i>${left2}</i><small>${ITEMS4[e.i].n.split(" ").slice(0, 2).join(" ")}</small></div>`;
       }).join("")}</div>${M12.length ? "" : "<p>\u0421\u0443\u043C\u043A\u0430 \u043F\u0443\u0441\u0442\u0430. \u0422\u0440\u0430\u0432\u044B \u0440\u0430\u0441\u0442\u0443\u0442 \u0432 \u043F\u043E\u043B\u0435, \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435 \u0431\u0435\u0433\u0430\u0435\u0442 \u0442\u0430\u043C \u0436\u0435.</p>"}<h3>\u041F\u043E\u0432\u0430\u0440\u0435\u043D\u043D\u0430\u044F \u043A\u043D\u0438\u0433\u0430 ${dim(K7.length + " \u0438\u0437 " + DISHES.length)}</h3>${DISHES.map(([id, R3]) => K7.includes(id) ? `<div class="crd rw"><div class="cel" style="width:calc(var(--u)*5.6);flex:none">${itemIcon2(id)}</div><div class="f"><b>${ITEMS4[id].n}</b><em>${esc2(ITEMS4[id].d)}<br>${R3.map((i) => ITEMS4[i].n.toLowerCase()).join(" + ")}</em></div><button class="bt s" data-a="dr|${id}" ${R3.every((i) => n.cnt(i) >= R3.filter((x) => x === i).length) ? "" : "disabled"}>\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C</button></div>` : "").join("") || "<p>\u041F\u043E\u043A\u0430 \u043D\u0438 \u043E\u0434\u043D\u043E\u0439 \u0437\u0430\u043F\u0438\u0441\u0438.</p>"}`;
     },
     // ---------- мир ----------
@@ -100372,8 +101357,8 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         if (X7) h += `<div class="crd"><b style="color:#c890ff">\u041F\u043E\u0440\u0447\u0430: ${X7.n}</b><p>\u0412\u0440\u0430\u0433\u0438 \u0442\u0430\u043C \u0441\u0438\u043B\u044C\u043D\u0435\u0435, \u043D\u043E \u043E\u043F\u044B\u0442\u0430 \u0441 \u043D\u0438\u0445 \u043D\u0430 60% \u0431\u043E\u043B\u044C\u0448\u0435. \u041F\u0440\u043E\u0439\u0434\u0451\u0442 \u0447\u0435\u0440\u0435\u0437 ${Math.max(1, Math.ceil((X7.end - G2.t) / 60))} \u043C\u0438\u043D.</p></div>`;
         h += `<h3>\u0417\u0430\u0441\u0442\u0430\u0432\u044B \u043A\u043B\u0430\u043D\u043E\u0432</h3><p>\u0412\u0441\u0442\u0430\u043D\u044C\u0442\u0435 \u043F\u043E\u0434 \u0437\u043D\u0430\u043C\u044F \u0438 \u0443\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u043A\u0440\u0443\u0433 ${OUTT} \u0441\u0435\u043A\u0443\u043D\u0434 \u0431\u0435\u0437 \u0432\u0440\u0430\u0433\u043E\u0432. \u041D\u0430\u0433\u0440\u0430\u0434\u0430 \u0438\u0434\u0451\u0442 \u0432\u0441\u0435\u043C\u0443 \u043A\u043B\u0430\u043D\u0443, \u043F\u043E\u043A\u0430 \u0437\u0430\u0441\u0442\u0430\u0432\u0430 \u0432\u0430\u0448\u0430.</p>${(n.w2.outs || []).map((q) => `<div class="crd rw"><div class="f"><b>${q.n}</b><em>${OUTB[q.k][0]} \u0432\u0441\u0435\u043C \u0432 \u043A\u043B\u0430\u043D\u0435, 60 \u043C\u0435\u0434\u044F\u043A\u043E\u0432 \u0432 \u043A\u0430\u0437\u043D\u0443 \u043A\u0430\u0436\u0434\u044B\u0435 \u0434\u0435\u0441\u044F\u0442\u044C \u043C\u0438\u043D\u0443\u0442</em></div><b style="color:${q.c ? q.c[1] : "var(--dim)"}">${q.c ? "[" + esc2(q.c[0]) + "]" : "\u043D\u0438\u0447\u044C\u044F"}</b></div>`).join("")}`;
         if (c.pat) {
-          const left = c.callT ? Math.ceil((c.callT - Date.now()) / 6e4) : 0;
-          h += `<h3>\u0412\u043E\u0437\u0437\u0432\u0430\u043D\u0438\u0435</h3><div class="crd rw"><div class="f"><b>${PATRONS[c.pat.id].call}</b><em>${PATRONS[c.pat.id].cd}</em></div><button class="bt s" data-a="call" ${left > 0 || favRank(c.pat.v) < 2 ? "disabled" : ""}>${left > 0 ? "\u0447\u0435\u0440\u0435\u0437 " + left + " \u043C\u0438\u043D" : favRank(c.pat.v) < 2 ? "\u043D\u0443\u0436\u0435\u043D \u0447\u0438\u043D \xAB\u0417\u043D\u0430\u043A\u043E\u043C\u044B\u0439\xBB" : "\u0412\u043E\u0437\u0437\u0432\u0430\u0442\u044C"}</button></div>`;
+          const left2 = c.callT ? Math.ceil((c.callT - Date.now()) / 6e4) : 0;
+          h += `<h3>\u0412\u043E\u0437\u0437\u0432\u0430\u043D\u0438\u0435</h3><div class="crd rw"><div class="f"><b>${PATRONS[c.pat.id].call}</b><em>${PATRONS[c.pat.id].cd}</em></div><button class="bt s" data-a="call" ${left2 > 0 || favRank(c.pat.v) < 2 ? "disabled" : ""}>${left2 > 0 ? "\u0447\u0435\u0440\u0435\u0437 " + left2 + " \u043C\u0438\u043D" : favRank(c.pat.v) < 2 ? "\u043D\u0443\u0436\u0435\u043D \u0447\u0438\u043D \xAB\u0417\u043D\u0430\u043A\u043E\u043C\u044B\u0439\xBB" : "\u0412\u043E\u0437\u0437\u0432\u0430\u0442\u044C"}</button></div>`;
         }
       } else if (T7 === "first") {
         const L9 = n.firsts;
@@ -101824,11 +102809,11 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       return `<h2>\u0428\u043A\u043E\u043B\u0430 \u0431\u0435\u0437\u043E\u0440\u0443\u0436\u043D\u043E\u0433\u043E \u0431\u043E\u044F</h2><p>\u0412\u0441\u0451 \u0437\u0434\u0435\u0441\u044C \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442, \u043F\u043E\u043A\u0430 \u0440\u0443\u043A\u0438 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B. \u041F\u0435\u0440\u0432\u044B\u0439 \u0432\u044B\u0431\u043E\u0440 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0439, \u043F\u043E\u0442\u043E\u043C \u0441\u043C\u0435\u043D\u0430 \u0441\u0442\u043E\u0438\u0442 2 \u0441\u0435\u0440\u0435\u0431\u0440\u0430. \u041A\u043E\u043C\u0431\u043E \u0438 \u043C\u0430\u043D\u0442\u0440\u0443 \u043C\u0435\u043D\u044F\u044E\u0442 \u0434\u0430\u0440\u043E\u043C.</p><h3>\u0412\u0430\u0448\u0435 \u043A\u043E\u043C\u0431\u043E</h3>${n ? `<p style="margin:.1em 0 .5em">\u041C\u0435\u0441\u0442: ${n}. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u043F\u0440\u0438\u0451\u043C, \u0447\u0442\u043E\u0431\u044B \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0435\u0433\u043E \u0432 \u0441\u0435\u0440\u0438\u044E. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u043C\u0435\u0441\u0442\u043E, \u0447\u0442\u043E\u0431\u044B \u0443\u0431\u0440\u0430\u0442\u044C. \u041A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0443\u0434\u0430\u0440 \u0441\u0438\u043B\u044C\u043D\u0435\u0435.</p><div class="skr">${Array.from({ length: 6 }, (_, i) => `<div class="sks" ${i < n ? `data-a="cmx|${i}"` : 'style="opacity:.3"'}>${Q13[i] ? skillIcon(Q13[i]) : ""}<i>${i < n ? i + 1 : [5, 5, 12, 20, 30, 40][i] + " \u0443\u0440."}</i></div>`).join("")}</div><div class="fsc">${COMBO_OK.map((id) => `<div class="crd" style="${SKILLS3[id].lv > c.lvl ? "opacity:.4" : ""}" ${SKILLS3[id].lv <= c.lvl ? `data-a="cma|${id}"` : ""}>${skillIcon(id)}<span>${SKILLS3[id].n}${SKILLS3[id].lv > c.lvl ? "<small>\u0441 " + SKILLS3[id].lv + " \u0443\u0440\u043E\u0432\u043D\u044F</small>" : ""}</span></div>`).join("")}</div>` : "<p>\u041E\u0442\u043A\u0440\u043E\u0435\u0442\u0441\u044F \u0441 5 \u0443\u0440\u043E\u0432\u043D\u044F.</p>"}${ch("b", BEASTS, "\u0417\u0432\u0435\u0440\u044C-\u043F\u043E\u043A\u0440\u043E\u0432\u0438\u0442\u0435\u043B\u044C", "\u041F\u0440\u043E\u0441\u044B\u043F\u0430\u0435\u0442\u0441\u044F \u0441 \u043F\u0435\u0440\u0432\u044B\u043C \u0443\u0434\u0430\u0440\u043E\u043C \u0431\u043E\u044F, \u043D\u0435 \u0447\u0430\u0449\u0435 \u0440\u0430\u0437\u0430 \u0432 14 \u0441\u0435\u043A\u0443\u043D\u0434.")}${ch("m", MANTRAS, "\u041C\u0430\u043D\u0442\u0440\u0430", "\u0427\u0442\u043E \u043F\u0440\u043E\u0438\u0437\u043E\u0439\u0434\u0451\u0442, \u043A\u043E\u0433\u0434\u0430 \u0432\u044B \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u0435 \u043D\u0430\u0432\u044B\u043A \xAB\u041C\u0430\u043D\u0442\u0440\u0430\xBB.")}${ch("w", WAYS, "\u041F\u0443\u0442\u044C", "\u041C\u0435\u043D\u044F\u0435\u0442 \u043A\u0430\u0436\u0434\u044B\u0439 \u0443\u0434\u0430\u0440 \u043A\u0443\u043B\u0430\u043A\u043E\u043C \u0438 \u043D\u043E\u0433\u043E\u0439.")}${ch("e", ELEMS, "\u0421\u0442\u0438\u0445\u0438\u044F", "\u0412\u043F\u043B\u0435\u0442\u0430\u0435\u0442\u0441\u044F \u0432 \u043E\u0431\u044B\u0447\u043D\u044B\u0435 \u0443\u0434\u0430\u0440\u044B.")}`;
     },
     p_adapt() {
-      const n = this.n, c = n.meC, o = this.o, kn2 = c.kn || [], cp2 = c.cp || [null, null, null], sel = o.ad && ADA[o.ad] ? o.ad : cp2.find(Boolean) || kn2[kn2.length - 1] || ADL[0], A10 = ADA[sel], s = SKILLS3["ad_" + sel], q = skill("ad_" + sel, 0, 1, n.cs.b), has = kn2.includes(sel), f = o.af || "all", kinds = Object.keys(ADK), seen2 = (k) => ADK[k].filter((x) => kn2.includes(x)).length, sec = (v3) => +v3.toFixed(1), hits = s.p.n > 1 ? " \xD7" + s.p.n : "", boss = (k) => MOBS3[k].boss;
+      const n = this.n, c = n.meC, o = this.o, kn2 = c.kn || [], cp2 = c.cp || [null, null, null], sel = o.ad && ADA[o.ad] ? o.ad : cp2.find(Boolean) || kn2[kn2.length - 1] || ADL[0], A10 = ADA[sel], s = SKILLS3["ad_" + sel], q = skill("ad_" + sel, 0, 1, n.cs.b), has = kn2.includes(sel), f = o.af || "all", kinds = Object.keys(ADK), seen3 = (k) => ADK[k].filter((x) => kn2.includes(x)).length, sec = (v3) => +v3.toFixed(1), hits = s.p.n > 1 ? " \xD7" + s.p.n : "", boss = (k) => MOBS3[k].boss;
       const inf = [q.mul ? "\u0441\u0438\u043B\u0430 " + Math.round(q.mul * 100) + "%" + hits : "", "\u043E\u0442\u043A\u0430\u0442 " + sec(q.cd * (1 - Math.min(0.55, n.cs.b.cdr))) + " \u0441", "\u043C\u0430\u043D\u0430 " + q.mp, s.p.cost ? "\u0446\u0435\u043D\u0430 " + Math.round(s.p.cost * 100) + "% \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F" : ""].filter(Boolean).join(" \xB7 ");
       return `<h2>\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F <small style="color:var(--dim)">\u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E ${kn2.length} \u0438\u0437 ${ADL.length}</small></h2><div class="ad3">${cp2.map((k, i) => `<div class="sks ${has && !cp2.includes(sel) ? "on" : ""} ${k === sel ? "sel" : ""}" data-a="adput|${i}">${k ? skillIcon("ad_" + k) : ""}<i>${i + 1}</i></div>`).join("")}<p>\u0422\u0440\u0438 \u044F\u0447\u0435\u0439\u043A\u0438 \u0434\u043B\u044F \u0431\u043E\u044F: \u0438\u0445 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0438\u0442 \xAB\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F\xBB, \u0430 \u0435\u0449\u0451 \u0438\u0445 \u043C\u043E\u0436\u043D\u043E \u043F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043F\u0440\u044F\u043C\u043E \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u044C \u0443\u043C\u0435\u043D\u0438\u0439. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0438\u0451\u043C \u043D\u0438\u0436\u0435, \u0437\u0430\u0442\u0435\u043C \u044F\u0447\u0435\u0439\u043A\u0443.</p></div>
     <div class="crd adc" style="--c:${s.c}"><div class="rw"><div class="sks" style="width:calc(var(--u)*7);flex:none;border-color:${s.c}">${has ? skillIcon("ad_" + sel) : "<b>?</b>"}</div><div class="f"><em>${MOBS3[A10.kind].n} \u2014 \xAB${A10.o}\xBB</em><b style="display:block;font-size:1.15em">${has ? A10.n : "\u0415\u0449\u0451 \u043D\u0435 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E"}</b>${has ? `<p>${A10.d}${A10.z ? `<br><span style="color:${s.c}">${A10.z}</span>` : ""}</p><em>${inf}</em>` : "<p>\u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C \u044D\u0442\u043E\u0433\u043E \u043F\u0440\u0438\u0451\u043C\u0430 \u0446\u0435\u043B\u0438\u043A\u043E\u043C: \u0440\u044F\u0434\u043E\u043C \u0441 \u0443\u043C\u0435\u043D\u0438\u044F\u043C\u0438 \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043A\u043D\u043E\u043F\u043A\u0430 \xAB\u0417\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C\xBB.</p>"}</div></div></div>
-    ${this.tab("af", [["all", "\u0412\u0441\u0435"], ["w", "\u041E\u0431\u044B\u0447\u043D\u044B\u0435 \u0432\u0440\u0430\u0433\u0438"], ["b", "\u0411\u043E\u0441\u0441\u044B"], ["me", "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435"]])}<div class="adl">${kinds.filter((k) => f === "all" || (f === "w" ? !boss(k) : f === "b" ? boss(k) : seen2(k))).map((k) => `<div class="adk"><b>${MOBS3[k].n}<small>${seen2(k)}/${ADK[k].length}</small></b><div>${ADK[k].filter((x) => f !== "me" || kn2.includes(x)).map((x) => {
+    ${this.tab("af", [["all", "\u0412\u0441\u0435"], ["w", "\u041E\u0431\u044B\u0447\u043D\u044B\u0435 \u0432\u0440\u0430\u0433\u0438"], ["b", "\u0411\u043E\u0441\u0441\u044B"], ["me", "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435"]])}<div class="adl">${kinds.filter((k) => f === "all" || (f === "w" ? !boss(k) : f === "b" ? boss(k) : seen3(k))).map((k) => `<div class="adk"><b>${MOBS3[k].n}<small>${seen3(k)}/${ADK[k].length}</small></b><div>${ADK[k].filter((x) => f !== "me" || kn2.includes(x)).map((x) => {
         const h = kn2.includes(x);
         return `<div class="cel ${x === sel ? "on" : ""}" style="--rc:${h ? SKILLS3["ad_" + x].c : "#555"}" data-a="adsel|${x}">${h ? skillIcon("ad_" + x) : '<b style="opacity:.4">?</b>'}${cp2.includes(x) ? `<i>${cp2.indexOf(x) + 1}</i>` : ""}</div>`;
       }).join("")}</div></div>`).join("")}</div>`;
@@ -102618,7 +103603,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         A9().hostStop();
       } catch (e) {
       }
-      end();
+      end2();
     },
     set(k, v3) {
       host.save({ [k]: v3 });
@@ -102645,7 +103630,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       }
     }, 2500);
   };
-  var end = () => {
+  var end2 = () => {
     if (W7) W7.terminate();
     W7 = null;
     const r = wait2;
@@ -102687,7 +103672,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
             rej(new Error(m2.e));
           } else if (m2.t === "gone") {
             if (W7 === w) {
-              end();
+              end2();
             }
           } else if (m2.t === "log") console.warn("\u043C\u0438\u0440:", m2.s);
         };
@@ -102712,7 +103697,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     if (ev2 === "in") {
       if (W7) W7.postMessage({ t: "in", s: d });
     } else if (ev2 === "stopped") {
-      if (d === host.key) end();
+      if (d === host.key) end2();
     } else if (ev2 === "ask") host.stop().then(() => toast("\u0412\u0430\u0448 \u043C\u0438\u0440 \u0437\u0430\u043A\u0440\u044B\u0442", 3));
     else if (ev2 === "err") toast(d, 5);
   };
@@ -104219,6 +105204,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
   }
 
   // src/main.js
+  init_warm();
   init_game();
   init_input();
   init_ui();
@@ -107230,14 +108216,14 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       m2.carry = 1;
       m2.speedMul = 0.72;
       G2.noJump = 1;
-      let seen2 = 0;
+      let seen3 = 0;
       objective("\u041E\u0442\u043D\u0435\u0441\u0442\u0438 \u044F\u0449\u0438\u043A \u0432 \u043A\u0443\u0437\u043D\u0438\u0446\u0443", [-21.6, 8.2], "\u041C\u0438\u043C\u043E \u0444\u043E\u043D\u0442\u0430\u043D\u0430 \u043D\u0430 \u0437\u0430\u043F\u0430\u0434");
       await until(() => {
-        if (!seen2 && Math.hypot(m2.pos.x - t.pos.x, m2.pos.z - t.pos.z) < 7.5) seen2 = 1;
-        return seen2 === 1 || Math.hypot(m2.pos.x + 21.6, m2.pos.z - 8.2) < 1.8;
+        if (!seen3 && Math.hypot(m2.pos.x - t.pos.x, m2.pos.z - t.pos.z) < 7.5) seen3 = 1;
+        return seen3 === 1 || Math.hypot(m2.pos.x + 21.6, m2.pos.z - 8.2) < 1.8;
       });
-      if (seen2) {
-        seen2 = 2;
+      if (seen3) {
+        seen3 = 2;
         await cut(async () => {
           m2.look = t;
           shot([t.pos.x + 2.4, 1.5, t.pos.z + 2.6], [t.pos.x, 0.95, t.pos.z], 0.8);
@@ -107903,7 +108889,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         return g;
       };
       const L9 = [];
-      let left = N9 - 2, kills = 2;
+      let left2 = N9 - 2, kills = 2;
       objective(`\u0412\u044B\u0440\u0435\u0437\u0430\u0442\u044C \u043F\u043B\u0435\u043C\u044F (${kills}/${N9})`, () => near7(G2.mobs)());
       await new Promise((res) => {
         G2.onKill = (q) => {
@@ -107917,11 +108903,11 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         G2.ambient = (dt) => {
           old2(dt);
           cd -= dt;
-          if (left > 0 && cd <= 0 && G2.mobs.filter((q) => !q.dead).length < (kills > 18 ? 7 : 6)) {
+          if (left2 > 0 && cd <= 0 && G2.mobs.filter((q) => !q.dead).length < (kills > 18 ? 7 : 6)) {
             cd = 0.55;
             const g = sp2(k);
             if (g) {
-              left--;
+              left2--;
               k++;
               L9.push(g);
             }
@@ -108828,9 +109814,9 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       g.add(m2);
       return m2;
     });
-    const gl2 = new Mesh(new RingGeometry(R3 - 1.6, R3 + 1.4, 64, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: "#ff7a2a", transparent: true, opacity: 0.2, blending: AdditiveBlending, depthWrite: false }));
-    gl2.position.y = 0.03;
-    g.add(gl2);
+    const gl4 = new Mesh(new RingGeometry(R3 - 1.6, R3 + 1.4, 64, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: "#ff7a2a", transparent: true, opacity: 0.2, blending: AdditiveBlending, depthWrite: false }));
+    gl4.position.y = 0.03;
+    g.add(gl4);
     g.position.set(x, 0.02, z);
     let k = 0, t = 0;
     const F12 = { g, x, z, R: R3, on: 1, tick: (dt) => {
@@ -108840,7 +109826,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         m2.material.uniforms.t.value += dt;
         m2.material.uniforms.k.value = k;
       }
-      gl2.material.opacity = (0.14 + Math.sin(t * 9) * 0.05) * k;
+      gl4.material.opacity = (0.14 + Math.sin(t * 9) * 0.05) * k;
       if (F12.on) for (let i = 0; i < 3; i++) {
         const a = rnd(TWO21);
         addPart({ x: x + Math.cos(a) * R3, y: rnd(0.4, 2.4), z: z + Math.sin(a) * R3, vx: rnd(-0.3, 0.3), vy: rnd(1, 3), vz: rnd(-0.3, 0.3), s: rnd(0.03, 0.08), c: [1, 0.55, 0.15], life: 1 });
@@ -110366,14 +111352,14 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       Q13.K = Object.assign({}, KIT2.chakan, { idle: "fight" });
       Q13.mv = ["jab", "kick"];
       Q13.idle();
-      let end2 = 0;
+      let end3 = 0;
       G2.onDeath = () => {
-        end2 = 1;
+        end3 = 1;
       };
       objective("\u041D\u0435 \u0441\u0434\u0430\u0432\u0430\u0442\u044C\u0441\u044F!", near7([K7, Q13]));
       toast2("\u0414\u0435\u0440\u0436\u0438\u0442\u0435\u0441\u044C \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0441\u043C\u043E\u0436\u0435\u0442\u0435. \u0423 \u0432\u0430\u0441 \u0442\u0440\u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u043F\u0440\u0438\u0451\u043C\u0430!", 5);
       const t0 = G2.t;
-      await until(() => end2 || G2.t - t0 > 75 || K7.state === "sleep" && Q13.state === "sleep");
+      await until(() => end3 || G2.t - t0 > 75 || K7.state === "sleep" && Q13.state === "sleep");
       G2.onDeath = null;
       await cut(async () => {
         objective(null);
@@ -111375,14 +112361,14 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         objective("\u0418\u0434\u0442\u0438 \u0432\u043F\u0435\u0440\u0451\u0434 \u0441\u043A\u0432\u043E\u0437\u044C \u0442\u0435\u043C\u043D\u043E\u0442\u0443", P13("p1"), "\u0414\u0435\u0440\u0436\u0438\u0442\u0435\u0441\u044C \u0441\u0442\u0435\u043D\u044B: \u0432 \u0432\u043E\u0434\u0435 \u0442\u043E\u0440\u0447\u0430\u0442 \u043E\u0441\u0442\u0440\u044B\u0435 \u0436\u0435\u043B\u0435\u0437\u043A\u0438");
         await reach(P13("p1"), 2.6);
         m2.speedMul = 0.7;
-        const nv = async (k, lines, pc3, seen2, t) => {
+        const nv = async (k, lines, pc3, seen3, t) => {
           await cut(async () => {
             objective(null);
             await fade2(1, 0.4);
             await caption2(t, 2.2, "center");
             dark2(k);
             vign(0.85 - k * 0.9);
-            W9.seen = seen2;
+            W9.seen = seen3;
             await fade2(0, 0.8);
             m2.setExpr("w");
             sfx("levelup");
@@ -113038,16 +114024,16 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       const p = G2.player;
       floatText2("\u041C\u0435\u0442\u043A\u0430 \u0440\u043E\u043A\u0430", p.headPos(), "#7affd8", true);
       const t0 = G2.t;
-      const tick5 = () => {
+      const tick6 = () => {
         if (!G2.player || G2.cut) return;
         for (let i = 0; i < 2; i++) addPart({ x: p.pos.x + rnd(-0.3, 0.3), y: p.pos.y + 2.2 + rnd(-0.1, 0.1), z: p.pos.z + rnd(-0.3, 0.3), s: 0.08, c: [0.4, 1, 0.85], life: 0.3 });
-        if (G2.t - t0 < 2.4) return later(0.05, tick5);
+        if (G2.t - t0 < 2.4) return later(0.05, tick6);
         if (m2.dead) return;
         burst(p.headPos(), "#5affd0", 26, 3, 0.1, 0.7);
         if (!(p.iframe > 0)) hurtPlayer(mh3() * 0.12, m2);
         else floatText2("\u0423\u043A\u043B\u043E\u043D\u0438\u043B\u0438\u0441\u044C \u043E\u0442 \u0440\u043E\u043A\u0430!", p.headPos(), "#c8fff0");
       };
-      tick5();
+      tick6();
     } },
     mbolt: { c: "castFwd", d: 0.95, h: 0.41, min: 2.4, max: 22, w: 4, s: "zap", act: (m2) => {
       const h = hand3(m2), t = pickTarget(m2);
@@ -113264,7 +114250,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       sfx("claw", { pos: c, vol: 1 });
       const t0 = G2.t, p = G2.player;
       let hT6 = 0;
-      const tick5 = () => {
+      const tick6 = () => {
         if (G2.t - t0 > 7 || G2.cut || this.disposed) {
           scene.remove(g);
           return;
@@ -113276,9 +114262,9 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
             break;
           }
         }
-        later(0.05, tick5, 0);
+        later(0.05, tick6, 0);
       };
-      tick5();
+      tick6();
       later(7.1, () => scene.remove(g), 1);
       this.tg = g;
     }
@@ -113410,8 +114396,8 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
           await th2("\u0421\u0442\u043E \u043C\u0430\u043D\u044B?! \u0414\u0430 \u0443 \u043C\u0435\u043D\u044F \u0435\u0451 \u0432\u0441\u0435\u0433\u043E \u0434\u0435\u0441\u044F\u0442\u044C!", "shock>awk");
           await th2("\u041F\u043E\u0433\u043E\u0434\u0438-\u043A\u0430. \u042F \u0436\u0435 \u043D\u0435 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0438\u043B \u043E\u0447\u043A\u0438 \u0437\u0430 \u0434\u0435\u0441\u044F\u0442\u044C \u0443\u0440\u043E\u0432\u043D\u0435\u0439...", "think>smug");
         });
-        const add4 = Math.min(80, Math.max(0, S3.pts));
-        S3.pts -= add4;
+        const add5 = Math.min(80, Math.max(0, S3.pts));
+        S3.pts -= add5;
         S3.stats.int = Math.max(81, (S3.stats.int || 1) + 80);
         save();
         sfx("levelup");
@@ -113942,7 +114928,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     setEnv("void", { hemiI: 0.35, sunI: 0.15, fog: "#020204", fogN: 4, fogF: 46, bg: "#020204" });
     G2.world.group.visible = false;
     const m2 = spawnPlayer("minos", 0, 0, 0), g = extra2(new Group()), mt2 = (c, e) => new MeshPhongMaterial({ color: c, shininess: 60, emissive: e || "#000" });
-    const add4 = (geo2, mm, x, y, z, r = [0, 0, 0]) => {
+    const add5 = (geo2, mm, x, y, z, r = [0, 0, 0]) => {
       const o = new Mesh(geo2, mm);
       o.position.set(x, y, z);
       o.rotation.set(...r);
@@ -113950,14 +114936,14 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       return o;
     };
     const bl2 = mt2("#1c1c22"), rd = mt2("#7a1a1e"), gd3 = mt2("#c89a40");
-    add4(GEO.cyl(1.35, 1.35, 9, 26).rotateX(Math.PI / 2), bl2, 0, 2.3, -9);
-    add4(new CylinderGeometry(1.42, 1.42, 0.3, 26).rotateX(Math.PI / 2), gd3, 0, 2.3, 0);
-    add4(new CircleGeometry(1.3, 26), mt2("#2a2a32"), 0, 2.3, 0.16);
-    const lamp2 = add4(new CircleGeometry(0.55, 24), new MeshBasicMaterial({ color: "#fff6d0" }), 0, 3.4, 0.5);
-    add4(GEO.cyl(0.55, 0.5, 0.5, 18).rotateX(Math.PI / 2), gd3, 0, 3.4, 0.2);
-    add4(GEO.cyl(0.34, 0.46, 1.5, 14), bl2, 0, 3.5, -1.5);
-    add4(new ConeGeometry(1.9, 1.3, 4).rotateY(Math.PI / 4).scale(1, 1, 0.7), rd, 0, 0.6, 0.5);
-    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) add4(new CylinderGeometry(0.7, 0.7, 0.2, 20).rotateZ(Math.PI / 2), rd, s * 1.25, 0.75, -1.6 - i * 1.7);
+    add5(GEO.cyl(1.35, 1.35, 9, 26).rotateX(Math.PI / 2), bl2, 0, 2.3, -9);
+    add5(new CylinderGeometry(1.42, 1.42, 0.3, 26).rotateX(Math.PI / 2), gd3, 0, 2.3, 0);
+    add5(new CircleGeometry(1.3, 26), mt2("#2a2a32"), 0, 2.3, 0.16);
+    const lamp2 = add5(new CircleGeometry(0.55, 24), new MeshBasicMaterial({ color: "#fff6d0" }), 0, 3.4, 0.5);
+    add5(GEO.cyl(0.55, 0.5, 0.5, 18).rotateX(Math.PI / 2), gd3, 0, 3.4, 0.2);
+    add5(GEO.cyl(0.34, 0.46, 1.5, 14), bl2, 0, 3.5, -1.5);
+    add5(new ConeGeometry(1.9, 1.3, 4).rotateY(Math.PI / 4).scale(1, 1, 0.7), rd, 0, 0.6, 0.5);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) add5(new CylinderGeometry(0.7, 0.7, 0.2, 20).rotateZ(Math.PI / 2), rd, s * 1.25, 0.75, -1.6 - i * 1.7);
     const L9 = new PointLight("#fff0c0", 60, 30, 1.6);
     L9.position.set(0, 3.2, 1.4);
     g.add(L9);
@@ -117037,6 +118023,8 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
 
   // src/free.js
   init_emo();
+  init_warm();
+  init_anims();
 
   // src/wild2.js
   init_core();
@@ -118137,9 +119125,9 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       }
       if (n.key === "nella") a.play("idle", { fade: 0.5 });
       const dx = p.pos.x - a.pos.x, dz = p.pos.z - a.pos.z, ds = Math.hypot(dx, dz) || 1;
-      const want3 = seated2 ? 1.55 : 1.45;
+      const want4 = seated2 ? 1.55 : 1.45;
       if (ds < 1.1 || ds > 2.1) {
-        const q = { x: a.pos.x + dx / ds * want3, z: a.pos.z + dz / ds * want3, y: p.pos.y };
+        const q = { x: a.pos.x + dx / ds * want4, z: a.pos.z + dz / ds * want4, y: p.pos.y };
         G2.world.cols.push(q, 0.32, p.pos.y);
         p.pos.x = q.x;
         p.pos.z = q.z;
@@ -118486,8 +119474,8 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
           toast2("\u0411\u0435\u043B\u044F\u043D\u043A\u0430 \u0434\u043E\u043C\u0430. \u041C\u043E\u0436\u043D\u043E \u043E\u0431\u0440\u0430\u0434\u043E\u0432\u0430\u0442\u044C \u0419\u043E\u043D\u0430\u0441\u0430", 3);
         }
       };
-      tick4.add(f);
-      o.off = () => tick4.delete(f);
+      tick5.add(f);
+      o.off = () => tick5.delete(f);
     }
     if (S3.flags.track === k) refreshObjective();
   }
@@ -118496,7 +119484,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     while (r < 30 && height(-105 + Math.cos(a) * r, -70 + Math.sin(a) * r) < -0.35) r += 0.15;
     return [-105 + Math.cos(a) * r, -70 + Math.sin(a) * r];
   };
-  var tick4 = /* @__PURE__ */ new Set();
+  var tick5 = /* @__PURE__ */ new Set();
   function mk5(k, x, z, m2, verb, anim, snd, glow4) {
     const o = { x, z, m: m2 };
     qObj[k].push(o);
@@ -118522,8 +119510,8 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         if (o.done) return;
         if (Math.random() < dt * 4) addPart({ x: x + rnd(-0.3, 0.3), y: m2.position.y + 0.4, z: z + rnd(-0.3, 0.3), vy: 0.35, s: 0.06, c: [0.45, 0.7, 1], life: 1.2 });
       };
-      tick4.add(f);
-      o.off = () => tick4.delete(f);
+      tick5.add(f);
+      o.off = () => tick5.delete(f);
     }
   }
   var rabT = 0;
@@ -118553,7 +119541,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     const W9 = G2.world, m2 = G2.player;
     inShaft = true;
     const tok2 = G2.tok;
-    const end2 = () => {
+    const end3 = () => {
       inShaft = false;
       G2.instance = false;
       W9.mineWall.on = false;
@@ -118565,7 +119553,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         shaft = null;
       }
     };
-    shaft = { end: end2 };
+    shaft = { end: end3 };
     await cut(async () => {
       sfx("portal");
       await fade2(1, 0.35, "#5fd4ff");
@@ -118658,11 +119646,11 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         await wait(0.1);
         await fade2(0, 0.5, "#5fd4ff");
       }, { noSkip: 1 });
-      end2();
+      end3();
       objective(null);
       if (S3.flags.track) refreshObjective();
     } catch (e) {
-      if (tok2 === G2.tok && inShaft) end2();
+      if (tok2 === G2.tok && inShaft) end3();
       if (e && !e.abort) console.error(e);
     }
   }
@@ -118961,10 +119949,28 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       const d = Math.hypot(n.x - p.pos.x, n.z - p.pos.z);
       if (d < 48) n.spawn();
     }
+    preTrain();
+    await warmClips(list2);
+    await flush();
     hideLoading();
     camFree(true);
     await fade2(0, 0.8);
     save();
+  }
+  async function warmClips(L9) {
+    const t = performance.now();
+    for (const n of L9) {
+      const v3 = n.act ? n.act.vrm : peekVRM(n.char);
+      if (!v3 || !v3.baseId) continue;
+      const sp2 = SPECS[n.char] || {}, st4 = sp2.st || ((sp2.scale || 1) < 0.8 ? "kid" : /^(ava|shibu|shino|vivi|vic|dark)$/.test(v3.baseId) ? "fem" : "hero");
+      for (const k of [...(IDLE2[n.key] || []).filter((q) => q !== "idle"), "stand:" + st4, { ray: "boxing", borg: "hammer", elian: "lute", orvin: "rod", saira: "readStand", nella: "kneel" }[n.key], n.d.idle, "walk", ...n.d.run ? ["run", "jog"] : []].filter(Boolean)) {
+        if (performance.now() - t > 4e3) return;
+        try {
+          await getClip(v3.baseId, v3, k);
+        } catch (e) {
+        }
+      }
+    }
   }
   var nextCh = 0;
   var storyObj = () => objective("\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C \u0438\u0441\u0442\u043E\u0440\u0438\u044E: " + CHAP[nextCh].title.toLowerCase(), [-9, -58.6], "\xAB" + CHAP[nextCh].sub + "\xBB \u2014 \u0434\u043E\u0441\u043A\u0430 \u0443 \u0441\u0435\u0432\u0435\u0440\u043D\u044B\u0445 \u0432\u043E\u0440\u043E\u0442");
@@ -119005,7 +120011,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     if (spawnLock > 0) spawnLock--;
     chatLock -= dt;
     for (const n of list2) n.update(dt);
-    for (const f of tick4) f(dt);
+    for (const f of tick5) f(dt);
     daytime(dt);
     placeMusic(dt);
     if (!G2.cut) rabbits(dt);
@@ -119035,7 +120041,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     G2.npcUpdate = null;
     G2.onKillAny = null;
     for (const k in qObj) cleanQ(k);
-    tick4.clear();
+    tick5.clear();
     list2 = [];
     inShaft = false;
     G2.dark = 0;
@@ -119085,7 +120091,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     }
     return g;
   };
-  var VER = "18.0";
+  var VER = "18.1";
   G2.VER = VER;
   var topCh = () => Math.max(S3.maxCh, S3.free ? (S3.doneCh === void 0 ? 3 : S3.doneCh) + 1 : 0);
   G2.ints = [];
@@ -119163,6 +120169,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     G2.ambient = (dt) => {
       if (Math.random() < dt * 5) addPart({ x: p.pos.x + rnd(-5, 5), y: p.pos.y + rnd(0.2, 3), z: p.pos.z + rnd(-5, 4), vx: rnd(0.2, 0.5), vy: rnd(-0.05, 0.12), vz: rnd(-0.1, 0.1), s: rnd(0.03, 0.06), c: [1, 0.92, 0.65], a: 0.8, life: 5 });
     };
+    await flush();
     hideLoading();
     titleMenu();
     await fade(0, 1);
@@ -119351,6 +120358,16 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       if (phone2) Object.assign(SET, { quality: SET.quality === "low" ? "medium" : SET.quality, scale: 1, dyn: true, shadows: true, grass: true, bloom: true, cine: SET.cine || 1 });
       saveSettings();
     }
+    if (!SET.v181) {
+      SET.v181 = 1;
+      try {
+        localStorage.removeItem("ark_gov");
+        localStorage.removeItem("ark_heat");
+      } catch (e) {
+      }
+      if (phone2) Object.assign(SET, { fps: 0, dyn: true });
+      saveSettings();
+    }
     if (!SET.v12) {
       SET.v12 = 1;
       SET.dyn = true;
@@ -119537,9 +120554,9 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
       if (t === G2.tok && S3.flags.mode === "story") startChapter(S3.ch, S3.cp);
     }, 2500);
   };
-  window.__dbg = { get cam3() {
+  window.__dbg = { WARM: warm_exports, HEAT, get cam3() {
     return camera;
-  }, C2: C22, establish, bossIntro, finisher, camClose, camTwo, camOver, FAR, AIR, rf: renderFrame, treeFlush, MAKE, MOBS, mandrakeModel, rootLoot, leechMesh, rabbitModel, golemModel, makeVRM, SPECS, WREC, dress, headwear, weapon, setDyn: (k) => {
+  }, superDetail, formU, C2: C22, establish, bossIntro, finisher, camClose, camTwo, camOver, FAR, AIR, rf: renderFrame, treeFlush, MAKE, MOBS, mandrakeModel, rootLoot, leechMesh, rabbitModel, golemModel, makeVRM, SPECS, WREC, dress, headwear, weapon, setDyn: (k) => {
     DYN.k = k;
   }, applyQuality, GOV, DYN, dynRes, REC, builders, UPD: upd_exports, prepare, spawnActor, copySlots: copies, NET, mana, manaMax, Were, info: (r) => {
     if (r) {
