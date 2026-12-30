@@ -7482,7 +7482,7 @@
     let updateList = {};
     let allocatedBindingPoints = [];
     const maxBindingPoints = gl4.getParameter(gl4.MAX_UNIFORM_BUFFER_BINDINGS);
-    function bind(uniformsGroup, program) {
+    function bind2(uniformsGroup, program) {
       const webglProgram = program.program;
       state.uniformBlockBinding(uniformsGroup, webglProgram);
     }
@@ -7674,7 +7674,7 @@
       updateList = {};
     }
     return {
-      bind,
+      bind: bind2,
       update,
       dispose: dispose2
     };
@@ -26400,8 +26400,8 @@ void main() {
                 start(controller) {
                   readData();
                   function readData() {
-                    reader.read().then(({ done: done2, value }) => {
-                      if (done2) {
+                    reader.read().then(({ done: done3, value }) => {
+                      if (done3) {
                         controller.close();
                       } else {
                         loaded += value.byteLength;
@@ -31818,9 +31818,9 @@ void main() {
   }
   function combineMorph(positionAttributes, binds, morphTargetsRelative) {
     if (binds.size === 1) {
-      const bind = binds.values().next().value;
-      if (bind.weight === 1) {
-        return positionAttributes[bind.index];
+      const bind2 = binds.values().next().value;
+      if (bind2.weight === 1) {
+        return positionAttributes[bind2.index];
       }
     }
     const newArray = new Float32Array(positionAttributes[0].count * 3);
@@ -31828,13 +31828,13 @@ void main() {
     if (morphTargetsRelative) {
       weightSum = 1;
     } else {
-      for (const bind of binds) {
-        weightSum += bind.weight;
+      for (const bind2 of binds) {
+        weightSum += bind2.weight;
       }
     }
-    for (const bind of binds) {
-      const src = positionAttributes[bind.index];
-      const weight = bind.weight / weightSum;
+    for (const bind2 of binds) {
+      const src = positionAttributes[bind2.index];
+      const weight = bind2.weight / weightSum;
       for (let i = 0; i < src.count; i++) {
         newArray[i * 3 + 0] += src.getX(i) * weight;
         newArray[i * 3 + 1] += src.getY(i) * weight;
@@ -31852,10 +31852,10 @@ void main() {
     if (expressionMap != null) {
       for (const [expressionName, expression] of Object.entries(expressionMap)) {
         const bindsToDeleteSet = /* @__PURE__ */ new Set();
-        for (const bind of expression.binds) {
-          if (bind instanceof VRMExpressionMorphTargetBind) {
-            if (bind.weight !== 0) {
-              for (const mesh4 of bind.primitives) {
+        for (const bind2 of expression.binds) {
+          if (bind2 instanceof VRMExpressionMorphTargetBind) {
+            if (bind2.weight !== 0) {
+              for (const mesh4 of bind2.primitives) {
                 let nameBindSetMap = meshNameBindSetMapMap.get(mesh4);
                 if (nameBindSetMap == null) {
                   nameBindSetMap = /* @__PURE__ */ new Map();
@@ -31866,14 +31866,14 @@ void main() {
                   bindSet = /* @__PURE__ */ new Set();
                   nameBindSetMap.set(expressionName, bindSet);
                 }
-                bindSet.add(bind);
+                bindSet.add(bind2);
               }
             }
-            bindsToDeleteSet.add(bind);
+            bindsToDeleteSet.add(bind2);
           }
         }
-        for (const bind of bindsToDeleteSet) {
-          expression.deleteBind(bind);
+        for (const bind2 of bindsToDeleteSet) {
+          expression.deleteBind(bind2);
         }
       }
     }
@@ -32602,16 +32602,16 @@ void main() {
          *
          * @param bind A bind to add
          */
-        addBind(bind) {
-          this._binds.push(bind);
+        addBind(bind2) {
+          this._binds.push(bind2);
         }
         /**
          * Delete an expression bind from the expression.
          *
          * @param bind A bind to delete
          */
-        deleteBind(bind) {
-          const index = this._binds.indexOf(bind);
+        deleteBind(bind2) {
+          const index = this._binds.indexOf(bind2);
           if (index >= 0) {
             this._binds.splice(index, 1);
           }
@@ -32627,13 +32627,13 @@ void main() {
           if (this.isBinary && actualWeight < 1) {
             actualWeight = 0;
           }
-          this._binds.forEach((bind) => bind.applyWeight(actualWeight));
+          this._binds.forEach((bind2) => bind2.applyWeight(actualWeight));
         }
         /**
          * Clear previously assigned blend shapes.
          */
         clearAppliedWeight() {
-          this._binds.forEach((bind) => bind.clearAppliedWeight());
+          this._binds.forEach((bind2) => bind2.clearAppliedWeight());
         }
       };
       VRMExpressionPresetName = {
@@ -33188,13 +33188,13 @@ void main() {
                 expression.overrideBlink = (_b22 = schemaExpression.overrideBlink) != null ? _b22 : "none";
                 expression.overrideLookAt = (_c8 = schemaExpression.overrideLookAt) != null ? _c8 : "none";
                 expression.overrideMouth = (_d3 = schemaExpression.overrideMouth) != null ? _d3 : "none";
-                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind) => __async2(this, null, function* () {
+                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind2) => __async2(this, null, function* () {
                   var _a32;
-                  if (bind.node === void 0 || bind.index === void 0) {
+                  if (bind2.node === void 0 || bind2.index === void 0) {
                     return;
                   }
-                  const primitives = yield gltfExtractPrimitivesFromNode(gltf, bind.node);
-                  const morphTargetIndex = bind.index;
+                  const primitives = yield gltfExtractPrimitivesFromNode(gltf, bind2.node);
+                  const morphTargetIndex = bind2.index;
                   if (!primitives.every(
                     (primitive) => Array.isArray(primitive.morphTargetInfluences) && morphTargetIndex < primitive.morphTargetInfluences.length
                   )) {
@@ -33207,7 +33207,7 @@ void main() {
                     new VRMExpressionMorphTargetBind({
                       primitives,
                       index: morphTargetIndex,
-                      weight: (_a32 = bind.weight) != null ? _a32 : 1
+                      weight: (_a32 = bind2.weight) != null ? _a32 : 1
                     })
                   );
                 }));
@@ -33223,36 +33223,36 @@ void main() {
                       }
                     }
                   });
-                  (_f4 = schemaExpression.materialColorBinds) == null ? void 0 : _f4.forEach((bind) => __async2(this, null, function* () {
+                  (_f4 = schemaExpression.materialColorBinds) == null ? void 0 : _f4.forEach((bind2) => __async2(this, null, function* () {
                     const materials = gltfMaterials.filter((material) => {
                       var _a32;
                       const materialIndex = (_a32 = this.parser.associations.get(material)) == null ? void 0 : _a32.materials;
-                      return bind.material === materialIndex;
+                      return bind2.material === materialIndex;
                     });
                     materials.forEach((material) => {
                       expression.addBind(
                         new VRMExpressionMaterialColorBind({
                           material,
-                          type: bind.type,
-                          targetValue: new Color().fromArray(bind.targetValue),
-                          targetAlpha: bind.targetValue[3]
+                          type: bind2.type,
+                          targetValue: new Color().fromArray(bind2.targetValue),
+                          targetAlpha: bind2.targetValue[3]
                         })
                       );
                     });
                   }));
-                  (_g = schemaExpression.textureTransformBinds) == null ? void 0 : _g.forEach((bind) => __async2(this, null, function* () {
+                  (_g = schemaExpression.textureTransformBinds) == null ? void 0 : _g.forEach((bind2) => __async2(this, null, function* () {
                     const materials = gltfMaterials.filter((material) => {
                       var _a32;
                       const materialIndex = (_a32 = this.parser.associations.get(material)) == null ? void 0 : _a32.materials;
-                      return bind.material === materialIndex;
+                      return bind2.material === materialIndex;
                     });
                     materials.forEach((material) => {
                       var _a32, _b32;
                       expression.addBind(
                         new VRMExpressionTextureTransformBind({
                           material,
-                          offset: new Vector2().fromArray((_a32 = bind.offset) != null ? _a32 : [0, 0]),
-                          scale: new Vector2().fromArray((_b32 = bind.scale) != null ? _b32 : [1, 1])
+                          offset: new Vector2().fromArray((_a32 = bind2.offset) != null ? _a32 : [0, 0]),
+                          scale: new Vector2().fromArray((_b32 = bind2.scale) != null ? _b32 : [1, 1])
                         })
                       );
                     });
@@ -33303,24 +33303,24 @@ void main() {
                 gltf.scene.add(expression);
                 expression.isBinary = (_a22 = schemaGroup.isBinary) != null ? _a22 : false;
                 if (schemaGroup.binds) {
-                  schemaGroup.binds.forEach((bind) => __async2(this, null, function* () {
+                  schemaGroup.binds.forEach((bind2) => __async2(this, null, function* () {
                     var _a32;
-                    if (bind.mesh === void 0 || bind.index === void 0) {
+                    if (bind2.mesh === void 0 || bind2.index === void 0) {
                       return;
                     }
                     const nodesUsingMesh = [];
                     (_a32 = json.nodes) == null ? void 0 : _a32.forEach((node, i) => {
-                      if (node.mesh === bind.mesh) {
+                      if (node.mesh === bind2.mesh) {
                         nodesUsingMesh.push(i);
                       }
                     });
                     if (nodesUsingMesh.length === 0) {
                       console.warn(
-                        `VRMExpressionLoaderPlugin: ${schemaGroup.name} attempts to bind a morph target to the mesh #${bind.mesh} but the mesh is not found or not used in the scene. Ignoring the bind.`
+                        `VRMExpressionLoaderPlugin: ${schemaGroup.name} attempts to bind a morph target to the mesh #${bind2.mesh} but the mesh is not found or not used in the scene. Ignoring the bind.`
                       );
                       return;
                     }
-                    const morphTargetIndex = bind.index;
+                    const morphTargetIndex = bind2.index;
                     yield Promise.all(
                       nodesUsingMesh.map((nodeIndex) => __async2(this, null, function* () {
                         var _a42;
@@ -33337,7 +33337,7 @@ void main() {
                           new VRMExpressionMorphTargetBind({
                             primitives,
                             index: morphTargetIndex,
-                            weight: 0.01 * ((_a42 = bind.weight) != null ? _a42 : 100)
+                            weight: 0.01 * ((_a42 = bind2.weight) != null ? _a42 : 100)
                             // narrowing the range from [ 0.0 - 100.0 ] to [ 0.0 - 1.0 ]
                           })
                         );
@@ -41694,16 +41694,16 @@ void main() {
          *
          * @param bind A bind to add
          */
-        addBind(bind) {
-          this._binds.push(bind);
+        addBind(bind2) {
+          this._binds.push(bind2);
         }
         /**
          * Delete an expression bind from the expression.
          *
          * @param bind A bind to delete
          */
-        deleteBind(bind) {
-          const index = this._binds.indexOf(bind);
+        deleteBind(bind2) {
+          const index = this._binds.indexOf(bind2);
           if (index >= 0) {
             this._binds.splice(index, 1);
           }
@@ -41719,13 +41719,13 @@ void main() {
           if (this.isBinary && actualWeight < 1) {
             actualWeight = 0;
           }
-          this._binds.forEach((bind) => bind.applyWeight(actualWeight));
+          this._binds.forEach((bind2) => bind2.applyWeight(actualWeight));
         }
         /**
          * Clear previously assigned blend shapes.
          */
         clearAppliedWeight() {
-          this._binds.forEach((bind) => bind.clearAppliedWeight());
+          this._binds.forEach((bind2) => bind2.clearAppliedWeight());
         }
       };
       VRMExpressionPresetName2 = {
@@ -42280,13 +42280,13 @@ void main() {
                 expression.overrideBlink = (_b22 = schemaExpression.overrideBlink) != null ? _b22 : "none";
                 expression.overrideLookAt = (_c8 = schemaExpression.overrideLookAt) != null ? _c8 : "none";
                 expression.overrideMouth = (_d3 = schemaExpression.overrideMouth) != null ? _d3 : "none";
-                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind) => __async22(this, null, function* () {
+                (_e6 = schemaExpression.morphTargetBinds) == null ? void 0 : _e6.forEach((bind2) => __async22(this, null, function* () {
                   var _a32;
-                  if (bind.node === void 0 || bind.index === void 0) {
+                  if (bind2.node === void 0 || bind2.index === void 0) {
                     return;
                   }
-                  const primitives = yield gltfExtractPrimitivesFromNode2(gltf, bind.node);
-                  const morphTargetIndex = bind.index;
+                  const primitives = yield gltfExtractPrimitivesFromNode2(gltf, bind2.node);
+                  const morphTargetIndex = bind2.index;
                   if (!primitives.every(
                     (primitive) => Array.isArray(primitive.morphTargetInfluences) && morphTargetIndex < primitive.morphTargetInfluences.length
                   )) {
@@ -42299,7 +42299,7 @@ void main() {
                     new VRMExpressionMorphTargetBind2({
                       primitives,
                       index: morphTargetIndex,
-                      weight: (_a32 = bind.weight) != null ? _a32 : 1
+                      weight: (_a32 = bind2.weight) != null ? _a32 : 1
                     })
                   );
                 }));
@@ -42315,36 +42315,36 @@ void main() {
                       }
                     }
                   });
-                  (_f4 = schemaExpression.materialColorBinds) == null ? void 0 : _f4.forEach((bind) => __async22(this, null, function* () {
+                  (_f4 = schemaExpression.materialColorBinds) == null ? void 0 : _f4.forEach((bind2) => __async22(this, null, function* () {
                     const materials = gltfMaterials.filter((material) => {
                       var _a32;
                       const materialIndex = (_a32 = this.parser.associations.get(material)) == null ? void 0 : _a32.materials;
-                      return bind.material === materialIndex;
+                      return bind2.material === materialIndex;
                     });
                     materials.forEach((material) => {
                       expression.addBind(
                         new VRMExpressionMaterialColorBind2({
                           material,
-                          type: bind.type,
-                          targetValue: new Color().fromArray(bind.targetValue),
-                          targetAlpha: bind.targetValue[3]
+                          type: bind2.type,
+                          targetValue: new Color().fromArray(bind2.targetValue),
+                          targetAlpha: bind2.targetValue[3]
                         })
                       );
                     });
                   }));
-                  (_g = schemaExpression.textureTransformBinds) == null ? void 0 : _g.forEach((bind) => __async22(this, null, function* () {
+                  (_g = schemaExpression.textureTransformBinds) == null ? void 0 : _g.forEach((bind2) => __async22(this, null, function* () {
                     const materials = gltfMaterials.filter((material) => {
                       var _a32;
                       const materialIndex = (_a32 = this.parser.associations.get(material)) == null ? void 0 : _a32.materials;
-                      return bind.material === materialIndex;
+                      return bind2.material === materialIndex;
                     });
                     materials.forEach((material) => {
                       var _a32, _b32;
                       expression.addBind(
                         new VRMExpressionTextureTransformBind2({
                           material,
-                          offset: new Vector2().fromArray((_a32 = bind.offset) != null ? _a32 : [0, 0]),
-                          scale: new Vector2().fromArray((_b32 = bind.scale) != null ? _b32 : [1, 1])
+                          offset: new Vector2().fromArray((_a32 = bind2.offset) != null ? _a32 : [0, 0]),
+                          scale: new Vector2().fromArray((_b32 = bind2.scale) != null ? _b32 : [1, 1])
                         })
                       );
                     });
@@ -42395,24 +42395,24 @@ void main() {
                 gltf.scene.add(expression);
                 expression.isBinary = (_a22 = schemaGroup.isBinary) != null ? _a22 : false;
                 if (schemaGroup.binds) {
-                  schemaGroup.binds.forEach((bind) => __async22(this, null, function* () {
+                  schemaGroup.binds.forEach((bind2) => __async22(this, null, function* () {
                     var _a32;
-                    if (bind.mesh === void 0 || bind.index === void 0) {
+                    if (bind2.mesh === void 0 || bind2.index === void 0) {
                       return;
                     }
                     const nodesUsingMesh = [];
                     (_a32 = json.nodes) == null ? void 0 : _a32.forEach((node, i) => {
-                      if (node.mesh === bind.mesh) {
+                      if (node.mesh === bind2.mesh) {
                         nodesUsingMesh.push(i);
                       }
                     });
                     if (nodesUsingMesh.length === 0) {
                       console.warn(
-                        `VRMExpressionLoaderPlugin: ${schemaGroup.name} attempts to bind a morph target to the mesh #${bind.mesh} but the mesh is not found or not used in the scene. Ignoring the bind.`
+                        `VRMExpressionLoaderPlugin: ${schemaGroup.name} attempts to bind a morph target to the mesh #${bind2.mesh} but the mesh is not found or not used in the scene. Ignoring the bind.`
                       );
                       return;
                     }
-                    const morphTargetIndex = bind.index;
+                    const morphTargetIndex = bind2.index;
                     yield Promise.all(
                       nodesUsingMesh.map((nodeIndex) => __async22(this, null, function* () {
                         var _a42;
@@ -42429,7 +42429,7 @@ void main() {
                           new VRMExpressionMorphTargetBind2({
                             primitives,
                             index: morphTargetIndex,
-                            weight: 0.01 * ((_a42 = bind.weight) != null ? _a42 : 100)
+                            weight: 0.01 * ((_a42 = bind2.weight) != null ? _a42 : 100)
                             // narrowing the range from [ 0.0 - 100.0 ] to [ 0.0 - 1.0 ]
                           })
                         );
@@ -49975,6 +49975,130 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     }
   });
 
+  // src/keys.js
+  function setBind(a, i, code) {
+    const K7 = SET.keys = Object.assign({}, SET.keys), was = actOf(code);
+    let lost = "";
+    if (code && was) {
+      const L10 = bind(was).slice();
+      for (let j = 0; j < L10.length; j++) if (L10[j] === code) L10[j] = null;
+      K7[was] = L10;
+      if (was !== a) lost = ACT[was][0];
+    }
+    const L9 = (K7[a] || bind(a)).slice();
+    while (L9.length < 2) L9.push(null);
+    L9[i] = code || null;
+    K7[a] = L9;
+    done();
+    return lost;
+  }
+  function resetBinds() {
+    delete SET.keys;
+    done();
+  }
+  function done() {
+    MAP = null;
+    saveSettings();
+    for (const f of SUBS) f();
+  }
+  function initKeys() {
+    const sent2 = {}, typing = (e) => e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+    const fire4 = (t, code, e) => {
+      const n = new KeyboardEvent(t, { code, key: e.key, repeat: e.repeat, bubbles: true, cancelable: true });
+      n.__k = 1;
+      window.dispatchEvent(n);
+    };
+    addEventListener("keydown", (e) => {
+      if (e.__k || typing(e) || FIX.has(e.code) || G2.keyCap || !live2()) return;
+      const c = canon(e.code);
+      if (c === e.code) return;
+      if (!c && !Object.values(ACT).some((q) => q[1] === e.code)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (c) {
+        sent2[e.code] = c;
+        fire4("keydown", c, e);
+      }
+    }, true);
+    addEventListener("keyup", (e) => {
+      if (e.__k) return;
+      const c = sent2[e.code];
+      if (c) {
+        delete sent2[e.code];
+        fire4("keyup", c, e);
+      }
+    }, true);
+    addEventListener("blur", () => {
+      for (const k in sent2) delete sent2[k];
+    });
+  }
+  var ACT, bind, MAP, build3, actOf, canon, NM, codeName, keyName, FIX, canBind, SUBS, onBinds, live2;
+  var init_keys = __esm({
+    "src/keys.js"() {
+      init_core();
+      if (typeof window !== "undefined") window.__keys = { setBind: (...a) => setBind(...a) };
+      ACT = {
+        fwd: ["\u0412\u043F\u0435\u0440\u0451\u0434", "KeyW", ["KeyW", "ArrowUp"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        back: ["\u041D\u0430\u0437\u0430\u0434", "KeyS", ["KeyS", "ArrowDown"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        left: ["\u0412\u043B\u0435\u0432\u043E", "KeyA", ["KeyA", "ArrowLeft"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        right: ["\u0412\u043F\u0440\u0430\u0432\u043E", "KeyD", ["KeyD", "ArrowRight"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        jump: ["\u041F\u0440\u044B\u0436\u043E\u043A", "Space", ["Space"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        sprint: ["\u0411\u0435\u0433", "ShiftLeft", ["ShiftLeft", "ShiftRight"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        walk: ["\u0428\u0430\u0433 / \u0431\u0435\u0433 \u0442\u0440\u0443\u0441\u0446\u043E\u0439", "ControlLeft", ["ControlLeft"], "\u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"],
+        atk: ["\u0423\u0434\u0430\u0440", "KeyK", ["Mouse0", "KeyK"], "\u0411\u043E\u0439"],
+        block: ["\u0411\u043B\u043E\u043A \u0432 \u0441\u0435\u0442\u0438, \u043F\u0435\u0440\u0435\u043A\u0430\u0442 \u0432 \u0441\u044E\u0436\u0435\u0442\u0435", "VBlock", ["Mouse2"], "\u0411\u043E\u0439"],
+        dodge: ["\u041F\u0435\u0440\u0435\u043A\u0430\u0442", "KeyX", ["KeyX"], "\u0411\u043E\u0439"],
+        lock: ["\u0417\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043B\u0438", "Tab", ["Tab", "Mouse1"], "\u0411\u043E\u0439"],
+        skill: ["\u041D\u0430\u0432\u044B\u043A 1", "KeyQ", ["KeyQ"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        sk2: ["\u041D\u0430\u0432\u044B\u043A 2", "Digit1", ["Digit1", "KeyZ"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        sk3: ["\u041D\u0430\u0432\u044B\u043A 3", "Digit2", ["Digit2", "KeyV"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        sk4: ["\u041D\u0430\u0432\u044B\u043A 4", "Digit3", ["Digit3"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        sk5: ["\u041D\u0430\u0432\u044B\u043A 5", "Digit4", ["Digit4"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        sk6: ["\u041D\u0430\u0432\u044B\u043A 6", "Digit5", ["Digit5"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        adapt: ["\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F \u0438\u043B\u0438 \u0437\u0435\u043B\u044C\u0435", "KeyR", ["KeyR"], "\u041D\u0430\u0432\u044B\u043A\u0438"],
+        port: ["\u041F\u043E\u0440\u0442\u0430\u043B", "KeyG", ["KeyG"], "\u041D\u0430\u0432\u044B\u043A\u0438", "st"],
+        potion: ["\u0417\u0435\u043B\u044C\u0435", "KeyH", ["KeyH"], "\u041D\u0430\u0432\u044B\u043A\u0438", "net"],
+        use: ["\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435, \u0440\u0430\u0437\u0433\u043E\u0432\u043E\u0440", "KeyF", ["KeyF", "KeyE"], "\u041E\u043A\u043D\u0430"],
+        prof: ["\u0413\u0435\u0440\u043E\u0439; \u0432 \u0441\u0435\u0442\u0438 \u2014 \u0437\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C \u043F\u0440\u0438\u0451\u043C", "KeyC", ["KeyC"], "\u041E\u043A\u043D\u0430"],
+        stats: ["\u041F\u0440\u043E\u043A\u0430\u0447\u043A\u0430", "KeyU", ["KeyU"], "\u041E\u043A\u043D\u0430"],
+        skm: ["\u041D\u0430\u0432\u044B\u043A\u0438", "KeyN", ["KeyN"], "\u041E\u043A\u043D\u0430"],
+        map: ["\u041A\u0430\u0440\u0442\u0430", "KeyM", ["KeyM"], "\u041E\u043A\u043D\u0430"],
+        quest: ["\u0417\u0430\u0434\u0430\u043D\u0438\u044F", "KeyJ", ["KeyJ"], "\u041E\u043A\u043D\u0430"],
+        bag: ["\u0421\u0443\u043C\u043A\u0430", "KeyI", ["KeyI", "KeyB"], "\u041E\u043A\u043D\u0430", "net"],
+        party: ["\u041A\u043E\u043C\u0430\u043D\u0434\u0430", "KeyP", ["KeyP"], "\u041E\u043A\u043D\u0430", "net"],
+        friends: ["\u0414\u0440\u0443\u0437\u044C\u044F", "KeyO", ["KeyO"], "\u041E\u043A\u043D\u0430", "net"],
+        clan: ["\u041A\u043B\u0430\u043D", "KeyL", ["KeyL"], "\u041E\u043A\u043D\u0430", "net"],
+        emo: ["\u0416\u0435\u0441\u0442\u044B", "KeyT", ["KeyT"], "\u041E\u043A\u043D\u0430", "net"],
+        chat: ["\u0427\u0430\u0442", "VChat", ["Enter"], "\u041E\u043A\u043D\u0430", "net"]
+      };
+      bind = (a) => {
+        const o = SET.keys && SET.keys[a];
+        return Array.isArray(o) ? o : ACT[a][2];
+      };
+      MAP = null;
+      build3 = () => {
+        MAP = {};
+        for (const a in ACT) for (const c of bind(a)) if (c) MAP[c] = a;
+        return MAP;
+      };
+      actOf = (code) => (MAP || build3())[code];
+      canon = (code) => {
+        const a = actOf(code), m2 = a && ACT[a][4];
+        return a && !(m2 === "net" && !G2.net) && !(m2 === "st" && G2.net) ? ACT[a][1] : null;
+      };
+      NM = { Mouse0: "\u041B\u041A\u041C", Mouse1: "\u041A\u043E\u043B\u0451\u0441\u0438\u043A\u043E", Mouse2: "\u041F\u041A\u041C", Mouse3: "\u041C\u044B\u0448\u044C 4", Mouse4: "\u041C\u044B\u0448\u044C 5", Space: "\u041F\u0440\u043E\u0431\u0435\u043B", ShiftLeft: "Shift", ShiftRight: "\u041F\u0440\u0430\u0432\u044B\u0439 Shift", ControlLeft: "Ctrl", ControlRight: "\u041F\u0440\u0430\u0432\u044B\u0439 Ctrl", AltLeft: "Alt", AltRight: "\u041F\u0440\u0430\u0432\u044B\u0439 Alt", ArrowUp: "\u2191", ArrowDown: "\u2193", ArrowLeft: "\u2190", ArrowRight: "\u2192", Enter: "Enter", Tab: "Tab", Backquote: "\u0401", Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Semicolon: ";", Quote: "'", Backslash: "\\", Comma: ",", Period: ".", Slash: "/", CapsLock: "Caps", Backspace: "Backspace", IntlBackslash: "\\" };
+      codeName = (c) => !c ? "\u2014" : NM[c] || c.replace(/^Key|^Digit/, "").replace(/^Numpad/, "Num ");
+      keyName = (a) => codeName(bind(a).find(Boolean));
+      FIX = /* @__PURE__ */ new Set(["Escape", "F11", "F5", "F12", "MetaLeft", "MetaRight"]);
+      canBind = (c) => !!c && !FIX.has(c);
+      SUBS = [];
+      onBinds = (f) => {
+        SUBS.push(f);
+      };
+      live2 = () => G2.state === "play" && !G2.paused && !G2.cut && !(G2.dlgOn && G2.dlgOn()) && !(G2.noInput && G2.noInput());
+    }
+  });
+
   // src/input.js
   var input_exports = {};
   __export(input_exports, {
@@ -50026,6 +50150,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     return true;
   }
   function initInput() {
+    initKeys();
     const cv2 = $("cv");
     G2.isTouch = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
     G2.isPC = !G2.isTouch;
@@ -50124,26 +50249,22 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       locked = document.pointerLockElement === cv2;
       if (!locked && G2.state === "play" && G2.onUnlock) G2.onUnlock();
     });
+    const mk7 = {}, viaKey = /^Key[IPOLTHRC]$/, send2 = (t, code) => dispatchEvent(Object.assign(new KeyboardEvent(t, { code, cancelable: true }), { __k: 1 }));
     cv2.addEventListener("mousedown", (e) => {
-      if (!locked) return;
-      if (e.button === 0) {
-        IN.held.atk = true;
-        press("atk");
-      }
-      if (e.button === 2) {
-        if (G2.net) {
-          IN.held.block = true;
-          press("block");
-        } else press("dodge");
-      }
-      if (e.button === 1 && G2.net) {
-        press("lock");
-        e.preventDefault();
-      }
+      if (!locked || G2.keyCap) return;
+      if (e.button) e.preventDefault();
+      const c = canon("Mouse" + e.button);
+      if (!c) return;
+      mk7[e.button] = c;
+      if (viaKey.test(c) || c === "VChat") send2("keydown", c);
+      else keyDown(c);
     });
-    cv2.addEventListener("mouseup", (e) => {
-      if (e.button === 0) IN.held.atk = false;
-      if (e.button === 2) IN.held.block = false;
+    addEventListener("mouseup", (e) => {
+      const c = mk7[e.button];
+      if (!c) return;
+      delete mk7[e.button];
+      if (viaKey.test(c)) send2("keyup", c);
+      else keyUp(c);
     });
     cv2.addEventListener("contextmenu", (e) => e.preventDefault());
     const btn = (id, k) => {
@@ -50206,32 +50327,38 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         el3.addEventListener("pointercancel", off3);
       }
     }
-    addEventListener("keydown", (e) => {
-      if (e.target && e.target.tagName === "INPUT") return;
+    const map = { Space: "jump", ShiftLeft: "sprint", ShiftRight: "sprint", KeyQ: "skill", KeyX: "dodge", Digit1: "sk2", Digit2: "sk3", Digit3: "sk4", Digit4: "sk5", Digit5: "sk6", KeyG: "port", KeyE: "use", KeyF: "use", Enter: "ok", Escape: "esc", KeyC: "prof", KeyU: "stats", KeyM: "map", KeyJ: "quest", Tab: "lock", KeyR: "adapt", KeyN: "skm", KeyK: "atk", VBlock: "block" };
+    const keyDown = (k) => {
       IN.lastDevice = "pc";
-      const k = e.code;
-      if (keys[k]) return;
+      if (keys[k]) return true;
       keys[k] = true;
-      const map = { Space: "jump", ShiftLeft: "sprint", ShiftRight: "sprint", KeyQ: "skill", KeyX: "dodge", Digit1: "sk2", Digit2: "sk3", Digit3: "sk4", Digit4: "sk5", Digit5: "sk6", KeyG: "port", KeyZ: "sk2", KeyV: "sk3", KeyB: "sk4", KeyE: "use", KeyF: "use", Enter: "ok", Escape: "esc", KeyC: "prof", KeyU: "stats", KeyM: "map", KeyJ: "quest", Tab: "lock", KeyR: "adapt", KeyN: "skm", KeyK: "atk", KeyL: "atk" };
-      if (map[k]) {
-        press(map[k]);
-        if (map[k] === "atk" || map[k] === "sprint") IN.held[map[k]] = true;
-        if (G2.net && map[k] === "sprint" && G2.inCombat) press("dodge");
-        e.preventDefault();
+      let a = map[k];
+      if (a === "block" && !G2.net) a = "dodge";
+      if (a) {
+        press(a);
+        if (a === "atk" || a === "sprint" || a === "block") IN.held[a] = true;
+        if (G2.net && a === "sprint" && G2.inCombat) press("dodge");
       }
       if (k === "ControlLeft") IN.walk = !IN.walk;
-      if (k === "F11" && window.arkNative) {
+      return !!a;
+    }, keyUp = (k) => {
+      keys[k] = false;
+      if (/^Shift/.test(k)) IN.held.sprint = false;
+      if (k === "KeyK") IN.held.atk = false;
+      if (k === "VBlock") IN.held.block = false;
+    };
+    addEventListener("keydown", (e) => {
+      if (e.target && e.target.tagName === "INPUT" || G2.keyCap) return;
+      if (keyDown(e.code)) e.preventDefault();
+      if (e.code === "F11" && window.arkNative) {
         e.preventDefault();
         window.arkNative.fullscreen();
       }
     });
-    addEventListener("keyup", (e) => {
-      keys[e.code] = false;
-      if (/^Shift/.test(e.code)) IN.held.sprint = false;
-      if (e.code === "KeyK" || e.code === "KeyL") IN.held.atk = false;
-    });
+    addEventListener("keyup", (e) => keyUp(e.code));
     addEventListener("blur", () => {
       for (const k in keys) keys[k] = false;
+      for (const k in mk7) delete mk7[k];
       clearInput();
     });
   }
@@ -50287,10 +50414,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   function moveAxis() {
     if (G2.noInput && G2.noInput()) return { x: 0, z: 0, mag: 0 };
     let x = IN.mx, z = IN.mz;
-    if (keys.KeyW || keys.ArrowUp) z -= 1;
-    if (keys.KeyS || keys.ArrowDown) z += 1;
-    if (keys.KeyA || keys.ArrowLeft) x -= 1;
-    if (keys.KeyD || keys.ArrowRight) x += 1;
+    if (keys.KeyW) z -= 1;
+    if (keys.KeyS) z += 1;
+    if (keys.KeyA) x -= 1;
+    if (keys.KeyD) x += 1;
     const d = Math.hypot(x, z);
     if (d > 1) {
       x /= d;
@@ -50315,6 +50442,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   var init_input = __esm({
     "src/input.js"() {
       init_core();
+      init_keys();
       IN = { mx: 0, mz: 0, camDX: 0, camDY: 0, zoom: 0, zk: 1, held: {}, pressed: /* @__PURE__ */ new Set(), run: false, walk: false, lastDevice: "touch" };
       FREE = /* @__PURE__ */ new Set(["esc", "prof", "stats", "skm", "map", "quest"]);
       joy = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
@@ -55000,6 +55128,10 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       L9 = 1e-3;
     }
     d.normalize();
+    if (SOFT) {
+      const M12 = L1 + L22, a3 = M12 * 0.92, w = M12 * 0.07;
+      if (L9 > a3) L9 = a3 + w * (1 - Math.exp(-(L9 - a3) / w));
+    }
     L9 = clamp3(L9, Math.abs(L1 - L22) * 1.02 + 0.01, (L1 + L22) * 0.9992);
     const p = pole.clone().addScaledVector(d, -pole.dot(d));
     if (p.lengthSq() < 1e-6) p.set(0, 0.1, -1).addScaledVector(d, -(d.y * 0.1 - d.z));
@@ -55008,7 +55140,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const d1 = d.clone().multiplyScalar(c).addScaledVector(p, sn2), mid = a.clone().addScaledVector(d1, L1), end3 = a.clone().addScaledVector(d, L9), d2 = end3.clone().sub(mid).normalize();
     return { d, p, d1, d2, mid, end: end3 };
   }
-  function gripHand(R3, s, sj, T7, B13, rx, roll, pole) {
+  function gripHand(R3, s, sj, T7, B13, rx, roll2, pole) {
     const k = R3.a2 / 0.23, off3 = V4(0.072 * s * k, -0.026 * k, 8e-3 * k), b0 = V4(s * Math.sin(rx), 0, Math.cos(rx)), e0 = V4(s * Math.cos(rx), 0, -Math.sin(rx)), ml = _m8.makeBasis(b0, e0, b0.clone().cross(e0)).clone().invert();
     let q = null, A10 = null, tg = T7.clone();
     for (let i = 0; i < 3; i++) {
@@ -55016,7 +55148,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const f = A10.d2.clone().addScaledVector(B13, -A10.d2.dot(B13));
       if (f.lengthSq() < 0.02) f.copy(A10.p).negate().addScaledVector(B13, A10.p.dot(B13));
       f.normalize();
-      if (roll) f.applyAxisAngle(B13, roll * D2);
+      if (roll2) f.applyAxisAngle(B13, roll2 * D2);
       q = Q3().setFromRotationMatrix(new Matrix4().makeBasis(B13, f, B13.clone().cross(f)).multiply(ml));
       tg = T7.clone().sub(off3.clone().applyQuaternion(q));
     }
@@ -55088,9 +55220,11 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       const p = R3[k], jo = p.u.clone().applyQuaternion(hq).add(hp), yaw = v3[i + 3] * s, fq = rot(v3[i + 4], yaw, v3[i + 8] * s);
       const tg = V4(v3[i] * s * H5, p.ankle + v3[i + 1] * H5, v3[i + 2] * H5);
       const kp = k === "left" ? 80 : 83, pole = v3[kp] || v3[kp + 1] || v3[kp + 2] ? V4(v3[kp] * s, v3[kp + 1], v3[kp + 2]) : V4(Math.sin(yaw * D2) + v3[i + 6] * s, 0.02 + v3[i + 7], Math.cos(yaw * D2));
+      SOFT = R3.soft;
       const A10 = twoBone(jo, tg, pole, p.L1, p.L2);
-      const side = A10.p.clone(), mk7 = (rest, d) => {
-        const r0 = rest.clone().normalize(), a = Q3().setFromUnitVectors(r0, d), f02 = V4(0, 0, 1).applyQuaternion(a), f = f02.addScaledVector(d, -f02.dot(d)).normalize(), g = side.clone().addScaledVector(d, -side.dot(d)).normalize();
+      SOFT = 0;
+      const nk = A10.d.clone().cross(A10.p).normalize(), mk7 = (rest, d) => {
+        const r0 = rest.clone().normalize(), a = Q3().setFromUnitVectors(r0, d), f02 = V4(0, 0, 1).applyQuaternion(a), f = f02.addScaledVector(d, -f02.dot(d)).normalize(), g = nk.clone().cross(d).normalize();
         let an = Math.atan2(V4(0, 0, 0).crossVectors(f, g).dot(d), clamp3(f.dot(g), -1, 1));
         return Q3().setFromAxisAngle(d, an).multiply(a);
       };
@@ -55261,6 +55395,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     if (def.gait) {
       const g = typeof def.gait === "function" ? def.gait(R3) : def.gait;
       dur = g.T;
+      R3.soft = g.v > 3 ? 1 : 0;
       at2 = (t) => {
         const p = gaitPose(g, R3, t / dur, base2);
         if (def.over) {
@@ -55284,7 +55419,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       };
     }
     if (!def.vk && !def.gait && !def.loop && def.breathe === 0 && def.live !== 0 && dur > 0.3 && dur < 2.4) at2 = alive(at2, dur);
-    const n = Math.max(2, Math.round(dur * (def.hz || (dur < 1.3 && def.breathe === 0 && !def.loop ? 60 : 30))) + 1), times = new Float32Array(n), TR3 = {}, pos = new Float32Array(n * 3), B13 = def.breathe === void 0 ? def.gait ? 0 : 1 : def.breathe;
+    const n = Math.max(2, Math.round(dur * (def.hz || (def.gait || dur < 1.3 && def.breathe === 0 && !def.loop ? 60 : 30))) + 1), times = new Float32Array(n), TR3 = {}, pos = new Float32Array(n * 3), B13 = def.breathe === void 0 ? def.gait ? 0 : 1 : def.breathe;
     for (let i = 0; i < n; i++) {
       const t = dur * i / (n - 1);
       times[i] = t;
@@ -55331,6 +55466,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (nd) tr.push(new QuaternionKeyframeTrack(nd.name + ".quaternion", times, TR3[b]));
     }
     tr.push(new VectorKeyframeTrack(hum.getNormalizedBoneNode("hips").name + ".position", times, pos));
+    R3.soft = 0;
     const c = new AnimationClip(name, dur, tr);
     const ev0 = def.ev && Object.fromEntries(Object.entries(def.ev).map(([k, v3]) => isNaN(+k) ? [v3, k] : [k, v3]));
     c.userData = { loop: def.loop || def.gait ? 1 : 0, ev: ev0, spd: def.spd, ts: def.ts || 1, abs: def.abs ? 1 : 0, seat: def.seat ? 1 : 0, lie: def.lie };
@@ -55432,7 +55568,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     vrm.humanoid.getRawBoneNode(hand4 + "Hand").add(g);
     return g;
   }
-  var V4, Q3, D2, _e3, _m8, X, Y, Z, clamp3, NP, HL2, HR, FL, FR2, FING, ST0, dims, rot, bladeDir, FN, SEG, TAU2, sn, cs, SPR, conv, q1, q2, q3, v1, v2, LB, get, put2, HB2;
+  var V4, Q3, D2, _e3, _m8, X, Y, Z, clamp3, NP, HL2, HR, FL, FR2, FING, ST0, dims, rot, SOFT, bladeDir, FN, SEG, TAU2, sn, cs, SPR, conv, q1, q2, q3, v1, v2, LB, get, put2, HB2;
   var init_rig = __esm({
     "src/rig.js"() {
       init_three_module();
@@ -55469,6 +55605,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       ST0 = { h: [0, 0, 0], hr: [0, 0, 0], s: [2, 0, 0], hd: [0, 0, 0], sh: [0, 0, 0, 0], La: [2, 9, 12], Ra: [2, 9, 12], Lp: [-1, -0.1, -0.6], Rp: [-1, -0.1, -0.6], Lw: [0, 0], Rw: [0, 0], Lf: "relax", Rf: "relax", FL: [0.105, 0, 0.03, 14, 0, 0, 0.1], FR: [0.105, 0, -0.03, 14, 0, 0, 0.1] };
       dims = /* @__PURE__ */ new WeakMap();
       rot = (p, y, r) => Q3().setFromEuler(_e3.set(p * D2, y * D2, r * D2, "YXZ"));
+      SOFT = 0;
       bladeDir = (v3, i) => {
         const a = v3[i + 3] * D2, e = v3[i + 4] * D2;
         return V4(-Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
@@ -55829,14 +55966,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
             const a = A10[k], b = A10[k + 1], t = (p - a[0]) / (b[0] - a[0]), e = t * t * (3 - 2 * t);
             return [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e, "s"];
           };
-          const f = i / 12, w = f * Math.PI * 2, roll = Math.cos(w + 0.5) * 26, kick3 = (q) => Math.sin(w * 3 + q) * 0.11, el3 = (p) => {
+          const f = i / 12, w = f * Math.PI * 2, roll2 = Math.cos(w + 0.5) * 26, kick3 = (q) => Math.sin(w * 3 + q) * 0.11, el3 = (p) => {
             p = (p % 1 + 1) % 1;
             return p > 0.52 ? [1, 1.1, -0.1] : [1, 0.2, -0.1];
           }, plm = (p) => {
             p = (p % 1 + 1) % 1;
             return p > 0.52 ? [0, -0.5, -1] : [-0.1, -0.5, -1];
           };
-          return [i * 0.1, { h: [0, 0, 0], hr: [96, 0, 0], s: [14, roll * 0.55, 0], hd: [-52, -roll * 0.25, 0], sh: [0, 0, 0, 0], L: arm3(f), R: arm3(f + 0.5), Le: el3(f), Re: el3(f + 0.5), Lp: plm(f), Rp: plm(f + 0.5), Lf: "flat", Rf: "flat", FL: [0.07, 0.72 + kick3(0), -0.84, 0, 150, 0, 0.06], FR: [0.07, 0.72 + kick3(Math.PI), -0.84, 0, 150, 0, 0.06], raw: 1 }];
+          return [i * 0.1, { h: [0, 0, 0], hr: [96, 0, 0], s: [14, roll2 * 0.55, 0], hd: [-52, -roll2 * 0.25, 0], sh: [0, 0, 0, 0], L: arm3(f), R: arm3(f + 0.5), Le: el3(f), Re: el3(f + 0.5), Lp: plm(f), Rp: plm(f + 0.5), Lf: "flat", Rf: "flat", FL: [0.07, 0.72 + kick3(0), -0.84, 0, 150, 0, 0.06], FR: [0.07, 0.72 + kick3(Math.PI), -0.84, 0, 150, 0, 0.06], raw: 1 }];
         }) },
         // держится на воде: руки широко гладят воду «восьмёркой», ноги крутят «велосипед»
         tread: { base: {}, loop: 1, breathe: 0.4, keys: Array.from({ length: 9 }, (_, i) => {
@@ -58018,12 +58155,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       O[2] = z + z0;
       return O;
     };
-    const done2 = /* @__PURE__ */ new Set();
+    const done3 = /* @__PURE__ */ new Set();
     for (const g of geos) {
       const P14 = g.attributes.position;
-      if (done2.has(P14)) continue;
-      done2.add(P14);
-      const T7 = tag.get(P14), k2 = key + "|" + P14.count + "|" + done2.size;
+      if (done3.has(P14)) continue;
+      done3.add(P14);
+      const T7 = tag.get(P14), k2 = key + "|" + P14.count + "|" + done3.size;
       let R3 = CA.get(k2);
       if (!R3) {
         R3 = { p: new Float32Array(P14.count * 3), m: [] };
@@ -58063,7 +58200,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         CA.set(k2, R3);
       }
       const np = new BufferAttribute(R3.p, 3);
-      done2.add(np);
+      done3.add(np);
       const nm = R3.m.map((d) => new BufferAttribute(d, 3));
       for (const G24 of geos) if (G24.attributes.position === P14) {
         G24.setAttribute("position", np);
@@ -58071,7 +58208,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       }
     }
   }
-  function build3(vrm, s) {
+  function build4(vrm, s) {
     const H5 = vrm.humanoid, b = (n) => H5.getRawBoneNode(n), S11 = (n, x, y, z) => {
       const q = b(n);
       if (q) q.scale.multiply(new Vector3(x, y, z));
@@ -58295,13 +58432,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       if (g.attributes.normal.array instanceof Float32Array) g.computeVertexNormals();
       return g;
     };
-    const b = (n) => vrm.humanoid.getRawBoneNode(n).getWorldPosition(new Vector3()), hp = b("hips"), ch = b("chest"), yb = hp.y * 0.6 + ch.y * 0.4, sg = (ch.y - hp.y) * 0.95, sgn = vrm.meta?.metaVersion === "0" ? -1 : 1, v3 = new Vector3(), done2 = /* @__PURE__ */ new Set();
+    const b = (n) => vrm.humanoid.getRawBoneNode(n).getWorldPosition(new Vector3()), hp = b("hips"), ch = b("chest"), yb = hp.y * 0.6 + ch.y * 0.4, sg = (ch.y - hp.y) * 0.95, sgn = vrm.meta?.metaVersion === "0" ? -1 : 1, v3 = new Vector3(), done3 = /* @__PURE__ */ new Set();
     vrm.scene.traverse((o) => {
-      if (!o.isSkinnedMesh || done2.has(o.geometry.attributes.position)) return;
+      if (!o.isSkinnedMesh || done3.has(o.geometry.attributes.position)) return;
       const n = [].concat(o.material).map((m2) => m2.name).join();
       if (/Face|Hair|HAIR|Eye|EYE/.test(n)) return;
       const P14 = o.geometry.attributes.position;
-      done2.add(P14);
+      done3.add(P14);
       const inv = o.matrixWorld.clone().invert();
       for (let i = 0; i < P14.count; i++) {
         v3.fromBufferAttribute(P14, i).applyMatrix4(o.matrixWorld);
@@ -58461,7 +58598,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         sc3(s + "Shoulder", 1, 1 / (1 + f * 0.1), 1 / (1 + f * 0.12));
       }
     }
-    if (FS3 && FS3.sh && !sp2.fat) build3(vrm, FS3.sh);
+    if (FS3 && FS3.sh && !sp2.fat) build4(vrm, FS3.sh);
     const hs = sp2.decor === "croc" ? 0.92 : sp2.head || (/^(fumi|hsm|avc)$/.test(sp2.base) ? sp2.scale < 0.8 ? 1.24 : 1.1 : sp2.scale < 0.8 ? 1.16 : 1.03);
     vrm.humanoid.getRawBoneNode("head").scale.setScalar(hs * (vrm.userData && vrm.userData.hd || 1) * (FS3 && FS3.hd || 1));
     add2(vrm.scene);
@@ -59736,7 +59873,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
 
   // src/audio.js
   function preloadSfx(set2) {
-    if (A3.ctx) for (const k of SETS[set2] || []) for (const f of MAP[k]) load(f);
+    if (A3.ctx) for (const k of SETS[set2] || []) for (const f of MAP2[k]) load(f);
   }
   function initAudio() {
     if (A3.ctx) return;
@@ -59760,7 +59897,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     A3.ambG.connect(A3.master);
     applyVolumes();
     A3.ready = true;
-    for (const k of PRE) for (const f of MAP[k]) load(f);
+    for (const k of PRE) for (const f of MAP2[k]) load(f);
   }
   function resumeAudio() {
     if (A3.ctx && A3.ctx.state !== "running") A3.ctx.resume();
@@ -59812,11 +59949,11 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     } };
   }
   function sfx(name, o = {}) {
-    if (!A3.ctx || !MAP[name]) return;
+    if (!A3.ctx || !MAP2[name]) return;
     const now4 = performance.now();
     if (last[name] && now4 - last[name] < (o.gap ?? 40)) return;
     last[name] = now4;
-    const L9 = MAP[name];
+    const L9 = MAP2[name];
     let i = Math.floor(Math.random() * L9.length);
     if (L9.length > 1 && i === lastI[name]) i = (i + 1) % L9.length;
     lastI[name] = i;
@@ -59847,9 +59984,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     });
   }
   function sfxLoop(name, vol = 1) {
-    if (!A3.ctx || !MAP[name]) return { stop() {
+    if (!A3.ctx || !MAP2[name]) return { stop() {
     } };
-    const f = MAP[name][0];
+    const f = MAP2[name][0];
     const h = { src: null, g: null, stop(t = 0.5) {
       if (this.g) {
         this.g.gain.setTargetAtTime(0, A3.ctx.currentTime, t / 3);
@@ -59954,13 +60091,13 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       ambience(a);
     }
   }
-  var N, MAP, PRE, SETS, NAME, AMB, A3, urls, last, lastI;
+  var N, MAP2, PRE, SETS, NAME, AMB, A3, urls, last, lastI;
   var init_audio = __esm({
     "src/audio.js"() {
       init_core();
       init_assets();
       N = (k, n) => Array.from({ length: n }, (_, i) => k + "_" + i + ".ogg");
-      MAP = {
+      MAP2 = {
         step_grass: N("st_grass", 5),
         step_stone: N("st_stone", 5),
         step_wood: N("st_wood", 5),
@@ -60253,8 +60390,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         e.preventDefault();
         dlgTap();
       }
-      if (e.code === "Escape" && menuOpen) closeMenu();
+      if (e.code === "Escape" && menuOpen && !G2.keyCap) closeMenu();
     });
+    G2.dlgOn = () => D4.on;
     if (G2.isPC) {
       const lab = (id, t) => {
         let e = $(id).querySelector(".lab");
@@ -60265,18 +60403,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
         e.textContent = t;
       };
-      lab("bAtk", "\u041B\u041A\u041C");
-      lab("bJump", "\u041F\u0440\u043E\u0431\u0435\u043B");
-      lab("bDodge", "\u041F\u041A\u041C");
-      lab("bSprint", "Shift");
-      lab("bSkill", "Q");
-      lab("bSk2", "1");
-      lab("bSk3", "2");
-      lab("bSk4", "3");
-      lab("bAd", "R");
-      lab("bSk5", "4");
-      lab("bSk6", "5");
-      lab("bPo", "G");
+      const all = G2.keyLabs = () => {
+        for (const id in BA) lab(id, keyName(BA[id]));
+        lab("bDodge", roll());
+      };
+      all();
+      onBinds(all);
       $("acts").style.opacity = 0.75;
       $("joy").classList.add("hide");
     }
@@ -60412,7 +60544,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       L9.forEach((it, i) => {
         const d = document.createElement("div");
         d.className = "pr";
-        d.innerHTML = (i === 0 && (G2.isPC || IN.lastDevice === "pc") ? '<span class="key">F</span>' : "") + `<span class="ic">${ICON[it.icon] || ICON.hand}</span><span>${it.verb}${it.label ? ' \xB7 <span style="color:#e8cf8f">' + it.label + "</span>" : ""}</span>`;
+        d.innerHTML = (i === 0 && (G2.isPC || IN.lastDevice === "pc") ? `<span class="key">${keyName("use")}</span>` : "") + `<span class="ic">${ICON[it.icon] || ICON.hand}</span><span>${it.verb}${it.label ? ' \xB7 <span style="color:#e8cf8f">' + it.label + "</span>" : ""}</span>`;
         d.onpointerdown = (e) => {
           e.stopPropagation();
           fire(it);
@@ -60435,7 +60567,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     mmDirty = true;
   }
   function drawMinimap() {
-    const NM = G2.net && G2.world && G2.world.miniMap, show2 = !!(G2.world && (NM || G2.world.name === "arkanum" && !(G2.region && G2.region.cave)));
+    const NM2 = G2.net && G2.world && G2.world.miniMap, show2 = !!(G2.world && (NM2 || G2.world.name === "arkanum" && !(G2.region && G2.region.cave)));
     if ($("mm").classList.contains("hide") === show2) $("mm").classList.toggle("hide", !show2);
     if (!show2) return;
     const c = $("mmc"), x = c.getContext("2d"), p = G2.player;
@@ -60448,7 +60580,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
     const cy = window.__camYaw || 0;
     x.rotate(cy);
     x.translate(-p.pos.x * sc3, -p.pos.z * sc3);
-    if (NM) NM(x);
+    if (NM2) NM2(x);
     else if (mmBg) mmBg(x, sc3, p.pos);
     if (G2.net) for (const q of G2.net.peers.values()) {
       x.fillStyle = G2.net.mates.has(q.id) ? "#6af07a" : "rgba(180,215,255,.9)";
@@ -60763,20 +60895,20 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   function pend(fn) {
     return new Promise((res, rej) => {
       const h = { rej: (e) => {
-        live2.delete(h);
+        live3.delete(h);
         rej(e);
       } };
-      live2.add(h);
+      live3.add(h);
       fn((v3) => {
-        if (live2.has(h)) {
-          live2.delete(h);
+        if (live3.has(h)) {
+          live3.delete(h);
           res(v3);
         }
       });
     });
   }
   function abortUI() {
-    for (const h of [...live2]) h.rej(new Abort());
+    for (const h of [...live3]) h.rej(new Abort());
     D4.on = false;
     clearInterval(typeTimer);
     {
@@ -60969,9 +61101,9 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         document.body.appendChild(e);
       }
       const lead = o.lead || 1.25, ic = (q) => btnIcon(q.btn || "bAtk") || QI.dodge;
-      e.innerHTML = `<div class="bt">${o.title || "\u0411\u0435\u0439\u0442\u0435 \u0432 \u0442\u0430\u043A\u0442!"}${G2.isPC ? " <span>\u041B\u041A\u041C / \u043F\u0440\u043E\u0431\u0435\u043B</span>" : ""}</div><div class="ln"><div class="tg"></div>${seq.map((q) => `<div class="nt"><svg viewBox="0 0 24 24">${ic(q)}</svg><b>${q.label || ""}</b></div>`).join("")}</div><div class="gr"></div>`;
+      e.innerHTML = `<div class="bt">${o.title || "\u0411\u0435\u0439\u0442\u0435 \u0432 \u0442\u0430\u043A\u0442!"}${G2.isPC ? ` <span>${keyName("atk")} / \u043B\u044E\u0431\u0430\u044F \u043A\u043B\u0430\u0432\u0438\u0448\u0430</span>` : ""}</div><div class="ln"><div class="tg"></div>${seq.map((q) => `<div class="nt"><svg viewBox="0 0 24 24">${ic(q)}</svg><b>${q.label || ""}</b></div>`).join("")}</div><div class="gr"></div>`;
       e.className = "on";
-      const N9 = [...e.querySelectorAll(".nt")], tg = e.querySelector(".tg"), gr2 = e.querySelector(".gr"), done2 = seq.map(() => 0);
+      const N9 = [...e.querySelectorAll(".nt")], tg = e.querySelector(".tg"), gr2 = e.querySelector(".gr"), done3 = seq.map(() => 0);
       let cur3 = 0, over3 = 0, last2 = performance.now(), T7 = 0;
       const sc3 = [0, 0, 0];
       const now4 = () => T7, WG2 = 0.24 * (o.ease || 1), WP = 0.1 * (o.ease || 1);
@@ -60986,7 +61118,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         tg.className = "tg t" + g;
         const i = cur3++;
         N9[i].classList.add(g ? "ok" : "no");
-        done2[i] = 1;
+        done3[i] = 1;
         if (g === 2) vibN(18);
         try {
           o.onBeat && o.onBeat(i, g);
@@ -61037,8 +61169,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         }
         for (let i = 0; i < N9.length; i++) {
           const k = (seq[i].t + lead - T7) / lead;
-          N9[i].style.transform = `translateX(${done2[i] ? 0 : Math.max(-0.12, k) * (o.span || 46)}vw) scale(${done2[i] ? 1 : 1})`;
-          N9[i].style.opacity = done2[i] ? "" : k > 1.05 ? 0 : 1;
+          N9[i].style.transform = `translateX(${done3[i] ? 0 : Math.max(-0.12, k) * (o.span || 46)}vw) scale(${done3[i] ? 1 : 1})`;
+          N9[i].style.opacity = done3[i] ? "" : k > 1.05 ? 0 : 1;
         }
         if (cur3 < seq.length && T7 - lead - seq[cur3].t > WG2) grade(0);
         if (cur3 >= seq.length && T7 - lead - seq[seq.length - 1].t > 0.3) fin2();
@@ -61143,23 +61275,23 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         return `<div class="l ${c}">${(c ? l.slice(1) : l).replace(/</g, "&lt;")}</div>`;
       }).join("");
       w.innerHTML = `<div class="w"><div class="t">${o.title || "\u0421\u0438\u0441\u0442\u0435\u043C\u0430"}</div>${L9}${o.input !== void 0 ? `<input id="sysin" maxlength="16" value="${o.input}">` : ""}<button class="ok">${o.ok || "\u041F\u0440\u0438\u043D\u044F\u0442\u044C"}</button></div>`;
-      const done2 = () => {
+      const done3 = () => {
         const v3 = o.input !== void 0 ? $("sysin").value.trim() || o.input : null;
         w.classList.add("hide");
         sfx("confirm", { vol: 0.5 });
         removeEventListener("keydown", kd);
         res(v3);
       };
-      w.querySelector(".ok").onclick = done2;
+      w.querySelector(".ok").onclick = done3;
       const t0 = performance.now();
       const kd = (e) => {
         if ((e.code === "Enter" || e.code === "Space") && performance.now() - t0 > 250) {
           e.preventDefault();
-          done2();
+          done3();
         }
       };
       addEventListener("keydown", kd);
-      if (G2.skipping && o.input === void 0) setTimeout(done2, 400);
+      if (G2.skipping && o.input === void 0) setTimeout(done3, 400);
     });
   }
   function caption(text, sec = 2.5, cls = "") {
@@ -61622,7 +61754,8 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
   ${window.arkNative || window.ArkAndroid ? row("\u0412\u0435\u0440\u0441\u0438\u044F " + (G2.VER || ""), "\u043D\u043E\u0432\u044B\u0435 \u0432\u0435\u0440\u0441\u0438\u0438 \u0441\u0442\u0430\u0432\u044F\u0442\u0441\u044F \u043F\u0440\u044F\u043C\u043E \u043E\u0442\u0441\u044E\u0434\u0430", '<div class="seg"><span class="on" id="sUpd">\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F</span></div>') : ""}
   ${row("\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0442\u0435\u043A\u0441\u0442\u0430", "", rng2("textSpeed", 0.5, 3, 0.1))}
   ${row("\u0410\u0432\u0442\u043E\u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0430 \u0440\u0435\u043F\u043B\u0438\u043A", "", tog("autoText"))}
-  <div style="color:#b9b2a4;margin-top:1.4em;font-size:calc(var(--u)*1.4)">${G2.isPC ? G2.net ? "\u041F\u041A: WASD \u2014 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435, \u043C\u044B\u0448\u044C \u2014 \u043A\u0430\u043C\u0435\u0440\u0430, \u041B\u041A\u041C \u2014 \u0443\u0434\u0430\u0440, \u0443\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435 \u041B\u041A\u041C \u2014 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440, \u041F\u041A\u041C (\u0434\u0435\u0440\u0436\u0430\u0442\u044C) \u2014 \u0431\u043B\u043E\u043A, \u0432\u043E\u0432\u0440\u0435\u043C\u044F \u043D\u0430\u0436\u0430\u0442\u044B\u0439 \u0431\u043B\u043E\u043A \u043E\u0442\u0431\u0438\u0432\u0430\u0435\u0442 \u0443\u0434\u0430\u0440, Shift \u2014 \u043F\u0435\u0440\u0435\u043A\u0430\u0442 \u0432 \u0431\u043E\u044E, \u0443\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435 \u2014 \u0431\u0435\u0433, X \u2014 \u043F\u0435\u0440\u0435\u043A\u0430\u0442, \u041F\u0440\u043E\u0431\u0435\u043B \u2014 \u043F\u0440\u044B\u0436\u043E\u043A, \u0443\u0434\u0430\u0440 \u0432 \u043F\u0440\u044B\u0436\u043A\u0435 \u2014 \u0443\u0434\u0430\u0440 \u0441\u0432\u0435\u0440\u0445\u0443, Q \u0438 1\u20135 \u2014 \u043D\u0430\u0432\u044B\u043A\u0438, \u043A\u043E\u043B\u0451\u0441\u0438\u043A\u043E (\u043D\u0430\u0436\u0430\u0442\u044C) \u0438\u043B\u0438 Tab \u2014 \u0437\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043B\u0438, H \u2014 \u0437\u0435\u043B\u044C\u0435, F \u2014 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435, I \u2014 \u0441\u0443\u043C\u043A\u0430, M \u2014 \u043A\u0430\u0440\u0442\u0430, Esc \u2014 \u043C\u0435\u043D\u044E, F11 \u2014 \u043F\u043E\u043B\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D." : "\u041F\u041A: WASD \u2014 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435, \u043C\u044B\u0448\u044C \u2014 \u043A\u0430\u043C\u0435\u0440\u0430, \u041B\u041A\u041C \u2014 \u0443\u0434\u0430\u0440, \u041F\u0440\u043E\u0431\u0435\u043B \u2014 \u043F\u0440\u044B\u0436\u043E\u043A, \u041F\u041A\u041C \u2014 \u043F\u0435\u0440\u0435\u043A\u0430\u0442, Shift (\u0434\u0435\u0440\u0436\u0430\u0442\u044C) \u2014 \u0441\u043F\u0440\u0438\u043D\u0442, \u0443\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435 \u041B\u041A\u041C \u2014 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440, Q \u2014 \u0442\u044F\u0436\u0451\u043B\u044B\u0439 \u0443\u0434\u0430\u0440, 1\u20135 \u2014 \u043D\u0430\u0432\u044B\u043A\u0438, R \u2014 \u0430\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F (\u0432\u0440\u0435\u043C\u044F \u0432\u0441\u0442\u0430\u0451\u0442, 1\u20133 \u2014 \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u0440\u0438\u0451\u043C), G \u2014 \u043F\u043E\u0440\u0442\u0430\u043B, F \u2014 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435, Tab \u2014 \u0437\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043B\u0438, C \u2014 \u043F\u0440\u043E\u0444\u0438\u043B\u044C, U \u2014 \u043F\u0440\u043E\u043A\u0430\u0447\u043A\u0430, N \u2014 \u043D\u0430\u0432\u044B\u043A\u0438, M \u2014 \u043A\u0430\u0440\u0442\u0430, J \u2014 \u0437\u0430\u0434\u0430\u043D\u0438\u044F, Esc \u2014 \u043C\u0435\u043D\u044E, F11 \u2014 \u043F\u043E\u043B\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D." : ""}</div>`;
+  ${G2.isPC ? `<h3>\u041A\u043D\u043E\u043F\u043A\u0438</h3><p class="kbh">\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u044F\u0447\u0435\u0439\u043A\u0443, \u0437\u0430\u0442\u0435\u043C \u043D\u0430 \u043D\u0443\u0436\u043D\u0443\u044E \u043A\u043B\u0430\u0432\u0438\u0448\u0443 \u0438\u043B\u0438 \u043A\u043D\u043E\u043F\u043A\u0443 \u043C\u044B\u0448\u0438. Esc \u2014 \u043E\u0442\u043C\u0435\u043D\u0430, Delete \u2014 \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C. \u041C\u044B\u0448\u044C \u0434\u0432\u0438\u0433\u0430\u0435\u0442 \u043A\u0430\u043C\u0435\u0440\u0443, Esc \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043C\u0435\u043D\u044E, F11 \u2014 \u043F\u043E\u043B\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D.</p><div id="kbs"></div>` : ""}`;
+    if (G2.isPC) mKeys(el3.querySelector("#kbs"));
     {
       const u = el3.querySelector("#sUpd");
       if (u) u.onclick = (e) => {
@@ -61661,6 +61794,73 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       SET[k] = !SET[k];
       changed(k);
       t.classList.toggle("on", SET[k]);
+    });
+  }
+  function mKeys(e, msg = "") {
+    if (!e) return;
+    if (!$("kbst")) {
+      const c = document.createElement("style");
+      c.id = "kbst";
+      c.textContent = ".kbh{color:var(--dim);margin:.2em 0 .8em;font-size:calc(var(--u)*1.5)}.kbg{color:var(--gold);margin:1em 0 .2em;font-size:calc(var(--u)*1.6)}.kbr{display:flex;align-items:center;gap:.6em;padding:.32em 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:calc(var(--u)*1.7)}.kbr b{flex:1;font-weight:500}.kbr button{font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:.5em;min-width:7.4em;padding:.35em .6em;cursor:pointer}.kbr button:hover{border-color:var(--gold)}.kbr button.w{background:var(--gold);color:#1c1a14;border-color:var(--gold)}.kbr button.e{color:var(--dim)}.kbm{color:#ffd9a0;min-height:1.5em;margin:.7em 0}";
+      document.head.appendChild(c);
+    }
+    let g = "";
+    e.innerHTML = Object.entries(ACT).map(([a, q]) => {
+      const B13 = bind(a), h = q[3] !== g ? `<div class="kbg">${g = q[3]}</div>` : "", t = q[4] === "net" ? ' <small style="color:var(--dim)">\u0441\u0435\u0442\u044C</small>' : q[4] === "st" ? ' <small style="color:var(--dim)">\u0441\u044E\u0436\u0435\u0442</small>' : "";
+      return `${h}<div class="kbr"><b>${q[0]}${t}</b>${[0, 1].map((i) => `<button data-kb="${a}:${i}" class="${B13[i] ? "" : "e"}">${codeName(B13[i])}</button>`).join("")}</div>`;
+    }).join("") + `<div class="kbm">${msg}</div><button class="btn" id="kbR">\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u043A\u0430\u043A \u0431\u044B\u043B\u043E</button>`;
+    $("kbR").onclick = () => {
+      resetBinds();
+      sfx("confirm", { vol: 0.5 });
+      mKeys(e, "\u041A\u043D\u043E\u043F\u043A\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0435\u043D\u044B \u043A \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u044B\u043C.");
+    };
+    e.querySelectorAll("[data-kb]").forEach((b) => b.onclick = () => {
+      if (G2.keyCap) return;
+      const [a, i] = b.dataset.kb.split(":");
+      b.classList.add("w");
+      b.textContent = "\u041D\u0430\u0436\u043C\u0438\u0442\u0435...";
+      sfx("click", { vol: 0.4 });
+      const T7 = [["keydown", kd], ["pointerdown", md], ["contextmenu", no], ["mousedown", no], ["mouseup", no], ["auxclick", no]], iv = setInterval(() => {
+        if (!b.isConnected || !menuUp(b)) end3();
+      }, 300);
+      function no(v3) {
+        v3.preventDefault();
+        v3.stopImmediatePropagation();
+      }
+      function end3(m2) {
+        if (!G2.keyCap) return;
+        clearInterval(iv);
+        for (const [t, f] of T7) removeEventListener(t, f, true);
+        setTimeout(() => {
+          G2.keyCap = 0;
+          for (const [t] of T7) removeEventListener(t, no, true);
+        }, 60);
+        for (const t of ["contextmenu", "click", "auxclick"]) {
+          const f = (v3) => no(v3);
+          addEventListener(t, f, true);
+          setTimeout(() => removeEventListener(t, f, true), 250);
+        }
+        if (b.isConnected) mKeys(e, m2);
+      }
+      function set2(c) {
+        const l = setBind(a, +i, c);
+        sfx("confirm", { vol: 0.5 });
+        end3(l ? `${codeName(c)} \u0442\u0435\u043F\u0435\u0440\u044C \xAB${ACT[a][0]}\xBB. \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \xAB${l}\xBB \u044D\u0442\u0443 \u043A\u043D\u043E\u043F\u043A\u0443 \u043F\u043E\u0442\u0435\u0440\u044F\u043B\u043E.` : `${ACT[a][0]}: ${codeName(c)}`);
+      }
+      function kd(v3) {
+        no(v3);
+        if (v3.repeat) return;
+        if (v3.code === "Escape") return end3();
+        if (v3.code === "Delete") return set2(null);
+        if (!canBind(v3.code)) return;
+        set2(v3.code);
+      }
+      function md(v3) {
+        no(v3);
+        set2("Mouse" + v3.button);
+      }
+      G2.keyCap = 1;
+      for (const [t, f] of T7) addEventListener(t, f, true);
     });
   }
   function changed(k) {
@@ -61834,13 +62034,14 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       });
     });
   }
-  var GM, st, ICON, CH_ICON, SKB, SKI, SKIN, skiImg, skillSvg, btnIcon, btnKey, lastHP, mmDirty, promptList, mmBg, hitS2, pool2, _p, floaters, emotes, flN, flT, EMO2, D4, typeTimer, live2, timers, QI, vibN, fadeTo, fadeHold, toastT, toastEnd, toastTx, toastPend, banT, ldT, menuOpen, preview, TABS, menuOnClose, settingsInto, regSkillIcon, IC, itemIcon;
+  var GM, st, ICON, CH_ICON, SKB, SKI, SKIN, skiImg, skillSvg, btnIcon, BA, SKA, roll, btnKey, lastHP, mmDirty, promptList, mmBg, hitS2, pool2, _p, floaters, emotes, flN, flT, EMO2, D4, typeTimer, live3, timers, QI, vibN, fadeTo, fadeHold, toastT, toastEnd, toastTx, toastPend, banT, ldT, menuOpen, preview, TABS, menuOnClose, settingsInto, regSkillIcon, IC, itemIcon, menuUp;
   var init_ui = __esm({
     "src/ui.js"() {
       init_three_module();
       init_core();
       init_input();
       init_audio();
+      init_keys();
       GM = null;
       st = () => GM.S();
       ICON = {
@@ -61858,9 +62059,12 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       skiImg = (k) => `<svg class="ski" viewBox="0 0 144 144"><image href="assets/ic/st_${k}.webp" width="144" height="144"/></svg>`;
       skillSvg = (k) => SKI[k] || "";
       btnIcon = (id) => SKIN[id] || ($(id) && $(id).querySelector("svg") ? $(id).querySelector("svg").innerHTML : "");
+      BA = { bAtk: "atk", bJump: "jump", bSprint: "sprint", bSkill: "skill", bSk2: "sk2", bSk3: "sk3", bSk4: "sk4", bSk5: "sk5", bSk6: "sk6", bAd: "adapt", bPo: "port", bBlk: "block" };
+      SKA = ["skill", "sk2", "sk3", "sk4", "sk5", "sk6"];
+      roll = () => keyName(G2.net || !bind("block").some(Boolean) ? "dodge" : "block");
       btnKey = (id, k) => {
         const i = SKB[id] && G2.skillBar ? G2.skillBar().indexOf(SKB[id]) : -1;
-        return i >= 0 ? ["Q", "1", "2", "3", "4", "5"][i] : k;
+        return i >= 0 ? keyName(SKA[i]) : id === "bDodge" ? roll() : BA[id] ? keyName(BA[id]) : k;
       };
       lastHP = -1;
       mmDirty = true;
@@ -61876,7 +62080,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
       EMO2 = { "!": "\u2757", "?": "\u2753", heart: "\u{1F497}", anger: "\u{1F4A2}", sweat: "\u{1F4A7}", dots: "\u2026", gloom: "\u2601", spark: "\u2728", music: "\u{1F3B5}", zzz: "\u{1F4A4}" };
       D4 = { on: false, full: "", shown: 0, done: false, res: null, t: 0 };
       typeTimer = null;
-      live2 = /* @__PURE__ */ new Set();
+      live3 = /* @__PURE__ */ new Set();
       timers = [];
       QI = { dodge: '<path d="M12 4a8 8 0 11-7.7 10.2l2-.6A5.9 5.9 0 1012 6.1V9L6.800 5 12 1z"/><circle cx="12" cy="12" r="2.300"/>', fist: "", hand: '<path d="M8 11V5a1.500 1.500 0 013 0v5V3.500a1.500 1.500 0 013 0V10V5a1.500 1.500 0 013 0v8c0 5-2.500 8-6.500 8-3.500 0-5-1.500-7-6l-1.300-3c-.6-1.400 1.200-2.400 2.200-1.200z"/>' };
       vibN = (n) => {
@@ -61943,6 +62147,7 @@ vC = aC * aC * ${CK}.; vF = vec3(aF.xyz); vU = uv;`);
         const it = GM.IT.ITEMS[id];
         toast(`${it.n} \xD7 ${n}`, 1.8);
       };
+      menuUp = (b) => b.offsetParent !== null;
     }
   });
 
@@ -65394,11 +65599,11 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
   }
   async function waves(label, groups, spawn, near8) {
     const all = groups.reduce((n2, g) => n2 + g.length, 0);
-    let n = 0, gi = 0, live7 = [];
+    let n = 0, gi = 0, live8 = [];
     const obj = () => objective(`${label} (${n}/${all})`, near8);
     const next = () => {
       const g = groups[gi++];
-      live7 = g.map(spawn);
+      live8 = g.map(spawn);
       if (gi > 1) {
         const q = G2.player;
         if (q && !q.dead) q.hp = Math.min(q.maxhp, q.hp + q.maxhp * 0.22);
@@ -65414,9 +65619,9 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
         if (m2.minion) return;
         n++;
         obj();
-        live7 = live7.filter((q) => q !== m2 && !q.dead);
+        live8 = live8.filter((q) => q !== m2 && !q.dead);
         if (n >= all) return res();
-        if (live7.length <= 1 && gi < groups.length) setTimeout(() => {
+        if (live8.length <= 1 && gi < groups.length) setTimeout(() => {
           if (gi < groups.length) next();
         }, 700);
       };
@@ -68266,14 +68471,14 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
     ROLES: () => ROLES,
     SHOPS: () => SHOPS,
     SKILLS: () => SKILLS,
-    SUBS: () => SUBS,
+    SUBS: () => SUBS2,
     TBOSS: () => TBOSS,
     TOWER: () => TOWER,
     addQ: () => addQ,
     clanNeed: () => clanNeed,
     clanUp: () => clanUp
   });
-  var SKILLS, K, CLASSES, C7, cs2, SUBS, SB, ss2, INST, TOWER, TBOSS, tier, slotOf, SHOPS, NPCS, RESET_COST, QUESTS, Q5, kq, gq, DAILY, EVENTS, RIGHTS, ROLES, DUTYN, CLAN_COST, CLAN_MAX, clanNeed, clanUp, CLAN_BUFF, ACH, EMOTES, FIRSTN, LASTN, addQ;
+  var SKILLS, K, CLASSES, C7, cs2, SUBS2, SB, ss2, INST, TOWER, TBOSS, tier, slotOf, SHOPS, NPCS, RESET_COST, QUESTS, Q5, kq, gq, DAILY, EVENTS, RIGHTS, ROLES, DUTYN, CLAN_COST, CLAN_MAX, clanNeed, clanUp, CLAN_BUFF, ACH, EMOTES, FIRSTN, LASTN, addQ;
   var init_data2 = __esm({
     "src/net/data2.js"() {
       init_data();
@@ -68390,9 +68595,9 @@ void main(){ float l = length(u); if (l > 1.) discard; float a = atan(u.y, u.x),
       C7("miner", "\u0414\u0438\u0442\u044F \u0440\u0443\u0434\u043D\u0438\u043A\u043E\u0432", "\u0421\u043B\u044B\u0448\u0438\u0442 \u0436\u0438\u043B\u0443 \u0437\u0430 \u0441\u0442\u043E \u0448\u0430\u0433\u043E\u0432.", (m2) => m2.gather > 70 ? 7.5 : 0, { def: 0.12, luck: 0.1, gath: 1 }, {}, cs2("c_miner", "\u0416\u0438\u043B\u0430!", "beam", 2.9, 14, 16, "ham2", "pick", "#ffb86a", "\u041A\u0430\u043C\u0435\u043D\u043D\u044B\u0435 \u0448\u0438\u043F\u044B \u0440\u0432\u0443\u0442\u0441\u044F \u0438\u0437 \u0437\u0435\u043C\u043B\u0438.", { L: 12, w: 2, look: "spikes", st: { stun: 1 } }), 1);
       C7("lucky", "\u041B\u044E\u0431\u0438\u043C\u0435\u0446 \u0421\u0443\u0434\u044C\u0431\u044B", "\u0410\u0444\u043E\u043D\u0435\u0441\u0430 \u044F\u0432\u043D\u043E \u043F\u043E\u0434\u044B\u0433\u0440\u044B\u0432\u0430\u0435\u0442.", (m2) => m2.luck >= 22 ? 8 : 0, { luck: 0.3, crit: 0.12 }, { def: -0.05 }, cs2("c_lucky", "\u0411\u0440\u043E\u0441\u043E\u043A \u043A\u043E\u0441\u0442\u0435\u0439", "aoe", 1, 12, 14, "castUp", "dice", "#8affd8", "\u0423\u0440\u043E\u043D \u0441\u043B\u0443\u0447\u0430\u0435\u043D: \u043E\u0442 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u044B \u0434\u043E \u0432\u043E\u0441\u044C\u043C\u0438\u043A\u0440\u0430\u0442\u043D\u043E\u0433\u043E.", { r: 5, dice: 1 }), 1);
       C7("hermit", "\u041C\u043E\u043B\u0447\u0430\u043B\u0438\u0432\u044B\u0439 \u043E\u0442\u0448\u0435\u043B\u044C\u043D\u0438\u043A", "\u041D\u0438 \u0441\u043B\u043E\u0432\u0430. \u041D\u0438 \u0434\u0440\u0443\u0433\u0430. \u041D\u0438 \u0446\u0430\u0440\u0430\u043F\u0438\u043D\u044B.", (m2) => m2.chat === 0 && m2.solo > 0.95 && m2.deaths <= 1 ? 7.5 : 0, { dmg: 0.16, def: 0.1 }, { party: -0.3 }, cs2("c_hermit", "\u0422\u0438\u0448\u0438\u043D\u0430", "aoe", 2.4, 20, 20, "castUp", "mute", "#d0d8e8", "\u0412\u0440\u0430\u0433\u0438 \u0440\u044F\u0434\u043E\u043C \u043D\u0435\u043C\u0435\u044E\u0442: \u043D\u0435 \u043C\u043E\u0433\u0443\u0442 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u0442\u044C \u043F\u0440\u0438\u0451\u043C\u044B.", { r: 7, st: { mute: 4, slow: 2 } }), 1);
-      SUBS = {};
+      SUBS2 = {};
       SB = (id, n, d, b, minus, sk) => {
-        SUBS[id] = { id, n, d, b, minus, sk };
+        SUBS2[id] = { id, n, d, b, minus, sk };
       };
       ss2 = (id, ...a) => {
         K("sub", id, 20, ...a);
@@ -69342,7 +69547,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
     K7.push([+(T7 + 0.3).toFixed(3), RT4(-R3, base2)]);
     return mv4(base2, K7, 0.24, BB ? { wp: BB[1] } : {});
   }
-  function build4(id, w) {
+  function build5(id, w) {
     const s = SKILLS[id], r = SKINS[id][0], k = r.slice(0, 2), a = r.slice(2);
     if (k === "W:") return strike(a, w, s);
     if (k === "P:") return spin(a, w, s);
@@ -69505,7 +69710,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
         }
         const own3 = BASE2[s.w] || ["bow", "tome", "fist"].includes(s.w) ? s.w : "fist", n = "x_" + id;
         try {
-          MOT[n] = build4(id, own3);
+          MOT[n] = build5(id, own3);
         } catch (e) {
           console.warn("\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435", id, e.message);
           continue;
@@ -69516,7 +69721,7 @@ hermit_6|st.shh,back@.12 bo.dn,dn@.3 st.low,low@.6|B=ripple dom:5 smo:24 em:lips
           if (w === own3) return n;
           const k = n + "__" + w;
           if (!MOT[k]) try {
-            MOT[k] = build4(id, w);
+            MOT[k] = build5(id, w);
           } catch (e) {
             return n;
           }
@@ -70131,7 +70336,7 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
       if (o.def >= 1) o.def *= upK(c.eq[s].u || 0);
       add5(o);
     }
-    const K7 = c.cls && CLASSES[c.cls], U7 = c.sub && SUBS[c.sub];
+    const K7 = c.cls && CLASSES[c.cls], U7 = c.sub && SUBS2[c.sub];
     if (K7) {
       add5(K7.b);
       add5(K7.minus);
@@ -70231,7 +70436,7 @@ b_phar_4|st.pray,pray@.3 st.cros,cros@.6* st.cros,cros@.95`;
         if (s.w === "*") return true;
         if (s.w === "ad") return c.cls === "genius" && (c.kn || []).includes(s.ad);
         if (s.w === "class") return !!c.cls && s.cls === c.cls;
-        if (s.w === "sub") return !!c.sub && SUBS[c.sub].sk.includes(id);
+        if (s.w === "sub") return !!c.sub && SUBS2[c.sub].sk.includes(id);
         const w = eqItem(c.eq.weapon);
         return s.w === (w ? w.w : "fist");
       };
@@ -71729,17 +71934,17 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
         S6({ fire: "fire", ice: "ice", holy: "holy", arrow: "bow", knife: "throw", card: "throw", coin: "throw", bone: "throw", chain: "clang", shield: "throw", bomb: "throw", blood: "magic", ball: "zap", wave: "magic", zap: "zap", arc: "slash_big", portal: "portal" }[look3] || "magic", p, 0.7);
         if (look3 === "wave" || s.boom) shake(0.3);
         const fire4 = (y) => {
-          const done2 = /* @__PURE__ */ new Set(), from4 = hand(who), tgt = mine2 && s.chain ? aimAt(foes(), who, 14) : null;
+          const done3 = /* @__PURE__ */ new Set(), from4 = hand(who), tgt = mine2 && s.chain ? aimAt(foes(), who, 14) : null;
           if (s.chain) {
             let cur3 = from4.clone(), L9 = foes().filter((q) => !q.dead), k = 0;
             const step4 = (q) => {
               if (!q || k >= s.chain) return;
               k++;
-              done2.add(q);
+              done3.add(q);
               zap(cur3, body3(q), c);
               hit([q]);
               cur3 = body3(q);
-              later2(0.09, () => step4(L9.filter((w) => !done2.has(w) && !w.dead && Math.hypot(w.pos.x - cur3.x, w.pos.z - cur3.z) < 7).sort((e, f) => Math.hypot(e.pos.x - cur3.x, e.pos.z - cur3.z) - Math.hypot(f.pos.x - cur3.x, f.pos.z - cur3.z))[0]));
+              later2(0.09, () => step4(L9.filter((w) => !done3.has(w) && !w.dead && Math.hypot(w.pos.x - cur3.x, w.pos.z - cur3.z) < 7).sort((e, f) => Math.hypot(e.pos.x - cur3.x, e.pos.z - cur3.z) - Math.hypot(f.pos.x - cur3.x, f.pos.z - cur3.z))[0]));
             };
             if (mine2) {
               if (tgt) step4(tgt);
@@ -71752,17 +71957,17 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
               boomFx2(V12(q.x, gy(q.x, q.z, q.y), q.z), s.boom, c);
               erupt(V12(q.x, gy(q.x, q.z, q.y), q.z), s.boom * 0.4, look3 === "fire" ? "fire" : look3 === "ice" ? "ice" : "holy", 1);
               S6("explosion", q, 0.6);
-              const L9 = near4(foes(), q.x, q.z, s.boom).filter((w) => !done2.has(w));
+              const L9 = near4(foes(), q.x, q.z, s.boom).filter((w) => !done3.has(w));
               hit(L9);
               shake(0.35);
             }
           };
           shoot2(look3, from4, y, { v: s.v, L: s.L, r: s.r, c, test: (q, r) => {
             if (!mine2) return false;
-            const L9 = near4(foes(), q.x, q.z, r).filter((w) => !done2.has(w));
+            const L9 = near4(foes(), q.x, q.z, r).filter((w) => !done3.has(w));
             if (!L9.length) return false;
             const H5 = s.pierce ? L9 : L9.slice(0, 1);
-            H5.forEach((w) => done2.add(w));
+            H5.forEach((w) => done3.add(w));
             if (s.pull) hit(H5, { pull: 1, x: p.x, z: p.z });
             else hit(H5);
             spark(H5, 0.9);
@@ -71773,7 +71978,7 @@ void main(){ float ag = u.x, v = u.y; float a = pow(1. - ag, 1.5); float e = smo
             }
             return false;
           }, end: (q) => {
-            if (s.boom && (s.pierce || !done2.size)) bm(q);
+            if (s.boom && (s.pierce || !done3.size)) bm(q);
           } });
         };
       });
@@ -76245,15 +76450,15 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     }, P14);
     return P14;
   }
-  function clawFx(p, yaw, r, roll, c, flat4) {
+  function clawFx(p, yaw, r, roll2, c, flat4) {
     const g = fxObj("claw", 6, c), h = fxObj("claw", 2, c);
     g.add(h);
     g.userData.fm = [...g.userData.fm, ...h.userData.fm];
     g.position.copy(p);
     if (flat4) {
       g.position.y += 0.12;
-      g.rotation.set(-Math.PI / 2, 0, yaw + roll);
-    } else g.rotation.set(0, yaw, roll, "YXZ");
+      g.rotation.set(-Math.PI / 2, 0, yaw + roll2);
+    } else g.rotation.set(0, yaw, roll2, "YXZ");
     g.scale.setScalar(r);
     put5(g, 0.3, (k, dt) => setK(g, 0.08 + k * 0.9, dt));
   }
@@ -76492,19 +76697,19 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
         // летящий сгусток или камень
         shot(o = {}) {
           const x = this.x, s = this.s, y = o.y ?? this.y, from4 = o.from || bone(this.who, o.bone), got = /* @__PURE__ */ new Set();
-          let done2 = 0;
+          let done3 = 0;
           const look3 = o.look || "air", c = o.c || this.c;
           if (look3 === "air") ring3(from4, y, c, 0.12, 0.6, 0.2, 0.4);
           shoot2(look3, from4, y, { v: o.v || 27, L: o.L || s.L, r: o.size || 0.45, c, home: o.home, vy: o.vy, test: (p) => {
             if (look3 === "air" && Math.random() < 0.8) addPart({ x: p.x, y: p.y, z: p.z, vx: rnd(-0.5, 0.5), vy: rnd(-0.5, 0.5), vz: rnd(-0.5, 0.5), s: 0.12, c: [0.8, 0.93, 1], a: 0.6, life: 0.3 });
             if (!this.mine) return false;
             const L9 = x.near(this.foes(), p.x, p.z, o.r || s.r).filter((e) => !got.has(e));
-            if (!L9.length || done2) return false;
+            if (!L9.length || done3) return false;
             const H5 = o.pierce ? L9 : L9.slice(0, 1);
             H5.forEach((e) => got.add(e));
             if (!o.area) this.hit(H5, o.k || 1.3, { snd: o.snd || "air_hit", up: o.up, dir: y });
             ring3(p.clone(), y, c, 0.2, o.k > 1.4 ? 1.4 : 0.9, 0.25, 0.3);
-            if (!o.pierce) done2 = 1;
+            if (!o.pierce) done3 = 1;
             return !o.pierce;
           }, end: (e) => o.end && o.end(e) });
           return this;
@@ -78646,13 +78851,13 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
             later2(0.78, () => {
               q.x.S("punch_max", p, 1);
               q.x.S("boom", p, 0.8);
-              const done2 = /* @__PURE__ */ new Map();
+              const done3 = /* @__PURE__ */ new Map();
               P14.forEach((a, i) => {
                 ring3(V14(a.x, a.y + 1, a.z), i, q.c, 0.2, 1.4, 0.28, 0.2);
                 boomFx(a, 1.6, q.c);
                 if (!q.mine) return;
-                const L9 = q.x.near(q.foes(), a.x, a.z, q.s.r).filter((e) => (done2.get(e) || 0) < 3);
-                L9.forEach((e) => done2.set(e, (done2.get(e) || 0) + 1));
+                const L9 = q.x.near(q.foes(), a.x, a.z, q.s.r).filter((e) => (done3.get(e) || 0) < 3);
+                L9.forEach((e) => done3.set(e, (done3.get(e) || 0) + 1));
                 later2(i * 0.02, () => q.hit(L9.filter((e) => !e.dead), 1.4, { up: 0.9 }));
               });
             });
@@ -79442,19 +79647,19 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     T7 = Math.min(T7 || 1, 1.5);
     const g = glyphObj(n, c, s), p = q.p, y = q.yaw;
     g.rotation.y = y;
-    if (mo === "back") live3(g, T7, (k) => {
+    if (mo === "back") live4(g, T7, (k) => {
       const w = q.who.pos, a = q.who.yaw;
       g.position.set(w.x - sin2(a) * 0.35, w.y + 2.05 + s * 0.3 + k * 0.2, w.z - cos2(a) * 0.35);
       g.rotation.y = a;
       g.scale.setScalar(0.35 + ez(Math.min(1, k * 5)) * 0.42);
     });
-    else if (mo === "halo") live3(g, T7, (k, dt) => {
+    else if (mo === "halo") live4(g, T7, (k, dt) => {
       const w = q.who.pos;
       g.position.set(w.x, w.y + 2.25 + sin2(k * 6) * 0.05, w.z);
       g.rotation.y += dt * 2.4;
       g.scale.setScalar(Math.min(1, k * 8) * 0.5);
     });
-    else if (mo === "fall") live3(g, T7, (k, dt, f) => {
+    else if (mo === "fall") live4(g, T7, (k, dt, f) => {
       const u = Math.min(1, f.t / 0.22);
       g.position.set(p.x, p.y + s * 0.5 + 5 * (1 - u * u), p.z);
       if (u >= 1 && !g.userData.b) {
@@ -79464,12 +79669,12 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
       g.scale.set(1, 1 - (u >= 1 ? Math.max(0, 0.25 - (f.t - 0.22)) * 0.9 : 0), 1);
       g.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
     });
-    else if (mo === "rise") live3(g, T7, (k) => {
+    else if (mo === "rise") live4(g, T7, (k) => {
       const u = ez(Math.min(1, k * 4));
       g.position.set(p.x, p.y - s * 0.5 + s * 1.05 * u, p.z);
       g.rotation.y = y + (1 - u) * 3;
     });
-    else if (mo === "fwd") live3(g, T7 * 0.7, (k) => {
+    else if (mo === "fwd") live4(g, T7 * 0.7, (k) => {
       g.rotation.y = Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z);
       const e = ez(k);
       g.position.set(p.x + sin2(y) * e * 5, p.y + 1.1, p.z + cos2(y) * e * 5);
@@ -79478,12 +79683,12 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     else if (mo === "stamp") {
       g.rotation.set(-Math.PI / 2, 0, Math.PI - y, "YXZ");
       g.rotation.order = "XYZ";
-      live3(g, T7, (k, dt, f) => {
+      live4(g, T7, (k, dt, f) => {
         const u = Math.min(1, f.t / 0.14);
         g.position.set(p.x, p.y + 0.12 + (1 - u) * 1.6, p.z);
         g.scale.setScalar(1 + (1 - u) * 0.8);
       });
-    } else if (mo === "pop") live3(g, T7 * 0.6, (k) => {
+    } else if (mo === "pop") live4(g, T7 * 0.6, (k) => {
       g.position.set(p.x, p.y + 1.2 + k * 0.5, p.z);
       g.quaternion.copy(camera.quaternion);
       g.scale.setScalar(0.4 + ez(Math.min(1, k * 3)) * 0.8 + k * 0.25);
@@ -79499,7 +79704,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
         g.add(m2);
         L9.push(m2);
       }
-      live3(g, T7, (k, dt, f) => {
+      live4(g, T7, (k, dt, f) => {
         const w = q.who.pos;
         g.position.set(w.x, w.y, w.z);
         const r = 1.1 * ez(Math.min(1, k * 5));
@@ -79516,14 +79721,14 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     if (mo === "fall") {
       const g = one();
       g.rotation.set(Math.PI, y, 0, "YXZ");
-      live3(g, T7 + 0.3, (t, dt, f) => {
+      live4(g, T7 + 0.3, (t, dt, f) => {
         const u = Math.min(1, f.t / 0.2);
         g.position.set(p.x, p.y + s * 0.75 + 6 * (1 - u * u), p.z);
       });
     } else if (mo === "sweep" || mo === "sweepL") {
       const g = one(), d = mo === "sweep" ? 1 : -1;
       g.rotation.order = "YXZ";
-      live3(g, 0.42, (t) => {
+      live4(g, 0.42, (t) => {
         const e = ez(Math.min(1, t * 1.25)), a = q.who.yaw + d * (1.7 - e * 3.4), w = W9();
         g.position.set(w.x + sin2(a) * 0.5, w.y + 1.1, w.z + cos2(a) * 0.5);
         g.rotation.set(Math.PI / 2, a, 0);
@@ -79531,7 +79736,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     } else if (mo === "chop") {
       const g = one();
       g.rotation.order = "YXZ";
-      live3(g, 0.5, (t) => {
+      live4(g, 0.5, (t) => {
         const e = Math.min(1, t * 2.1), w = W9(), a = q.who.yaw;
         g.position.set(w.x + sin2(a) * 0.4, w.y + 1.5, w.z + cos2(a) * 0.4);
         g.rotation.set(-0.6 + e * e * 2.3, a, 0);
@@ -79540,7 +79745,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
       const g = one();
       g.rotation.order = "YXZ";
       let a = y;
-      live3(g, T7, (t, dt) => {
+      live4(g, T7, (t, dt) => {
         a += dt * 15;
         const w = W9();
         g.position.set(w.x + sin2(a) * 0.5, w.y + 1, w.z + cos2(a) * 0.5);
@@ -79549,21 +79754,21 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     } else if (mo === "thrust") {
       const g = one();
       g.rotation.set(Math.PI / 2, y, 0, "YXZ");
-      live3(g, 0.45, (t) => {
+      live4(g, 0.45, (t) => {
         const e = ez(t);
         g.position.set(q.o.x + sin2(y) * (e * 5.5 - 0.6), q.o.y + 1.15, q.o.z + cos2(y) * (e * 5.5 - 0.6));
       });
     } else if (mo === "rise") {
       const g = one();
       g.rotation.y = y;
-      live3(g, T7, (t) => {
+      live4(g, T7, (t) => {
         const u = ez(Math.min(1, t * 5));
         g.position.set(p.x, p.y - s * 0.9 * (1 - u), p.z);
       });
     } else if (mo === "cross") for (const d of [1, -1]) {
       const g = one();
       g.rotation.order = "YXZ";
-      live3(g, 0.5, (t) => {
+      live4(g, 0.5, (t) => {
         const e = ez(Math.min(1, t * 2.4));
         g.position.set(p.x - cos2(y) * d * 0.9 * (1.5 - e), p.y + 0.5, p.z + sin2(y) * d * 0.9 * (1.5 - e));
         g.rotation.set(0, y, d * (-0.2 + e * 1));
@@ -79572,7 +79777,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     else if (mo === "back") {
       const g = one();
       g.rotation.order = "YXZ";
-      live3(g, T7 + 0.4, (t) => {
+      live4(g, T7 + 0.4, (t) => {
         const w = W9(), a = q.who.yaw, u = ez(Math.min(1, t * 4));
         g.position.set(w.x - sin2(a) * 0.8, w.y + 0.3 + u * 0.5, w.z - cos2(a) * 0.8);
         g.rotation.set(-0.12, a, 0);
@@ -79584,7 +79789,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
         return g;
       });
       L9.forEach((g, i) => {
-        live3(g, T7 + 0.5, (t, dt, f) => {
+        live4(g, T7 + 0.5, (t, dt, f) => {
           const a = i / N9 * TWO8 + f.t * (mo === "halo" ? 2.2 : 5), w = W9(), r = 1.15 * ez(Math.min(1, t * 4));
           g.position.set(w.x + sin2(a) * r, w.y + 0.9, w.z + cos2(a) * r);
           g.rotation.set(mo === "halo" ? 0 : Math.PI / 2, a, 0);
@@ -79694,7 +79899,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
     PRS.set(id, o);
     return o;
   }
-  var TWO8, V15, rgb3, sin2, cos2, ez, put6, SHN, SHI, SHP, AT2, MX, SL, SM, TNT, GG, EVS, EFS, lite, WM, live3, gp, DG3, disc2, EXT, run1, SLH, er, BMS, AUR, orbSh, fallSh, CON, HEA, GLY, PRS, arg, FXR;
+  var TWO8, V15, rgb3, sin2, cos2, ez, put6, SHN, SHI, SHP, AT2, MX, SL, SM, TNT, GG, EVS, EFS, lite, WM, live4, gp, DG3, disc2, EXT, run1, SLH, er, BMS, AUR, orbSh, fallSh, CON, HEA, GLY, PRS, arg, FXR;
   var init_sig = __esm({
     "src/net/sig.js"() {
       init_three_module();
@@ -79735,7 +79940,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
       EFS = "uniform vec3 c; uniform float o, t; varying vec3 n, w; varying float y; void main(){ vec3 N = normalize(n), V = normalize(w); float f = 1. - abs(dot(N, V)), s = smoothstep(.80, 1., fract(y * 2.2 - t * 1.6)); float a = (.24 + pow(f, 1.6) * .75 + s * .45) * o; gl_FragColor = vec4(mix(c, vec3(1.), pow(f, 3.) * .5 + s * .25) * 1.05, clamp(a, 0., 1.)); }";
       lite = (c) => new ShaderMaterial({ vertexShader: EVS, fragmentShader: EFS, transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: { c: { value: new Color(c) }, o: { value: 1 }, t: { value: 0 } } });
       WM = /* @__PURE__ */ new Map();
-      live3 = (g, T7, f) => put6(g, T7, (k, dt, q) => {
+      live4 = (g, T7, f) => put6(g, T7, (k, dt, q) => {
         const u = g.userData.mt.uniforms;
         u.t.value += dt;
         u.o.value = Math.min(1, q.t * 9) * Math.min(1, (1 - k) * 3.2);
@@ -79827,7 +80032,7 @@ void main(){ float d = distance(u, vec2(.5)) * 2.; if (d > 1.) discard; float e 
             g.add(m2);
           }
           g.userData.mt = L9.mt || lite(q.c);
-          live3(g, +n || 1.4, (k, dt, f) => {
+          live4(g, +n || 1.4, (k, dt, f) => {
             const w = q.who.pos, a = q.who.yaw, u = ez(Math.min(1, f.t * 4));
             g.position.set(w.x - sin2(a) * 0.22, w.y + 1.25, w.z - cos2(a) * 0.22);
             g.rotation.y = a;
@@ -80713,7 +80918,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     m2.scale.set(R3, R3, 1);
     scene.add(m2);
     const q = { m: m2, t: 0, d: o.sec || 0.7, R: R3 };
-    live4.push(q);
+    live5.push(q);
     sfx("portal", { pos: p, vol: o.vol ?? 0.55, rate: 1.7 });
     for (let i = 0; i < 16; i++) {
       const a = rnd(TWO10), v3 = V17(Math.cos(a) * R3, Math.sin(a) * R3, 0).applyEuler(m2.rotation);
@@ -80722,8 +80927,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     return q;
   }
   function updatePortals(dt) {
-    for (let i = live4.length - 1; i >= 0; i--) {
-      const q = live4[i];
+    for (let i = live5.length - 1; i >= 0; i--) {
+      const q = live5[i];
       q.t += dt;
       const u = q.m.material.uniforms;
       u.t.value += dt;
@@ -80731,7 +80936,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       if (q.t >= q.d) {
         scene.remove(q.m);
         q.m.material.dispose();
-        live4.splice(i, 1);
+        live5.splice(i, 1);
       }
     }
     const on3 = !!S4.skills.portal && !G2.alias;
@@ -81003,7 +81208,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     document.body.classList.toggle("pg2", !!G2.skPage);
     sfx("click", { vol: 0.4 });
   }
-  var V17, TWO10, manaMax, COST, mana, M0, pm, PG, live4, chest, incoming, I2, mb2, bp2;
+  var V17, TWO10, manaMax, COST, mana, M0, pm, PG, live5, chest, incoming, I2, mb2, bp2;
   var init_portal = __esm({
     "src/portal.js"() {
       init_three_module();
@@ -81030,7 +81235,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       M0 = null;
       pm = () => M0 || (M0 = { v: "varying vec2 u; void main(){ u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", f: "varying vec2 u; uniform float t,k; float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} void main(){ float r=length(u)/max(k,.01), a=atan(u.y,u.x); if(r>1.) discard; float s=n(vec2(a*2.+r*5.-t*3.,r*4.+t*1.4))*.6+n(vec2(a*4.-r*8.+t*4.,r*7.))*.4; float e=smoothstep(.72,.94,r)*(1.-smoothstep(.97,1.,r)); vec3 c=mix(vec3(.03,.015,.10),vec3(.30,.22,.95),s*r)+vec3(.45,.85,1.)*e*(1.2+s)+vec3(.7,.5,1.)*pow(s,4.)*1.4; gl_FragColor=vec4(c,(.92-(1.-r)*.1)); }" });
       PG = new CircleGeometry(1, 48);
-      live4 = [];
+      live5 = [];
       chest = (m2) => V17(m2.pos.x, m2.pos.y + Math.min(1.1, (m2.h || 1.7) * 0.6), m2.pos.z);
       incoming = (p, r = 6) => {
         let b = null, bd = r;
@@ -81289,7 +81494,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         copyNow();
       });
     }
-    e.innerHTML = `<i>${adIcon(off2.id)}<s></s></i><b>\u0417\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C${document.body.classList.contains("pcs") ? " <kbd>C</kbd>" : ""}<small>${ADA[off2.id].o}</small></b>`;
+    e.innerHTML = `<i>${adIcon(off2.id)}<s></s></i><b>\u0417\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C${document.body.classList.contains("pcs") ? " <kbd>" + keyName("prof") + "</kbd>" : ""}<small>${ADA[off2.id].o}</small></b>`;
     e.style.setProperty("--c", S8(off2.id).c);
     e.classList.remove("in");
     void e.offsetWidth;
@@ -81420,6 +81625,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   var W6, N4, isG, kn, cp, S8, adIcon, fresh, off2, sent, took2, quiet, isB, wheelOpen;
   var init_adapt2 = __esm({
     "src/net/adapt.js"() {
+      init_keys();
       init_core();
       init_game();
       init_audio();
@@ -81995,11 +82201,11 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     if (tg) p.yaw = yawTo(p, tg);
     sfx(look3 === "arrow" ? "bow" : look3 === "disc" ? "blade_swing" : "magic", { vol: 0.55, rate: rnd(0.95, 1.1) });
     const R3 = look3 === "rune" ? 1.1 : 0, got = /* @__PURE__ */ new Set();
-    let done2 = 0;
+    let done3 = 0;
     withTint(tn2, () => shoot2(look3, hand({ pos: p.pos, yaw: p.yaw }), p.yaw, { v: SHV[look3], L: W9.r + 1, r: a.ch ? 0.6 : 0.4, c, home: tg, ret: look3 === "disc" ? p : 0, test: (q) => {
       const L9 = near4(n.foes(), q.x, q.z, 0.5 + (a.ch ? 0.3 : 0)).filter((x) => !got.has(x));
-      if (!L9.length || done2) return false;
-      if (!W9.pierce) done2 = 1;
+      if (!L9.length || done3) return false;
+      if (!W9.pierce) done3 = 1;
       const H5 = R3 ? near4(n.foes(), q.x, q.z, 1.8) : L9.slice(0, W9.pierce ? 4 : 1);
       H5.forEach((x) => got.add(x));
       n.sendHit("atk", H5, { c: a.i, ch: a.ch || void 0 });
@@ -83401,12 +83607,12 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     });
   }
   async function post(vrm, sp2) {
-    const { L: L9, B: B13 } = sp2.net, top = await cloth(B13.T, L9.t || 0, L9.tc || "#f2efe8", L9.cc || "#3a62b0"), bot = B13.B ? await cloth(B13.B, L9.p || 0, L9.pc || "#3a3c48", L9.xc || "#8a8a94") : null, sh = await cloth(B13.S, 0, L9.e2 || "#3a2418", "#ffffff"), sk = new Color(L9.sk || "#ffe8d8"), done2 = /* @__PURE__ */ new Set();
+    const { L: L9, B: B13 } = sp2.net, top = await cloth(B13.T, L9.t || 0, L9.tc || "#f2efe8", L9.cc || "#3a62b0"), bot = B13.B ? await cloth(B13.B, L9.p || 0, L9.pc || "#3a3c48", L9.xc || "#8a8a94") : null, sh = await cloth(B13.S, 0, L9.e2 || "#3a2418", "#ffffff"), sk = new Color(L9.sk || "#ffe8d8"), done3 = /* @__PURE__ */ new Set();
     vrm.scene.traverse((o) => {
       if (!o.isMesh || o.name === "HairX") return;
       for (const m2 of [].concat(o.material)) {
-        if (done2.has(m2)) continue;
-        done2.add(m2);
+        if (done3.has(m2)) continue;
+        done3.add(m2);
         const n = m2.name || "";
         const t = /Tops/.test(n) ? top : /Bottoms/.test(n) ? bot : /Shoes/.test(n) ? sh : null;
         if (t && !/GARMENT/.test(n)) {
@@ -88528,6 +88734,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   }
 
   // src/wheel.js
+  init_keys();
   init_core();
   init_game();
   init_adapt();
@@ -88691,7 +88898,8 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       q = null;
     });
   }
-  var KN = () => G2.isPC ? ["Q", "1", "2", "3", "4", "5"] : ["\u2605", "1", "2", "3", "4", "5"];
+  var SKA2 = ["skill", "sk2", "sk3", "sk4", "sk5", "sk6"];
+  var KN = () => G2.isPC ? SKA2.map(keyName) : ["\u2605", "1", "2", "3", "4", "5"];
   function skillsMenu(el3, o = {}) {
     let sel = o.g ? { g: o.g, i: o.i || 0 } : null, mv6 = false;
     const arr2 = (g) => g === "bar" ? rawBar().map((k) => S4.skills[k] ? k : null) : copies(), idOf = (s) => s && (s.id || arr2(s.g)[s.i]);
@@ -88724,7 +88932,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     function render() {
       const A10 = S4.skills.adapt, B13 = arr2("bar"), C11 = arr2("cp"), id = idOf(sel), inS = sel && (!sel.id ? sel.i : arr2(sel.g).indexOf(sel.id)), O = own2();
       el3.innerHTML = `<div class="skm"><h2>\u041D\u0430\u0432\u044B\u043A\u0438</h2><div class="gr"><div class="g b"><h3>${G2.isPC ? "\u041A\u043D\u043E\u043F\u043A\u0438" : "\u041A\u043D\u043E\u043F\u043A\u0438 \u0431\u043E\u044F"}</h3><div class="rw">${B13.map((k, i) => slot("bar", i, k, KN()[i])).join("")}</div><h4>\u041C\u043E\u0438 \u043D\u0430\u0432\u044B\u043A\u0438</h4><div class="rw">${O.length ? O.map((k) => lib("bar", k)).join("") : "<em>\u041F\u043E\u043A\u0430 \u043D\u0435\u0442</em>"}</div></div>
-      <div class="g c"><h3>\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F${G2.isPC ? " \xB7 R" : ""}</h3><div class="rw">${C11.map((k, i) => slot("cp", i, k, i + 1)).join("")}</div><h4>\u0412\u044B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0438\u0451\u043C\u044B</h4><div class="rw">${A10 && known().length ? known().map((k) => lib("cp", k)).join("") : "<em>\u041F\u043E\u043A\u0430 \u043D\u0435\u0442</em>"}</div></div></div>
+      <div class="g c"><h3>\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F${G2.isPC ? " \xB7 " + keyName("adapt") : ""}</h3><div class="rw">${C11.map((k, i) => slot("cp", i, k, i + 1)).join("")}</div><h4>\u0412\u044B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0438\u0451\u043C\u044B</h4><div class="rw">${A10 && known().length ? known().map((k) => lib("cp", k)).join("") : "<em>\u041F\u043E\u043A\u0430 \u043D\u0435\u0442</em>"}</div></div></div>
       <div class="dt">${id ? `<div class="ks big"><div class="ic">${svg(id)}</div></div><div class="tx"><b>${nameOf(id)}</b><i>${cd(id)}</i><p>${mv6 ? "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u044F\u0447\u0435\u0439\u043A\u0443" : ds(id)}</p></div><div class="bt">${mv6 ? '<button class="btn g" data-a="c">\u041E\u0442\u043C\u0435\u043D\u0430</button>' : `<button class="btn" data-a="p">${inS >= 0 ? "\u041F\u0435\u0440\u0435\u0441\u0442\u0430\u0432\u0438\u0442\u044C" : "\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C"}</button>${inS >= 0 ? '<button class="btn g" data-a="d">\u0423\u0431\u0440\u0430\u0442\u044C</button>' : ""}`}</div>` : `<p class="hn">${sel ? "\u041F\u0443\u0441\u0442\u0430\u044F \u044F\u0447\u0435\u0439\u043A\u0430. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043D\u0430\u0432\u044B\u043A \u043D\u0438\u0436\u0435 \u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C\xBB" : "\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u043D\u0430\u0432\u044B\u043A \u0432 \u044F\u0447\u0435\u0439\u043A\u0443 \u0438\u043B\u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0435\u0433\u043E. \u0427\u0442\u043E\u0431\u044B \u0443\u0431\u0440\u0430\u0442\u044C \u2014 \u0432\u044B\u0442\u0430\u0449\u0438\u0442\u0435 \u0438\u0437 \u044F\u0447\u0435\u0439\u043A\u0438"}</p>`}</div></div>`;
       el3.querySelectorAll(".ks[data-g]").forEach((e) => e.onpointerdown = (v3) => grab(v3, e));
       el3.querySelectorAll(".bt button").forEach((b) => b.onclick = () => {
@@ -88798,7 +89006,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
       if (!el3.isConnected || !el3.querySelector(".skm")) return removeEventListener("keydown", key);
       const id = idOf(sel);
       if (!id) return;
-      const n = /^Digit([1-5])$/.exec(v3.code), j = sel.g === "cp" ? n && +n[1] <= 3 ? +n[1] - 1 : -1 : v3.code === "KeyQ" ? 0 : n ? +n[1] : -1;
+      const n = SKA2.indexOf(actOf(v3.code)), j = sel.g === "cp" ? n >= 1 && n <= 3 ? n - 1 : -1 : n;
       if (j >= 0) act2(sel.g, id, j);
       else if (v3.code === "Delete" || v3.code === "Backspace") {
         const i = arr2(sel.g).indexOf(id);
@@ -91828,7 +92036,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     const a = C11.R[e[0]], b = C11.R[e[1]];
     return { a, b, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), L: Math.hypot(b[0] - a[0], b[1] - a[1]), r: e[2], h: e[3] };
   });
-  async function build5(name) {
+  async function build6(name) {
     const C11 = CAVES[name], W9 = mk3(name, { env: "cave", height: () => 0, chunk: 40 }), LP2 = lampsOf(C11), M12 = await loadArk("models/cave_" + name.slice(2) + ".ark"), th3 = C11.th, TN4 = tunnels(C11);
     for (const it of M12.values()) {
       const o = kitObj(it);
@@ -92328,7 +92536,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
     }
     return AM;
   };
-  var CBUILD = Object.fromEntries(Object.keys(CAVES).map((k) => [k, () => build5(k)]));
+  var CBUILD = Object.fromEntries(Object.keys(CAVES).map((k) => [k, () => build6(k)]));
 
   // src/net/maps.js
   init_cdata();
@@ -95921,6 +96129,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
   init_combat();
 
   // src/story.js
+  init_keys();
   init_super();
   init_polish();
   init_three_module();
@@ -98034,7 +98243,7 @@ void main(){ float r = length(u); if (r > 1.) discard; float a = atan(u.y, u.x) 
         music("battle2");
       });
       toast2("\u0410\u0442\u0430\u043A\u0430 \xD75 \u043F\u043E\u0434\u0440\u044F\u0434: \u0434\u0436\u0435\u0431 \u2192 \u043A\u0440\u043E\u0441\u0441 \u2192 \u0445\u0443\u043A \u2192 \u0443\u0434\u0430\u0440 \u043D\u043E\u0433\u043E\u0439 \u2192 \u0430\u043F\u043F\u0435\u0440\u043A\u043E\u0442. \u041A\u0440\u0430\u0441\u043D\u044B\u0439 \u043A\u0440\u0443\u0433 \u043F\u043E\u0434 \u0433\u043E\u043B\u0435\u043C\u043E\u043C \u2014 \u0441\u0435\u0439\u0447\u0430\u0441 \u0443\u0434\u0430\u0440\u0438\u0442: \u043F\u0435\u0440\u0435\u043A\u0430\u0442\u044B\u0432\u0430\u0439\u0442\u0435\u0441\u044C!", 6);
-      setTimeout(() => toast2("\u0423\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u0430\u0442\u0430\u043A\u0443 \u2014 \u0440\u0443\u043A\u0430 \u0443\u0439\u0434\u0451\u0442 \u0432 \u0437\u0430\u043C\u0430\u0445, \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u2014 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440. \u0421\u043F\u0440\u0438\u043D\u0442 \u0438 \u043F\u0435\u0440\u0435\u043A\u0430\u0442 \u0442\u0440\u0430\u0442\u044F\u0442 \u0432\u044B\u043D\u043E\u0441\u043B\u0438\u0432\u043E\u0441\u0442\u044C. Tab \u0438\u043B\u0438 \u0437\u043D\u0430\u0447\u043E\u043A \u043F\u0440\u0438\u0446\u0435\u043B\u0430 \u2014 \u0437\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043B\u0438.", 6), 6500);
+      setTimeout(() => toast2("\u0423\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u0430\u0442\u0430\u043A\u0443 \u2014 \u0440\u0443\u043A\u0430 \u0443\u0439\u0434\u0451\u0442 \u0432 \u0437\u0430\u043C\u0430\u0445, \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u2014 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440. \u0421\u043F\u0440\u0438\u043D\u0442 \u0438 \u043F\u0435\u0440\u0435\u043A\u0430\u0442 \u0442\u0440\u0430\u0442\u044F\u0442 \u0432\u044B\u043D\u043E\u0441\u043B\u0438\u0432\u043E\u0441\u0442\u044C. " + keyName("lock") + " \u0438\u043B\u0438 \u0437\u043D\u0430\u0447\u043E\u043A \u043F\u0440\u0438\u0446\u0435\u043B\u0430 \u2014 \u0437\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043B\u0438.", 6), 6500);
       objective("\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u0433\u043E\u043B\u0435\u043C\u043E\u0432 (0/4)");
       let kills = 0, learnedU = 0, learnedH = 0, kicked = 0, wantH = 0, wantK = 0;
       let busy2 = Promise.resolve();
@@ -98856,15 +99065,15 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     if (L9.length < 40) L9.push(m2.material);
     if (MP2.length < 160) MP2.push(m2);
   };
-  function live5(objs, T7, f, cost = 0) {
+  function live6(objs, T7, f, cost = 0) {
     const L9 = [].concat(objs);
     for (const o of L9) if (!o.parent) scene.add(o);
     LOADN.n += cost;
     LOADN.m += L9.length;
-    let done2 = 0;
+    let done3 = 0;
     const end3 = () => {
-      if (done2) return;
-      done2 = 1;
+      if (done3) return;
+      done3 = 1;
       LOADN.n -= cost;
       LOADN.m -= L9.length;
       for (const o of L9) back(o);
@@ -99008,7 +99217,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     if (u.map) u.map.value = FL3;
     paint5(m2, o.P, o.em ?? 1);
     const life = o.life || o.ph && o.ph[3] || 1;
-    return live5(b, life, (k, dt, f) => {
+    return live6(b, life, (k, dt, f) => {
       u.T.value = f.t;
       if (u.asp) u.asp.value = camera.aspect;
       if (o.fol) {
@@ -99099,7 +99308,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     uni(ML3, "m", 4);
     uni(ML3, "wb", 0.1);
     const all = [...L9, ...F12, ...C11, ...C23, ...ML3], tx = 0.5 + sd3 % 1 * 0.6;
-    live5(all, T7 + 0.07, (_, dt, f) => {
+    live6(all, T7 + 0.07, (_, dt, f) => {
       const p = at2();
       if (!p) return true;
       const k = clamp2(f.t / T7, 0, 1), x = f.t > T7 ? (f.t - T7) / 0.07 : 0, cz = 1 - sm3((k - 0.86) / 0.14) * 0.45 - x * 0.6;
@@ -99150,7 +99359,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("swarm", "mi_" + el3 + n, 60 * k, p, { P: P14, rm: 1, ang: o.arc || 0.8, B: yawB2(yaw), R: V24(0.12, 0.1, 0.1), sp: v3[0] * 1.5 * k, dr: v3[1] * 1.4, gv: v3[2] * 0.6, jt: v3[4], sz: 0.1 * v3[6] * k, spn: v3[3], ph: [0, 1e-3, 0, 0.5 * v3[5] + 0.1], gy: gy(p.x, p.z, p.y), em: 1.2 });
     for (let i = 0; i < (tier2() ? 2 : 1); i++) {
       const L9 = part("ri_" + el3, P14, { em: 1.3 });
-      live5(L9, 0.34 + i * 0.08, (q, dt, f) => {
+      live6(L9, 0.34 + i * 0.08, (q, dt, f) => {
         const e = eo(q);
         for (const b of L9) {
           b.position.set(p.x + sin4(yaw) * e * (1 + i * 1.2) * k, p.y, p.z + cos4(yaw) * e * (1 + i * 1.2) * k);
@@ -99183,7 +99392,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     }
     {
       const L9 = coreAt(el3, P14, 0.3 * sk * (pw3 ? 1 : 0.7), { sd: sd3, em: 2 });
-      live5(L9, 0.5, (k1, dt, f) => {
+      live6(L9, 0.5, (k1, dt, f) => {
         spinCore(L9, dt, 3);
         const im1 = im2 ? sm3(f.t / im2) : 1;
         for (const b of L9) {
@@ -99200,7 +99409,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     }
     const crown = (del, r1, T7, tilt, y, sp2, id) => later2(del, () => {
       const L9 = part("ri_" + el3, P14, { em: 1.1, sd: sd3 + id });
-      live5(L9, T7, (k1, dt, f) => {
+      live6(L9, T7, (k1, dt, f) => {
         const e = eo(k1);
         for (const b of L9) {
           const u = b.material.uniforms;
@@ -99224,7 +99433,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     if (el3 === "arc" && pw3) for (let i = 1; i < 3; i++) crown(0.08 * i, r * (0.8 - i * 0.2), 0.8, 0, 0.5 * i * sk, i % 2 ? 3 : -3, 4 + i);
     if (!air) {
       const F12 = part("fg_" + el3, P14, { ad: 1, m: 1, em: 1 });
-      live5(F12, 0.75, (k1, dt, f) => {
+      live6(F12, 0.75, (k1, dt, f) => {
         for (const b of F12) {
           const u = b.material.uniforms;
           b.position.set(A10.x, g + 0.05, A10.z);
@@ -99238,7 +99447,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       });
       if (pw3 && r > 1) {
         const L9 = part("pl_" + n3(2), ground2(c), { m: 3, em: el3 === "rock" ? 1.6 : 1.1 }), T7 = 0.9 + pw3 * 0.28;
-        live5(L9, T7, (k1, dt, f) => {
+        live6(L9, T7, (k1, dt, f) => {
           const e = f.t < T7 - 0.3 ? eo((f.t - im2) / 0.13) : 1 - ei((f.t - T7 + 0.3) / 0.3);
           for (const b of L9) {
             const u = b.material.uniforms;
@@ -99255,7 +99464,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       }
       if (pw3 > 1 && r > 1.2 || o.spk) {
         const L9 = part("sp_" + el3, P14, { m: 2, em: 1 }), T7 = 0.85 + pw3 * 0.15;
-        live5(L9, T7, (k1, dt, f) => {
+        live6(L9, T7, (k1, dt, f) => {
           for (const b of L9) {
             const u = b.material.uniforms;
             b.position.set(A10.x, g, A10.z);
@@ -99277,7 +99486,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
         swarm("swarm", "mi_" + el3 + n3(i), 60 * k, X7, { ...B0, rm: 3, ph: [0, 1e-3, 0, v3[5] * 0.8], R: V24(0.08, 0.1, 0.1), cmp: 0, sp: v3[0] * 0.9, sz: 0.08 * v3[6] });
         swarm("spark", "quad", 60 * k, X7, { ...B0, rm: 3, cmp: 0, R: V24(0.08, 0.1, 0.1), ph: [0, 1e-3, 0, 0.42], sp: 11, dr: 4, sz: 0.013, ln: 0.045 });
         const L9 = part("ri_" + el3, P14, { em: 1.2 });
-        live5(L9, 0.36, (k1, dt, f) => {
+        live6(L9, 0.36, (k1, dt, f) => {
           for (const b of L9) {
             const u = b.material.uniforms;
             b.position.copy(X7);
@@ -99300,7 +99509,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     const P14 = pal(el3, c), v3 = MV[el3];
     {
       const L9 = part("sl_" + (SLK[el3] || 0), P14, { ad: 1, m: 1, em: 1 }), f02 = 0.5 - clamp2(arc4 / 3.84, 0.2, 1) / 2, f1 = 1 - f02, dir2 = (S10() ? S10().sd : 0) % 2 > 1 ? 1 : -1, T7 = 0.3 + pw3 * 0.04;
-      live5(L9, T7, (k2, dt, f) => {
+      live6(L9, T7, (k2, dt, f) => {
         for (const b of L9) {
           const u = b.material.uniforms, q = r * (1 + k2 * 0.1);
           b.position.set(p.x, p.y + up, p.z);
@@ -99327,7 +99536,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("swarm", "mi_" + el3 + n, 64, p0, { P: P14, sh: 2, R: V24(0.72, 1.9, 7), rm: 6, orb: 2.2, lv: V24(0, v3[2] > 6 ? 0.1 : 0.55, 0), jt: 0.05, ph: [0, 1e-3, 0, 1.5], life: T7, sz: 0.075 * v3[6], spn: 5, gv: 0, em: 1.5, fol: at2 });
     swarm("spark", "quad", 60, p0, { P: P14, sh: 1, R: V24(0.6, 0.2, 0), rm: 6, orb: 3, lv: V24(0, 1.5, 0), ph: [0, 1e-3, 0, 0.9], life: T7, sz: 0.011, fol: at2, ln: 0.06 });
     const L9 = part("ri_" + el3, P14, { em: 1 }), L22 = tier2() > 1 ? part("ri_" + el3, P14, { em: 1, sd: 7 }) : [], all = [...L9, ...L22];
-    live5(all, T7, (k, dt, f) => {
+    live6(all, T7, (k, dt, f) => {
       const q = at2();
       if (!q) return true;
       const e = Math.min(1, f.t * 2.4), x = clamp2(1 - (T7 - f.t) * 2.5, 0, 1);
@@ -99345,7 +99554,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     });
     if (tier2()) {
       const F12 = part("fo_" + el3, P14, { ad: 1, m: 1 });
-      live5(F12, 0.8, (k, dt, f) => {
+      live6(F12, 0.8, (k, dt, f) => {
         const q = at2();
         if (!q) return true;
         for (const b of F12) {
@@ -99373,7 +99582,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     const m2 = Math.min(5, 1 + Math.round(L9 / 3.2)), N9 = tier2() ? m2 : 1;
     for (let i = 0; i < N9; i++) later2(i * 0.035, () => {
       const R3 = part("ri_" + el3, P14, { em: 1.3 }), s0 = (i + 0.5) / N9;
-      live5(R3, 0.36 + T7 * 0.3, (k, dt, f) => {
+      live6(R3, 0.36 + T7 * 0.3, (k, dt, f) => {
         for (const q of R3) {
           const u = q.material.uniforms, s = lerp2(s0, Math.min(1, s0 + 0.2), eo(k));
           q.position.copy(a).addScaledVector(d, L9 * s);
@@ -99408,7 +99617,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("spark", "quad", 26 * r, V24(x, y + 0.05, z), { P: P14, sh: 1, R: V24(r, 0.1, 0), rm: 6, orb: 0.8, lv: V24(0, 1.7, 0), ph: [0, 1e-3, 0, 1.1], life: T7, sz: 0.013, ln: 0.07 });
     if ((S10() && S10().pw > 1 || el3 === "grav") && !o.nocore) {
       const Q13 = coreAt(el3, P14, 1, { sd: sd3, em: 1.1 }), h = clamp2(r * 0.42, 1, 2.6), s0 = clamp2(r * 0.17, 0.35, 1.1), Fo = tier2() ? part("fo_" + el3, P14, { ad: 1, m: 1 }) : [];
-      live5([...Q13, ...Fo], T7, (k, dt, f) => {
+      live6([...Q13, ...Fo], T7, (k, dt, f) => {
         const e = clamp2(f.t * 2.2, 0, 1), x1 = clamp2(1 - (T7 - f.t) * 3, 0, 1), s = s0 * (1 - 0.5 * x1) * (1 + 0.05 * sin4(f.t * 5));
         spinCore(Q13, dt, 0.8 + x1 * 5);
         for (const b of Q13) {
@@ -99434,7 +99643,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       });
     }
     const L9 = part("ri_" + el3, P14, { em: 1, sd: sd3 }), L22 = tier2() ? part("ri_" + el3, P14, { em: 1, sd: sd3 + 5 }) : [], F12 = tier2() ? part("fg_" + el3, P14, { ad: 1, m: 1 }) : [], all = [...L9, ...L22, ...F12];
-    live5(all, T7, (k, dt, f) => {
+    live6(all, T7, (k, dt, f) => {
       const e = clamp2(f.t * 2, 0, 1), x1 = clamp2(1 - (T7 - f.t) * 2.4, 0, 1);
       for (const [i, A10] of [L9, L22].entries()) for (const b of A10) {
         const u = b.material.uniforms, s = r * (i ? 0.58 : 1) * (1 - ei(x1) * 0.7);
@@ -99467,7 +99676,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("spark", "quad", 120, O, { P: P14, sh: 3, R: V24(0.9, 0.3, 0), rm: 6, lv: V24(0, 2.4, 0), ph: [0, 1e-3, 0, 0.8], life: 1.2, sz: 0.013, ln: 0.06 });
     for (let i = 0; i < 2; i++) later2(i * 0.16, () => {
       const L9 = part("ri_" + el3, P14, { em: 1.2 });
-      live5(L9, 0.85, (k, dt, f) => {
+      live6(L9, 0.85, (k, dt, f) => {
         for (const b of L9) {
           const u = b.material.uniforms;
           b.position.set(p.x, p.y + 0.1 + eo(k) * 2, p.z);
@@ -99497,7 +99706,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("spark", "quad", 110, q, { P: P14, sh: 0, R: V24(R3 * 0.5, 0, 0), B: yawB2(yaw), rm: 6, lv: V24(0, 0, -9), ph: [0, 1e-3, 0, 0.34], life: T7, sz: 0.013, ln: 0.05, fol: at2 });
     if (tier2()) {
       const L9 = [...coreAt(el3, P14, R3 * 0.62, { em: 1.5 }), ...part("ri_" + el3, P14, { em: 1.3 })];
-      live5(L9, T7, (k, dt, f) => {
+      live6(L9, T7, (k, dt, f) => {
         const p = at2();
         if (!p) return true;
         for (const b of L9) {
@@ -99544,7 +99753,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     swarm("spark", "quad", big ? 34 : 12, TW3.clone(), { raw: 1, P: P14, sh: 3, R: V24(r, 0.2, 0), rm: 6, orb: 0.5, lv: V24(0, 0.9, 0), ph: [0, 1e-3, 0, 1.6], life: 1e6, sz: 0.012, ln: 0.07, fol: at2 });
     if (big) {
       const L9 = part("ri_" + el3, P14, { em: 0.8, sd: sd3 });
-      live5(L9, 1e6, (k, dt, f) => {
+      live6(L9, 1e6, (k, dt, f) => {
         const p = at2();
         if (!p) return true;
         const fr = camera.position.distanceTo(p) > 34;
@@ -99964,7 +100173,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   };
   function open2(url, ms = 7e3) {
     return new Promise((res, rej) => {
-      let ws, done2 = 0;
+      let ws, done3 = 0;
       const go2 = (n) => {
         try {
           ws = n ? new NativeWS(url) : new WebSocket(url);
@@ -99974,8 +100183,8 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
         }
         ws.binaryType = "arraybuffer";
         const T7 = setTimeout(() => {
-          if (done2) return;
-          done2 = 1;
+          if (done3) return;
+          done3 = 1;
           try {
             ws.close();
           } catch (e) {
@@ -99983,8 +100192,8 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
           rej(new Error("\u0421\u0435\u0440\u0432\u0435\u0440 \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442"));
         }, ms);
         ws.onopen = () => {
-          if (done2) return;
-          done2 = 1;
+          if (done3) return;
+          done3 = 1;
           clearTimeout(T7);
           if (n && url.startsWith("ws:")) useNat = true;
           res(ws);
@@ -99992,10 +100201,10 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
         ws.onerror = () => {
         };
         ws.onclose = () => {
-          if (done2) return;
+          if (done3) return;
           clearTimeout(T7);
           if (!n && nat() && url.startsWith("ws:")) return go2(1);
-          done2 = 1;
+          done3 = 1;
           rej(new Error("\u0421\u0435\u0440\u0432\u0435\u0440 \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442"));
         };
       };
@@ -100098,7 +100307,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   init_data4();
   var V25 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
   var col3 = (c) => new Color(c).toArray();
-  var live6 = (g, sp2 = 1) => {
+  var live7 = (g, sp2 = 1) => {
     g.onTick = (dt) => {
       for (const m2 of g.userData.fm) {
         m2.uniforms.t.value += dt * sp2;
@@ -100140,7 +100349,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       for (let i = 0; i < 80 && !fxHas("altar"); i++) await new Promise((r) => setTimeout(r, 60));
       if (this.n.zone !== m2 || !fxHas("altar")) return;
       if (m2.w === "n_market") {
-        const X7 = 0, Z3 = 43, a = live6(fxObj("altar", -1, "#ffb050"));
+        const X7 = 0, Z3 = 43, a = live7(fxObj("altar", -1, "#ffb050"));
         this.add(a, X7, Z3, 0, a.onTick);
         G2.world.cols.add({ x: X7, z: Z3, hx: 2, hz: 0, circle: 1, y0: -1, y1: 1.2, noCam: 1 });
         const fl2 = glowSp("#ffb060", 3.4, 0.5);
@@ -100162,7 +100371,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
       }
       if (m2.z === "arkanum") {
         OUTS.forEach(([n, x, z], i) => {
-          const g = live6(fxObj("outpost", -1, "#ffb050"));
+          const g = live7(fxObj("outpost", -1, "#ffb050"));
           const o = this.add(g, x, z, gy(x, z, 30), g.onTick);
           G2.world.cols.add({ x, z, hx: 0.6, hz: 0, circle: 1, y0: -9, y1: 30, noCam: 1 });
           const d = groundDisc(x, z, OUTR, runeTex("holy"), "#ffe0a0", gy, g.position.y, { f: 0 });
@@ -102807,6 +103016,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
   Object.assign(Net.prototype, DUNG);
 
   // src/net/ui.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -102816,14 +103026,14 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
 
   // src/map2d.js
   init_core();
-  var done = null;
+  var done2 = null;
   var X0 = -170;
   var Z0 = -324;
   var X1 = 170;
   var Z1 = 64;
   var K6 = 4;
   function buildMap(W9) {
-    if (done) return done;
+    if (done2) return done2;
     const terr = W9 && W9.name === "arkanum" && W9.group.children.find((o) => o.name === "terrain");
     if (!terr) return null;
     const cv2 = document.createElement("canvas");
@@ -102944,7 +103154,7 @@ void main(){ seed(); vec3 W = mot(T); float g = rm == 6 ? age : clamp((T - ph.z 
     x.beginPath();
     x.arc(63, MINE.z0, 3, 0, 7);
     x.fill();
-    return done = cv2;
+    return done2 = cv2;
   }
   var LAB = [["\u0425\u0440\u0430\u043C \u0427\u0430\u0440\u043D\u044D\u043B\u044F", 18, -21, 3], ["\u0411\u043E\u043B\u043E\u0442\u043E", 22, -206, 4], ["\u0422\u0440\u0435\u043D\u0438\u0440\u043E\u0432\u043A\u0430", -33, -57, 2.4], ["\u041D\u0438\u0440\u043C\u0430\u0442", 0, -8, 5.2], ["\u0413\u0438\u043B\u044C\u0434\u0438\u044F \u043C\u0430\u0433\u043E\u0432", 34, 1.5, 3], ["\u0420\u044B\u043D\u043E\u043A", 0, 16, 2.6], ["\u0421\u0442\u0430\u0440\u0430\u044F \u0431\u0430\u0448\u043D\u044F", -27, -9, 2.4], ["\u041E\u0433\u043E\u0440\u043E\u0434 \u0411\u0440\u0430\u043C\u0430", 34, 45, 2.6], ["\u041A\u0443\u0437\u043D\u0438\u0446\u0430", -22, 17, 2.4], ["\u0421\u0435\u0432\u0435\u0440\u043D\u044B\u0435 \u0432\u043E\u0440\u043E\u0442\u0430", 0, -67, 3], ["\u041A\u043B\u0430\u0434\u0431\u0438\u0449\u0435", -28, -83, 3], ["\u041C\u0435\u043B\u044C\u043D\u0438\u0446\u0430", -48, -98, 3], ["\u041E\u0437\u0435\u0440\u043E", -105, -70, 4], ["\u041A\u0440\u043E\u043B\u0438\u0447\u0438\u0439 \u043B\u0443\u0433", -55, -152, 4], ["\u0421\u0442\u043E\u0440\u043E\u0436\u0435\u0432\u0430\u044F \u0431\u0430\u0448\u043D\u044F", -82, -135, 3], ["\u0428\u0430\u0445\u0442\u0430", 66, -103, 3.6], ["\u041F\u043E\u043B\u044F", 24, -87, 3], ["\u041E\u043B\u044C\u0445\u043E\u0432\u043A\u0430", -98, -178, 4], ["\u0422\u0430\u0432\u0435\u0440\u043D\u0430", -88, -217, 2.6], ["\u041B\u0430\u0433\u0435\u0440\u044C \u0433\u043E\u0431\u043B\u0438\u043D\u043E\u0432", -62, -254, 3.4], ["\u0427\u0451\u0440\u043D\u044B\u0439 \u043B\u0435\u0441", -2, -262, 4], ["\u041B\u043E\u0433\u043E\u0432\u043E", 34, -296, 2.8], ["\u0410\u0440\u0435\u043D\u0430 \u0421\u0443\u0434\u044C\u0431\u044B", -101, 0, 4], ["\u0422\u0438\u0445\u0438\u0439 \u0414\u043E\u043B", 150, -214, 4], ["\u0418\u0441\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043B\u0438", 46, -36, 2.6], ["\u0417\u0430\u043B \u0411\u0440\u044E\u0441\u0430", 46, -22, 2.6]];
   function drawWorld(x, sc3, labels) {
@@ -103092,7 +103302,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
   init_data5();
   init_icons();
   var { ITEMS: ITEMS4, WT: WT5, STATN: STATN3 } = data_exports;
-  var { SKILLS: SKILLS2, CLASSES: CLASSES2, SUBS: SUBS2 } = data2_exports;
+  var { SKILLS: SKILLS2, CLASSES: CLASSES2, SUBS: SUBS3 } = data2_exports;
   var esc2 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var GAIN3 = { hit: "\u0443\u0434\u0430\u0440\u044B", crit: "\u043A\u0440\u0438\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0443\u0434\u0430\u0440\u044B", hurt: "\u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043D\u044B\u0435 \u0443\u0434\u0430\u0440\u044B", dodge: "\u0442\u043E\u0447\u043D\u044B\u0435 \u043F\u0435\u0440\u0435\u043A\u0430\u0442\u044B", sec: "\u0432\u0440\u0435\u043C\u044F", block: "\u0431\u043B\u043E\u043A", far: "\u0432\u044B\u0441\u0442\u0440\u0435\u043B\u044B \u0438\u0437\u0434\u0430\u043B\u0438", cast: "\u043D\u0430\u0432\u044B\u043A\u0438", heal: "\u043B\u0435\u0447\u0435\u043D\u0438\u0435", back: "\u0443\u0434\u0430\u0440\u044B \u0432 \u0441\u043F\u0438\u043D\u0443", air: "\u0443\u0434\u0430\u0440\u044B \u0438\u0437 \u043F\u0440\u044B\u0436\u043A\u0430", kill: "\u043F\u043E\u0431\u0435\u0434\u044B", run: "\u0431\u0435\u0433" };
   var RBN = { dmg: "\u0443\u0440\u043E\u043D", spd: "\u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C", crit: "\u0448\u0430\u043D\u0441 \u043A\u0440\u0438\u0442\u0430", def: "\u0437\u0430\u0449\u0438\u0442\u0430", stun: "\u0448\u0430\u043D\u0441 \u043E\u0433\u043B\u0443\u0448\u0438\u0442\u044C", mag: "\u0441\u0438\u043B\u0430 \u043C\u0430\u0433\u0438\u0438", cdr: "\u0441\u043E\u043A\u0440\u0430\u0449\u0435\u043D\u0438\u0435 \u043E\u0442\u043A\u0430\u0442\u043E\u0432", heal: "\u043B\u0435\u0447\u0435\u043D\u0438\u0435", luck: "\u0443\u0434\u0430\u0447\u0430" };
@@ -103205,7 +103415,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     p_path() {
       const n = this.n, c = n.meC, o = this.o, P14 = PATHS[c.cls], K7 = CLASSES2[c.cls];
       if (!P14) return `<h2>\u041F\u0443\u0442\u044C</h2><p>\u041F\u0443\u0442\u044C \u043E\u0442\u043A\u0440\u043E\u0435\u0442\u0441\u044F \u043D\u0430 \u0434\u0435\u0441\u044F\u0442\u043E\u043C \u0443\u0440\u043E\u0432\u043D\u0435. \u0410\u0440\u043A\u0430\u043D \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0438\u0442, \u043A\u0430\u043A \u0432\u044B \u0441\u0440\u0430\u0436\u0430\u043B\u0438\u0441\u044C: \u0447\u0435\u043C, \u043E\u0434\u0438\u043D \u0438\u043B\u0438 \u0441 \u0434\u0440\u0443\u0437\u044C\u044F\u043C\u0438, \u0443\u043A\u043B\u043E\u043D\u044F\u043B\u0438\u0441\u044C \u0438\u043B\u0438 \u0442\u0435\u0440\u043F\u0435\u043B\u0438, \u2014 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0438\u0442 \u0442\u0440\u0438.</p><p>\u041F\u0443\u0442\u044C \u043C\u0435\u043D\u044F\u0435\u0442 \u0432\u0441\u0451 \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u0435: \u0441\u0432\u043E\u044F \u0448\u043A\u0430\u043B\u0430, \u0448\u0435\u0441\u0442\u044C \u043D\u0430\u0432\u044B\u043A\u043E\u0432, \u0434\u0435\u0440\u0435\u0432\u043E \u0438\u0437 \u0442\u0440\u0451\u0445 \u0432\u0435\u0442\u043E\u043A \u0438 \u0432\u0435\u0440\u0448\u0438\u043D\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u043D\u0435\u0442 \u043D\u0438 \u0443 \u043A\u043E\u0433\u043E \u0434\u0440\u0443\u0433\u043E\u0433\u043E.</p>${c.lvl >= 10 ? '<button class="bt" data-a="cls">\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u0443\u0442\u044C</button>' : `<p>\u0414\u043E \u043D\u0435\u0433\u043E: ${10 - c.lvl} \u0443\u0440.</p>`}`;
-      const T7 = o.t || "tree", st4 = stepOf(c.lvl), nx = STEP[st4 + 1], U7 = c.sub && SUBS2[c.sub];
+      const T7 = o.t || "tree", st4 = stepOf(c.lvl), nx = STEP[st4 + 1], U7 = c.sub && SUBS3[c.sub];
       let h = `<div class="rw" style="margin-bottom:.5em"><div class="sks" style="width:calc(var(--u)*6.4);flex:none;border-color:${P14.res.c}">${skillIcon(P14.sk[0])}</div><div class="f"><h2 style="margin:0">${K7.n}${U7 ? " / " + U7.n : ""}</h2><em>${STEP[st4][1]}${nx ? " \xB7 \xAB" + nx[1] + "\xBB \u0441 " + nx[0] + " \u0443\u0440\u043E\u0432\u043D\u044F" : ""} \xB7 \u0433\u043B\u0430\u0432\u043D\u043E\u0435: ${STATN3[P14.main[0]].toLowerCase()} \u0438 ${STATN3[P14.main[1]].toLowerCase()}</em></div></div><div class="crd"><b style="color:${P14.res.c}">${P14.res.n}</b> ${dim("0\u2013" + n.rsm)}<p style="margin:.2em 0">\u041A\u043E\u043F\u044F\u0442 ${this.gains(P14)}. \u041F\u043E\u043B\u043D\u0430\u044F \u0448\u043A\u0430\u043B\u0430: ${Object.entries(P14.res.b).map(([k, v3]) => `${RBN[k]} +${Math.round(v3 * 100)}%`).join(", ")}.</p></div>` + this.tab("t", [["tree", "\u0414\u0435\u0440\u0435\u0432\u043E"], ["sk", "\u041D\u0430\u0432\u044B\u043A\u0438 \u043F\u0443\u0442\u0438"], ...c.lvl >= 40 ? [["star", "\u0421\u043E\u0437\u0432\u0435\u0437\u0434\u0438\u0435"]] : [], ["re", "\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0443\u0442\u044C"]]);
       if (T7 === "tree") {
         const Tr = treeOf(c), free4 = treePts(c) - treeUsed(c);
@@ -103344,7 +103554,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
 
   // src/net/ui.js
   var { ITEMS: ITEMS5, WT: WT6, SLOTS: SLOTS3, STATS: STATS3, STATN: STATN4, STATD: STATD2, MOBS: MOBS3 } = data_exports;
-  var { SKILLS: SKILLS3, CLASSES: CLASSES3, SUBS: SUBS3, QUESTS: QUESTS3, INST: INST3, SHOPS: SHOPS3, NPCS: NPCS3 } = data2_exports;
+  var { SKILLS: SKILLS3, CLASSES: CLASSES3, SUBS: SUBS4, QUESTS: QUESTS3, INST: INST3, SHOPS: SHOPS3, NPCS: NPCS3 } = data2_exports;
   var esc3 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var RC = ["#c8c8c8", "#6ad87a", "#5ab0ff", "#c07aff", "#ffb040"];
   var RN = ["\u043E\u0431\u044B\u0447\u043D\u0430\u044F", "\u0445\u043E\u0440\u043E\u0448\u0430\u044F", "\u0440\u0435\u0434\u043A\u0430\u044F", "\u044D\u043F\u0438\u0447\u0435\u0441\u043A\u0430\u044F", "\u0443\u043D\u0438\u043A\u0430\u043B\u044C\u043D\u0430\u044F"];
@@ -103455,7 +103665,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
           e.stopImmediatePropagation();
           return;
         }
-        if (e.code === "Enter" || e.code === "NumpadEnter") {
+        if (e.code === "VChat" || e.code === "NumpadEnter") {
           if (!this.busy() && G2.state === "play") {
             e.preventDefault();
             this.chatWin(1);
@@ -103973,7 +104183,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       if (SET.tip13 || $("nTip")) return;
       SET.tip13 = 1;
       saveSettings();
-      const pc3 = G2.isPC, R3 = [["sword", "\u0423\u0434\u0430\u0440", pc3 ? "\u041B\u041A\u041C. \u0413\u0435\u0440\u043E\u0439 \u0441\u0430\u043C \u0434\u043E\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0434\u043E \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0433\u043E \u0432\u0440\u0430\u0433\u0430. \u041F\u043E\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u2014 \u0432\u044B\u0439\u0434\u0435\u0442 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440." : "\u0416\u043C\u0438\u0442\u0435 \u043F\u043E\u0434\u0440\u044F\u0434: \u0433\u0435\u0440\u043E\u0439 \u0441\u0430\u043C \u0434\u043E\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0434\u043E \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0433\u043E \u0432\u0440\u0430\u0433\u0430. \u041F\u043E\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u2014 \u0432\u044B\u0439\u0434\u0435\u0442 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440."], ["shield", "\u0411\u043B\u043E\u043A", (pc3 ? "\u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u041F\u041A\u041C" : "\u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u0449\u0438\u0442") + ", \u043F\u043E\u043A\u0430 \u0432\u0440\u0430\u0433 \u0431\u044C\u0451\u0442. \u041D\u0430\u0436\u0430\u043B\u0438 \u0432 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043C\u0438\u0433, \u043D\u0430 \u0431\u043B\u0438\u043A\u0435, \u2014 \u0443\u0434\u0430\u0440 \u043E\u0442\u0431\u0438\u0442, \u0438 \u0432\u0430\u0448 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0432\u0434\u0432\u043E\u0435 \u0441\u0438\u043B\u044C\u043D\u0435\u0435."], ["break", "\u0421\u0442\u043E\u0439\u043A\u0430 \u0432\u0440\u0430\u0433\u0430", "\u0416\u0451\u043B\u0442\u0430\u044F \u043F\u043E\u043B\u043E\u0441\u043A\u0430 \u043F\u043E\u0434 \u0435\u0433\u043E \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435\u043C. \u0417\u0430\u043F\u043E\u043B\u043D\u0438\u043B\u0438 \u2014 \u0432\u0440\u0430\u0433 \u0431\u0435\u0437\u0437\u0430\u0449\u0438\u0442\u0435\u043D."], ["dashcut", "\u0421 \u0440\u0430\u0437\u0431\u0435\u0433\u0430 \u0438 \u0441\u0432\u0435\u0440\u0445\u0443", "\u0423\u0434\u0430\u0440 \u043D\u0430 \u0431\u0435\u0433\u0443 \u2014 \u0440\u044B\u0432\u043E\u043A \u043A \u0432\u0440\u0430\u0433\u0443. \u0423\u0434\u0430\u0440 \u0432 \u043F\u0440\u044B\u0436\u043A\u0435 \u2014 \u043E\u0431\u0440\u0443\u0448\u0438\u0442\u044C\u0441\u044F \u0441\u0432\u0435\u0440\u0445\u0443."], ["wind", "\u0411\u0435\u0433", pc3 ? "\u0414\u0435\u0440\u0436\u0438\u0442\u0435 Shift. \u0412 \u0431\u043E\u044E \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0435 \u043D\u0430\u0436\u0430\u0442\u0438\u0435 \u2014 \u043F\u0435\u0440\u0435\u043A\u0430\u0442." : "\u041A\u043D\u043E\u043F\u043A\u0430 \u0441 \u0431\u0435\u0433\u0443\u0449\u0438\u043C \u0447\u0435\u043B\u043E\u0432\u0435\u0447\u043A\u043E\u043C: \u0432\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0431\u0435\u0433."]];
+      const pc3 = G2.isPC, R3 = [["sword", "\u0423\u0434\u0430\u0440", pc3 ? keyName("atk") + ". \u0413\u0435\u0440\u043E\u0439 \u0441\u0430\u043C \u0434\u043E\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0434\u043E \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0433\u043E \u0432\u0440\u0430\u0433\u0430. \u041F\u043E\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u2014 \u0432\u044B\u0439\u0434\u0435\u0442 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440." : "\u0416\u043C\u0438\u0442\u0435 \u043F\u043E\u0434\u0440\u044F\u0434: \u0433\u0435\u0440\u043E\u0439 \u0441\u0430\u043C \u0434\u043E\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0434\u043E \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0433\u043E \u0432\u0440\u0430\u0433\u0430. \u041F\u043E\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u2014 \u0432\u044B\u0439\u0434\u0435\u0442 \u0437\u0430\u0440\u044F\u0436\u0435\u043D\u043D\u044B\u0439 \u0443\u0434\u0430\u0440."], ["shield", "\u0411\u043B\u043E\u043A", (pc3 ? "\u0414\u0435\u0440\u0436\u0438\u0442\u0435: " + keyName("block") : "\u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u0449\u0438\u0442") + ", \u043F\u043E\u043A\u0430 \u0432\u0440\u0430\u0433 \u0431\u044C\u0451\u0442. \u041D\u0430\u0436\u0430\u043B\u0438 \u0432 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043C\u0438\u0433, \u043D\u0430 \u0431\u043B\u0438\u043A\u0435, \u2014 \u0443\u0434\u0430\u0440 \u043E\u0442\u0431\u0438\u0442, \u0438 \u0432\u0430\u0448 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0432\u0434\u0432\u043E\u0435 \u0441\u0438\u043B\u044C\u043D\u0435\u0435."], ["break", "\u0421\u0442\u043E\u0439\u043A\u0430 \u0432\u0440\u0430\u0433\u0430", "\u0416\u0451\u043B\u0442\u0430\u044F \u043F\u043E\u043B\u043E\u0441\u043A\u0430 \u043F\u043E\u0434 \u0435\u0433\u043E \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435\u043C. \u0417\u0430\u043F\u043E\u043B\u043D\u0438\u043B\u0438 \u2014 \u0432\u0440\u0430\u0433 \u0431\u0435\u0437\u0437\u0430\u0449\u0438\u0442\u0435\u043D."], ["dashcut", "\u0421 \u0440\u0430\u0437\u0431\u0435\u0433\u0430 \u0438 \u0441\u0432\u0435\u0440\u0445\u0443", "\u0423\u0434\u0430\u0440 \u043D\u0430 \u0431\u0435\u0433\u0443 \u2014 \u0440\u044B\u0432\u043E\u043A \u043A \u0432\u0440\u0430\u0433\u0443. \u0423\u0434\u0430\u0440 \u0432 \u043F\u0440\u044B\u0436\u043A\u0435 \u2014 \u043E\u0431\u0440\u0443\u0448\u0438\u0442\u044C\u0441\u044F \u0441\u0432\u0435\u0440\u0445\u0443."], ["wind", "\u0411\u0435\u0433", pc3 ? "\u0414\u0435\u0440\u0436\u0438\u0442\u0435 " + keyName("sprint") + ". \u0412 \u0431\u043E\u044E \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0435 \u043D\u0430\u0436\u0430\u0442\u0438\u0435 \u2014 \u043F\u0435\u0440\u0435\u043A\u0430\u0442." : "\u041A\u043D\u043E\u043F\u043A\u0430 \u0441 \u0431\u0435\u0433\u0443\u0449\u0438\u043C \u0447\u0435\u043B\u043E\u0432\u0435\u0447\u043A\u043E\u043C: \u0432\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0431\u0435\u0433."]];
       const e = document.createElement("div");
       e.id = "nTip";
       e.innerHTML = `<div class="bx"><h2>\u041A\u0430\u043A \u0434\u0440\u0430\u0442\u044C\u0441\u044F</h2>${R3.map((q) => `<div class="r"><i>${svg2(q[0], "#ffe0a0")}</i><p><b>${q[1]}</b>${q[2]}</p></div>`).join("")}<button class="bt">\u041F\u043E\u043D\u044F\u0442\u043D\u043E</button></div>`;
@@ -104671,7 +104881,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     },
     // ---- герой
     p_hero() {
-      const n = this.n, c = n.meC, o = this.o, A10 = o.al || {}, used = Object.values(A10).reduce((x, y) => x + y, 0), cs4 = calc2(Object.assign({}, c, { stats: Object.fromEntries(STATS3.map((k) => [k, c.stats[k] + (A10[k] || 0)])) })), c0 = n.cs, K7 = CLASSES3[c.cls], U7 = SUBS3[c.sub], T7 = o.t || "st", d = (a, b, f = Math.round) => `${f(a)}${b !== a ? ` <span class="ok1">\u2192 ${f(b)}</span>` : ""}`, pf = (v3) => Math.round(v3 * 100) + "%";
+      const n = this.n, c = n.meC, o = this.o, A10 = o.al || {}, used = Object.values(A10).reduce((x, y) => x + y, 0), cs4 = calc2(Object.assign({}, c, { stats: Object.fromEntries(STATS3.map((k) => [k, c.stats[k] + (A10[k] || 0)])) })), c0 = n.cs, K7 = CLASSES3[c.cls], U7 = SUBS4[c.sub], T7 = o.t || "st", d = (a, b, f = Math.round) => `${f(a)}${b !== a ? ` <span class="ok1">\u2192 ${f(b)}</span>` : ""}`, pf = (v3) => Math.round(v3 * 100) + "%";
       let h = `<div class="rw" style="margin-bottom:.6em">${this.av(c.id, 0, 1)}<div class="f"><h2 style="margin:0">${esc3(c.n)}</h2><em>${esc3(c.fn)} ${esc3(c.ln)} \xB7 ${c.lvl} \u0443\u0440\u043E\u0432\u0435\u043D\u044C \xB7 ${K7 ? K7.n + (U7 ? " / " + U7.n : "") : "\u0431\u0435\u0437 \u043A\u043B\u0430\u0441\u0441\u0430"}</em><div id="xpb2" style="height:5px;background:#fff2;border-radius:3px;margin-top:.4em"><i style="display:block;height:100%;width:${c.lvl >= 100 ? 100 : c.xp / xpNeed2(c.lvl) * 100}%;background:var(--blue);border-radius:3px"></i></div><em>${c.lvl >= 100 ? "\u0432\u044B\u0441\u0448\u0438\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C" : c.xp + " / " + xpNeed2(c.lvl) + " \u043E\u043F\u044B\u0442\u0430"} \xB7 ${coins(c.coins)}</em></div></div>${!c.cls && c.lvl >= 10 ? '<div class="bts"><button class="bt" data-a="cls">\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043A\u043B\u0430\u0441\u0441</button></div>' : ""}${c.cls && !c.sub && c.lvl >= 20 ? '<div class="bts"><button class="bt" data-a="cls">\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u043E\u0434\u043A\u043B\u0430\u0441\u0441</button></div>' : ""}` + this.tab("t", [["st", "\u0425\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438"], ["eq", "\u0421\u043D\u0430\u0440\u044F\u0436\u0435\u043D\u0438\u0435"], ["ti", "\u0422\u0438\u0442\u0443\u043B\u044B"]]);
       if (T7 === "st") h += `<div class="gr2 sg"><div><b>\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432: ${c.pts - used}</b>${STATS3.map((k) => `<div class="sli"><span title="${STATD2[k]}">${STATN4[k]}</span>${c.pts ? `<i class="pm" data-a="st|${k}|-1">\u2212</i>` : ""}<b>${c.stats[k] + (A10[k] || 0)}</b>${c.pts ? `<i class="pm" data-a="st|${k}|1">+</i><i class="pm" style="width:2.6em;border-radius:1em" data-a="st|${k}|5">+5</i>${c.pts >= 40 ? `<i class="pm" style="width:2.9em;border-radius:1em" data-a="st|${k}|25">+25</i>` : ""}` : ""}</div>`).join("")}${used ? '<button class="bt" data-a="stok">\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button>' : ""}</div><div class="kvv" style="align-content:start"><span>\u0423\u0440\u043E\u043D</span><b>${d(c0.W.mag ? c0.mpow : c0.pow, cs4.W.mag ? cs4.mpow : cs4.pow)}</b><span>\u041C\u0430\u0433\u0438\u044F</span><b>${d(c0.mpow, cs4.mpow)}</b><span>\u0417\u0434\u043E\u0440\u043E\u0432\u044C\u0435</span><b>${d(c0.hp, cs4.hp)}</b><span>\u041C\u0430\u043D\u0430</span><b>${d(c0.mp, cs4.mp)}</b><span>\u0417\u0430\u0449\u0438\u0442\u0430</span><b>${d(1 - c0.red, 1 - cs4.red, pf)}</b><span>\u041A\u0440\u0438\u0442\u044B</span><b>${d(c0.crit, cs4.crit, pf)}</b><span>\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C</span><b>${d(c0.spd, cs4.spd, pf)}</b><span>\u0421\u043A\u0438\u0434\u043A\u0430</span><b>${d(1 - c0.price, 1 - cs4.price, pf)}</b><span>\u0423\u0434\u0430\u0447\u0430</span><b>${d(c0.luck, cs4.luck, pf)}</b><span>\u0412\u0440\u0430\u0433\u043E\u0432</span><b>${c.st.kills}</b><span>\u0418\u043D\u0441\u0442\u0430\u043D\u0441\u043E\u0432</span><b>${c.cnt.insts || 0}</b><span>\u0411\u0430\u0448\u043D\u044F</span><b>${c.cnt.floor || 0} \u044D\u0442\u0430\u0436</b></div></div>${K7 ? `<div class="crd"><b>${K7.n}</b>${K7.u ? ' <small style="color:#ffb040">\u0443\u043D\u0438\u043A\u0430\u043B\u044C\u043D\u044B\u0439</small>' : ""}<p>${esc3(K7.d)}</p>${bonusStr(K7.b)}${Object.keys(K7.minus).length ? ", " + bonusStr(K7.minus) : ""}</div>` : ""}`;
       else if (T7 === "eq") {
@@ -104747,10 +104957,10 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         const s2 = SKILLS3[id2];
         if (T7 === "now" && s2.ad) return (c.cp || []).includes(s2.ad);
         if (s2.ad) return false;
-        if (T7 === "now") return s2.w === w || s2.w === "*" || c.cls && s2.cls === c.cls || c.sub && SUBS3[c.sub].sk.includes(id2);
+        if (T7 === "now") return s2.w === w || s2.w === "*" || c.cls && s2.cls === c.cls || c.sub && SUBS4[c.sub].sk.includes(id2);
         return s2.w === T7;
       }).sort((a, b) => SKILLS3[a].lv - SKILLS3[b].lv), known3 = skillList(c), id = o.sel && SKILLS3[o.sel] ? o.sel : L9[0], s = SKILLS3[id], k = c.sk[id] || { r: 1, v: 0 }, q = skill(id, k.v, k.r);
-      return `<h2>\u041D\u0430\u0432\u044B\u043A\u0438 <small style="color:var(--dim)">\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432: ${c.sp}</small></h2><div class="skr">${B13.map((b, i) => `<div class="sks ${o.sk ? "on" : ""}" data-a="bar|${i}">${b ? skillIcon(b) : ""}<i>${G2.isPC ? K7[i] : i + 1}</i></div>`).join("")}</div><p style="margin-top:0">${o.sk ? "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u0435\u0441\u0442\u043E \u0434\u043B\u044F \u043D\u0430\u0432\u044B\u043A\u0430 \xAB" + SKILLS3[o.sk].n + "\xBB." : "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u043D\u0430\u0432\u044B\u043A, \u0437\u0430\u0442\u0435\u043C \u043D\u0430 \u043C\u0435\u0441\u0442\u043E \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0438. \u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043E\u0440\u0443\u0436\u0438\u044F \u043F\u0430\u043D\u0435\u043B\u044C \u0441\u0432\u043E\u044F."}</p><div class="crd"><div class="rw"><div class="sks" style="width:calc(var(--u)*7);flex:none">${skillIcon(id)}</div><div class="f"><b>${s.n}</b> <small style="color:var(--gold)">\u0440\u0430\u043D\u0433 ${k.r}/5</small>${s.lv > c.lvl ? ` <small class="no1">\u0441 ${s.lv} \u0443\u0440\u043E\u0432\u043D\u044F</small>` : ""}<p>${esc3(s.d)}</p><em>${q.mul ? "\u0441\u0438\u043B\u0430 " + Math.round(q.mul * 100) + "%" + (q.n > 1 ? " \xD7" + q.n : "") + " \xB7 " : ""}\u043E\u0442\u043A\u0430\u0442 ${+(q.cd * (1 - Math.min(0.55, n.cs.b.cdr))).toFixed(1)} \u0441 \xB7 \u043C\u0430\u043D\u0430 ${q.mp}${q.rc ? " \xB7 " + (PATHS[c.cls] || { res: {} }).res.n + " " + q.rc : ""}</em></div><div>${k.r < 5 ? `<button class="bt s" data-a="rank|${id}" ${c.sp > 0 && s.lv <= c.lvl ? "" : "disabled"}>\u0423\u043B\u0443\u0447\u0448\u0438\u0442\u044C</button>` : ""}${B13.includes(id) ? `<br><button class="bt g s" style="margin-top:.4em" data-a="barx|${id}">\u0423\u0431\u0440\u0430\u0442\u044C</button>` : ""}</div></div>${s.v.length ? `<div class="gr2" style="margin-top:.6em">${[["\u041A\u0430\u043A \u0435\u0441\u0442\u044C", "\u0411\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439"], ...s.v].map((v3, i) => `<div class="crd ${k.v === i ? "on" : ""}" style="margin:0;${k.r < 3 && i ? "opacity:.5" : ""};cursor:pointer" ${k.r >= 3 ? `data-a="vari|${id}|${i}"` : ""}><b>${v3[0]}</b><em style="display:block;font-style:normal;color:var(--dim)">${v3[1]}</em></div>`).join("")}</div>${k.r < 3 ? "<p>\u0412\u0430\u0440\u0438\u0430\u0446\u0438\u0438 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0442\u0440\u0435\u0442\u044C\u0435\u043C \u0440\u0430\u043D\u0433\u0435.</p>" : ""}` : ""}</div>${this.tab("t", [["now", "\u041C\u043E\u0438"], ...gn ? [["ad", "\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F"]] : [], ...w === "fist" ? [["fs", "\u0428\u043A\u043E\u043B\u0430"]] : [], ...Object.keys(WT6).map((x) => [x, WT6[x].n])])}<div class="cells">${L9.map((x) => `<div class="cel ${x === id ? "on" : ""}" style="--rc:${known3.includes(x) ? "#e8cf8f" : "#555"};${known3.includes(x) ? "" : "opacity:.45"}" data-a="sk|${x}">${skillIcon(x)}<small>${c.sk[x] ? "\u0440\u0430\u043D\u0433 " + c.sk[x].r : SKILLS3[x].lv > c.lvl ? SKILLS3[x].lv + " \u0443\u0440." : ""}</small></div>`).join("")}</div>`;
+      return `<h2>\u041D\u0430\u0432\u044B\u043A\u0438 <small style="color:var(--dim)">\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043E\u0447\u043A\u043E\u0432: ${c.sp}</small></h2><div class="skr">${B13.map((b, i) => `<div class="sks ${o.sk ? "on" : ""}" data-a="bar|${i}">${b ? skillIcon(b) : ""}<i>${G2.isPC ? keyName(["skill", "sk2", "sk3", "sk4", "sk5", "sk6"][i]) : i + 1}</i></div>`).join("")}</div><p style="margin-top:0">${o.sk ? "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u0435\u0441\u0442\u043E \u0434\u043B\u044F \u043D\u0430\u0432\u044B\u043A\u0430 \xAB" + SKILLS3[o.sk].n + "\xBB." : "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u043D\u0430\u0432\u044B\u043A, \u0437\u0430\u0442\u0435\u043C \u043D\u0430 \u043C\u0435\u0441\u0442\u043E \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0438. \u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043E\u0440\u0443\u0436\u0438\u044F \u043F\u0430\u043D\u0435\u043B\u044C \u0441\u0432\u043E\u044F."}</p><div class="crd"><div class="rw"><div class="sks" style="width:calc(var(--u)*7);flex:none">${skillIcon(id)}</div><div class="f"><b>${s.n}</b> <small style="color:var(--gold)">\u0440\u0430\u043D\u0433 ${k.r}/5</small>${s.lv > c.lvl ? ` <small class="no1">\u0441 ${s.lv} \u0443\u0440\u043E\u0432\u043D\u044F</small>` : ""}<p>${esc3(s.d)}</p><em>${q.mul ? "\u0441\u0438\u043B\u0430 " + Math.round(q.mul * 100) + "%" + (q.n > 1 ? " \xD7" + q.n : "") + " \xB7 " : ""}\u043E\u0442\u043A\u0430\u0442 ${+(q.cd * (1 - Math.min(0.55, n.cs.b.cdr))).toFixed(1)} \u0441 \xB7 \u043C\u0430\u043D\u0430 ${q.mp}${q.rc ? " \xB7 " + (PATHS[c.cls] || { res: {} }).res.n + " " + q.rc : ""}</em></div><div>${k.r < 5 ? `<button class="bt s" data-a="rank|${id}" ${c.sp > 0 && s.lv <= c.lvl ? "" : "disabled"}>\u0423\u043B\u0443\u0447\u0448\u0438\u0442\u044C</button>` : ""}${B13.includes(id) ? `<br><button class="bt g s" style="margin-top:.4em" data-a="barx|${id}">\u0423\u0431\u0440\u0430\u0442\u044C</button>` : ""}</div></div>${s.v.length ? `<div class="gr2" style="margin-top:.6em">${[["\u041A\u0430\u043A \u0435\u0441\u0442\u044C", "\u0411\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439"], ...s.v].map((v3, i) => `<div class="crd ${k.v === i ? "on" : ""}" style="margin:0;${k.r < 3 && i ? "opacity:.5" : ""};cursor:pointer" ${k.r >= 3 ? `data-a="vari|${id}|${i}"` : ""}><b>${v3[0]}</b><em style="display:block;font-style:normal;color:var(--dim)">${v3[1]}</em></div>`).join("")}</div>${k.r < 3 ? "<p>\u0412\u0430\u0440\u0438\u0430\u0446\u0438\u0438 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0442\u0440\u0435\u0442\u044C\u0435\u043C \u0440\u0430\u043D\u0433\u0435.</p>" : ""}` : ""}</div>${this.tab("t", [["now", "\u041C\u043E\u0438"], ...gn ? [["ad", "\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F"]] : [], ...w === "fist" ? [["fs", "\u0428\u043A\u043E\u043B\u0430"]] : [], ...Object.keys(WT6).map((x) => [x, WT6[x].n])])}<div class="cells">${L9.map((x) => `<div class="cel ${x === id ? "on" : ""}" style="--rc:${known3.includes(x) ? "#e8cf8f" : "#555"};${known3.includes(x) ? "" : "opacity:.45"}" data-a="sk|${x}">${skillIcon(x)}<small>${c.sk[x] ? "\u0440\u0430\u043D\u0433 " + c.sk[x].r : SKILLS3[x].lv > c.lvl ? SKILLS3[x].lv + " \u0443\u0440." : ""}</small></div>`).join("")}</div>`;
     },
     // ---- задания
     p_quest() {
@@ -105090,7 +105300,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       if (!w) return "";
       const K7 = CLASSES3[w.cls], me2 = w.id === n.meC.id, p = [...n.peers.values()].find((z) => z.d.cid === w.id), T7 = w.ti && ACH.find((a) => a[0] === w.ti);
       this.wantPics([[w.id]]);
-      return `<div class="rw" style="margin-bottom:.6em">${this.av(w.id, 0, 1)}<div class="f"><h2 style="margin:0">${esc3(w.n)}</h2><em>${esc3(w.fn)} ${esc3(w.ln)} \xB7 ${w.lvl} \u0443\u0440\u043E\u0432\u0435\u043D\u044C \xB7 ${K7 ? K7.n + (w.sub ? " / " + SUBS3[w.sub].n : "") : "\u0431\u0435\u0437 \u043A\u043B\u0430\u0441\u0441\u0430"}${T7 ? " \xB7 \xAB" + T7[1] + "\xBB" : ""}</em>${w.clan ? `<div>${emblem(w.clan.em, w.clan.col)} ${esc3(w.clan.n)} [${esc3(w.clan.tag)}]</div>` : ""}</div></div>${me2 ? "" : `<div class="bts"><button class="bt s" data-a="pm|${w.id}">\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C</button>${w.fr ? "" : `<button class="bt s" data-a="faddi|${w.id}">\u0414\u0440\u0443\u0436\u0438\u0442\u044C</button>`}${w.on ? `<button class="bt s" data-a="pinv|${w.id}">\u0412 \u043A\u043E\u043C\u0430\u043D\u0434\u0443</button>` : ""}${p ? `<button class="bt s" data-a="duel|${w.id}">\u041D\u0430 \u043F\u043E\u0435\u0434\u0438\u043D\u043E\u043A</button>` : ""}${n.clan && !w.clan && w.on ? `<button class="bt s" data-a="cinv|${w.id}">\u0412 \u043A\u043B\u0430\u043D</button>` : ""}<button class="bt g s" data-a="gift|${w.id}|${esc3(w.n)}">\u041F\u043E\u0434\u0430\u0440\u0438\u0442\u044C</button>${w.fr ? `<button class="bt g s" data-a="fdel|${w.id}">\u0420\u0430\u0437\u0434\u0440\u0443\u0436\u0438\u0442\u044C\u0441\u044F</button>` : ""}<button class="bt r s" data-a="block|${w.id}">${w.bl ? "\u0420\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C" : "\u0417\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C"}</button></div>`}<div class="kvv crd"><span>\u0412\u0440\u0430\u0433\u043E\u0432</span><b>${w.kills}</b><span>\u0418\u043D\u0441\u0442\u0430\u043D\u0441\u043E\u0432</span><b>${w.insts}</b><span>\u0411\u0430\u0448\u043D\u044F</span><b>${w.floor} \u044D\u0442\u0430\u0436</b><span>\u0414\u0443\u044D\u043B\u0435\u0439 \u0432\u044B\u0438\u0433\u0440\u0430\u043D\u043E</span><b>${w.duel}</b><span>\u0414\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u0439</span><b>${w.ach} \u0438\u0437 ${ACH.length}</b></div><h3>\u0421\u043D\u0430\u0440\u044F\u0436\u0435\u043D\u0438\u0435</h3><div class="cells">${Object.entries(w.eq).filter(([s]) => s !== "u" && ITEMS5[w.eq[s]]).map(([s, i]) => `<div class="cel" style="--rc:${RC[ITEMS5[i].r || 0]}">${itemIcon2(i)}${s === "weapon" && w.eq.u ? `<b>+${w.eq.u}</b>` : ""}<small>${ITEMS5[i].n.split(" ")[0]}</small></div>`).join("")}</div>`;
+      return `<div class="rw" style="margin-bottom:.6em">${this.av(w.id, 0, 1)}<div class="f"><h2 style="margin:0">${esc3(w.n)}</h2><em>${esc3(w.fn)} ${esc3(w.ln)} \xB7 ${w.lvl} \u0443\u0440\u043E\u0432\u0435\u043D\u044C \xB7 ${K7 ? K7.n + (w.sub ? " / " + SUBS4[w.sub].n : "") : "\u0431\u0435\u0437 \u043A\u043B\u0430\u0441\u0441\u0430"}${T7 ? " \xB7 \xAB" + T7[1] + "\xBB" : ""}</em>${w.clan ? `<div>${emblem(w.clan.em, w.clan.col)} ${esc3(w.clan.n)} [${esc3(w.clan.tag)}]</div>` : ""}</div></div>${me2 ? "" : `<div class="bts"><button class="bt s" data-a="pm|${w.id}">\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C</button>${w.fr ? "" : `<button class="bt s" data-a="faddi|${w.id}">\u0414\u0440\u0443\u0436\u0438\u0442\u044C</button>`}${w.on ? `<button class="bt s" data-a="pinv|${w.id}">\u0412 \u043A\u043E\u043C\u0430\u043D\u0434\u0443</button>` : ""}${p ? `<button class="bt s" data-a="duel|${w.id}">\u041D\u0430 \u043F\u043E\u0435\u0434\u0438\u043D\u043E\u043A</button>` : ""}${n.clan && !w.clan && w.on ? `<button class="bt s" data-a="cinv|${w.id}">\u0412 \u043A\u043B\u0430\u043D</button>` : ""}<button class="bt g s" data-a="gift|${w.id}|${esc3(w.n)}">\u041F\u043E\u0434\u0430\u0440\u0438\u0442\u044C</button>${w.fr ? `<button class="bt g s" data-a="fdel|${w.id}">\u0420\u0430\u0437\u0434\u0440\u0443\u0436\u0438\u0442\u044C\u0441\u044F</button>` : ""}<button class="bt r s" data-a="block|${w.id}">${w.bl ? "\u0420\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C" : "\u0417\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C"}</button></div>`}<div class="kvv crd"><span>\u0412\u0440\u0430\u0433\u043E\u0432</span><b>${w.kills}</b><span>\u0418\u043D\u0441\u0442\u0430\u043D\u0441\u043E\u0432</span><b>${w.insts}</b><span>\u0411\u0430\u0448\u043D\u044F</span><b>${w.floor} \u044D\u0442\u0430\u0436</b><span>\u0414\u0443\u044D\u043B\u0435\u0439 \u0432\u044B\u0438\u0433\u0440\u0430\u043D\u043E</span><b>${w.duel}</b><span>\u0414\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u0439</span><b>${w.ach} \u0438\u0437 ${ACH.length}</b></div><h3>\u0421\u043D\u0430\u0440\u044F\u0436\u0435\u043D\u0438\u0435</h3><div class="cells">${Object.entries(w.eq).filter(([s]) => s !== "u" && ITEMS5[w.eq[s]]).map(([s, i]) => `<div class="cel" style="--rc:${RC[ITEMS5[i].r || 0]}">${itemIcon2(i)}${s === "weapon" && w.eq.u ? `<b>+${w.eq.u}</b>` : ""}<small>${ITEMS5[i].n.split(" ")[0]}</small></div>`).join("")}</div>`;
     },
     p_gift() {
       const o = this.o, e = this.selE();
@@ -105210,14 +105420,14 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       }
       const S13 = c.cls;
       if (S13 ? c.sub || c.lvl < 20 : c.lvl < 10) return;
-      const L9 = S13 ? Object.keys(SUBS3) : c.offer || [];
+      const L9 = S13 ? Object.keys(SUBS4) : c.offer || [];
       if (!L9.length) return;
       this.closeAll();
       this.clsO = 1;
       this.opened();
       const COL2 = ["#8fd0ff", "#ffd070", "#c89aff", "#8affb0", "#ff9a8a", "#ffb0e0"], w = el2(null, "div", "clsw");
       let sel = 0;
-      const T7 = S13 ? SUBS3 : CLASSES3;
+      const T7 = S13 ? SUBS4 : CLASSES3;
       w.innerHTML = `<div id="cls"><div class="hd">${S13 ? "\u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u0442\u044C" : "\u0410\u0440\u043A\u0430\u043D \u0432\u0438\u0434\u0438\u0442, \u043A\u0435\u043C \u0432\u044B \u0441\u0442\u0430\u043B\u0438"}</div><div class="row" style="${S13 ? "flex-wrap:wrap;overflow-y:auto" : ""}">${L9.map((id, i) => {
         const K7 = T7[id], sk = [].concat(K7.sk);
         return `<div class="cd" data-i="${i}" style="--c:${K7.u ? "#ffb040" : COL2[i % 6]};${S13 ? "flex:0 1 30%" : ""}">${skillIcon(sk[0]).replace(/fill="[^"]*"/, 'fill="var(--c)"')}<b>${K7.n}</b>${K7.u ? '<p style="color:#ffb040;margin:.1em 0">\u0443\u043D\u0438\u043A\u0430\u043B\u044C\u043D\u044B\u0439</p>' : ""}<p>${esc3(K7.d)}</p>${Object.entries(K7.b).map(([k, v3]) => `<u>${bonusStr({ [k]: v3 })}</u>`).join("")}${Object.entries(K7.minus).map(([k, v3]) => `<s>${bonusStr({ [k]: v3 })}</s>`).join("")}${!S13 && PATHS[id] ? '<p><span style="color:' + PATHS[id].res.c + '">' + PATHS[id].res.n + "</span>: \u043A\u043E\u043F\u044F\u0442 " + this.gains(PATHS[id]) + '</p><p style="color:#fff">' + PATHS[id].sk.map((q) => SKILLS3[q].n).join(" \xB7 ") + "</p><p>\u0412\u0435\u0442\u043A\u0438: " + PATHS[id].tr.map((t) => t.n).join(", ") + "</p>" : sk.map((q) => '<p style="color:#fff"><b style="font-size:1em;color:#fff">' + SKILLS3[q].n + "</b>" + esc3(SKILLS3[q].d) + "</p>").join("")}</div>`;
@@ -105624,7 +105834,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
 
   // src/net/lobby.js
   init_icons();
-  var LOCK = "\u0421\u044E\u0434\u0430 \u043F\u0443\u0441\u043A\u0430\u044E\u0442 \u0442\u0435\u0445, \u043A\u0442\u043E \u043F\u0440\u043E\u0448\u0451\u043B \u0432\u0441\u044E \u0438\u0441\u0442\u043E\u0440\u0438\u044E. \u0425\u043E\u0437\u044F\u0438\u043D \u043C\u0438\u0440\u0430 \u043C\u043E\u0436\u0435\u0442 \u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C \u0432\u0445\u043E\u0434 \u0432\u0441\u0435\u043C: \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044C \u043F\u043E\u0434 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u043C \u043C\u0438\u0440\u0430.";
+  var OFF = { a: "45.130.254.152:7777", n: "\u041E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 \u0410\u0440\u043A\u0430\u043D\u0443\u043C" };
   var P0 = [-43.5, -141.5, Math.PI + 0.34];
   var pick3 = (L9) => L9[Math.floor(Math.random() * L9.length)];
   var click2 = () => sfx("click", { vol: 0.35 });
@@ -105705,17 +105915,14 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       if (e) e.textContent = s;
     }
     // ---------- выбор мира ----------
-    // сюжет пройден — играем где угодно; нет — только там, где хозяин пускает всех
-    can(g) {
-      return !!(this.o.ok && this.o.ok()) || !!g;
-    }
     async open(join) {
       hideTitle();
+      if (!st3.get("warn", 0) && !(this.o.ok && this.o.ok())) return this.warn(join);
       this.list = 1;
-      const L9 = st3.get("srv", []).filter((s) => !s.lan), H5 = host.can(), un = this.can(0);
+      const L9 = st3.get("srv", []).filter((s) => !s.lan && s.a !== OFF.a), H5 = host.can();
       this.scan = (this.scan || 0) + 1;
       const tk = this.scan;
-      const l = this.box(`<h2>\u0421\u0435\u0442\u0435\u0432\u0430\u044F \u0438\u0433\u0440\u0430</h2>${un ? "" : '<p class="lk">\u041F\u043E\u043B\u043D\u043E\u0441\u0442\u044C\u044E \u043E\u043D\u0430 \u043E\u0442\u043A\u0440\u043E\u0435\u0442\u0441\u044F, \u043A\u043E\u0433\u0434\u0430 \u0432\u044B \u043F\u0440\u043E\u0439\u0434\u0451\u0442\u0435 \u0432\u0441\u044E \u0438\u0441\u0442\u043E\u0440\u0438\u044E \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0418\u043D\u0442\u0435\u0440\u043B\u044E\u0434\u0438\u0438 3. \u0410 \u043F\u043E\u043A\u0430 \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u0445\u043E\u0434\u0438\u0442\u044C \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0445\u043E\u0437\u044F\u0438\u043D \u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u0432\u0441\u0435\u0445, \u0438 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u043C\u0438\u0440 \u0434\u043B\u044F \u0434\u0440\u0443\u0437\u0435\u0439.</p>'}${H5 ? '<div id="own"></div>' : ""}<h3>\u041C\u0438\u0440\u044B \u0440\u044F\u0434\u043E\u043C <i class="sd"><b></b><b></b><b></b></i></h3><div id="nr"></div>${L9.length ? `<h3>\u041C\u043E\u0438 \u0441\u0435\u0440\u0432\u0435\u0440\u044B</h3><div id="srvs">${L9.map((s, i) => this.srvH(s, i)).join("")}</div>` : ""}<h3>\u0421\u0435\u0440\u0432\u0435\u0440 \u0432 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0435</h3><div style="display:flex;gap:.6em"><input id="ad" style="flex:1" placeholder="\u0410\u0434\u0440\u0435\u0441, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 203.0.113.5" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="bt" data-b="add">\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F</button></div><p class="er"></p><button class="bt g s" data-b="how">\u041A\u0430\u043A \u044D\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442</button>`);
+      const l = this.box(`<h2>\u0421\u0435\u0442\u0435\u0432\u0430\u044F \u0438\u0433\u0440\u0430</h2><div class="own on">${svg2("world", "var(--gold)", "width:2.4em;flex:none")}<div class="f"><b style="font-size:1.15em">${OFF.n}</b><em style="color:#ffd9a0">\u0420\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0441 VPN</em><em id="offs">\u043F\u0440\u043E\u0432\u0435\u0440\u044F\u044E...</em></div><div class="hb2"><button class="bt" data-b="off">\u041F\u0440\u0438\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u044C\u0441\u044F</button></div></div>${H5 ? '<div id="own"></div>' : ""}<h3>\u041C\u0438\u0440\u044B \u0440\u044F\u0434\u043E\u043C <i class="sd"><b></b><b></b><b></b></i></h3><div id="nr"></div>${L9.length ? `<h3>\u041C\u043E\u0438 \u0441\u0435\u0440\u0432\u0435\u0440\u044B</h3><div id="srvs">${L9.map((s, i) => this.srvH(s, i)).join("")}</div>` : ""}<h3>\u0421\u0435\u0440\u0432\u0435\u0440 \u0432 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0435</h3><div style="display:flex;gap:.6em"><input id="ad" style="flex:1" placeholder="\u0410\u0434\u0440\u0435\u0441, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 203.0.113.5" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="bt" data-b="add">\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F</button></div><p class="er"></p><button class="bt g s" data-b="how">\u041A\u0430\u043A \u044D\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442</button>`);
       this.on(l, (b) => {
         const [k, v3] = b.split(":");
         if (k === "back") {
@@ -105723,6 +105930,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
           this.hide();
           return this.o.back();
         }
+        if (k === "off") return this.go(OFF.a, 1);
         if (k === "go") return this.go(L9[+v3].a);
         if (k === "del") {
           L9.splice(+v3, 1);
@@ -105738,11 +105946,6 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         if (k === "hon") return this.hostOn();
         if (k === "hoff") return this.hostOff();
         if (k === "hin") return this.go("127.0.0.1:" + host.port, 1);
-        if (k === "hg") {
-          const g = host.opt().guests ? 0 : 1;
-          host.set("guests", g);
-          this.ownH();
-        }
       });
       $("ad").onkeydown = (e) => {
         if (e.key === "Enter") {
@@ -105750,6 +105953,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
           if (a) this.go(a);
         }
       };
+      this.offH(tk);
       if (H5) {
         this.nmV = await host.name();
         if (tk !== this.scan) return;
@@ -105778,6 +105982,25 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         }
       });
     }
+    // первый заход без пройденного сюжета: совет, а не запрет
+    warn(join) {
+      const l = this.box(`<h2>\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u043B\u0443\u0447\u0448\u0435 \u043F\u0440\u043E\u0439\u0442\u0438 \u0441\u044E\u0436\u0435\u0442</h2><p>\u0412 \u0441\u044E\u0436\u0435\u0442\u0435 \u0432\u044B \u0448\u0430\u0433 \u0437\u0430 \u0448\u0430\u0433\u043E\u043C \u043E\u0441\u0432\u043E\u0438\u0442\u0435 \u0431\u043E\u0439, \u043D\u0430\u0432\u044B\u043A\u0438 \u0438 \u0430\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044E \u0438 \u0443\u0437\u043D\u0430\u0435\u0442\u0435, \u043A\u0430\u043A \u0443\u0441\u0442\u0440\u043E\u0435\u043D \u043C\u0438\u0440 \u0410\u0440\u043A\u0430\u043D\u0443\u043C\u0430. \u0412 \u0441\u0435\u0442\u0435\u0432\u043E\u0439 \u0438\u0433\u0440\u0435 \u044D\u0442\u043E\u043C\u0443 \u0443\u0436\u0435 \u043D\u0435 \u0443\u0447\u0430\u0442, \u0438 \u0431\u0435\u0437 \u0441\u044E\u0436\u0435\u0442\u0430 \u043C\u043D\u043E\u0433\u043E\u0435 \u0431\u0443\u0434\u0435\u0442 \u043D\u0435\u043F\u043E\u043D\u044F\u0442\u043D\u043E.</p><p>\u0418\u0433\u0440\u0430\u0442\u044C \u043F\u043E \u0441\u0435\u0442\u0438 \u043C\u043E\u0436\u043D\u043E \u0438 \u0441\u0435\u0439\u0447\u0430\u0441. \u042D\u0442\u043E \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435 \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F.</p><div style="display:flex;gap:.7em;flex-wrap:wrap"><button class="bt" data-b="back">\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u043A \u0441\u044E\u0436\u0435\u0442\u0443</button><button class="bt g" data-b="net">\u0412\u0441\u0451 \u0440\u0430\u0432\u043D\u043E \u0438\u0433\u0440\u0430\u0442\u044C \u043F\u043E \u0441\u0435\u0442\u0438</button></div>`);
+      this.on(l, (b) => {
+        st3.set("warn", 1);
+        if (b === "net") return this.open(join);
+        this.hide();
+        this.o.back();
+      });
+    }
+    async offH(tk) {
+      const e = () => $("offs");
+      try {
+        const r = await probe(OFF.a);
+        if (tk === this.scan && e()) e().innerHTML = `<span class="ok1">\u0438\u0433\u0440\u0430\u044E\u0442 ${r.on} \u0438\u0437 ${r.max}</span> \xB7 \u043E\u0442\u043A\u043B\u0438\u043A ${r.ping} \u043C\u0441${r.ok ? "" : ' \xB7 <span class="no1">\u0434\u0440\u0443\u0433\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F</span>'}`;
+      } catch (x) {
+        if (tk === this.scan && e()) e().innerHTML = '<span class="no1">\u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442, \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E VPN \u0432\u043A\u043B\u044E\u0447\u0451\u043D</span>';
+      }
+    }
     quitList() {
       this.list = 0;
       this.scan = (this.scan || 0) + 1;
@@ -105793,8 +106016,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       if (!e || !this.list) return;
       if (document.activeElement && document.activeElement.id === "hn" && host.on === this._hon) return this.ownS();
       this._hon = host.on;
-      const un = this.can(0), g = un && host.opt().guests;
-      e.innerHTML = `<div class="own ${host.on ? "on" : ""}">${svg2("world", "var(--gold)", "width:2.4em;flex:none")}<div class="f"><input id="hn" maxlength="32" autocomplete="off" spellcheck="false" value="${esc3(this.nmV || "")}"><em id="hs"></em><label class="tg ${g ? "on" : ""} ${un ? "" : "dis"}" ${un ? 'data-b="hg"' : ""}><i></i><span>\u041F\u0443\u0441\u043A\u0430\u0442\u044C \u0438 \u0442\u0435\u0445, \u043A\u0442\u043E \u0435\u0449\u0451 \u043D\u0435 \u043F\u0440\u043E\u0448\u0451\u043B \u0438\u0441\u0442\u043E\u0440\u0438\u044E${un ? "" : " (\u043A\u043E\u0433\u0434\u0430 \u043F\u0440\u043E\u0439\u0434\u0451\u0442\u0435 \u0435\u0451 \u0441\u0430\u043C\u0438)"}</span></label></div><div class="hb2">${host.on ? `<button class="bt" data-b="hin" ${un || g ? "" : "disabled"}>\u0412\u043E\u0439\u0442\u0438</button><button class="bt g s" data-b="hoff">\u0417\u0430\u043A\u0440\u044B\u0442\u044C</button>` : `<button class="bt" data-b="hon" ${host.busy ? "disabled" : ""}>${host.busy ? "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u044E..." : "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043C\u0438\u0440"}</button>`}</div></div>`;
+      e.innerHTML = `<div class="own ${host.on ? "on" : ""}">${svg2("world", "var(--gold)", "width:2.4em;flex:none")}<div class="f"><input id="hn" maxlength="32" autocomplete="off" spellcheck="false" value="${esc3(this.nmV || "")}"><em id="hs"></em></div><div class="hb2">${host.on ? `<button class="bt" data-b="hin">\u0412\u043E\u0439\u0442\u0438</button><button class="bt g s" data-b="hoff">\u0417\u0430\u043A\u0440\u044B\u0442\u044C</button>` : `<button class="bt" data-b="hon" ${host.busy ? "disabled" : ""}>${host.busy ? "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u044E..." : "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043C\u0438\u0440"}</button>`}</div></div>`;
       const n = $("hn");
       n.onchange = () => {
         const v3 = n.value.replace(/[<>&"]/g, "").trim().slice(0, 32);
@@ -105820,7 +106042,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
       if (n) n.blur();
       host.save({ name: this.nmV });
       this.err("");
-      if (await host.start(this.can(0) && host.opt().guests ? 1 : 0)) sfx("confirm", { vol: 0.5 });
+      if (await host.start(1)) sfx("confirm", { vol: 0.5 });
     }
     async hostOff() {
       const b = $("own") && $("own").querySelector('[data-b="hoff"]');
@@ -105851,15 +106073,14 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         return;
       }
       e.innerHTML = L9.map((w) => {
-        const old2 = w.v !== NETV, ok3 = this.can(w.g);
-        return `<div class="srv nw" data-b="near:${w.id}">${svg2("world", "#8affb0", "width:1.8em;flex:none")}<div class="f"><b>${esc3(w.n)}</b><em>${old2 ? '<span class="no1">\u0434\u0440\u0443\u0433\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F \u0438\u0433\u0440\u044B' + (w.u ? " (" + esc3(w.u) + ")" : "") + "</span>" : ok3 ? `<span class="ok1">\u0440\u044F\u0434\u043E\u043C</span> \xB7 \u0438\u0433\u0440\u0430\u044E\u0442 ${w.on} \u0438\u0437 ${w.m}` : "\u0445\u043E\u0437\u044F\u0438\u043D \u0436\u0434\u0451\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0438\u0445 \u0438\u0441\u0442\u043E\u0440\u0438\u044E"}</em></div><button class="bt s ${ok3 && !old2 ? "" : "g"}" data-b="near:${w.id}">${old2 ? "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C" : ok3 ? "\u0412\u043E\u0439\u0442\u0438" : "\u{1F512}"}</button></div>`;
+        const old2 = w.v !== NETV;
+        return `<div class="srv nw" data-b="near:${w.id}">${svg2("world", "#8affb0", "width:1.8em;flex:none")}<div class="f"><b>${esc3(w.n)}</b><em>${old2 ? '<span class="no1">\u0434\u0440\u0443\u0433\u0430\u044F \u0432\u0435\u0440\u0441\u0438\u044F \u0438\u0433\u0440\u044B' + (w.u ? " (" + esc3(w.u) + ")" : "") + "</span>" : `<span class="ok1">\u0440\u044F\u0434\u043E\u043C</span> \xB7 \u0438\u0433\u0440\u0430\u044E\u0442 ${w.on} \u0438\u0437 ${w.m}`}</em></div><button class="bt s ${old2 ? "g" : ""}" data-b="near:${w.id}">${old2 ? "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C" : "\u0412\u043E\u0439\u0442\u0438"}</button></div>`;
       }).join("");
     }
     enterNear(id) {
       const w = near6.L.get(id);
       if (!w) return this.err("\u042D\u0442\u043E\u0442 \u043C\u0438\u0440 \u0443\u0436\u0435 \u0437\u0430\u043A\u0440\u044B\u0442");
       if (w.v !== NETV) return this.o.update();
-      if (!this.can(w.g)) return this.err(LOCK);
       this.go(w.a, 1);
     }
     how() {
@@ -105878,18 +106099,15 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         this.ui.n = n;
         await n.connect(a);
       } catch (e) {
-        this.err(e.message + (isLan(a) ? ". \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u0432\u044B \u0432 \u043E\u0434\u043D\u043E\u0439 \u0441\u0435\u0442\u0438 \u0438 \u043C\u0438\u0440 \u0435\u0449\u0451 \u043E\u0442\u043A\u0440\u044B\u0442." : ". \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438 \u0442\u043E, \u0447\u0442\u043E \u0441\u0435\u0440\u0432\u0435\u0440 \u0437\u0430\u043F\u0443\u0449\u0435\u043D."));
+        this.err(e.message + (a === OFF.a ? ". \u041E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0441 VPN: \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0435\u0433\u043E \u0438 \u043F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437." : isLan(a) ? ". \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u0432\u044B \u0432 \u043E\u0434\u043D\u043E\u0439 \u0441\u0435\u0442\u0438 \u0438 \u043C\u0438\u0440 \u0435\u0449\u0451 \u043E\u0442\u043A\u0440\u044B\u0442." : ". \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438 \u0442\u043E, \u0447\u0442\u043E \u0441\u0435\u0440\u0432\u0435\u0440 \u0437\u0430\u043F\u0443\u0449\u0435\u043D."));
       }
     }
     onHi(m2) {
+      if (this.addr === OFF.a) m2.name = OFF.n;
       this.srv = m2;
       if (m2.v !== NETV) {
         this.n.close();
         return this.err(m2.v < NETV ? "\u0421\u0435\u0440\u0432\u0435\u0440 \u0441\u0442\u0430\u0440\u0448\u0435 \u0438\u0433\u0440\u044B. \u0415\u0433\u043E \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0443 \u043D\u0443\u0436\u043D\u043E \u043F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043D\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B \u0441\u0435\u0440\u0432\u0435\u0440\u0430." : "\u0421\u0435\u0440\u0432\u0435\u0440 \u043D\u043E\u0432\u0435\u0435 \u0438\u0433\u0440\u044B. \u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0438\u0433\u0440\u0443.");
-      }
-      if (!this.can(m2.g)) {
-        this.n.close();
-        return this.err(LOCK);
       }
       if (!this.nosave && !m2.lan) {
         const L9 = st3.get("srv", []), i = L9.findIndex((q) => q.a === this.addr);
@@ -106467,7 +106685,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
           scene.add(o);
           return { o, s, s2, t: 0, n: 0 };
         });
-        const q = g, live7 = fx2(99, (_, dt) => {
+        const q = g, live8 = fx2(99, (_, dt) => {
           q.t += dt;
           if (q.t > 0.08) {
             q.s.material.opacity *= 0.75;
@@ -106480,7 +106698,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
           q.s2.material.dispose();
           q.dead = 1;
         }, g.o);
-        live7.clean = () => {
+        live8.clean = () => {
           q.dead = 1;
         };
       }
@@ -106543,7 +106761,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     const f = (L9) => {
       const t = document.getElementById("title");
       e = document.getElementById("tNear");
-      const w = L9.find((q) => q.v === NETV && (netOpen() || q.g));
+      const w = L9.find((q) => q.v === NETV);
       if (!w || !t || t.classList.contains("hide")) {
         if (e) e.remove();
         return;
@@ -107075,7 +107293,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     g.position.copy(h);
     g.quaternion.setFromUnitVectors(V29(0, 1, 0), d);
     scene.add(g);
-    let done2 = 0;
+    let done3 = 0;
     const t0 = G2.t;
     const id = setInterval(() => {
       const k = (G2.t - t0) / 0.4;
@@ -107131,6 +107349,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
   init_audio();
 
   // src/story2.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -107176,18 +107395,18 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     hurtMob(m2, d, Object.assign({ kb: 0, big: 1 }, a), true, src);
   };
   var actEv = (a, clip, o = {}) => new Promise((r) => {
-    let done2 = 0;
+    let done3 = 0;
     a.onEv = (e) => {
-      if (e === "hit" && !done2) {
-        done2 = 1;
+      if (e === "hit" && !done3) {
+        done3 = 1;
         a.onEv = null;
         r();
       }
     };
     a.play(clip, Object.assign({ fadeIn: 0.06 }, o));
     setTimeout(() => {
-      if (!done2 && !G2.manual) {
-        done2 = 1;
+      if (!done3 && !G2.manual) {
+        done3 = 1;
         r();
       }
     }, 1500);
@@ -109009,7 +109228,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         heal3();
         await caption2("3 \u0447\u0430\u0441\u0430 \u0432 \u0438\u043D\u0441\u0442\u0430\u043D\u0441\u0435 \u0434\u0430\u043B\u0438 \u043E \u0441\u0435\u0431\u0435 \u0437\u043D\u0430\u0442\u044C...", 2.4);
       });
-      toast2("\u041D\u043E\u0432\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430: \xAB\u0421\u043E\u043A \u0443\u0438\u043D \u043A\u043B\u0430\u0431\xBB (\u043D\u0430 \u041F\u041A \u2014 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 1)", 4);
+      toast2(`\u041D\u043E\u0432\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430: \xAB\u0421\u043E\u043A \u0443\u0438\u043D \u043A\u043B\u0430\u0431\xBB (\u043D\u0430 \u041F\u041A \u2014 ${keyName("sk2")})`, 4);
       if (G2.ally) G2.ally.dispose();
       checkpoint(5);
     }
@@ -109563,7 +109782,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
     K7.stun = 0.5;
     K7.cd = 0.8;
     objective("\u0414\u043E\u0431\u0438\u0442\u044C \u041A\u0440\u043E\u043A\u0430", () => [K7.pos.x, K7.pos.z], "\u0423\u043A\u043B\u043E\u043D\u0435\u043D\u0438\u0435 \u0438 \u043A\u043E\u043D\u0442\u0440\u0430\u0442\u0430\u043A\u0430");
-    toast2("\u041D\u043E\u0432\u044B\u0435 \u043A\u043D\u043E\u043F\u043A\u0438: \xAB\u042F\u0440\u043E\u0441\u0442\u044C \u043C\u043E\u043D\u0430\u0445\u043E\u0432\xBB \u0438 \xAB\u0414\u0440\u0430\u043A\u043E\u043D\u0438\u0439 \u0432\u0438\u0445\u0440\u044C\xBB (\u043D\u0430 \u041F\u041A \u2014 2 \u0438 3). \u041A\u043E\u0433\u0434\u0430 \u0437\u043D\u0430\u0435\u0448\u044C, \u043A\u0430\u043A \u0431\u044C\u0451\u0442 \u043F\u0440\u043E\u0442\u0438\u0432\u043D\u0438\u043A, \u0447\u0438\u0442\u0430\u0435\u0448\u044C \u0435\u0433\u043E \u043A\u0430\u043A \u043A\u043D\u0438\u0433\u0443.", 6);
+    toast2("\u041D\u043E\u0432\u044B\u0435 \u043A\u043D\u043E\u043F\u043A\u0438: \xAB\u042F\u0440\u043E\u0441\u0442\u044C \u043C\u043E\u043D\u0430\u0445\u043E\u0432\xBB \u0438 \xAB\u0414\u0440\u0430\u043A\u043E\u043D\u0438\u0439 \u0432\u0438\u0445\u0440\u044C\xBB (\u043D\u0430 \u041F\u041A \u2014 " + keyName("sk3") + " \u0438 " + keyName("sk4") + "). \u041A\u043E\u0433\u0434\u0430 \u0437\u043D\u0430\u0435\u0448\u044C, \u043A\u0430\u043A \u0431\u044C\u0451\u0442 \u043F\u0440\u043E\u0442\u0438\u0432\u043D\u0438\u043A, \u0447\u0438\u0442\u0430\u0435\u0448\u044C \u0435\u0433\u043E \u043A\u0430\u043A \u043A\u043D\u0438\u0433\u0443.", 6);
     await fightTo(K7, 0.06);
     G2.onDeath = null;
     await finisher2(m2, K7, ["roll", "jab", "cross", "hook", "roll", "club", "kick", "upper"], { frac: 0.04, after: 1.6 });
@@ -109762,6 +109981,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
   }
 
   // src/story3.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -110925,7 +111145,7 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         if (id === "flick") got = 1;
       };
       objective("\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043B\u0443\u0447 \u041A\u0443\u0442\u0430\u043D\u0430", () => [K7.pos.x, K7.pos.z], "\u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C, \u043A\u043E\u0433\u0434\u0430 \u0448\u0430\u043C\u0430\u043D \u043F\u043E\u0434\u043D\u0438\u043C\u0435\u0442 \u043F\u043E\u0441\u043E\u0445");
-      toast2("\u041A\u043E\u0433\u0434\u0430 \u0432\u043E\u043A\u0440\u0443\u0433 \u043A\u043D\u043E\u043F\u043A\u0438 \xAB\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F\xBB \u0432\u0441\u043F\u044B\u0445\u043D\u0435\u0442 \u043A\u043E\u043B\u044C\u0446\u043E \u2014 \u0436\u043C\u0438\u0442\u0435 \u0435\u0451 (\u043D\u0430 \u041F\u041A \u2014 R). \u041D\u0435 \u0437\u0430\u0431\u0443\u0434\u044C\u0442\u0435 \u0443\u0432\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F!", 7);
+      toast2("\u041A\u043E\u0433\u0434\u0430 \u0432\u043E\u043A\u0440\u0443\u0433 \u043A\u043D\u043E\u043F\u043A\u0438 \xAB\u0410\u0434\u0430\u043F\u0442\u0430\u0446\u0438\u044F\xBB \u0432\u0441\u043F\u044B\u0445\u043D\u0435\u0442 \u043A\u043E\u043B\u044C\u0446\u043E \u2014 \u0436\u043C\u0438\u0442\u0435 \u0435\u0451 (\u043D\u0430 \u041F\u041A \u2014 " + keyName("adapt") + "). \u041D\u0435 \u0437\u0430\u0431\u0443\u0434\u044C\u0442\u0435 \u0443\u0432\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F!", 7);
       K7.minHp = Math.round(K7.hpMax * 0.7);
       K7.minTxt = "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u043B\u0443\u0447!";
       await until(() => got);
@@ -111158,10 +111378,10 @@ body.nwin #hud,body.nwin #floats,body.nwin .marker{visibility:hidden!important}b
         const b = e.querySelector("button");
         if (b) b.onclick = () => {
           sfx("confirm");
-          done2();
+          done3();
         };
       };
-      const done2 = () => {
+      const done3 = () => {
         e.classList.add("out");
         setTimeout(() => e.remove(), 500);
         res();
@@ -115700,8 +115920,8 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
           await caption2("\u0412\u0438\u0434\u0435\u043D\u0438\u044F \u0438\u0441\u0447\u0435\u0437\u043B\u0438. \u041F\u043E\u043B\u043D\u0430\u044F \u0442\u0438\u0448\u0438\u043D\u0430.", 2.6);
           await dialog(KV, "\u0422\u044B \u0432\u0438\u0434\u0435\u043B, \u043A\u0435\u043C \u0431\u044B \u0442\u044B \u043C\u043E\u0433 \u0441\u0442\u0430\u0442\u044C, \u043F\u0440\u0438\u043D\u044F\u0432 \u0442\u043E \u0438\u043B\u0438 \u0438\u043D\u043E\u0435 \u0440\u0435\u0448\u0435\u043D\u0438\u0435. \u0422\u0435\u043F\u0435\u0440\u044C \u0440\u0435\u0448\u0430\u0439: \u043A\u0442\u043E \u0442\u044B?");
         });
-        let done2 = 0;
-        while (!done2) {
+        let done3 = 0;
+        while (!done3) {
           objective("\u0412\u044B\u0431\u0440\u0430\u0442\u044C, \u043A\u0442\u043E \u0432\u044B", null, "\u041F\u043E\u0434\u043E\u0439\u0434\u0438\u0442\u0435 \u043A \u043E\u0434\u043D\u043E\u043C\u0443 \u0438\u0437 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043E\u0432");
           const k = await new Promise((res) => {
             let ob = null;
@@ -115715,7 +115935,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
             });
           });
           if (k === 1) {
-            done2 = 1;
+            done3 = 1;
             break;
           }
           await cut(async () => {
@@ -115835,6 +116055,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
   } });
 
   // src/story6.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -116329,14 +116550,14 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         camFree(true);
         let n = 0;
         const p0 = m2.pos.clone();
-        objective("\u0428\u0430\u0433\u043D\u0443\u0442\u044C \u0447\u0435\u0440\u0435\u0437 \u043F\u043E\u0440\u0442\u0430\u043B (0/3)", null, G2.isPC ? "\u041A\u043B\u0430\u0432\u0438\u0448\u0430 G" : "\u0413\u043E\u043B\u0443\u0431\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043F\u043E\u0440\u0442\u0430\u043B\u043E\u043C, \u0441\u043B\u0435\u0432\u0430 \u043E\u0442 \u0440\u044B\u0432\u043A\u0430");
+        objective("\u0428\u0430\u0433\u043D\u0443\u0442\u044C \u0447\u0435\u0440\u0435\u0437 \u043F\u043E\u0440\u0442\u0430\u043B (0/3)", null, G2.isPC ? "\u041A\u043B\u0430\u0432\u0438\u0448\u0430 " + keyName("port") : "\u0413\u043E\u043B\u0443\u0431\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043F\u043E\u0440\u0442\u0430\u043B\u043E\u043C, \u0441\u043B\u0435\u0432\u0430 \u043E\u0442 \u0440\u044B\u0432\u043A\u0430");
         const mv0 = mana;
         await until(() => {
           if (m2.pos.distanceTo(p0) > 1.2 && P3.cast === null) {
           }
           if (mana.v < (G2._mv ?? mana.v) - 50) {
             n++;
-            objective(`\u0428\u0430\u0433\u043D\u0443\u0442\u044C \u0447\u0435\u0440\u0435\u0437 \u043F\u043E\u0440\u0442\u0430\u043B (${Math.min(3, n)}/3)`, null, G2.isPC ? "\u041A\u043B\u0430\u0432\u0438\u0448\u0430 G" : "\u0413\u043E\u043B\u0443\u0431\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043F\u043E\u0440\u0442\u0430\u043B\u043E\u043C");
+            objective(`\u0428\u0430\u0433\u043D\u0443\u0442\u044C \u0447\u0435\u0440\u0435\u0437 \u043F\u043E\u0440\u0442\u0430\u043B (${Math.min(3, n)}/3)`, null, G2.isPC ? "\u041A\u043B\u0430\u0432\u0438\u0448\u0430 " + keyName("port") : "\u0413\u043E\u043B\u0443\u0431\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043F\u043E\u0440\u0442\u0430\u043B\u043E\u043C");
             mana.v = Math.max(mana.v, 220);
           }
           G2._mv = mana.v;
@@ -117410,6 +117631,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
   } });
 
   // src/story7.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -118051,7 +118273,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
           await sys2(["#\u0420\u044B\u043A \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E", "\xAB\u0423\u0431\u0435\u0439 \u0432\u0440\u0430\u0433\u0430 \u0431\u044B\u0441\u0442\u0440\u0435\u0435, \u0447\u0435\u043C \u0443\u0431\u044C\u0451\u0442 \u0442\u0435\u0431\u044F \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0435 \u0442\u0435\u043B\u043E\xBB.", "\u0420\u044B\u0432\u043E\u043A 420% \u043E\u0442 \u0441\u0438\u043B\u044B. \u0427\u0435\u043C \u043C\u0435\u043D\u044C\u0448\u0435 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F, \u0442\u0435\u043C \u0441\u0438\u043B\u044C\u043D\u0435\u0435.", "\u041A\u0440\u043E\u0432\u043E\u0442\u0435\u0447\u0435\u043D\u0438\u0435 \u0432\u0440\u0430\u0433\u0443 15 \u0441\u0435\u043A\u0443\u043D\u0434.", "!\u0427\u0435\u0442\u0432\u0435\u0440\u0442\u044C \u0443\u0440\u043E\u043D\u0430 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0443.", "\u041E\u0442\u043A\u0430\u0442: 5 \u043C\u0438\u043D\u0443\u0442."], { title: "\u041B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u043D\u044B\u0439 \u043D\u0430\u0432\u044B\u043A", ok: "\u0412\u043E\u0442 \u0442\u0435\u0431\u0435 \u0438 \xAB\u0434\u0430\u0431\u044B \u043D\u0435 \u0431\u044B\u0442\u044C \u043D\u0435\u0447\u0435\u0441\u0442\u043D\u044B\u043C\xBB..." });
           await th2("\u0425\u043E\u0447\u0435\u0448\u044C \u043F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u2014 \u0436\u0435\u0440\u0442\u0432\u0443\u0439. \u041F\u043E\u043D\u044F\u0442\u043D\u043E.", "cold>det", { who: m2 });
         });
-        toast2(G2.isPC ? "\u0420\u044B\u043A \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E \u2014 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 4" : "\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u2014 \u043A\u043D\u043E\u043F\u043A\u0430 \u0441\u043E \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u043C\u0438. \xAB\u0420\u044B\u043A \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E\xBB \u0442\u0430\u043C", 6);
+        toast2(G2.isPC ? "\u0420\u044B\u043A \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E \u2014 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 " + keyName("sk5") : "\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043D\u0430\u0432\u044B\u043A\u043E\u0432 \u2014 \u043A\u043D\u043E\u043F\u043A\u0430 \u0441\u043E \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u043C\u0438. \xAB\u0420\u044B\u043A \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u043E\u0433\u043E\xBB \u0442\u0430\u043C", 6);
         checkpoint(4);
       }
       if (cp2 <= 4) {
@@ -118487,6 +118709,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
   } });
 
   // src/story8.js
+  init_keys();
   init_three_module();
   init_core();
   init_game();
@@ -119083,7 +119306,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         const L22 = L9.filter((f) => !f.dead);
         camFree(true);
         music("battle2");
-        objective("\u0420\u0430\u0437\u043E\u0433\u043D\u0430\u0442\u044C \u0448\u0430\u0439\u043A\u0443 (0/9)", near7(L22), G2.isPC ? "\xAB\u0412\u043E\u0439 \u041F\u0430\u0432\u0448\u0435\u0433\u043E \u0412\u043E\u0436\u0430\u043A\u0430\xBB \u2014 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 5" : "\xAB\u0412\u043E\u0439 \u041F\u0430\u0432\u0448\u0435\u0433\u043E \u0412\u043E\u0436\u0430\u043A\u0430\xBB \u2014 \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043D\u0430\u0432\u044B\u043A\u043E\u0432");
+        objective("\u0420\u0430\u0437\u043E\u0433\u043D\u0430\u0442\u044C \u0448\u0430\u0439\u043A\u0443 (0/9)", near7(L22), G2.isPC ? "\xAB\u0412\u043E\u0439 \u041F\u0430\u0432\u0448\u0435\u0433\u043E \u0412\u043E\u0436\u0430\u043A\u0430\xBB \u2014 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 " + keyName("sk6") : "\xAB\u0412\u043E\u0439 \u041F\u0430\u0432\u0448\u0435\u0433\u043E \u0412\u043E\u0436\u0430\u043A\u0430\xBB \u2014 \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043D\u0430\u0432\u044B\u043A\u043E\u0432");
         let n = 0;
         const k0 = G2.onKill;
         G2.onKill = (q) => {
@@ -119401,10 +119624,10 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         K7.minTxt = "\u0427\u0438\u0442\u0430\u0435\u0442 \u0432\u0430\u0441";
         camFree(true);
         objective("\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u044C \u041C\u0430\u043A\u043E\u0442\u043E", () => [K7.pos.x, K7.pos.z]);
-        let slow2 = 0, done2 = 0;
+        let slow2 = 0, done3 = 0;
         G2.noWind = 1;
         G2.onDeath = () => {
-          done2 = 1;
+          done3 = 1;
         };
         G2.onHurt = () => {
           slow2++;
@@ -119412,7 +119635,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
           if (slow2 % 3 === 0) floatText2("\u041D\u043E\u0433\u0438 \u043D\u0435\u043C\u0435\u044E\u0442", y.headPos(), "#9ab0d8");
         };
         const t0 = G2.t;
-        await until(() => done2 || G2.t - t0 > 26 && (slow2 > 6 || y.hp < y.maxhp * 0.4) || G2.t - t0 > 50);
+        await until(() => done3 || G2.t - t0 > 26 && (slow2 > 6 || y.hp < y.maxhp * 0.4) || G2.t - t0 > 50);
         G2.onHurt = null;
         G2.onDeath = null;
         y.dead = false;
@@ -119532,7 +119755,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
         w1.label = "\u0418\u0437\u043C\u0443\u0447\u0435\u043D\u043D\u044B\u0439 \u043B\u0435\u0441\u043D\u043E\u0439 \u0432\u043E\u043B\u043A";
         w1.K = Object.assign({}, w1.K, { dm: 0.1 });
         camFree(true);
-        objective("\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0412\u0435\u0441\u044B \u0441\u0442\u0440\u0430\u0434\u0430\u043D\u0438\u044F", () => [w1.pos.x, w1.pos.z], G2.isPC ? "\u041F\u0440\u0438\u043D\u0438\u043C\u0430\u0439\u0442\u0435 \u0443\u0434\u0430\u0440\u044B, \u0437\u0430\u0442\u0435\u043C Q \u2014 \xAB\u0412\u043E\u0437\u043C\u0435\u0437\u0434\u0438\u0435\xBB" : "\u041F\u0440\u0438\u043D\u0438\u043C\u0430\u0439\u0442\u0435 \u0443\u0434\u0430\u0440\u044B, \u0437\u0430\u0442\u0435\u043C \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043A\u0443\u043B\u0430\u043A\u043E\u043C \u2014 \xAB\u0412\u043E\u0437\u043C\u0435\u0437\u0434\u0438\u0435\xBB");
+        objective("\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0412\u0435\u0441\u044B \u0441\u0442\u0440\u0430\u0434\u0430\u043D\u0438\u044F", () => [w1.pos.x, w1.pos.z], G2.isPC ? "\u041F\u0440\u0438\u043D\u0438\u043C\u0430\u0439\u0442\u0435 \u0443\u0434\u0430\u0440\u044B, \u0437\u0430\u0442\u0435\u043C " + keyName("skill") + " \u2014 \xAB\u0412\u043E\u0437\u043C\u0435\u0437\u0434\u0438\u0435\xBB" : "\u041F\u0440\u0438\u043D\u0438\u043C\u0430\u0439\u0442\u0435 \u0443\u0434\u0430\u0440\u044B, \u0437\u0430\u0442\u0435\u043C \u043A\u043D\u043E\u043F\u043A\u0430 \u0441 \u043A\u0443\u043B\u0430\u043A\u043E\u043C \u2014 \xAB\u0412\u043E\u0437\u043C\u0435\u0437\u0434\u0438\u0435\xBB");
         await until(() => w1.dead);
         await wait(0.8);
         await cut(async () => {
@@ -122013,7 +122236,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
     }
     return g;
   };
-  var VER = "19.0";
+  var VER = "19.1";
   G2.VER = VER;
   var topCh = () => Math.max(S4.maxCh, S4.free ? (S4.doneCh === void 0 ? 3 : S4.doneCh) + 1 : 0);
   G2.ints = [];
@@ -122144,6 +122367,7 @@ void main(){ float y=u.y/max(k,.02); float q=ns(vec2(u.x*n,u.y*2.6-t*2.2))*.6+ns
   }
   function goFree() {
     NET.chip(0);
+    clearInput();
     G2.alias = null;
     G2.zone = null;
     G2.noWind = 0;
